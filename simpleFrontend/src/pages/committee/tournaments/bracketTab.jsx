@@ -133,6 +133,95 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
     return rounds.find((r) => r.stage === 'final') || rounds[rounds.length - 1]
   }, [rounds])
 
+  // Extract semifinal losers (3rd & 4th teams) dynamically from semifinal fixtures
+  const semifinalLosers = useMemo(() => {
+    if (!semifinalRound || !semifinalRound.fixtures || semifinalRound.fixtures.length < 2) {
+      return { loser1: null, loser2: null }
+    }
+    const getLoser = (f) => {
+      if (!f || !f.winner_team_id) return null
+      return f.winner_team_id === f.home_team_id ? f.away_team : f.home_team
+    }
+    return {
+      loser1: getLoser(semifinalRound.fixtures[0]),
+      loser2: getLoser(semifinalRound.fixtures[1]),
+    }
+  }, [semifinalRound])
+
+  // Ensure displayed knockout rounds always feature the 3rd place match between SF and Final
+  const displayedRounds = useMemo(() => {
+    if (!rounds || rounds.length === 0) return []
+    const hasThirdPlace = rounds.some((r) => r.stage === 'third_place')
+    if (hasThirdPlace) return rounds
+
+    const sf = rounds.find((r) => r.stage === 'semifinal')
+    const fin = rounds.find((r) => r.stage === 'final')
+    if (sf && fin) {
+      const homeTeam = semifinalLosers.loser1
+      const awayTeam = semifinalLosers.loser2
+
+      const syntheticThirdPlace = {
+        round_id: 'synthetic_third_place',
+        id: 'synthetic_third_place',
+        name: 'مباراة الترتيب (المركز الثالث والرابع)',
+        stage: 'third_place',
+        status: sf.status === 'completed' ? 'available' : 'locked',
+        order_index: (sf.order_index || 2) + 0.5,
+        fixtures: [
+          {
+            id: 'synthetic_tp_fixture',
+            home_team_id: homeTeam?.id || null,
+            away_team_id: awayTeam?.id || null,
+            home_team: homeTeam,
+            away_team: awayTeam,
+            status: 'scheduled',
+            is_synthetic: true,
+          },
+        ],
+      }
+
+      const sfIdx = rounds.findIndex((r) => r.stage === 'semifinal')
+      const copy = [...rounds]
+      copy.splice(sfIdx + 1, 0, syntheticThirdPlace)
+      return copy
+    }
+
+    return rounds
+  }, [rounds, semifinalLosers])
+
+  const effectiveThirdPlaceRound = useMemo(() => {
+    if (thirdPlaceRound) return thirdPlaceRound
+    return displayedRounds.find((r) => r.stage === 'third_place') || null
+  }, [thirdPlaceRound, displayedRounds])
+
+  const handleOpenThirdPlaceModal = async () => {
+    if (thirdPlaceRound && thirdPlaceRound.id !== 'synthetic_third_place') {
+      setRoundDrawModalRound(thirdPlaceRound)
+      return
+    }
+    try {
+      const res = await api.post(`/committee/tournaments/${tournament.id}/bracket/ensure-third-place`)
+      if (res.data?.data) {
+        if (refresh) refresh()
+        refetch()
+        setRoundDrawModalRound(res.data.data)
+        return
+      }
+    } catch (_) {}
+    if (effectiveThirdPlaceRound) {
+      setRoundDrawModalRound(effectiveThirdPlaceRound)
+    }
+  }
+
+  const handleOpenRoundModal = (r) => {
+    if (!r) return
+    if (r.stage === 'third_place' || r.id === 'synthetic_third_place') {
+      handleOpenThirdPlaceModal()
+    } else {
+      setRoundDrawModalRound(r)
+    }
+  }
+
   const championTeam = useMemo(() => {
     if (!finalRound || !finalRound.fixtures || finalRound.fixtures.length === 0) return null
     const finalMatch = finalRound.fixtures[0]
@@ -158,8 +247,9 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
   }, [finalRound])
 
   const thirdPlaceTeam = useMemo(() => {
-    if (!thirdPlaceRound || !thirdPlaceRound.fixtures || thirdPlaceRound.fixtures.length === 0) return null
-    const tpMatch = thirdPlaceRound.fixtures[0]
+    const r = effectiveThirdPlaceRound
+    if (!r || !r.fixtures || r.fixtures.length === 0) return null
+    const tpMatch = r.fixtures[0]
     if (tpMatch && (tpMatch.status === 'finished' || tpMatch.status === 'completed')) {
       if (tpMatch.winner_team_id) {
         if (tpMatch.home_team?.id === tpMatch.winner_team_id) return tpMatch.home_team
@@ -167,11 +257,12 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
       }
     }
     return null
-  }, [thirdPlaceRound])
+  }, [effectiveThirdPlaceRound])
 
   const fourthPlaceTeam = useMemo(() => {
-    if (!thirdPlaceRound || !thirdPlaceRound.fixtures || thirdPlaceRound.fixtures.length === 0) return null
-    const tpMatch = thirdPlaceRound.fixtures[0]
+    const r = effectiveThirdPlaceRound
+    if (!r || !r.fixtures || r.fixtures.length === 0) return null
+    const tpMatch = r.fixtures[0]
     if (tpMatch && (tpMatch.status === 'finished' || tpMatch.status === 'completed')) {
       if (tpMatch.winner_team_id) {
         if (tpMatch.home_team?.id === tpMatch.winner_team_id) return tpMatch.away_team
@@ -179,17 +270,17 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
       }
     }
     return null
-  }, [thirdPlaceRound])
+  }, [effectiveThirdPlaceRound])
 
   const selectedKnockoutRound = useMemo(() => {
-    if (!rounds || rounds.length === 0) return null
+    if (!displayedRounds || displayedRounds.length === 0) return null
     if (activeKnockoutRoundId) {
-      return rounds.find((r) => (r.round_id || r.id) === activeKnockoutRoundId) || rounds[0]
+      return displayedRounds.find((r) => (r.round_id || r.id) === activeKnockoutRoundId) || displayedRounds[0]
     }
-    const inProgress = rounds.find((r) => r.status === 'in_progress')
-    const available = rounds.find((r) => r.status === 'available')
-    return inProgress || available || rounds[0]
-  }, [rounds, activeKnockoutRoundId])
+    const inProgress = displayedRounds.find((r) => r.status === 'in_progress')
+    const available = displayedRounds.find((r) => r.status === 'available')
+    return inProgress || available || displayedRounds[0]
+  }, [displayedRounds, activeKnockoutRoundId])
 
   // Derive Current Official Workflow Step (1 through 6)
   const actualCurrentStep = useMemo(() => {
@@ -724,11 +815,11 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   برمجة نصف النهائي ⚙️
                 </Button>
               )}
-              {thirdPlaceRound && (
+              {effectiveThirdPlaceRound && (
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => setRoundDrawModalRound(thirdPlaceRound)}
+                  onClick={handleOpenThirdPlaceModal}
                   className="border-amber-600/40 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-50 dark:hover:bg-amber-950/20"
                 >
                   <Award className="size-4" />
@@ -1060,17 +1151,21 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
                   <div className="space-y-2 pt-2 border-t border-amber-600/20 dark:border-amber-900/40">
                     <div className="rounded-lg bg-white/80 dark:bg-[#1B201D]/80 p-2 text-[10px] font-bold">
-                      {thirdPlaceRound?.fixtures?.[0] ? (
+                      {effectiveThirdPlaceRound?.fixtures?.[0] || semifinalLosers.loser1 || semifinalLosers.loser2 ? (
                         <div className="space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="truncate max-w-[100px]">{thirdPlaceRound.fixtures[0].home_team?.name || 'خاسر نصف النهائي 1'}</span>
+                            <span className="truncate max-w-[100px]">
+                              {effectiveThirdPlaceRound?.fixtures?.[0]?.home_team?.name || semifinalLosers.loser1?.name || 'خاسر نصف النهائي 1'}
+                            </span>
                             <span className="text-amber-700 font-black">ضد</span>
-                            <span className="truncate max-w-[100px]">{thirdPlaceRound.fixtures[0].away_team?.name || 'خاسر نصف النهائي 2'}</span>
+                            <span className="truncate max-w-[100px]">
+                              {effectiveThirdPlaceRound?.fixtures?.[0]?.away_team?.name || semifinalLosers.loser2?.name || 'خاسر نصف النهائي 2'}
+                            </span>
                           </div>
-                          {thirdPlaceRound.fixtures[0].scheduled_at && (
+                          {effectiveThirdPlaceRound?.fixtures?.[0]?.scheduled_at && (
                             <div className="text-[10px] text-[#65706A] flex items-center gap-1">
                               <Clock className="size-2.5 text-amber-600" />
-                              {new Date(thirdPlaceRound.fixtures[0].scheduled_at).toLocaleDateString('ar-EG', {
+                              {new Date(effectiveThirdPlaceRound.fixtures[0].scheduled_at).toLocaleDateString('ar-EG', {
                                 month: 'short',
                                 day: 'numeric',
                                 hour: '2-digit',
@@ -1080,16 +1175,15 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                           )}
                         </div>
                       ) : (
-                        <span className="text-[#65706A]">قيد التوليد مع السلم الإقصائي</span>
+                        <span className="text-[#65706A]">بانتظار خاسري مواجهتي نصف النهائي</span>
                       )}
                     </div>
 
                     <Button
                       size="xs"
                       variant="outline"
-                      disabled={!thirdPlaceRound}
-                      onClick={() => setRoundDrawModalRound(thirdPlaceRound)}
-                      className="w-full border-amber-600/40 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-100 dark:hover:bg-amber-950/40"
+                      onClick={handleOpenThirdPlaceModal}
+                      className="w-full border-amber-600/40 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-100 dark:hover:bg-amber-950/40 cursor-pointer"
                     >
                       <Clock className="size-3.5" />
                       برمجة وتوقيت مباراة الترتيب 🥉 ⚙️
@@ -1177,7 +1271,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   <Button
                     size="sm"
                     variant="primary"
-                    onClick={() => setRoundDrawModalRound(selectedKnockoutRound)}
+                    onClick={() => handleOpenRoundModal(selectedKnockoutRound)}
                     className="bg-[#179955] hover:bg-[#138047] text-white font-bold"
                   >
                     <Shuffle className="size-3.5" />
@@ -1188,7 +1282,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
               {/* Rounds Tabs Selector (A3) */}
               <div className="flex flex-wrap items-center gap-2">
-                {rounds.map((r) => {
+                {displayedRounds.map((r) => {
                   const rId = r.round_id || r.id
                   const isSelected = (selectedKnockoutRound?.round_id || selectedKnockoutRound?.id) === rId
                   const fixturesCount = r.fixtures?.length || 0
@@ -1240,7 +1334,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
                     <button
                       type="button"
-                      onClick={() => setRoundDrawModalRound(selectedKnockoutRound)}
+                      onClick={() => handleOpenRoundModal(selectedKnockoutRound)}
                       className="text-xs font-bold text-[#179955] dark:text-[#42D889] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles className="size-3.5" />
@@ -1319,7 +1413,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           )}
 
           {/* Full Interactive Knockout Bracket Hierarchy */}
-          {rounds.length === 0 ? (
+          {displayedRounds.length === 0 ? (
             <Empty
               icon={Network}
               title={t('committee.detail.bracketEmpty')}
@@ -1327,8 +1421,8 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             />
           ) : (
             <>
-              <TournamentStageBar rounds={rounds} />
-              <CommitteeBracket rounds={rounds} />
+              <TournamentStageBar rounds={displayedRounds} />
+              <CommitteeBracket rounds={displayedRounds} onOpenRoundDraw={handleOpenRoundModal} />
             </>
           )}
 
@@ -1539,7 +1633,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             )}
 
             {/* Third Place Match Summary */}
-            {thirdPlaceRound && thirdPlaceRound.fixtures?.length > 0 && (
+            {effectiveThirdPlaceRound && effectiveThirdPlaceRound.fixtures?.length > 0 && (
               <div className="rounded-2xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
@@ -1547,22 +1641,26 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                     مباراة الترتيب (المركز الثالث والرابع):
                   </h4>
                   <span className="text-[11px] font-bold text-slate-700 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
-                    {thirdPlaceRound.fixtures[0].status === 'finished' ? 'انتهت' : 'مبرمجة'}
+                    {effectiveThirdPlaceRound.fixtures[0].status === 'finished' ? 'انتهت' : 'مبرمجة'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4 text-xs font-bold border border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <TeamAvatar team={thirdPlaceRound.fixtures[0].home_team} className="size-6" />
-                    <span className="truncate max-w-[120px]">{thirdPlaceRound.fixtures[0].home_team?.name || 'بانتظار خاسر نصف النهائي 1'}</span>
+                    <TeamAvatar team={effectiveThirdPlaceRound.fixtures[0].home_team || semifinalLosers.loser1} className="size-6" />
+                    <span className="truncate max-w-[120px]">
+                      {effectiveThirdPlaceRound.fixtures[0].home_team?.name || semifinalLosers.loser1?.name || 'بانتظار خاسر نصف النهائي 1'}
+                    </span>
                   </div>
                   <div className="text-base font-black font-mono px-3">
-                    {thirdPlaceRound.fixtures[0].status === 'finished'
-                      ? `${thirdPlaceRound.fixtures[0].home_score ?? 0} - ${thirdPlaceRound.fixtures[0].away_score ?? 0}`
+                    {effectiveThirdPlaceRound.fixtures[0].status === 'finished'
+                      ? `${effectiveThirdPlaceRound.fixtures[0].home_score ?? 0} - ${effectiveThirdPlaceRound.fixtures[0].away_score ?? 0}`
                       : 'vs'}
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="truncate max-w-[120px]">{thirdPlaceRound.fixtures[0].away_team?.name || 'بانتظار خاسر نصف النهائي 2'}</span>
-                    <TeamAvatar team={thirdPlaceRound.fixtures[0].away_team} className="size-6" />
+                    <span className="truncate max-w-[120px]">
+                      {effectiveThirdPlaceRound.fixtures[0].away_team?.name || semifinalLosers.loser2?.name || 'بانتظار خاسر نصف النهائي 2'}
+                    </span>
+                    <TeamAvatar team={effectiveThirdPlaceRound.fixtures[0].away_team || semifinalLosers.loser2} className="size-6" />
                   </div>
                 </div>
 
@@ -1570,8 +1668,8 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   <Button
                     size="xs"
                     variant="outline"
-                    onClick={() => setRoundDrawModalRound(thirdPlaceRound)}
-                    className="border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                    onClick={handleOpenThirdPlaceModal}
+                    className="border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <Clock className="size-3.5" />
                     تعديل موعد وملعب مباراة الترتيب ⚙️

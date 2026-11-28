@@ -33,15 +33,36 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
   const [unlocking, setUnlocking] = useState(false)
   const [autoDrawing, setAutoDrawing] = useState(false)
 
-  const roundId = round?.id || round?.round_id
+  const initialRoundId = round?.id || round?.round_id
+  const [resolvedRoundId, setResolvedRoundId] = useState(initialRoundId)
+
+  useEffect(() => {
+    setResolvedRoundId(round?.id || round?.round_id)
+  }, [round])
+
+  const effectiveRoundId = resolvedRoundId || initialRoundId
 
   const loadDrawData = async () => {
-    if (!tournament?.id || !roundId) return
+    if (!tournament?.id || !initialRoundId) return
     setLoading(true)
     try {
-      const res = await api.get(`/committee/tournaments/${tournament.id}/bracket/rounds/${roundId}/draw-data`)
+      let activeRoundId = effectiveRoundId
+      if (activeRoundId === 'synthetic_third_place' || round?.stage === 'third_place') {
+        try {
+          const ensureRes = await api.post(`/committee/tournaments/${tournament.id}/bracket/ensure-third-place`)
+          if (ensureRes.data?.data?.id) {
+            activeRoundId = ensureRes.data.data.id
+            setResolvedRoundId(activeRoundId)
+          }
+        } catch (_) {}
+      }
+
+      const res = await api.get(`/committee/tournaments/${tournament.id}/bracket/rounds/${activeRoundId}/draw-data`)
       const d = res.data?.data || {}
       setData(d)
+      if (d.round?.id) {
+        setResolvedRoundId(d.round.id)
+      }
 
       // Initialize assignments from existing fixtures
       const initial = {}
@@ -73,10 +94,10 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
   }
 
   useEffect(() => {
-    if (open && roundId) {
+    if (open && initialRoundId) {
       loadDrawData()
     }
-  }, [open, roundId])
+  }, [open, initialRoundId])
 
   const fixtures = data?.fixtures || []
   const qualifiedTeams = data?.qualified_teams || []
@@ -128,10 +149,10 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
   }
 
   const handleAutoDraw = async () => {
-    if (!tournament?.id || !roundId) return
+    if (!tournament?.id || !effectiveRoundId) return
     setAutoDrawing(true)
     try {
-      const res = await api.get(`/committee/tournaments/${tournament.id}/bracket/rounds/${roundId}/auto-draw`)
+      const res = await api.get(`/committee/tournaments/${tournament.id}/bracket/rounds/${effectiveRoundId}/auto-draw`)
       const list = res.data?.data || []
       setAssignments((prev) => {
         const next = { ...prev }
@@ -162,7 +183,7 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
     }
     setUnlocking(true)
     try {
-      const res = await api.post(`/committee/tournaments/${tournament.id}/bracket/rounds/${roundId}/unlock-draw`)
+      const res = await api.post(`/committee/tournaments/${tournament.id}/bracket/rounds/${effectiveRoundId}/unlock-draw`)
       toast.success(res.data?.message || 'تم فك قفل القرعة بنجاح للتعديل')
       await loadDrawData()
       if (onSuccess) onSuccess()
@@ -192,7 +213,7 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
         reason: `اعتماد قرعة وبرمجة ${data?.round?.name || 'الدور'}`,
       }
 
-      const res = await api.post(`/committee/tournaments/${tournament.id}/bracket/rounds/${roundId}/confirm-draw`, payload)
+      const res = await api.post(`/committee/tournaments/${tournament.id}/bracket/rounds/${effectiveRoundId}/confirm-draw`, payload)
       toast.success(res.data?.message || 'تم اعتماد قرعة ومباريات الدور بنجاح')
       onClose()
       if (onSuccess) onSuccess()

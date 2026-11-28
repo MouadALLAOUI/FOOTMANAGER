@@ -926,6 +926,10 @@ class TournamentBracketService
      */
     public function rebuildBracket(Tournament $tournament): void
     {
+        if ($tournament->competition_id && $tournament->season_id) {
+            $this->ensureThirdPlaceRound($tournament);
+        }
+
         $rounds = Round::query()
             ->where('competition_id', $tournament->competition_id)
             ->where('season_id', $tournament->season_id)
@@ -1247,6 +1251,126 @@ class TournamentBracketService
     }
 
     /**
+     * Ensure a Third-Place playoff round exists for knockouts with semifinal and final.
+     * Auto-wires losers of Semifinal 1 and Semifinal 2 without breaking existing rounds.
+     */
+    public function ensureThirdPlaceRound(Tournament $tournament): ?Round
+    {
+        if (! $tournament->competition_id || ! $tournament->season_id) {
+            return null;
+        }
+
+        $existingRounds = Round::query()
+            ->where('competition_id', $tournament->competition_id)
+            ->where('season_id', $tournament->season_id)
+            ->where('stage', '!=', RoundStage::Group)
+            ->orderBy('order_index')
+            ->get();
+
+        $thirdPlaceRound = $existingRounds->firstWhere('stage', RoundStage::ThirdPlace);
+        $semifinalRound = $existingRounds->firstWhere('stage', RoundStage::Semifinal);
+        $finalRound = $existingRounds->firstWhere('stage', RoundStage::Final);
+
+        // Third place match is only applicable when there is a semifinal and a final
+        if (! $semifinalRound || ! $finalRound) {
+            return $thirdPlaceRound;
+        }
+
+        $sfFixtures = Fixture::query()
+            ->with(['match', 'homeTeam', 'awayTeam'])
+            ->where('round_id', $semifinalRound->id)
+            ->orderBy('id')
+            ->get();
+
+        // Must have at least 2 semifinal fixtures to have a 3rd place playoff
+        if ($sfFixtures->count() < 2) {
+            return $thirdPlaceRound;
+        }
+
+        $sf1 = $sfFixtures[0];
+        $sf2 = $sfFixtures[1];
+        $loser1 = $this->fixtureLoserId($sf1);
+        $loser2 = $this->fixtureLoserId($sf2);
+
+        if (! $thirdPlaceRound) {
+            // Adjust order_index so third_place is between semifinal and final
+            $targetOrder = $semifinalRound->order_index + 1;
+            if ($finalRound->order_index <= $targetOrder) {
+                $finalRound->forceFill(['order_index' => $targetOrder + 1])->save();
+            }
+
+            $thirdPlaceRound = Round::create([
+                'competition_id' => $tournament->competition_id,
+                'season_id' => $tournament->season_id,
+                'name' => 'مباراة الترتيب (المركز الثالث والرابع)',
+                'stage' => RoundStage::ThirdPlace,
+                'order_index' => $targetOrder,
+                'status' => $semifinalRound->status === Round::STATUS_COMPLETED ? Round::STATUS_AVAILABLE : Round::STATUS_LOCKED,
+            ]);
+
+            $fixture = Fixture::create([
+                'round_id' => $thirdPlaceRound->id,
+                'competition_id' => $tournament->competition_id,
+                'season_id' => $tournament->season_id,
+                'source_home_fixture_id' => $sf1->id,
+                'source_away_fixture_id' => $sf2->id,
+                'home_team_id' => $loser1,
+                'away_team_id' => $loser2,
+                'status' => FixtureStatus::Scheduled,
+            ]);
+
+            if ($loser1 && $loser2) {
+                $this->ensureMatch($tournament, $fixture);
+            }
+        } else {
+            // Ensure fixture exists for thirdPlaceRound
+            $tpFixture = Fixture::query()
+                ->where('round_id', $thirdPlaceRound->id)
+                ->first();
+
+            if (! $tpFixture) {
+                $tpFixture = Fixture::create([
+                    'round_id' => $thirdPlaceRound->id,
+                    'competition_id' => $tournament->competition_id,
+                    'season_id' => $tournament->season_id,
+                    'source_home_fixture_id' => $sf1->id,
+                    'source_away_fixture_id' => $sf2->id,
+                    'home_team_id' => $loser1,
+                    'away_team_id' => $loser2,
+                    'status' => FixtureStatus::Scheduled,
+                ]);
+            } else {
+                // If not locked/finished, update teams if losers are now determined
+                $mStatus = $tpFixture->match?->status?->value ?? $tpFixture->status->value;
+                if (! in_array($mStatus, [MatchStatus::Finished->value, ...MatchStatus::live()], true)) {
+                    $updates = [];
+                    if (! $tpFixture->source_home_fixture_id) {
+                        $updates['source_home_fixture_id'] = $sf1->id;
+                    }
+                    if (! $tpFixture->source_away_fixture_id) {
+                        $updates['source_away_fixture_id'] = $sf2->id;
+                    }
+                    if ($loser1 && ! $tpFixture->home_team_id) {
+                        $updates['home_team_id'] = $loser1;
+                    }
+                    if ($loser2 && ! $tpFixture->away_team_id) {
+                        $updates['away_team_id'] = $loser2;
+                    }
+                    if (! empty($updates)) {
+                        $tpFixture->forceFill($updates)->save();
+                    }
+                }
+            }
+
+            if ($tpFixture && $tpFixture->home_team_id && $tpFixture->away_team_id && ! $tpFixture->match_id) {
+                $this->ensureMatch($tournament, $tpFixture);
+            }
+        }
+
+        return $thirdPlaceRound;
+    }
+
+    /**
      * Recompute and persist every round state: locked (previous stage not
      * complete), available (ready), in_progress (started/partially played),
      * completed (all fixtures closed).
@@ -1257,6 +1381,8 @@ class TournamentBracketService
             return;
         }
 
+        $this->ensureThirdPlaceRound($tournament);
+
         $rounds = Round::query()
             ->where('competition_id', $tournament->competition_id)
             ->where('season_id', $tournament->season_id)
@@ -1264,18 +1390,26 @@ class TournamentBracketService
             ->get();
 
         $previousComplete = true;
+        $semifinalComplete = false;
 
         foreach ($rounds as $round) {
             if ($round->stage === RoundStage::Group) {
                 $groupHasFixtures = Fixture::query()->where('round_id', $round->id)->exists();
                 $complete = ! $groupHasFixtures || $this->setup->groupStageComplete($tournament);
                 $status = $complete ? Round::STATUS_COMPLETED : Round::STATUS_IN_PROGRESS;
+            } elseif ($round->stage === RoundStage::ThirdPlace || $round->stage === RoundStage::Final) {
+                // Both ThirdPlace and Final depend on Semifinal completing, NOT on each other!
+                $status = $semifinalComplete ? $this->roundStatus($round) : Round::STATUS_LOCKED;
             } else {
                 $status = $previousComplete ? $this->roundStatus($round) : Round::STATUS_LOCKED;
             }
 
             if ($round->status !== $status) {
                 $round->forceFill(['status' => $status])->save();
+            }
+
+            if ($round->stage === RoundStage::Semifinal) {
+                $semifinalComplete = ($status === Round::STATUS_COMPLETED);
             }
 
             $previousComplete = $status === Round::STATUS_COMPLETED;

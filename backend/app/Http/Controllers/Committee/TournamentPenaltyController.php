@@ -149,7 +149,6 @@ class TournamentPenaltyController extends Controller
     {
         $tournament = Tournament::query()
             ->where('competition_id', $fixture->competition_id)
-            ->where('season_id', $fixture->season_id)
             ->first();
 
         if (! $tournament) {
@@ -161,8 +160,7 @@ class TournamentPenaltyController extends Controller
 
     protected function assertBelongsToTournament(Tournament $tournament, Fixture $fixture): void
     {
-        if ((int) $tournament->competition_id !== (int) $fixture->competition_id
-            || (int) $tournament->season_id !== (int) $fixture->season_id) {
+        if ((int) $tournament->competition_id !== (int) $fixture->competition_id) {
             throw new DomainException('المباراة لا تنتمي إلى هذه البطولة', 404);
         }
     }

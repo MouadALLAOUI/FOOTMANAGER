@@ -120,7 +120,12 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
   // Find final fixture and champion if completed
   const finalRound = useMemo(() => {
     if (!rounds || rounds.length === 0) return null
-    return rounds.find((r) => r.stage === 'final' || r.fixtures?.length === 1) || rounds[rounds.length - 1]
+    return rounds.find((r) => r.stage === 'final') || rounds[rounds.length - 1]
+  }, [rounds])
+
+  const thirdPlaceRound = useMemo(() => {
+    if (!rounds || rounds.length === 0) return null
+    return rounds.find((r) => r.stage === 'third_place') || null
   }, [rounds])
 
   const championTeam = useMemo(() => {
@@ -134,6 +139,42 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
     }
     return null
   }, [finalRound])
+
+  const runnerUpTeam = useMemo(() => {
+    if (!finalRound || !finalRound.fixtures || finalRound.fixtures.length === 0) return null
+    const finalMatch = finalRound.fixtures[0]
+    if (finalMatch && (finalMatch.status === 'finished' || finalMatch.status === 'completed')) {
+      if (finalMatch.winner_team_id) {
+        if (finalMatch.home_team?.id === finalMatch.winner_team_id) return finalMatch.away_team
+        if (finalMatch.away_team?.id === finalMatch.winner_team_id) return finalMatch.home_team
+      }
+    }
+    return null
+  }, [finalRound])
+
+  const thirdPlaceTeam = useMemo(() => {
+    if (!thirdPlaceRound || !thirdPlaceRound.fixtures || thirdPlaceRound.fixtures.length === 0) return null
+    const tpMatch = thirdPlaceRound.fixtures[0]
+    if (tpMatch && (tpMatch.status === 'finished' || tpMatch.status === 'completed')) {
+      if (tpMatch.winner_team_id) {
+        if (tpMatch.home_team?.id === tpMatch.winner_team_id) return tpMatch.home_team
+        if (tpMatch.away_team?.id === tpMatch.winner_team_id) return tpMatch.away_team
+      }
+    }
+    return null
+  }, [thirdPlaceRound])
+
+  const fourthPlaceTeam = useMemo(() => {
+    if (!thirdPlaceRound || !thirdPlaceRound.fixtures || thirdPlaceRound.fixtures.length === 0) return null
+    const tpMatch = thirdPlaceRound.fixtures[0]
+    if (tpMatch && (tpMatch.status === 'finished' || tpMatch.status === 'completed')) {
+      if (tpMatch.winner_team_id) {
+        if (tpMatch.home_team?.id === tpMatch.winner_team_id) return tpMatch.away_team
+        if (tpMatch.away_team?.id === tpMatch.winner_team_id) return tpMatch.home_team
+      }
+    }
+    return null
+  }, [thirdPlaceRound])
 
   const selectedKnockoutRound = useMemo(() => {
     if (!rounds || rounds.length === 0) return null
@@ -1101,7 +1142,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
       {/* ----------------- STAGE 6: التتويج وبطل الدوري ----------------- */}
       {displayStep === 6 && (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {championTeam ? (
             <div className="relative overflow-hidden rounded-3xl border border-amber-300 dark:border-amber-700/60 bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-amber-500/15 p-8 text-center shadow-lg">
               <Crown className="mx-auto size-16 text-amber-500 animate-bounce" />
@@ -1132,29 +1173,175 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             </div>
           )}
 
-          {/* Final Match Summary */}
-          {finalRound && finalRound.fixtures?.length > 0 && (
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5">
-              <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] mb-3">
-                المباراة النهائية:
-              </h4>
-              <div className="flex items-center justify-between rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] p-4 text-xs font-bold">
-                <div className="flex items-center gap-2">
-                  <TeamAvatar team={finalRound.fixtures[0].home_team} className="size-6" />
-                  <span>{finalRound.fixtures[0].home_team?.name || 'بانتظار المتأهل'}</span>
+          {/* Full 4-Team Official Podium Section */}
+          <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E1E5DF] dark:border-[#303832] pb-3">
+              <h3 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+                <Trophy className="size-4 text-amber-500" />
+                منصة التتويج والترتيب النهائي للبطولة
+              </h3>
+              <span className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                المراكز الأربعة الأولى
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {/* 1st Place: Champion */}
+              <div className="rounded-2xl border-2 border-amber-400 bg-amber-50/60 dark:bg-amber-950/20 p-4 text-center relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute top-2 start-2 font-mono text-[10px] font-black bg-amber-400 text-amber-950 px-2 py-0.5 rounded-full">
+                  1st
                 </div>
-                <div className="text-base font-black font-mono">
-                  {finalRound.fixtures[0].status === 'finished'
-                    ? `${finalRound.fixtures[0].home_score ?? 0} - ${finalRound.fixtures[0].away_score ?? 0}`
-                    : 'vs'}
+                <div>
+                  <div className="mx-auto size-14 rounded-full bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center mb-2 shadow-inner">
+                    {championTeam?.logo_url ? (
+                      <img src={championTeam.logo_url} alt="" className="size-10 rounded-full object-contain" />
+                    ) : (
+                      <Crown className="size-7 text-amber-500" />
+                    )}
+                  </div>
+                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">🥇 المركز الأول (البطل)</span>
+                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                    {championTeam?.name || 'قيد الحسم'}
+                  </h4>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span>{finalRound.fixtures[0].away_team?.name || 'بانتظار المتأهل'}</span>
-                  <TeamAvatar team={finalRound.fixtures[0].away_team} className="size-6" />
+                <div className="mt-3 text-[10px] font-bold text-amber-800 dark:text-amber-400 bg-amber-100/80 dark:bg-amber-900/30 rounded-xl py-1">
+                  الميدالية الذهبية 🏆
+                </div>
+              </div>
+
+              {/* 2nd Place: Runner-up */}
+              <div className="rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/40 p-4 text-center relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute top-2 start-2 font-mono text-[10px] font-black bg-slate-300 text-slate-800 px-2 py-0.5 rounded-full">
+                  2nd
+                </div>
+                <div>
+                  <div className="mx-auto size-14 rounded-full bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center mb-2 shadow-inner">
+                    {runnerUpTeam?.logo_url ? (
+                      <img src={runnerUpTeam.logo_url} alt="" className="size-10 rounded-full object-contain" />
+                    ) : (
+                      <Award className="size-7 text-slate-500" />
+                    )}
+                  </div>
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">🥈 المركز الثاني (الوصيف)</span>
+                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                    {runnerUpTeam?.name || 'قيد الحسم'}
+                  </h4>
+                </div>
+                <div className="mt-3 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-slate-200/80 dark:bg-slate-800 rounded-xl py-1">
+                  الميدالية الفضية 🥈
+                </div>
+              </div>
+
+              {/* 3rd Place: Winner of Third-Place Match */}
+              <div className="rounded-2xl border border-amber-600/40 bg-amber-600/5 dark:bg-amber-950/15 p-4 text-center relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute top-2 start-2 font-mono text-[10px] font-black bg-amber-600 text-white px-2 py-0.5 rounded-full">
+                  3rd
+                </div>
+                <div>
+                  <div className="mx-auto size-14 rounded-full bg-amber-700/10 dark:bg-amber-900/30 flex items-center justify-center mb-2 shadow-inner">
+                    {thirdPlaceTeam?.logo_url ? (
+                      <img src={thirdPlaceTeam.logo_url} alt="" className="size-10 rounded-full object-contain" />
+                    ) : (
+                      <Award className="size-7 text-amber-700 dark:text-amber-400" />
+                    )}
+                  </div>
+                  <span className="text-[11px] font-bold text-amber-800 dark:text-amber-400">🥉 المركز الثالث</span>
+                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                    {thirdPlaceTeam?.name || 'قيد الحسم'}
+                  </h4>
+                </div>
+                <div className="mt-3 text-[10px] font-bold text-amber-900 dark:text-amber-300 bg-amber-200/70 dark:bg-amber-900/40 rounded-xl py-1">
+                  الميدالية البرونزية 🥉
+                </div>
+              </div>
+
+              {/* 4th Place: Loser of Third-Place Match */}
+              <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-4 text-center relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute top-2 start-2 font-mono text-[10px] font-black bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">
+                  4th
+                </div>
+                <div>
+                  <div className="mx-auto size-14 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-2 shadow-inner">
+                    {fourthPlaceTeam?.logo_url ? (
+                      <img src={fourthPlaceTeam.logo_url} alt="" className="size-10 rounded-full object-contain" />
+                    ) : (
+                      <Shield className="size-7 text-slate-400" />
+                    )}
+                  </div>
+                  <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">4️⃣ المركز الرابع</span>
+                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                    {fourthPlaceTeam?.name || 'قيد الحسم'}
+                  </h4>
+                </div>
+                <div className="mt-3 text-[10px] font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-xl py-1">
+                  المركز الرابع الشرفي 🎖️
                 </div>
               </div>
             </div>
-          )}
+          </div>
+
+          {/* Final & 3rd Place Match Summaries Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Final Match Summary */}
+            {finalRound && finalRound.fixtures?.length > 0 && (
+              <div className="rounded-2xl border border-amber-300 dark:border-amber-800/50 bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                    <Crown className="size-4 text-amber-500" />
+                    المباراة النهائية (حسم اللقب):
+                  </h4>
+                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-full">
+                    {finalRound.fixtures[0].status === 'finished' ? 'انتهت' : 'مبرمجة'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-xl bg-amber-50/40 dark:bg-amber-950/20 p-4 text-xs font-bold border border-amber-200/60 dark:border-amber-900/30">
+                  <div className="flex items-center gap-2">
+                    <TeamAvatar team={finalRound.fixtures[0].home_team} className="size-6" />
+                    <span className="truncate max-w-[120px]">{finalRound.fixtures[0].home_team?.name || 'بانتظار المتأهل'}</span>
+                  </div>
+                  <div className="text-base font-black font-mono px-3">
+                    {finalRound.fixtures[0].status === 'finished'
+                      ? `${finalRound.fixtures[0].home_score ?? 0} - ${finalRound.fixtures[0].away_score ?? 0}`
+                      : 'vs'}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="truncate max-w-[120px]">{finalRound.fixtures[0].away_team?.name || 'بانتظار المتأهل'}</span>
+                    <TeamAvatar team={finalRound.fixtures[0].away_team} className="size-6" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Third Place Match Summary */}
+            {thirdPlaceRound && thirdPlaceRound.fixtures?.length > 0 && (
+              <div className="rounded-2xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                    <Award className="size-4 text-amber-600" />
+                    مباراة الترتيب (المركز الثالث والرابع):
+                  </h4>
+                  <span className="text-[11px] font-bold text-slate-700 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
+                    {thirdPlaceRound.fixtures[0].status === 'finished' ? 'انتهت' : 'مبرمجة'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/50 p-4 text-xs font-bold border border-slate-200 dark:border-slate-800">
+                  <div className="flex items-center gap-2">
+                    <TeamAvatar team={thirdPlaceRound.fixtures[0].home_team} className="size-6" />
+                    <span className="truncate max-w-[120px]">{thirdPlaceRound.fixtures[0].home_team?.name || 'بانتظار خاسر نصف النهائي 1'}</span>
+                  </div>
+                  <div className="text-base font-black font-mono px-3">
+                    {thirdPlaceRound.fixtures[0].status === 'finished'
+                      ? `${thirdPlaceRound.fixtures[0].home_score ?? 0} - ${thirdPlaceRound.fixtures[0].away_score ?? 0}`
+                      : 'vs'}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="truncate max-w-[120px]">{thirdPlaceRound.fixtures[0].away_team?.name || 'بانتظار خاسر نصف النهائي 2'}</span>
+                    <TeamAvatar team={thirdPlaceRound.fixtures[0].away_team} className="size-6" />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Stage 6 Footer Navigation */}
           <div className="flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-4 mt-6">

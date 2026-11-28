@@ -4,6 +4,7 @@ const STAGE_KEYS = {
   round_of_16: 'roundOf16',
   quarterfinal: 'quarterfinal',
   semifinal: 'semifinal',
+  third_place: 'thirdPlace',
   final: 'final',
 }
 

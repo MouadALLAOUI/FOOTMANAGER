@@ -476,10 +476,17 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
       ? 'QF'
       : round.stage === 'semifinal'
       ? 'SF'
+      : round.stage === 'third_place'
+      ? '3RD'
       : round.stage === 'final'
       ? 'FINAL'
       : 'M'
-  const matchTag = stagePrefix === 'FINAL' ? 'النهائي' : `${stagePrefix}${fIdx + 1}`
+  const matchTag =
+    stagePrefix === 'FINAL'
+      ? 'النهائي'
+      : stagePrefix === '3RD'
+      ? 'مباراة الترتيب'
+      : `${stagePrefix}${fIdx + 1}`
   const isPlayed = fixture.status === 'finished'
   const winnerId = fixture.winner_team_id
   const homeId = fixture.home_team?.id ?? fixture.home_team_id

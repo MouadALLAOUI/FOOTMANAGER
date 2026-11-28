@@ -49,11 +49,11 @@ import { TeamAvatar } from '../../tournaments/shared'
 
 const WORKFLOW_STEPS = [
   { id: 1, title: 'المتأهلون', desc: 'اكتمال دور المجموعات (8 فرق)' },
-  { id: 2, title: 'إعداد السلم', desc: 'هيكل أدوار ربع ونصف والنهائي' },
-  { id: 3, title: 'القرعة اليدوية', desc: 'تسكين مواجهات ربع النهائي (QF1..QF4)' },
+  { id: 2, title: 'إعداد السلم', desc: 'هيكل أدوار ربع، نصف، الترتيب، والنهائي' },
+  { id: 3, title: 'القرعة اليدوية', desc: 'تسكين مواجهات ربع النهائي وبرمجة الأدوار' },
   { id: 4, title: 'الاعتماد والتثبيت', desc: 'تجميد القرعة وتوليد المباريات' },
-  { id: 5, title: 'المباريات والانضباط', desc: 'سير المواجهات والرقابة' },
-  { id: 6, title: 'التتويج وبطل الدوري', desc: 'تأكيد البطل واختتام السلم' },
+  { id: 5, title: 'المباريات والانضباط', desc: 'برمجة النصف والترتيب والنهائي والانضباط' },
+  { id: 6, title: 'التتويج وبطل الدوري', desc: 'منصة التتويج الرباعية واختتام السلم' },
 ]
 
 export default function BracketTab({ tournament, refresh, refreshKey, setActive }) {
@@ -117,15 +117,20 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
     )
   }, [groupStageDetails])
 
-  // Find final fixture and champion if completed
-  const finalRound = useMemo(() => {
+  // Find knockout key rounds (semifinal, 3rd-place, final)
+  const semifinalRound = useMemo(() => {
     if (!rounds || rounds.length === 0) return null
-    return rounds.find((r) => r.stage === 'final') || rounds[rounds.length - 1]
+    return rounds.find((r) => r.stage === 'semifinal') || null
   }, [rounds])
 
   const thirdPlaceRound = useMemo(() => {
     if (!rounds || rounds.length === 0) return null
     return rounds.find((r) => r.stage === 'third_place') || null
+  }, [rounds])
+
+  const finalRound = useMemo(() => {
+    if (!rounds || rounds.length === 0) return null
+    return rounds.find((r) => r.stage === 'final') || rounds[rounds.length - 1]
   }, [rounds])
 
   const championTeam = useMemo(() => {
@@ -708,15 +713,37 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {rounds.length > 1 && (
+              {semifinalRound && (
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => setRoundDrawModalRound(rounds[1])}
-                  className="border-[#179955]/40 text-[#179955] dark:text-[#42D889] font-bold hover:bg-[#179955]/10"
+                  onClick={() => setRoundDrawModalRound(semifinalRound)}
+                  className="border-blue-400 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-50 dark:hover:bg-blue-950/20"
                 >
                   <Swords className="size-4" />
-                  قرعة وبرمجة {rounds[1].name}
+                  برمجة نصف النهائي ⚙️
+                </Button>
+              )}
+              {thirdPlaceRound && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setRoundDrawModalRound(thirdPlaceRound)}
+                  className="border-amber-600/40 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-50 dark:hover:bg-amber-950/20"
+                >
+                  <Award className="size-4" />
+                  برمجة مباراة الترتيب (المركز 3) 🥉
+                </Button>
+              )}
+              {finalRound && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setRoundDrawModalRound(finalRound)}
+                  className="border-amber-400 text-amber-700 dark:text-amber-300 font-bold hover:bg-amber-50 dark:hover:bg-amber-950/20"
+                >
+                  <Crown className="size-4" />
+                  برمجة النهائي 🏆
                 </Button>
               )}
               <Button
@@ -944,6 +971,193 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
               </Button>
             </div>
           </div>
+
+          {/* =========================================================================
+              DEDICATED SCHEDULING COMMAND CENTER: النصف ⬅ مباراة الترتيب ⬅ النهائي
+              ========================================================================= */}
+          {rounds.length > 1 && (
+            <div className="rounded-2xl border-2 border-[#179955]/30 bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] pb-3">
+                <div>
+                  <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+                    <Calendar className="size-4.5 text-[#179955]" />
+                    لوحة برمجة وتوقيت وملاعب الأدوار الحاسمة (النصف ⬅ الترتيب ⬅ النهائي)
+                  </h4>
+                  <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                    برمجة وتعيين الملاعب والتوقيت الزمني الدقيق لمباريات ختام البطولة بالترتيب الرسمي: نصف النهائي، ثم مباراة الترتيب (المركز 3 و 4)، ثم المباراة النهائية.
+                  </p>
+                </div>
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#179955]/10 px-3 py-1 text-xs font-bold text-[#179955] dark:text-[#42D889]">
+                  <Clock className="size-3.5" />
+                  تسلسل الحسم الزمني
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                {/* 1. نصف النهائي */}
+                <div className="flex flex-col justify-between rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20 p-4 space-y-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-md bg-blue-500/20 px-2 py-0.5 text-[10px] font-black text-blue-700 dark:text-blue-300">
+                        1️⃣ المحطة الأولى
+                      </span>
+                      <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                        {semifinalRound?.fixtures?.length || 2} مباريات
+                      </span>
+                    </div>
+                    <h5 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                      <Swords className="size-4 text-blue-600 dark:text-blue-400" />
+                      نصف النهائي (SF)
+                    </h5>
+                    <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                      مواجهتا المربع الذهبي بين فائزين ربع النهائي لتحديد طرفي النهائي وطرفي مباراة الترتيب.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-blue-200/60 dark:border-blue-900/40">
+                    <div className="text-[11px] space-y-1">
+                      {(semifinalRound?.fixtures || []).slice(0, 2).map((sf, idx) => (
+                        <div key={sf.id || idx} className="flex items-center justify-between rounded-lg bg-white/80 dark:bg-[#1B201D]/80 p-1.5 text-[10px] font-bold">
+                          <span className="truncate max-w-[100px]">{sf.home_team?.name || `فائز QF${idx * 2 + 1}`}</span>
+                          <span className="text-[#65706A]">vs</span>
+                          <span className="truncate max-w-[100px]">{sf.away_team?.name || `فائز QF${idx * 2 + 2}`}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      disabled={!semifinalRound}
+                      onClick={() => setRoundDrawModalRound(semifinalRound)}
+                      className="w-full border-blue-400 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-100 dark:hover:bg-blue-950/40"
+                    >
+                      <Calendar className="size-3.5" />
+                      برمجة وتوقيت نصف النهائي ⚙️
+                    </Button>
+                  </div>
+                </div>
+
+                {/* 2. مباراة الترتيب (المركز 3 و 4) */}
+                <div className="flex flex-col justify-between rounded-xl border border-amber-600/30 bg-amber-600/5 dark:bg-amber-950/20 p-4 space-y-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-md bg-amber-600/20 px-2 py-0.5 text-[10px] font-black text-amber-800 dark:text-amber-300">
+                        2️⃣ المحطة الثانية
+                      </span>
+                      <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">
+                        مباراة واحدة
+                      </span>
+                    </div>
+                    <h5 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                      <Award className="size-4 text-amber-600 dark:text-amber-400" />
+                      مباراة الترتيب (المركز 3 و 4)
+                    </h5>
+                    <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                      مباراة تحديد صاحب الميدالية البرونزية والمركز الرابع، تُلعب مباشرة قبل النهائي الكبير بين خاسري نصف النهائي.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-amber-600/20 dark:border-amber-900/40">
+                    <div className="rounded-lg bg-white/80 dark:bg-[#1B201D]/80 p-2 text-[10px] font-bold">
+                      {thirdPlaceRound?.fixtures?.[0] ? (
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="truncate max-w-[100px]">{thirdPlaceRound.fixtures[0].home_team?.name || 'خاسر نصف النهائي 1'}</span>
+                            <span className="text-amber-700 font-black">ضد</span>
+                            <span className="truncate max-w-[100px]">{thirdPlaceRound.fixtures[0].away_team?.name || 'خاسر نصف النهائي 2'}</span>
+                          </div>
+                          {thirdPlaceRound.fixtures[0].scheduled_at && (
+                            <div className="text-[10px] text-[#65706A] flex items-center gap-1">
+                              <Clock className="size-2.5 text-amber-600" />
+                              {new Date(thirdPlaceRound.fixtures[0].scheduled_at).toLocaleDateString('ar-EG', {
+                                month: 'short',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-[#65706A]">قيد التوليد مع السلم الإقصائي</span>
+                      )}
+                    </div>
+
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      disabled={!thirdPlaceRound}
+                      onClick={() => setRoundDrawModalRound(thirdPlaceRound)}
+                      className="w-full border-amber-600/40 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-100 dark:hover:bg-amber-950/40"
+                    >
+                      <Clock className="size-3.5" />
+                      برمجة وتوقيت مباراة الترتيب 🥉 ⚙️
+                    </Button>
+                  </div>
+                </div>
+
+                {/* 3. المباراة النهائية */}
+                <div className="flex flex-col justify-between rounded-xl border border-amber-400 bg-amber-50/60 dark:bg-amber-950/20 p-4 space-y-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-md bg-amber-400/30 px-2 py-0.5 text-[10px] font-black text-amber-900 dark:text-amber-200">
+                        3️⃣ المحطة الختامية
+                      </span>
+                      <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">
+                        مباراة التتويج
+                      </span>
+                    </div>
+                    <h5 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                      <Crown className="size-4 text-amber-500" />
+                      المباراة النهائية (حسم اللقب)
+                    </h5>
+                    <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                      مباراة القمة لحسم بطل البطولة الرسمي ووصيف البطل، وتتويج الفائز بالكأس والميدالية الذهبية.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-amber-400/40">
+                    <div className="rounded-lg bg-white/80 dark:bg-[#1B201D]/80 p-2 text-[10px] font-bold">
+                      {finalRound?.fixtures?.[0] ? (
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="truncate max-w-[100px]">{finalRound.fixtures[0].home_team?.name || 'فائز نصف النهائي 1'}</span>
+                            <span className="text-amber-700 font-black">ضد</span>
+                            <span className="truncate max-w-[100px]">{finalRound.fixtures[0].away_team?.name || 'فائز نصف النهائي 2'}</span>
+                          </div>
+                          {finalRound.fixtures[0].scheduled_at && (
+                            <div className="text-[10px] text-[#65706A] flex items-center gap-1">
+                              <Clock className="size-2.5 text-amber-500" />
+                              {new Date(finalRound.fixtures[0].scheduled_at).toLocaleDateString('ar-EG', {
+                                month: 'short',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-[#65706A]">قيد التوليد مع السلم الإقصائي</span>
+                      )}
+                    </div>
+
+                    <Button
+                      size="xs"
+                      variant="primary"
+                      disabled={!finalRound}
+                      onClick={() => setRoundDrawModalRound(finalRound)}
+                      className="w-full bg-amber-500 hover:bg-amber-600 text-black font-black"
+                    >
+                      <Trophy className="size-3.5" />
+                      برمجة وتوقيت النهائي الكبير 🏆 ⚙️
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Knockout Rounds Independent Management Section (A1, A2, A3) */}
           {rounds.length > 0 && (
@@ -1309,6 +1523,18 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                     <TeamAvatar team={finalRound.fixtures[0].away_team} className="size-6" />
                   </div>
                 </div>
+
+                <div className="flex justify-end pt-1">
+                  <Button
+                    size="xs"
+                    variant="outline"
+                    onClick={() => setRoundDrawModalRound(finalRound)}
+                    className="border-amber-400 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-100 dark:hover:bg-amber-950/40"
+                  >
+                    <Clock className="size-3.5" />
+                    تعديل موعد وملعب النهائي ⚙️
+                  </Button>
+                </div>
               </div>
             )}
 
@@ -1338,6 +1564,18 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                     <span className="truncate max-w-[120px]">{thirdPlaceRound.fixtures[0].away_team?.name || 'بانتظار خاسر نصف النهائي 2'}</span>
                     <TeamAvatar team={thirdPlaceRound.fixtures[0].away_team} className="size-6" />
                   </div>
+                </div>
+
+                <div className="flex justify-end pt-1">
+                  <Button
+                    size="xs"
+                    variant="outline"
+                    onClick={() => setRoundDrawModalRound(thirdPlaceRound)}
+                    className="border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    <Clock className="size-3.5" />
+                    تعديل موعد وملعب مباراة الترتيب ⚙️
+                  </Button>
                 </div>
               </div>
             )}

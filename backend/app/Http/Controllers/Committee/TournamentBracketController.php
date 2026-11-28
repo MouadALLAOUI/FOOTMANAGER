@@ -461,7 +461,10 @@ class TournamentBracketController extends Controller
             throw new DomainException('الدور المحدد ليس دوراً إقصائياً في هذه البطولة');
         }
 
-        $previousRound = $roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null;
+        $isThirdPlace = $round->stage === RoundStage::ThirdPlace;
+        $previousRound = ($isThirdPlace || $round->stage === RoundStage::Final)
+            ? ($knockoutRounds->firstWhere('stage', RoundStage::Semifinal) ?: ($roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null))
+            : ($roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null);
         $qualifiedTeams = [];
         $allPrevFinished = true;
 
@@ -482,24 +485,37 @@ class TournamentBracketController extends Controller
                 ];
             }
         } else {
-            // Subsequent round (e.g. Semi-Final, Final) - qualified teams from previous round winners
-            $prevFixtures = Fixture::query()
+            // Subsequent round (e.g. Semi-Final, Third-Place, Final)
+            $prevFixtures = $previousRound ? Fixture::query()
                 ->with(['homeTeam', 'awayTeam', 'byeTeam', 'match'])
                 ->where('round_id', $previousRound->id)
                 ->orderBy('id')
-                ->get();
+                ->get() : collect();
 
             $totalPrev = $prevFixtures->count();
             $finishedCount = 0;
 
             foreach ($prevFixtures as $idx => $pf) {
                 $winnerId = $pf->bye_team_id ?: $pf->match?->winner_team_id;
-                $matchNum = $idx + 1;
-                $matchName = "المباراة {$matchNum} ({$previousRound->name})";
+                $candidateId = null;
 
-                if ($winnerId) {
+                if ($isThirdPlace) {
+                    if ($winnerId) {
+                        $w = (int) $winnerId;
+                        $candidateId = ($w === (int) $pf->home_team_id) ? (int) $pf->away_team_id : (int) $pf->home_team_id;
+                    }
+                } else {
+                    $candidateId = $winnerId ? (int) $winnerId : null;
+                }
+
+                $matchNum = $idx + 1;
+                $roleLabel = $isThirdPlace ? 'خاسر' : 'فائز';
+                $prevRoundName = $previousRound?->name ?? 'الدور السابق';
+                $matchName = "المباراة {$matchNum} ({$prevRoundName})";
+
+                if ($candidateId) {
                     $finishedCount++;
-                    $team = Team::query()->find($winnerId);
+                    $team = Team::query()->find($candidateId);
                     if ($team) {
                         $qualifiedTeams[] = [
                             'team_id' => (int) $team->id,
@@ -508,7 +524,7 @@ class TournamentBracketController extends Controller
                             'logo_url' => $team->logo_url,
                             'is_confirmed' => true,
                             'source_fixture_id' => $pf->id,
-                            'source_label' => "فائز {$matchName}",
+                            'source_label' => "{$roleLabel} {$matchName}",
                             'home_team_name' => $pf->homeTeam?->name,
                             'away_team_name' => $pf->awayTeam?->name,
                         ];
@@ -517,11 +533,11 @@ class TournamentBracketController extends Controller
                     $qualifiedTeams[] = [
                         'team_id' => null,
                         'id' => null,
-                        'name' => "فائز {$matchName}",
+                        'name' => "{$roleLabel} {$matchName}",
                         'logo_url' => null,
                         'is_confirmed' => false,
                         'source_fixture_id' => $pf->id,
-                        'source_label' => "بانتظار حسم {$matchName}",
+                        'source_label' => "بانتظار {$roleLabel} {$matchName}",
                         'home_team_name' => $pf->homeTeam?->name,
                         'away_team_name' => $pf->awayTeam?->name,
                     ];
@@ -694,7 +710,10 @@ class TournamentBracketController extends Controller
         }
 
         DB::transaction(function () use ($tournament, $round, $roundIndex, $knockoutRounds, $assignments, $fixtures, $request) {
-            $prevRound = $roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null;
+            $isThirdPlace = $round->stage === RoundStage::ThirdPlace;
+            $prevRound = ($isThirdPlace || $round->stage === RoundStage::Final)
+                ? ($knockoutRounds->firstWhere('stage', RoundStage::Semifinal) ?: ($roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null))
+                : ($roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null);
             $prevFixtures = $prevRound ? Fixture::query()->where('round_id', $prevRound->id)->with('match')->get() : collect();
 
             foreach ($assignments as $a) {
@@ -723,13 +742,23 @@ class TournamentBracketController extends Controller
                 $sourceAwayId = $a['source_away_fixture_id'] ?? null;
 
                 if (! $sourceHomeId && $prevFixtures->isNotEmpty()) {
-                    $sourceHomeId = $prevFixtures->first(function ($pf) use ($homeId) {
+                    $sourceHomeId = $prevFixtures->first(function ($pf) use ($homeId, $isThirdPlace) {
+                        if ($isThirdPlace) {
+                            $wId = (int) $pf->match?->winner_team_id;
+                            $lId = $wId === (int) $pf->home_team_id ? (int) $pf->away_team_id : (int) $pf->home_team_id;
+                            return $lId === $homeId;
+                        }
                         return (int) $pf->bye_team_id === $homeId || (int) $pf->match?->winner_team_id === $homeId;
                     })?->id;
                 }
 
                 if (! $sourceAwayId && $prevFixtures->isNotEmpty()) {
-                    $sourceAwayId = $prevFixtures->first(function ($pf) use ($awayId) {
+                    $sourceAwayId = $prevFixtures->first(function ($pf) use ($awayId, $isThirdPlace) {
+                        if ($isThirdPlace) {
+                            $wId = (int) $pf->match?->winner_team_id;
+                            $lId = $wId === (int) $pf->home_team_id ? (int) $pf->away_team_id : (int) $pf->home_team_id;
+                            return $lId === $awayId;
+                        }
                         return (int) $pf->bye_team_id === $awayId || (int) $pf->match?->winner_team_id === $awayId;
                     })?->id;
                 }
@@ -874,17 +903,31 @@ class TournamentBracketController extends Controller
             return response()->json(['data' => $proposal['assignments'] ?? []]);
         }
 
-        // For subsequent rounds (e.g. semi-finals or final)
-        $prevRound = $knockoutRounds[$roundIndex - 1];
-        $prevFixtures = Fixture::query()
+        // For subsequent rounds (e.g. semi-finals, third-place, or final)
+        $isThirdPlace = $round->stage === RoundStage::ThirdPlace;
+        $prevRound = ($isThirdPlace || $round->stage === RoundStage::Final)
+            ? ($knockoutRounds->firstWhere('stage', RoundStage::Semifinal) ?: ($roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null))
+            : ($roundIndex > 0 ? $knockoutRounds[$roundIndex - 1] : null);
+        $prevFixtures = $prevRound ? Fixture::query()
             ->where('round_id', $prevRound->id)
             ->with('match')
-            ->get();
+            ->get() : collect();
 
         foreach ($prevFixtures as $pf) {
+            $candidateId = null;
             $winnerId = $pf->bye_team_id ?: $pf->match?->winner_team_id;
-            if ($winnerId) {
-                $team = Team::query()->find($winnerId);
+
+            if ($isThirdPlace) {
+                if ($winnerId) {
+                    $w = (int) $winnerId;
+                    $candidateId = ($w === (int) $pf->home_team_id) ? (int) $pf->away_team_id : (int) $pf->home_team_id;
+                }
+            } else {
+                $candidateId = $winnerId ? (int) $winnerId : null;
+            }
+
+            if ($candidateId) {
+                $team = Team::query()->find($candidateId);
                 if ($team) {
                     $candidateTeams[] = [
                         'team_id' => (int) $team->id,

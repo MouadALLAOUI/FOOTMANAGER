@@ -869,6 +869,19 @@ class TournamentBracketController extends Controller
         ]);
     }
 
+    public function ensureThirdPlace(Tournament $tournament): JsonResponse
+    {
+        $this->authorize('manage', $tournament);
+
+        $round = $this->bracket->ensureThirdPlaceRound($tournament);
+
+        return response()->json([
+            'data' => $round,
+            'bracket' => $this->bracket->bracket($tournament),
+            'message' => 'تم التأكد من وجود مباراة الترتيب وتسكين الفرق بنجاح',
+        ]);
+    }
+
     public function roundAutoDraw(Tournament $tournament, Round $round): JsonResponse
     {
         $this->authorize('manage', $tournament);

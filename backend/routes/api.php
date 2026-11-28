@@ -1036,6 +1036,7 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
                 Route::post('/bracket/rounds/{round}/unlock-draw', [TournamentBracketController::class, 'unlockRoundDraw']);
                 Route::put('/bracket/rules', [TournamentBracketController::class, 'updateKnockoutRules']);
                 Route::post('/bracket/sync', [TournamentBracketController::class, 'sync']);
+                Route::post('/bracket/ensure-third-place', [TournamentBracketController::class, 'ensureThirdPlace']);
                 Route::post('/disciplinary/tournament-long', [TournamentBracketController::class, 'issueTournamentLongSuspension']);
                 Route::delete('/disciplinary/tournament-long/{playerId}', [TournamentBracketController::class, 'liftTournamentLongSuspension']);
                 Route::post('/disciplinary/lift-suspension', [TournamentBracketController::class, 'liftPlayerSuspension']);

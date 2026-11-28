@@ -12,7 +12,7 @@ const STATE_META = {
   completed: { cls: 'bg-emerald-100 text-emerald-700', icon: CheckCircle2, key: 'committee.detail.roundState.completed' },
 }
 
-export default function CommitteeBracket({ rounds }) {
+export default function CommitteeBracket({ rounds, onOpenRoundDraw }) {
   const { t } = useTranslation()
   const { openTeam } = useProfileModal()
 
@@ -60,15 +60,26 @@ export default function CommitteeBracket({ rounds }) {
         const StateIcon = meta.icon
         return (
           <Card
-            key={round.round_id}
+            key={round.round_id || round.id}
             title={
-              <span className="flex flex-wrap items-center gap-2">
-                {stageLabel(t, round.stage, round.name)}
-                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black ${meta.cls}`}>
-                  <StateIcon className={`size-3 ${round.status === 'in_progress' ? 'animate-spin' : ''}`} />
-                  {t(meta.key)}
+              <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+                <span className="flex flex-wrap items-center gap-2">
+                  {stageLabel(t, round.stage, round.name)}
+                  <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black ${meta.cls}`}>
+                    <StateIcon className={`size-3 ${round.status === 'in_progress' ? 'animate-spin' : ''}`} />
+                    {t(meta.key)}
+                  </span>
                 </span>
-              </span>
+                {onOpenRoundDraw && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenRoundDraw(round)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#179955]/30 bg-[#179955]/10 px-2.5 py-1 text-[11px] font-bold text-[#179955] dark:text-[#42D889] hover:bg-[#179955]/20 transition cursor-pointer"
+                  >
+                    برمجة وتوقيت الدور ⚙️
+                  </button>
+                )}
+              </div>
             }
             subtitle={round.stage}
           >

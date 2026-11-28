@@ -300,11 +300,8 @@ class TerrainReservationService
 
     private function tournamentFor(Fixture $fixture): Tournament
     {
-        $teamId = $fixture->home_team_id ?: $fixture->away_team_id;
-
         $tournament = Tournament::query()
             ->where('competition_id', $fixture->competition_id)
-            ->where('season_id', $fixture->season_id)
             ->first();
 
         if (! $tournament) {

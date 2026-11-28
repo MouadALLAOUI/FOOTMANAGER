@@ -59,11 +59,18 @@ class TournamentBracketService
             $playInTarget = $this->setup->playInSizes($knockoutTeams)['target'];
 
             $expectedCounts = match ($effectiveMode) {
-                'byes' => [4, 2, 1],
-                'groups6' => [2, 1],
-                'playin' => array_merge([$playInTarget], $this->halvingCounts($playInTarget)),
                 'bye_final' => $this->setup->ceilHalvingWidths($knockoutTeams),
-                default => $this->halvingCounts($knockoutTeams),
+                default => array_map(function (Round $round) use ($knockoutTeams) {
+                    return match ($round->stage) {
+                        RoundStage::RoundOf16 => 8,
+                        RoundStage::Quarterfinal => 4,
+                        RoundStage::Semifinal => 2,
+                        RoundStage::ThirdPlace => 1,
+                        RoundStage::Final => 1,
+                        RoundStage::PlayIn => $this->setup->playInSizes($knockoutTeams)['matches'],
+                        default => 1,
+                    };
+                }, $rounds->all()),
             };
 
             $fixturesByRound = [];
@@ -938,22 +945,26 @@ class TournamentBracketService
             ->get()
             ->values();
 
+        $allProcessedFixturesById = $previous->keyBy('id');
+
         for ($i = 1; $i < $rounds->count(); $i++) {
+            $currentRound = $rounds[$i];
             $current = Fixture::query()
                 ->with('match')
-                ->where('round_id', $rounds[$i]->id)
+                ->where('round_id', $currentRound->id)
                 ->orderBy('id')
                 ->lockForUpdate()
                 ->get()
                 ->values();
 
-            $previousById = $previous->keyBy('id');
             $roundsConfig = ($tournament->plan ?? [])['knockout']['rounds'] ?? [];
-            $isRoundConfirmed = ($roundsConfig[$rounds[$i]->id]['draw_status'] ?? null) === 'confirmed';
+            $isRoundConfirmed = ($roundsConfig[$currentRound->id]['draw_status'] ?? null) === 'confirmed';
 
             $foldIndex = $previous->count() % 2 === 1
                 ? intdiv($previous->count(), 2)
                 : null;
+
+            $isThirdPlaceRound = $currentRound->stage === RoundStage::ThirdPlace;
 
             foreach ($current as $index => $fixture) {
                 if ($fixture->bye_team_id || ($foldIndex !== null && $index === $foldIndex)) {
@@ -961,21 +972,26 @@ class TournamentBracketService
                 }
 
                 $homeSource = $fixture->source_home_fixture_id
-                    ? ($previousById[$fixture->source_home_fixture_id] ?? null)
+                    ? ($allProcessedFixturesById[$fixture->source_home_fixture_id] ?? null)
                     : ($isRoundConfirmed ? null : ($previous[$index * 2] ?? null));
                 $awaySource = $fixture->source_away_fixture_id
-                    ? ($previousById[$fixture->source_away_fixture_id] ?? null)
+                    ? ($allProcessedFixturesById[$fixture->source_away_fixture_id] ?? null)
                     : ($isRoundConfirmed ? null : ($previous[$index * 2 + 1] ?? null));
 
-                $homeWinner = $homeSource?->bye_team_id ?: $homeSource?->match?->winner_team_id;
-                $awayWinner = $awaySource?->bye_team_id ?: $awaySource?->match?->winner_team_id;
+                $homeCandidate = $isThirdPlaceRound
+                    ? $this->fixtureLoserId($homeSource)
+                    : ($homeSource?->bye_team_id ?: $homeSource?->match?->winner_team_id);
 
-                if (! $homeWinner && ! $awayWinner) {
+                $awayCandidate = $isThirdPlaceRound
+                    ? $this->fixtureLoserId($awaySource)
+                    : ($awaySource?->bye_team_id ?: $awaySource?->match?->winner_team_id);
+
+                if (! $homeCandidate && ! $awayCandidate) {
                     continue;
                 }
 
-                $targetHome = $homeWinner ? (int) $homeWinner : $fixture->home_team_id;
-                $targetAway = $awayWinner ? (int) $awayWinner : $fixture->away_team_id;
+                $targetHome = $homeCandidate ? (int) $homeCandidate : $fixture->home_team_id;
+                $targetAway = $awayCandidate ? (int) $awayCandidate : $fixture->away_team_id;
 
                 $match = $fixture->match;
                 $matchStatus = $match?->status;
@@ -989,12 +1005,12 @@ class TournamentBracketService
 
                 $changed = false;
 
-                if ($homeWinner && (int) $fixture->home_team_id !== $targetHome) {
+                if ($homeCandidate && (int) $fixture->home_team_id !== $targetHome) {
                     $fixture->home_team_id = $targetHome;
                     $changed = true;
                 }
 
-                if ($awayWinner && (int) $fixture->away_team_id !== $targetAway) {
+                if ($awayCandidate && (int) $fixture->away_team_id !== $targetAway) {
                     $fixture->away_team_id = $targetAway;
                     $changed = true;
                 }
@@ -1015,7 +1031,13 @@ class TournamentBracketService
                 }
             }
 
-            $previous = $current;
+            foreach ($current as $f) {
+                $allProcessedFixturesById->put($f->id, $f);
+            }
+
+            if ($currentRound->stage !== RoundStage::ThirdPlace) {
+                $previous = $current;
+            }
         }
     }
 
@@ -1594,16 +1616,34 @@ class TournamentBracketService
      * Fixture j of round r+1 feeds from fixtures 2j (home) and 2j+1 (away) of
      * round r — the standard halving bracket.
      *
+     * In tournaments with a third-place ranking match, both the Final and the
+     * 3rd-Place match feed from the two Semi-Final fixtures.
+     *
      * @param  \Illuminate\Support\Collection<int, Round>  $rounds
      * @param  array<int, array<int, int>>  $fixturesByRound
      */
     private function wireBracketSources($rounds, array $fixturesByRound): void
     {
-        $roundIds = $rounds->pluck('id')->values()->all();
+        $roundList = $rounds->values();
+        $semifinalRound = $roundList->firstWhere('stage', RoundStage::Semifinal);
+        $semifinalFixtures = $semifinalRound ? ($fixturesByRound[$semifinalRound->id] ?? []) : [];
 
-        for ($i = 1; $i < count($roundIds); $i++) {
-            $previous = $fixturesByRound[$roundIds[$i - 1]] ?? [];
-            $current = $fixturesByRound[$roundIds[$i]] ?? [];
+        for ($i = 1; $i < $roundList->count(); $i++) {
+            $currentRound = $roundList[$i];
+            $current = $fixturesByRound[$currentRound->id] ?? [];
+
+            if ($currentRound->stage === RoundStage::ThirdPlace || $currentRound->stage === RoundStage::Final) {
+                if (count($semifinalFixtures) >= 2 && count($current) >= 1) {
+                    Fixture::query()->whereKey($current[0])->update([
+                        'source_home_fixture_id' => $semifinalFixtures[0],
+                        'source_away_fixture_id' => $semifinalFixtures[1],
+                    ]);
+                }
+                continue;
+            }
+
+            $previousRound = $roundList[$i - 1];
+            $previous = $fixturesByRound[$previousRound->id] ?? [];
 
             foreach ($current as $index => $fixtureId) {
                 Fixture::query()->whereKey($fixtureId)->update([
@@ -1612,5 +1652,30 @@ class TournamentBracketService
                 ]);
             }
         }
+    }
+
+    private function fixtureLoserId(?Fixture $fixture): ?int
+    {
+        if (! $fixture || ! $fixture->match) {
+            return null;
+        }
+
+        $winnerId = (int) $fixture->match->winner_team_id;
+        if (! $winnerId) {
+            return null;
+        }
+
+        $homeId = (int) $fixture->home_team_id;
+        $awayId = (int) $fixture->away_team_id;
+
+        if ($winnerId === $homeId) {
+            return $awayId ?: null;
+        }
+
+        if ($winnerId === $awayId) {
+            return $homeId ?: null;
+        }
+
+        return null;
     }
 }

@@ -9,6 +9,7 @@ enum RoundStage: string
     case RoundOf16 = 'round_of_16';
     case Quarterfinal = 'quarterfinal';
     case Semifinal = 'semifinal';
+    case ThirdPlace = 'third_place';
     case Final = 'final';
 
     public static function allowed(): array

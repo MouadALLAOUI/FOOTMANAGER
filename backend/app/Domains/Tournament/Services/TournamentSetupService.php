@@ -557,6 +557,7 @@ class TournamentSetupService
 
         if ($teamCount >= 4) {
             $tiers[] = RoundStage::Semifinal;
+            $tiers[] = RoundStage::ThirdPlace;
         }
 
         $tiers[] = RoundStage::Final;
@@ -580,11 +581,11 @@ class TournamentSetupService
     public function knockoutTiersFor(int $teamCount, ?string $sixMode = null): array
     {
         if ($sixMode === 'byes') {
-            return [RoundStage::Quarterfinal, RoundStage::Semifinal, RoundStage::Final];
+            return [RoundStage::Quarterfinal, RoundStage::Semifinal, RoundStage::ThirdPlace, RoundStage::Final];
         }
 
         if ($sixMode === 'groups6') {
-            return [RoundStage::Semifinal, RoundStage::Final];
+            return [RoundStage::Semifinal, RoundStage::ThirdPlace, RoundStage::Final];
         }
 
         if ($sixMode === 'playin') {
@@ -612,6 +613,7 @@ class TournamentSetupService
             RoundStage::RoundOf16 => 'دور الـ16',
             RoundStage::Quarterfinal => 'ربع النهائي',
             RoundStage::Semifinal => 'نصف النهائي',
+            RoundStage::ThirdPlace => 'مباراة الترتيب (المركز الثالث والرابع)',
             RoundStage::Final => 'النهائي',
         };
     }

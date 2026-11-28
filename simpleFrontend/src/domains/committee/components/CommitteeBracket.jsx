@@ -74,8 +74,22 @@ export default function CommitteeBracket({ rounds }) {
           >
             <div className={`grid gap-3 ${round.fixtures?.length > 1 ? 'sm:grid-cols-2' : ''}`}>
               {(round.fixtures || []).map((f, fIdx) => {
-                const stagePrefix = round.stage === 'quarterfinal' ? 'QF' : round.stage === 'semifinal' ? 'SF' : round.stage === 'final' ? 'FINAL' : 'M'
-                const matchTag = stagePrefix === 'FINAL' ? 'النهائي' : `${stagePrefix}${fIdx + 1}`
+                const stagePrefix =
+                  round.stage === 'quarterfinal'
+                    ? 'QF'
+                    : round.stage === 'semifinal'
+                    ? 'SF'
+                    : round.stage === 'third_place'
+                    ? '3RD'
+                    : round.stage === 'final'
+                    ? 'FINAL'
+                    : 'M'
+                const matchTag =
+                  stagePrefix === 'FINAL'
+                    ? 'النهائي'
+                    : stagePrefix === '3RD'
+                    ? 'مباراة الترتيب'
+                    : `${stagePrefix}${fIdx + 1}`
 
                 if (f.bye_team) {
                   return (

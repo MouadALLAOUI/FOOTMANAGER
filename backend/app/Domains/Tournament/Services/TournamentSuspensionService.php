@@ -233,12 +233,10 @@ class TournamentSuspensionService
     public function tournamentDisciplinarySummary(Tournament $tournament): array
     {
         $competitionId = $tournament->competition_id;
-        $seasonId = $tournament->season_id;
 
         $fixtures = Fixture::query()
             ->with(['round', 'match'])
             ->where('competition_id', $competitionId)
-            ->where('season_id', $seasonId)
             ->get();
 
         $matchIds = $fixtures->pluck('match_id')->filter()->values();
@@ -325,7 +323,7 @@ class TournamentSuspensionService
                 ->count();
 
             $directReds = $playerEvents
-                ->filter(fn ($e) => ($e->type === MatchEventType::RedCard->value || ($e->type === MatchEventType::Foul->value && $e->punishment === MatchPunishment::Red)))
+                ->filter(fn ($e) => $this->isDirectRed($e))
                 ->count();
 
             $secondYellows = $playerEvents
@@ -573,7 +571,6 @@ class TournamentSuspensionService
         return Fixture::query()
             ->with('round')
             ->where('competition_id', $tournament->competition_id)
-            ->where('season_id', $tournament->season_id)
             ->where(function ($query) use ($teamId) {
                 $query->where('home_team_id', $teamId)->orWhere('away_team_id', $teamId);
             })
@@ -653,6 +650,20 @@ class TournamentSuspensionService
             && $event->punishment->isDismissal();
     }
 
+    private function isDirectRed(?MatchEvent $event): bool
+    {
+        if (! $event) {
+            return false;
+        }
+
+        if ($event->type === MatchEventType::RedCard) {
+            return true;
+        }
+
+        return $event->type === MatchEventType::Foul
+            && $event->punishment === MatchPunishment::Red;
+    }
+
     private function isSecondYellow(?MatchEvent $event): bool
     {
         if (! $event) {
@@ -681,7 +692,6 @@ class TournamentSuspensionService
     {
         $tournament = Tournament::query()
             ->where('competition_id', $fixture->competition_id)
-            ->where('season_id', $fixture->season_id)
             ->first();
 
         if (! $tournament) {

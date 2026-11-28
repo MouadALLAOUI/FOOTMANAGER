@@ -1050,7 +1050,6 @@ class TournamentResultService
     {
         $tournament = Tournament::query()
             ->where('competition_id', $fixture->competition_id)
-            ->where('season_id', $fixture->season_id)
             ->first();
 
         if (! $tournament) {

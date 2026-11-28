@@ -260,9 +260,9 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
     const yellowReset = Boolean(raw.yellow_resets_applied)
 
     return {
-      total_players_tracked: trackedCount,
-      active_suspensions_count: activeCount,
-      tournament_long_count: tlCount,
+      total_players_tracked: Number(trackedCount) || 0,
+      active_suspensions_count: Number(activeCount) || 0,
+      tournament_long_count: Number(tlCount) || 0,
       yellow_resets_applied: yellowReset,
     }
   }, [data, allPlayers])

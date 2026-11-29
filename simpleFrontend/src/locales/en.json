@@ -218,7 +218,11 @@
       "overview": "Overview",
       "tournaments": "Tournaments",
       "createTournament": "New tournament",
-      "profile": "Profile"
+      "profile": "Profile",
+      "teams": "Teams",
+      "matches": "Matches",
+      "media": "Media & sponsors",
+      "rules": "Rules & reports"
     },
     "admin": {
       "brand": "Admin dashboard",
@@ -329,6 +333,8 @@
       "player_invite_received": "Join invite",
       "player_invite_accepted": "Invite accepted",
       "team_formation_request": "Team formation request",
+      "tournament_team_request": "Tournament team request",
+      "tournament_contact_message": "Tournament contact message",
       "announcement": "Platform announcements",
       "new_follower": "New follower",
       "new_comment": "New comment",
@@ -1672,7 +1678,8 @@
         "integrated": {
           "desc": "Saving the schedule keeps it as a draft without booking; the field is booked upon confirmation. Switching to automatic releases active bookings."
         }
-      }
+      },
+      "capacityLabel": "Team capacity"
     },
     "result": {
       "title": "Record match result",

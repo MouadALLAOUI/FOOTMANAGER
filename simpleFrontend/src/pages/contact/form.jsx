@@ -164,7 +164,7 @@ export default function ContactForm() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="btn-ripple mt-6 inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-green-500 px-8 text-sm font-bold text-white shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0 disabled:opacity-60"
+                  className="btn-ripple mt-6 inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-lime px-8 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0 disabled:opacity-60"
                 >
                   {busy ? <Loader2 className="size-5 animate-spin" /> : <Send className="size-5" />}
                   {t(busy ? 'contact.form.sending' : 'contact.form.submit')}

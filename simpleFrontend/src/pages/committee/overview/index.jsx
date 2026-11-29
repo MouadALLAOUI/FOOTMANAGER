@@ -315,7 +315,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
 
           <Link
             to="/committee/tournaments?new=1"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F9D58] hover:bg-[#0c854a] px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-white shadow-[0_4px_12px_rgba(15,157,88,0.25)] transition-all active:scale-[0.98] self-start sm:self-auto"
+            className="inline-flex items-center gap-2 rounded-xl bg-lime hover:opacity-90 px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-lime-ink shadow-[0_4px_12px_rgba(15,157,88,0.25)] transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98] self-start sm:self-auto"
           >
             <Plus className="size-4.5 stroke-[2.5]" />
             <span>إنشاء بطولة جديدة</span>
@@ -392,7 +392,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/committee/tournaments?new=1"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0F9D58] hover:bg-[#0c854a] px-6 py-3 text-sm sm:text-base font-bold text-white shadow-[0_4px_14px_rgba(15,157,88,0.28)] transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-xl bg-lime hover:opacity-90 px-6 py-3 text-sm sm:text-base font-bold text-lime-ink shadow-[0_4px_14px_rgba(15,157,88,0.28)] transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98]"
             >
               <Plus className="size-5 stroke-[2.5]" />
               <span>إنشاء بطولة جديدة الآن</span>
@@ -464,7 +464,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
               type="button"
               onClick={() => setSelectorOpen((v) => !v)}
               aria-expanded={selectorOpen}
-              className="flex items-center gap-3 bg-white border border-[#E6EBF2] rounded-2xl px-4 py-2.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#0F9D58] transition-all text-start group cursor-pointer"
+              className="flex items-center gap-3 bg-white border border-[#E6EBF2] rounded-2xl px-4 py-2.5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#0F9D58] transition-[color,background-color,border-color,opacity,transform,box-shadow] text-start group cursor-pointer"
             >
               <div className="size-9 rounded-xl bg-emerald-50 text-[#0F9D58] grid place-items-center shrink-0">
                 <Trophy className="size-4.5 stroke-[2]" />
@@ -505,7 +505,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
                           key={tour.id}
                           type="button"
                           onClick={() => handleSelectTournament(tour)}
-                          className={`w-full flex items-center justify-between p-3 rounded-xl text-start transition-all cursor-pointer ${
+                          className={`w-full flex items-center justify-between p-3 rounded-xl text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                             isCurrent
                               ? 'bg-emerald-50 text-[#0F9D58] font-bold'
                               : 'hover:bg-slate-50 text-[#0F172A] font-medium'
@@ -515,7 +515,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
                             <div
                               className={`size-9 rounded-lg grid place-items-center shrink-0 ${
                                 isCurrent
-                                  ? 'bg-[#0F9D58] text-white'
+                                  ? 'bg-lime text-lime-ink'
                                   : 'bg-slate-100 text-[#64748B]'
                               }`}
                             >
@@ -524,12 +524,12 @@ export default function Overview({ onActiveTournamentChange = null }) {
                             <div className="min-w-0">
                               <p className="text-sm font-bold truncate">{tour.name}</p>
                               <p className="text-xs text-[#64748B] font-medium mt-0.5">
-                                الموسم {season} • {teams} فرق
+                                الموسم {season}، {teams} فرق
                               </p>
                             </div>
                           </div>
                           {isCurrent && (
-                            <div className="size-5 rounded-full bg-[#0F9D58] text-white grid place-items-center shrink-0">
+                            <div className="size-5 rounded-full bg-lime text-lime-ink grid place-items-center shrink-0">
                               <Check className="size-3.5 stroke-[2.5]" />
                             </div>
                           )}
@@ -556,13 +556,170 @@ export default function Overview({ onActiveTournamentChange = null }) {
           {/* Primary "+ بطولة جديدة" CTA */}
           <Link
             to="/committee/tournaments?new=1"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F9D58] hover:bg-[#0c854a] px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-white shadow-[0_4px_12px_rgba(15,157,88,0.25)] transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-xl bg-lime hover:opacity-90 px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-lime-ink shadow-[0_4px_12px_rgba(15,157,88,0.25)] transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98]"
           >
             <Plus className="size-4.5 stroke-[2.5]" />
             <span className="hidden sm:inline">إنشاء بطولة</span>
             <span className="sm:hidden">جديدة</span>
           </Link>
         </div>
+      </div>
+
+      {/* Priority 1: what needs an answer now */}
+      <div className="space-y-5">
+          {/* Section C: المهام العاجلة (Urgent Tasks) */}
+          <div className="bg-white rounded-2xl border border-[#E6EBF2] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className={`size-2.5 rounded-full ${urgentTasksTotal > 0 ? 'bg-rose-500' : 'bg-[#0F9D58]'}`} />
+                <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">المهام العاجلة</h2>
+              </div>
+              <span className={`rounded-full text-xs sm:text-sm font-bold px-3 py-0.5 ${
+                urgentTasksTotal > 0 ? 'bg-rose-100 text-[#991B1B]' : 'bg-emerald-50 text-[#0F9D58]'
+              }`}>
+                {urgentTasksTotal > 0 ? `${urgentTasksTotal} مهام` : 'لا توجد مهام'}
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              {urgentTasksTotal === 0 ? (
+                <div className="p-5 text-center rounded-xl border border-dashed border-[#E6EBF2] bg-slate-50/50">
+                  <CheckCircle2 className="size-8 text-[#0F9D58] mx-auto mb-2 stroke-[2]" />
+                  <p className="text-sm font-bold text-[#0F172A]">لا توجد مهام عاجلة تتطلب تدخلك</p>
+                  <p className="text-xs text-[#64748B] mt-1">جميع النتائج والطلبات وجداول الملاعب معتمدة ومحدثة</p>
+                </div>
+              ) : (
+                <>
+                  {/* Task 1: عاجل (Red Priority Status) */}
+                  {pendingResultsCount > 0 && activeTour && (
+                    <Link
+                      to={`/committee/tournaments/${activeTour.id}?tab=fixtures`}
+                      className="flex items-center justify-between p-4 rounded-xl border border-[#FEE2E2] bg-[#FEF2F2] hover:bg-rose-100/70 transition-colors group"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="size-9 rounded-lg bg-rose-200/80 text-[#991B1B] grid place-items-center shrink-0">
+                          <AlertCircle className="size-5 stroke-[2]" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <p className="text-sm sm:text-base font-bold text-[#991B1B] truncate">
+                              تأكيد نتائج الجولة {upcomingMatch?.matchday ? Math.max(1, upcomingMatch.matchday - 1) : 1}
+                            </p>
+                            <span className="rounded-full bg-[#DC2626] text-white text-xs font-bold px-2 py-0.5 shrink-0">
+                              عاجل
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-[#991B1B]/80 font-medium mt-1 truncate">
+                            مراجعة النتائج النهائية، {pendingResultsCount} بانتظار الاعتماد
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronLeft className="size-4.5 text-[#991B1B] group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                    </Link>
+                  )}
+
+                  {/* Task 2: هام (Orange Priority Status) */}
+                  {pendingRegistrationsCount > 0 && activeTour && (
+                    <Link
+                      to={`/committee/tournaments/${activeTour.id}?tab=teams`}
+                      className="flex items-center justify-between p-4 rounded-xl border border-[#FEF3C7] bg-[#FFFBEB] hover:bg-amber-100/70 transition-colors group"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="size-9 rounded-lg bg-amber-200/80 text-[#92400E] grid place-items-center shrink-0">
+                          <Users className="size-5 stroke-[2]" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <p className="text-sm sm:text-base font-bold text-[#92400E] truncate">
+                              التحقق من أهلية الفرق واللاعبين
+                            </p>
+                            <span className="rounded-full bg-[#D97706] text-white text-xs font-bold px-2 py-0.5 shrink-0">
+                              هام
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-[#92400E]/80 font-medium mt-1 truncate">
+                            لوائح المشاركة، {pendingRegistrationsCount} طلب جديد
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronLeft className="size-4.5 text-[#92400E] group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                    </Link>
+                  )}
+
+                  {/* Task 3: تنبيهات البرمجة */}
+                  {bookingAlertsCount > 0 && activeTour && (
+                    <Link
+                      to={`/committee/tournaments/${activeTour.id}?tab=fixtures`}
+                      className="flex items-center justify-between p-4 rounded-xl border border-[#FEF3C7] bg-[#FFFBEB] hover:bg-amber-100/70 transition-colors group"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="size-9 rounded-lg bg-amber-200/80 text-[#92400E] grid place-items-center shrink-0">
+                          <AlertTriangle className="size-5 stroke-[2]" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <p className="text-sm sm:text-base font-bold text-[#92400E] truncate">
+                              تنبيهات برمجة الملاعب والمواعيد
+                            </p>
+                            <span className="rounded-full bg-[#D97706] text-white text-xs font-bold px-2 py-0.5 shrink-0">
+                              تنبيه
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-[#92400E]/80 font-medium mt-1 truncate">
+                            {bookingAlertsCount} مباريات بحاجة لتحديد موعد أو ملعب
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronLeft className="size-4.5 text-[#92400E] group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                    </Link>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+      </div>
+
+      {/* Priority 2: the four most used actions */}
+      <div className="space-y-3">
+          {/* Section G: اختصارات سريعة (Quick Actions) */}
+          <div className="bg-white rounded-2xl border border-[#E6EBF2] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3">
+            <h3 className="text-xs sm:text-sm font-bold text-[#64748B]">
+              اختصارات سريعة
+            </h3>
+            <div className="grid grid-cols-2 gap-3">
+              <Link
+                to={activeTour ? `/committee/tournaments/${activeTour.id}?tab=fixtures` : '/committee/tournaments'}
+                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-[color,background-color,border-color,opacity,transform,box-shadow]"
+              >
+                <CalendarDays className="size-4.5 text-[#0F9D58] stroke-[2]" />
+                <span>إدارة المباريات</span>
+              </Link>
+
+              <Link
+                to={activeTour ? `/committee/tournaments/${activeTour.id}?tab=teams` : '/committee/tournaments'}
+                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-[color,background-color,border-color,opacity,transform,box-shadow]"
+              >
+                <Users className="size-4.5 text-[#1E40AF] stroke-[2]" />
+                <span>إدارة الفرق</span>
+              </Link>
+
+              <Link
+                to={activeTour ? `/committee/tournaments/${activeTour.id}?tab=standings` : '/committee/tournaments'}
+                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-[color,background-color,border-color,opacity,transform,box-shadow]"
+              >
+                <Trophy className="size-4.5 text-amber-600 stroke-[2]" />
+                <span>الترتيب والنتائج</span>
+              </Link>
+
+              <Link
+                to="/fields"
+                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-[color,background-color,border-color,opacity,transform,box-shadow]"
+              >
+                <LayoutGrid className="size-4.5 text-[#0F9D58] stroke-[2]" />
+                <span>الملاعب والحجوزات</span>
+              </Link>
+            </div>
+          </div>
       </div>
 
       {/* 2. Hero Element: Next Match Card (أكبر عنصر في الصفحة - بطاقة البطل) */}
@@ -575,11 +732,11 @@ export default function Overview({ onActiveTournamentChange = null }) {
           {/* Top Header Row of the Hero Card */}
           <div className="relative flex items-center justify-between pb-4 border-b border-white/10 text-xs sm:text-sm">
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F9D58] px-3.5 py-1 text-xs sm:text-sm font-bold text-white shadow-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3.5 py-1 text-xs sm:text-sm font-bold text-lime-ink shadow-xs">
                 <Calendar className="size-3.5 stroke-[2]" />
                 <span>الجولة {upcomingMatch.matchday || 1}</span>
               </span>
-              <span className="text-white/40 hidden sm:inline">•</span>
+              <span className="text-white/40 hidden sm:inline">،</span>
               <span className="text-white/90 font-medium hidden sm:inline text-xs sm:text-sm">
                 {activeTour?.name}
               </span>
@@ -653,7 +810,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
             <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap">
               <Link
                 to={`/committee/tournaments/${activeTour.id}?tab=fixtures`}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F9D58] hover:bg-[#0c854a] px-5 py-2.5 text-sm sm:text-base font-bold text-white shadow-xs transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl bg-lime hover:opacity-90 px-5 py-2.5 text-sm sm:text-base font-bold text-lime-ink shadow-xs transition-colors"
               >
                 <Swords className="size-4 stroke-[2]" />
                 <span>إدارة المباراة</span>
@@ -688,7 +845,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
                 <CalendarDays className="size-7 stroke-[2]" />
               </div>
               <div>
-                <span className="text-xs font-bold text-[#0F9D58] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#0F9D58] block">
                   {activeTour?.name}
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
@@ -703,7 +860,7 @@ export default function Overview({ onActiveTournamentChange = null }) {
             {activeTour && (
               <Link
                 to={`/committee/tournaments/${activeTour.id}?tab=fixtures`}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F9D58] hover:bg-[#0c854a] px-5 py-2.5 text-sm sm:text-base font-bold text-white shadow-xs transition-colors shrink-0"
+                className="inline-flex items-center gap-2 rounded-xl bg-lime hover:opacity-90 px-5 py-2.5 text-sm sm:text-base font-bold text-lime-ink shadow-xs transition-colors shrink-0"
               >
                 <Calendar className="size-4 stroke-[2]" />
                 <span>جدولة المباريات</span>
@@ -792,121 +949,10 @@ export default function Overview({ onActiveTournamentChange = null }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left/Right Column 1: Urgent Tasks & Alerts */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Section C: المهام العاجلة (Urgent Tasks) */}
-          <div className="bg-white rounded-2xl border border-[#E6EBF2] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className={`size-2.5 rounded-full ${urgentTasksTotal > 0 ? 'bg-rose-500' : 'bg-[#0F9D58]'}`} />
-                <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">المهام العاجلة</h2>
-              </div>
-              <span className={`rounded-full text-xs sm:text-sm font-bold px-3 py-0.5 ${
-                urgentTasksTotal > 0 ? 'bg-rose-100 text-[#991B1B]' : 'bg-emerald-50 text-[#0F9D58]'
-              }`}>
-                {urgentTasksTotal > 0 ? `${urgentTasksTotal} مهام` : 'لا توجد مهام'}
-              </span>
-            </div>
-
-            <div className="space-y-3">
-              {urgentTasksTotal === 0 ? (
-                <div className="p-5 text-center rounded-xl border border-dashed border-[#E6EBF2] bg-slate-50/50">
-                  <CheckCircle2 className="size-8 text-[#0F9D58] mx-auto mb-2 stroke-[2]" />
-                  <p className="text-sm font-bold text-[#0F172A]">لا توجد مهام عاجلة تتطلب تدخلك</p>
-                  <p className="text-xs text-[#64748B] mt-1">جميع النتائج والطلبات وجداول الملاعب معتمدة ومحدثة</p>
-                </div>
-              ) : (
-                <>
-                  {/* Task 1: عاجل (Red Priority Status) */}
-                  {pendingResultsCount > 0 && activeTour && (
-                    <Link
-                      to={`/committee/tournaments/${activeTour.id}?tab=fixtures`}
-                      className="flex items-center justify-between p-4 rounded-xl border border-[#FEE2E2] bg-[#FEF2F2] hover:bg-rose-100/70 transition-colors group"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="size-9 rounded-lg bg-rose-200/80 text-[#991B1B] grid place-items-center shrink-0">
-                          <AlertCircle className="size-5 stroke-[2]" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <p className="text-sm sm:text-base font-bold text-[#991B1B] truncate">
-                              تأكيد نتائج الجولة {upcomingMatch?.matchday ? Math.max(1, upcomingMatch.matchday - 1) : 1}
-                            </p>
-                            <span className="rounded-full bg-[#DC2626] text-white text-xs font-bold px-2 py-0.5 shrink-0">
-                              عاجل
-                            </span>
-                          </div>
-                          <p className="text-xs sm:text-sm text-[#991B1B]/80 font-medium mt-1 truncate">
-                            مراجعة النتائج النهائية • {pendingResultsCount} بانتظار الاعتماد
-                          </p>
-                        </div>
-                      </div>
-                      <ChevronLeft className="size-4.5 text-[#991B1B] group-hover:-translate-x-0.5 transition-transform shrink-0" />
-                    </Link>
-                  )}
-
-                  {/* Task 2: هام (Orange Priority Status) */}
-                  {pendingRegistrationsCount > 0 && activeTour && (
-                    <Link
-                      to={`/committee/tournaments/${activeTour.id}?tab=teams`}
-                      className="flex items-center justify-between p-4 rounded-xl border border-[#FEF3C7] bg-[#FFFBEB] hover:bg-amber-100/70 transition-colors group"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="size-9 rounded-lg bg-amber-200/80 text-[#92400E] grid place-items-center shrink-0">
-                          <Users className="size-5 stroke-[2]" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <p className="text-sm sm:text-base font-bold text-[#92400E] truncate">
-                              التحقق من أهلية الفرق واللاعبين
-                            </p>
-                            <span className="rounded-full bg-[#D97706] text-white text-xs font-bold px-2 py-0.5 shrink-0">
-                              هام
-                            </span>
-                          </div>
-                          <p className="text-xs sm:text-sm text-[#92400E]/80 font-medium mt-1 truncate">
-                            لوائح المشاركة • {pendingRegistrationsCount} طلب جديد
-                          </p>
-                        </div>
-                      </div>
-                      <ChevronLeft className="size-4.5 text-[#92400E] group-hover:-translate-x-0.5 transition-transform shrink-0" />
-                    </Link>
-                  )}
-
-                  {/* Task 3: تنبيهات البرمجة */}
-                  {bookingAlertsCount > 0 && activeTour && (
-                    <Link
-                      to={`/committee/tournaments/${activeTour.id}?tab=fixtures`}
-                      className="flex items-center justify-between p-4 rounded-xl border border-[#FEF3C7] bg-[#FFFBEB] hover:bg-amber-100/70 transition-colors group"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="size-9 rounded-lg bg-amber-200/80 text-[#92400E] grid place-items-center shrink-0">
-                          <AlertTriangle className="size-5 stroke-[2]" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <p className="text-sm sm:text-base font-bold text-[#92400E] truncate">
-                              تنبيهات برمجة الملاعب والمواعيد
-                            </p>
-                            <span className="rounded-full bg-[#D97706] text-white text-xs font-bold px-2 py-0.5 shrink-0">
-                              تنبيه
-                            </span>
-                          </div>
-                          <p className="text-xs sm:text-sm text-[#92400E]/80 font-medium mt-1 truncate">
-                            {bookingAlertsCount} مباريات بحاجة لتحديد موعد أو ملعب
-                          </p>
-                        </div>
-                      </div>
-                      <ChevronLeft className="size-4.5 text-[#92400E] group-hover:-translate-x-0.5 transition-transform shrink-0" />
-                    </Link>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-
           {/* Section F: حالة الملاعب اليوم (Stadium Status Today) */}
           <div className="bg-white rounded-2xl border border-[#E6EBF2] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="size-12 rounded-xl bg-[#0F9D58] text-white grid place-items-center shadow-sm shrink-0">
+              <div className="size-12 rounded-xl bg-lime text-lime-ink grid place-items-center shadow-sm shrink-0">
                 <LayoutGrid className="size-6 stroke-[2]" />
               </div>
               <div>
@@ -928,45 +974,6 @@ export default function Overview({ onActiveTournamentChange = null }) {
             </Link>
           </div>
 
-          {/* Section G: اختصارات سريعة (Quick Actions) */}
-          <div className="bg-white rounded-2xl border border-[#E6EBF2] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3">
-            <h3 className="text-xs sm:text-sm font-bold text-[#64748B] uppercase tracking-wider">
-              اختصارات سريعة
-            </h3>
-            <div className="grid grid-cols-2 gap-3">
-              <Link
-                to={activeTour ? `/committee/tournaments/${activeTour.id}?tab=fixtures` : '/committee/tournaments'}
-                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-all"
-              >
-                <CalendarDays className="size-4.5 text-[#0F9D58] stroke-[2]" />
-                <span>إدارة المباريات</span>
-              </Link>
-
-              <Link
-                to={activeTour ? `/committee/tournaments/${activeTour.id}?tab=teams` : '/committee/tournaments'}
-                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-all"
-              >
-                <Users className="size-4.5 text-[#1E40AF] stroke-[2]" />
-                <span>إدارة الفرق</span>
-              </Link>
-
-              <Link
-                to={activeTour ? `/committee/tournaments/${activeTour.id}?tab=standings` : '/committee/tournaments'}
-                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-all"
-              >
-                <Trophy className="size-4.5 text-amber-600 stroke-[2]" />
-                <span>الترتيب والنتائج</span>
-              </Link>
-
-              <Link
-                to="/fields"
-                className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E6EBF2] hover:border-[#0F9D58] hover:bg-emerald-50/40 text-sm sm:text-base font-bold text-[#0F172A] transition-all"
-              >
-                <LayoutGrid className="size-4.5 text-[#0F9D58] stroke-[2]" />
-                <span>الملاعب والحجوزات</span>
-              </Link>
-            </div>
-          </div>
         </div>
 
         {/* Right Column 2: Results & Upcoming Matches Table */}

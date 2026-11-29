@@ -6,6 +6,7 @@ import { useApi } from '../../hooks/useApi'
 import TournamentCard from '../../components/tournaments/TournamentCard'
 import { useSnapCarousel } from '../../hooks/useSnapCarousel'
 import { CarouselDots } from '../../components/Carousel'
+import { useVisitorCity } from '../../lib/visitorLocation'
 
 function SkeletonCard() {
   return (
@@ -23,8 +24,14 @@ function SkeletonCard() {
 
 export default function Tournaments({ theme = 'dark' }) {
   const { t } = useTranslation()
+  // Shows the tournaments of the visitor's city when they chose one.
+  const city = useVisitorCity()
   const { data, loading } = useApi(
-    () => api.get('/v1/tournaments', { params: { per_page: 6 } }).then((r) => r.data),
+    () =>
+      api
+        .get('/v1/tournaments', { params: { per_page: 6, ...(city ? { city_id: city.id } : {}) } })
+        .then((r) => r.data),
+    [city?.id ?? null],
   )
 
   // Only open or ongoing active tournaments
@@ -47,22 +54,22 @@ export default function Tournaments({ theme = 'dark' }) {
       {hasTournaments && (
         <section id="tournaments" aria-labelledby="featured-tournaments-heading" className="py-8 sm:py-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <header className="flex flex-wrap items-end justify-between gap-4 border-b pb-4 mb-6 border-[#E1E5DF] dark:border-[#303832]">
+            <header className="flex flex-wrap items-end justify-between gap-4 border-b pb-4 mb-6 border-line dark:border-[#303832]">
               <div>
                 <h2
                   id="featured-tournaments-heading"
-                  className="text-2xl sm:text-3xl font-black tracking-tight text-[#111313] dark:text-[#F5F7F2]"
+                  className="text-2xl sm:text-3xl font-black tracking-tight text-ink dark:text-on-ink"
                 >
                   بطولات مميزة
                 </h2>
-                <p className="mt-1 text-xs sm:text-sm font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                <p className="mt-1 text-xs sm:text-sm font-semibold text-muted dark:text-[#B2B9B3]">
                   استكشف أحدث دوريات كرة القدم المحلية وسجّل فريقك للمنافسة على الألقاب الرسمية
                 </p>
               </div>
 
               <Link
                 to="/tournaments"
-                className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-black text-[#16834A] hover:text-[#111313] dark:text-[#D0FF38] dark:hover:text-[#B8F000] transition-colors"
+                className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-black text-[#16834A] hover:text-ink dark:text-[#D0FF38] dark:hover:text-lime transition-colors"
               >
                 <span>عرض كافة البطولات</span>
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />

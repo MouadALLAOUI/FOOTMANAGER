@@ -10,7 +10,7 @@ const toneMeta = {
     iconWrap: 'bg-rose-50 text-rose-600',
   },
   default: {
-    confirm: 'bg-green-600 text-white hover:bg-green-500 focus-visible:ring-green-500/30',
+    confirm: 'bg-lime text-lime-ink hover:opacity-90 focus-visible:ring-green-500/30',
     iconWrap: 'bg-green-50 text-green-600',
   },
 }
@@ -130,7 +130,7 @@ export function ConfirmDialog({
             type="button"
             disabled={loading}
             onClick={onConfirm}
-            className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer ${meta.confirm}`}
+            className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-bold shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] focus-visible:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer ${meta.confirm}`}
           >
             {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
             {loading ? t('common.loading') || '…' : confirmLabel}

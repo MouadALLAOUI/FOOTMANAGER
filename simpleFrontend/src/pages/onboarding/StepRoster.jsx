@@ -162,9 +162,9 @@ export default function StepRoster({ initialPlayers = [], onNext, onBack, onSkip
                 key={pos.id}
                 type="button"
                 onClick={() => setPosition(pos.id)}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
+                className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   position === pos.id
-                    ? 'bg-emerald-600 text-white shadow-sm'
+                    ? 'bg-lime text-lime-ink shadow-sm'
                     : 'bg-white text-slate-600 hover:bg-slate-100 ring-1 ring-slate-200'
                 }`}
               >
@@ -216,7 +216,7 @@ export default function StepRoster({ initialPlayers = [], onNext, onBack, onSkip
                     <div>
                       <p className="text-xs font-black text-slate-900">{p.name}</p>
                       <p className="text-[10px] text-slate-400">
-                        {POSITIONS.find((pos) => pos.id === p.position)?.label || 'لاعب'} {p.phone ? `• ${p.phone}` : ''}
+                        {POSITIONS.find((pos) => pos.id === p.position)?.label || 'لاعب'} {p.phone ? `، ${p.phone}` : ''}
                       </p>
                     </div>
                   </div>
@@ -262,8 +262,7 @@ export default function StepRoster({ initialPlayers = [], onNext, onBack, onSkip
             loading={busy}
             className="w-full sm:w-auto"
           >
-            إتمام وإنهاء الإعداد 🚀
-          </Button>
+            إتمام وإنهاء الإعداد </Button>
         </div>
       </div>
     </form>

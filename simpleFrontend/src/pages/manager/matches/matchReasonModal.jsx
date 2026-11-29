@@ -66,7 +66,7 @@ export default function MatchReasonModal({ open, mode = 'cancel', onClose, onSub
                 key={key}
                 type="button"
                 onClick={() => confirmReason(key)}
-                className={`flex items-center gap-2 rounded-xl border p-3 text-xs font-bold transition-all ${
+                className={`flex items-center gap-2 rounded-xl border p-3 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   active
                     ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm ring-2 ring-emerald-500/20'
                     : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'

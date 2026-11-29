@@ -139,7 +139,7 @@ export default function AdminTeams() {
               )}
             </p>
             <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
-              {row.association_name && <span>{row.association_name} •</span>}
+              {row.association_name && <span>{row.association_name}، </span>}
               <span>ID: #{row.id}</span>
             </div>
           </div>

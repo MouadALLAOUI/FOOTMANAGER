@@ -243,7 +243,7 @@ export default function FriendlyChallengeModal({ open, onClose, targetTeam }) {
                   <span>{targetTeam.city || 'المغرب'}</span>
                   {targetTeam.manager?.name && (
                     <>
-                      <span>•</span>
+                      <span>،</span>
                       <span>المسير: {targetTeam.manager.name}</span>
                     </>
                   )}
@@ -329,9 +329,9 @@ export default function FriendlyChallengeModal({ open, onClose, targetTeam }) {
                       key={idx}
                       type="button"
                       onClick={() => handleSlotSelect(s)}
-                      className={`py-2 px-2 rounded-lg text-[11px] font-bold border transition-all cursor-pointer text-center ${
+                      className={`py-2 px-2 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer text-center ${
                         active
-                          ? 'bg-emerald-500 border-emerald-400 text-white shadow-sm ring-1 ring-emerald-400'
+                          ? 'bg-lime border-emerald-400 text-lime-ink shadow-sm ring-1 ring-emerald-400'
                           : 'bg-slate-800/70 border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:text-white'
                       }`}
                     >
@@ -381,7 +381,7 @@ export default function FriendlyChallengeModal({ open, onClose, targetTeam }) {
             <button
               type="submit"
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 py-3 text-xs sm:text-sm font-black text-white shadow-lg shadow-emerald-950/60 transition-all hover:scale-[1.01] active:scale-98 disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 py-3 text-xs sm:text-sm font-black text-white shadow-lg shadow-emerald-950/60 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-[1.01] active:scale-98 disabled:opacity-50 cursor-pointer"
             >
               {busy ? (
                 <>

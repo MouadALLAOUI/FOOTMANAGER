@@ -27,7 +27,7 @@ const ADMIN_ROLE = {
   defaultTitle: 'مسؤول النظام',
   descKey: 'auth.unified.roles.admin.desc',
   defaultDesc: 'لوحة تحكم الإدارة والمشرفين',
-  badge: '🛡️ الإدارة',
+  badge: 'الإدارة',
   accentColor: 'indigo',
   cardBorder: 'hover:border-indigo-500 hover:shadow-[0_18px_40px_rgba(99,102,241,0.16)]',
   badgeClass: 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80',
@@ -40,7 +40,7 @@ const ROLES = [
     defaultTitle: 'مسير فريق',
     descKey: 'auth.unified.roles.manager.desc',
     defaultDesc: 'نظم فريقك ومبارياتك',
-    badge: '⚽ مدير فريق',
+    badge: 'مدير فريق',
     accentColor: 'emerald',
     cardBorder: 'hover:border-emerald-500 hover:shadow-[0_18px_40px_rgba(16,185,129,0.16)]',
     badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80',
@@ -51,7 +51,7 @@ const ROLES = [
     defaultTitle: 'مسير ملعب',
     descKey: 'auth.unified.roles.terrain_owner.desc',
     defaultDesc: 'دبر الملعب والحجوزات',
-    badge: '🏟️ أصحاب الملاعب',
+    badge: 'أصحاب الملاعب',
     accentColor: 'amber',
     cardBorder: 'hover:border-amber-500 hover:shadow-[0_18px_40px_rgba(245,158,11,0.16)]',
     badgeClass: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200/80',
@@ -62,7 +62,7 @@ const ROLES = [
     defaultTitle: 'لاعب',
     descKey: 'auth.unified.roles.player.desc',
     defaultDesc: 'كون ملفك كلاعب',
-    badge: '👤 لاعبين أحرار',
+    badge: 'لاعبين أحرار',
     accentColor: 'sky',
     cardBorder: 'hover:border-sky-500 hover:shadow-[0_18px_40px_rgba(14,165,233,0.16)]',
     badgeClass: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200/80',
@@ -73,7 +73,7 @@ const ROLES = [
     defaultTitle: 'جمعية / لجنة',
     descKey: 'auth.unified.roles.committee.desc',
     defaultDesc: 'نظم البطولات والمباريات',
-    badge: '🏆 دوريات وبطولات',
+    badge: 'دوريات وبطولات',
     accentColor: 'purple',
     cardBorder: 'hover:border-purple-500 hover:shadow-[0_18px_40px_rgba(168,85,247,0.16)]',
     badgeClass: 'bg-purple-50 text-purple-700 ring-1 ring-purple-200/80',
@@ -128,7 +128,7 @@ export default function UnifiedAuth() {
   }
 
   const handleEditIdentifier = () => {
-    setSubStep('methods')
+    setSubStep('check_identifier')
     setPassword('')
     setConfirmPassword('')
     setError('')
@@ -211,8 +211,8 @@ export default function UnifiedAuth() {
       const loggedUser = await login(val, password)
       toast.success(
         isRtl
-          ? `مرحباً بعودتك ${loggedUser.name || ''}! 👋`
-          : `Welcome back, ${loggedUser.name || ''}! 👋`,
+          ? `مرحباً بعودتك ${loggedUser.name || ''}! `
+          : `Welcome back, ${loggedUser.name || ''}! `,
       )
 
       // Notice: If existing user had role "manager" but clicked "player",
@@ -240,8 +240,8 @@ export default function UnifiedAuth() {
         setError('')
         toast.info(
           isRtl
-            ? 'هذا الحساب غير مسجل لدينا، تفضل بإنشاء حسابك الجديد بسهولة ✨'
-            : 'No account found. Welcome to create your new account ✨',
+            ? 'هذا الحساب غير مسجل لدينا، تفضل بإنشاء حسابك الجديد بسهولة '
+            : 'No account found. Welcome to create your new account ',
         )
         if (password && password.length >= 8) {
           setConfirmPassword(password)
@@ -276,6 +276,15 @@ export default function UnifiedAuth() {
         isRtl
           ? 'يرجى اختيار نوع الحساب (مسير فريق، لاعب، صاحب ملعب، لجنة تنظيمية)'
           : 'Please select an account type (Team Manager, Player, Stadium Owner, Committee)',
+      )
+      return
+    }
+
+    if (!val) {
+      setError(
+        isRtl
+          ? 'يرجى إدخال رقم الهاتف أو البريد الإلكتروني أولاً'
+          : 'Please enter your phone number or email first',
       )
       return
     }
@@ -328,8 +337,8 @@ export default function UnifiedAuth() {
       const res = await register(selectedRole, payload)
       toast.success(
         isRtl
-          ? 'تم إنشاء حسابك بنجاح! مرحباً بك في أجي نقصرو 🎉'
-          : 'Account created successfully! Welcome to Aji Nqssro 🎉',
+          ? 'تم إنشاء حسابك بنجاح! مرحباً بك في أجي نقصرو '
+          : 'Account created successfully! Welcome to Aji Nqssro ',
       )
 
       // Hand-off directly to role-specific onboarding
@@ -358,197 +367,61 @@ export default function UnifiedAuth() {
   const currentRoleTitle = t(roleObj.titleKey, roleObj.defaultTitle)
 
   // =========================================================================
-  // SCREEN 1: "Who are you?" Role Selection (Clean, Responsive, No Forms)
+  // START SCREEN: one field (phone or email). The account check decides
+  // between sign-in and registration, so new users never pick a role first.
   // =========================================================================
-  if (!selectedRole && subStep !== 'new_register') {
+  if (!selectedRole && subStep === 'methods') {
     return (
-      <div className="w-full max-w-xl mx-auto space-y-6 fade-in" style={{ animationDelay: '100ms' }}>
-        {/* Welcome Area Header */}
+      <div className="w-full max-w-md mx-auto space-y-6 fade-in" style={{ animationDelay: '100ms' }}>
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-black text-emerald-700 ring-1 ring-emerald-200/80 shadow-xs">
-            <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{isRtl ? 'بوابة الدخول الموحدة' : 'Unified Access Portal'}</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl font-black text-[#111313] dark:text-[#F5F7F2] tracking-tight">
-            {isRtl ? 'مرحباً بك في أجي نقصرو 👋' : 'Welcome to Aji Nqssro 👋'}
+          <h1 className="text-2xl sm:text-3xl font-black text-ink dark:text-on-ink tracking-tight">
+            {isRtl ? 'تسجيل الدخول أو إنشاء حساب' : 'Sign in or create an account'}
           </h1>
-
-          <p className="text-sm font-semibold text-slate-500 leading-relaxed max-w-md mx-auto">
+          <p className="text-sm font-semibold text-muted dark:text-[#B2B9B3] leading-relaxed">
             {isRtl
-              ? 'باش نجهزو ليك تجربة مناسبة، شكون نتا؟'
-              : 'To prepare the best experience for you, who are you?'}
+              ? 'أدخل رقم هاتفك أو بريدك فقط، وسنعرف إن كان لديك حساب'
+              : 'Enter your phone or email and we will take it from there'}
           </p>
         </div>
 
-        {/* 4 Interactive Role Cards (2x2 on Desktop, Stacking Responsively) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
-          {ROLES.map((r) => {
-            const title = t(r.titleKey, r.defaultTitle)
-            const desc = t(r.descKey, r.defaultDesc)
-
-            return (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => handleSelectRole(r.id)}
-                className={`group relative flex flex-col items-center sm:items-start text-center sm:text-start p-5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-sm transition-all ${r.cardBorder} active:translate-y-0 active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-emerald-500/20 cursor-pointer`}
-              >
-                {/* Visual Sports Icon Component */}
-                <div className="mb-4">
-                  <RoleIcon role={r.id} className="size-16 rounded-2xl" />
-                </div>
-
-                {/* Role Title */}
-                <h2 className="text-lg font-black text-[#111313] dark:text-[#F5F7F2] transition-colors">
-                  {title}
-                </h2>
-
-                {/* Short Description */}
-                <p className="mt-1 text-xs font-semibold leading-relaxed text-[#65706A] dark:text-[#B2B9B3]">
-                  {desc}
-                </p>
-
-                {/* Bottom Callout Indicator */}
-                <div className="mt-4 pt-3 w-full border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-slate-400 group-hover:text-emerald-600 transition-colors">
-                  <span className="text-[11px] font-bold text-slate-400">
-                    {isRtl ? 'اختيار ومتابعة' : 'Select & continue'}
-                  </span>
-                  <div className="grid size-6 place-items-center rounded-full bg-slate-100 text-slate-500 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
-                    <FontAwesomeIcon
-                      icon={faArrowRight}
-                      className="size-3 ltr:rotate-0 rtl:rotate-180 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                    />
-                  </div>
-                </div>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Divider */}
-        <div className="flex items-center gap-4 py-1">
-          <span className="h-px flex-1 bg-slate-200" />
-          <span className="text-xs font-bold text-slate-400">
-            {isRtl ? 'أو تسجيل الدخول مباشرة' : 'Or Sign In Directly'}
-          </span>
-          <span className="h-px flex-1 bg-slate-200" />
-        </div>
-
-        {/* Direct Login Card */}
-        <div className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-7 shadow-sm space-y-4 text-[#111313] dark:text-[#F5F7F2]">
-          <div className="text-center sm:text-start">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-black text-slate-700 mb-2">
-              <FontAwesomeIcon icon={faLock} className="size-3 text-emerald-600" />
-              <span>{isRtl ? 'لديك حساب بالفعل؟' : 'Already have an account?'}</span>
-            </div>
-            <h3 className="text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
-              {isRtl ? 'تسجيل الدخول الفوري' : 'Instant Sign In'}
-            </h3>
-            <p className="mt-0.5 text-xs font-semibold text-slate-500">
-              {isRtl
-                ? 'أدخل رقم الهاتف أو البريد الإلكتروني مع كلمة المرور للدخول لحسابك مباشرة'
-                : 'Enter your phone or email with your password to sign in directly'}
-            </p>
+        {error && (
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs font-bold text-red-600 leading-relaxed">
+            {error}
           </div>
+        )}
 
-          {error && (
-            <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs font-bold text-red-600 leading-relaxed">
-              {error}
-            </div>
-          )}
+        <form onSubmit={handleCheckIdentifier} className="space-y-4">
+          <PremiumField
+            id="start-ident"
+            label={isRtl ? 'رقم الهاتف أو البريد الإلكتروني' : 'Phone or Email'}
+            placeholder="06XXXXXXXX أو name@example.com"
+            icon={<FontAwesomeIcon icon={faEnvelope} className="size-[18px]" />}
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            required
+            autoComplete="username"
+          />
 
-          <form onSubmit={handleLoginSubmit} className="space-y-3.5">
-            <PremiumField
-              id="screen1-ident"
-              label={isRtl ? 'رقم الهاتف أو البريد الإلكتروني' : 'Phone or Email'}
-              placeholder="06XXXXXXXX أو name@example.com"
-              icon={<FontAwesomeIcon icon={faEnvelope} className="size-[18px]" />}
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              required
-              autoComplete="username"
-            />
+          <button
+            type="submit"
+            disabled={busy}
+            className="flex h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-lime dark:bg-[#D0FF38] text-lime-ink text-sm font-black shadow-sm transition-[color,background-color,opacity,transform] hover:brightness-105 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+          >
+            {busy ? (
+              <>
+                <FontAwesomeIcon icon={faSpinner} className="size-4 animate-spin" />
+                <span>{isRtl ? 'جاري التحقق...' : 'Checking...'}</span>
+              </>
+            ) : (
+              <>
+                <span>{isRtl ? 'متابعة' : 'Continue'}</span>
+                <FontAwesomeIcon icon={faArrowRight} className="size-3 ltr:rotate-0 rtl:rotate-180" />
+              </>
+            )}
+          </button>
+        </form>
 
-            <PremiumField
-              id="screen1-pass"
-              label={isRtl ? 'كلمة المرور' : 'Password'}
-              placeholder="••••••••"
-              type={showPassword ? 'text' : 'password'}
-              icon={<FontAwesomeIcon icon={faLock} className="size-[18px]" />}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="current-password"
-              endAdornment={
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute end-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl text-slate-400 hover:text-slate-600 cursor-pointer"
-                >
-                  <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} className="size-4" />
-                </button>
-              }
-            />
-
-            <div className="flex justify-end">
-              <Link
-                to="/forgot-password"
-                className="text-xs font-bold text-slate-500 hover:text-emerald-600 transition-colors"
-              >
-                {isRtl ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
-              </Link>
-            </div>
-
-            <button
-              type="submit"
-              disabled={busy}
-              className="btn-ripple flex h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-sm font-black text-[#111313] hover:brightness-105 shadow-sm transition-all active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-            >
-              {busy ? (
-                <>
-                  <FontAwesomeIcon icon={faSpinner} className="size-4 animate-spin" />
-                  <span>{isRtl ? 'جاري تسجيل الدخول...' : 'Signing in...'}</span>
-                </>
-              ) : (
-                <span>{isRtl ? 'تسجيل الدخول' : 'Sign In'}</span>
-              )}
-            </button>
-          </form>
-
-          {/* Social Sign-in Alternatives */}
-          <div className="pt-3 border-t border-slate-100 space-y-2">
-            <p className="text-center text-[11px] font-bold text-slate-400">
-              {isRtl ? 'أو الدخول بنقرة واحدة عبر' : 'Or one-click sign in with'}
-            </p>
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => redirectToOAuth('google')}
-                className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer"
-              >
-                <svg className="size-4 shrink-0" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z" />
-                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.97 0 12s.45 3.82 1.25 5.42l4.03-3.15z" />
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
-                </svg>
-                <span>Google</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => redirectToOAuth('facebook')}
-                className="flex h-11 items-center justify-center gap-2 rounded-xl border border-[#1877F2]/20 bg-[#1877F2]/5 px-3 text-xs font-bold text-[#1877F2] shadow-2xs hover:bg-[#1877F2]/10 transition-colors cursor-pointer"
-              >
-                <FontAwesomeIcon icon={faFacebook} className="size-4 shrink-0 text-[#1877F2]" />
-                <span>Facebook</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Admin / Staff Access Shortcut */}
-        <div className="pt-2 text-center">
+        <div className="pt-1 text-center">
           <button
             type="button"
             onClick={() => {
@@ -556,10 +429,10 @@ export default function UnifiedAuth() {
               setSubStep('check_identifier')
               setError('')
             }}
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-bold text-muted hover:text-ink dark:text-[#B2B9B3] dark:hover:text-on-ink transition-colors cursor-pointer"
           >
             <FontAwesomeIcon icon={faLock} className="size-3" />
-            <span>{isRtl ? 'حساب إداري؟ تسجيل دخول المشرفين والإدارة' : 'Staff account? Admin sign in'}</span>
+            <span>{isRtl ? 'حساب إداري؟ تسجيل دخول المشرفين' : 'Staff account? Admin sign in'}</span>
           </button>
         </div>
       </div>
@@ -576,7 +449,7 @@ export default function UnifiedAuth() {
         <button
           type="button"
           onClick={handleBackToRoles}
-          className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-black text-slate-500 transition-all hover:bg-slate-100 hover:text-slate-900 active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-black text-slate-500 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-100 hover:text-slate-900 active:scale-95 cursor-pointer"
         >
           <FontAwesomeIcon
             icon={faArrowRight}
@@ -622,9 +495,9 @@ export default function UnifiedAuth() {
             <button
               type="button"
               onClick={() => redirectToOAuth('google')}
-              className="group flex h-13 w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 text-sm font-black text-slate-800 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md active:translate-y-0"
+              className="group flex h-13 w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 text-sm font-black text-slate-800 shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md active:translate-y-0"
             >
-              <svg className="size-5 shrink-0" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="size-5 shrink-0" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
                   d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
@@ -649,7 +522,7 @@ export default function UnifiedAuth() {
             <button
               type="button"
               onClick={() => redirectToOAuth('facebook')}
-              className="flex h-12 w-full items-center justify-center gap-3 rounded-2xl border border-[#1877F2]/20 bg-[#1877F2]/5 px-4 text-sm font-bold text-[#1877F2] shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10 hover:shadow-md active:translate-y-0"
+              className="flex h-12 w-full items-center justify-center gap-3 rounded-2xl border border-[#1877F2]/20 bg-[#1877F2]/5 px-4 text-sm font-bold text-[#1877F2] shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10 hover:shadow-md active:translate-y-0"
             >
               <FontAwesomeIcon icon={faFacebook} className="size-5 shrink-0 text-[#1877F2]" />
               <span>{isRtl ? 'المتابعة باستخدام Facebook' : 'Continue with Facebook'}</span>
@@ -702,7 +575,7 @@ export default function UnifiedAuth() {
             <div className="flex items-center justify-between">
               <button
                 type="button"
-                onClick={() => setSubStep('new_register')}
+                onClick={() => { setSubStep('check_identifier'); setError('') }}
                 className="text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer"
               >
                 {isRtl ? `حساب جديد كـ ${currentRoleTitle}؟` : `New ${currentRoleTitle}? Register`}
@@ -718,7 +591,7 @@ export default function UnifiedAuth() {
             <button
               type="submit"
               disabled={busy}
-              className="btn-ripple flex h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-sm font-black text-[#111313] hover:brightness-105 shadow-sm transition-all active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+              className="btn-ripple flex h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] text-sm font-black text-lime-ink hover:brightness-105 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
             >
               {busy ? (
                 <>
@@ -767,7 +640,7 @@ export default function UnifiedAuth() {
           <button
             type="submit"
             disabled={busy}
-            className="btn-ripple flex h-[54px] w-full items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-sm font-black text-[#111313] hover:brightness-105 shadow-sm transition-all active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+            className="btn-ripple flex h-[54px] w-full items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] text-sm font-black text-lime-ink hover:brightness-105 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
           >
             {busy ? (
               <>
@@ -806,13 +679,13 @@ export default function UnifiedAuth() {
           <div className="text-center sm:text-start">
             {(accountInfo?.role === 'admin' || accountInfo?.role === 'sub_admin') && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-black text-indigo-700 ring-1 ring-indigo-200/80 mb-2">
-                <span>🛡️ {isRtl ? 'حساب مسؤول النظام' : 'Administrator Account'}</span>
+                <span>{isRtl ? 'حساب مسؤول النظام' : 'Administrator Account'}</span>
               </span>
             )}
             <h2 className="text-xl font-black text-slate-900">
               {isRtl
-                ? `مرحباً بعودتك${accountInfo?.name ? ` يا ${accountInfo.name}` : ''} 👋`
-                : `Welcome back${accountInfo?.name ? `, ${accountInfo.name}` : ''} 👋`}
+                ? `مرحباً بعودتك${accountInfo?.name ? ` يا ${accountInfo.name}` : ''} `
+                : `Welcome back${accountInfo?.name ? `, ${accountInfo.name}` : ''} `}
             </h2>
             <p className="mt-1 text-xs font-semibold text-slate-500">
               {isRtl
@@ -875,7 +748,7 @@ export default function UnifiedAuth() {
           <button
             type="submit"
             disabled={busy}
-            className="btn-ripple flex h-[54px] w-full items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-sm font-black text-[#111313] hover:brightness-105 shadow-sm transition-all active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+            className="btn-ripple flex h-[54px] w-full items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] text-sm font-black text-lime-ink hover:brightness-105 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
           >
             {busy ? (
               <>
@@ -894,7 +767,7 @@ export default function UnifiedAuth() {
         <form onSubmit={handleRegisterSubmit} className="space-y-4">
           <div className="text-center sm:text-start">
             <h2 className="text-xl font-black text-slate-900">
-              {isRtl ? 'أول مرة معانا؟ مرحباً بك 👋' : 'First time here? Welcome 👋'}
+              {isRtl ? 'أول مرة معانا؟ مرحباً بك ' : 'First time here? Welcome '}
             </h2>
             <p className="mt-1 text-xs font-semibold text-slate-500">
               {selectedRole
@@ -950,7 +823,7 @@ export default function UnifiedAuth() {
                       setSelectedRole(r.id)
                       setError('')
                     }}
-                    className={`flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl border-2 transition-all cursor-pointer ${
+                    className={`flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl border-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                       isChosen
                         ? 'border-emerald-600 bg-emerald-50 text-emerald-900 shadow-xs'
                         : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'
@@ -985,7 +858,7 @@ export default function UnifiedAuth() {
               className="flex items-center justify-between gap-3.5 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-3.5 transition-colors hover:border-emerald-300 hover:bg-emerald-50/30 cursor-pointer select-none"
             >
               <div className="flex items-center gap-3">
-                <div className="grid size-9 place-items-center rounded-xl bg-emerald-500 text-white shadow-xs">
+                <div className="grid size-9 place-items-center rounded-xl bg-lime text-lime-ink shadow-xs">
                   <FontAwesomeIcon icon={faWhatsapp} className="size-5" />
                 </div>
                 <div>
@@ -1059,7 +932,7 @@ export default function UnifiedAuth() {
           <button
             type="submit"
             disabled={busy}
-            className="btn-ripple flex h-[54px] w-full items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-sm font-black text-[#111313] hover:brightness-105 shadow-sm transition-all active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+            className="btn-ripple flex h-[54px] w-full items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] text-sm font-black text-lime-ink hover:brightness-105 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
           >
             {busy ? (
               <>

@@ -28,7 +28,7 @@ export default function FilterBar({ filters, setFilters, queryInput, setQueryInp
         <SlidersHorizontal className="size-4 text-slate-400" />
         {t('committee.detail.filters')}
         {activeCount > 0 && (
-          <span className="grid min-w-5 place-items-center rounded-full bg-green-500 px-1.5 py-0.5 text-[10px] font-black text-white">
+          <span className="grid min-w-5 place-items-center rounded-full bg-lime px-1.5 py-0.5 text-[10px] font-black text-lime-ink">
             {activeCount}
           </span>
         )}

@@ -44,7 +44,7 @@ export default function ContactInfo() {
               <a
                 href={`tel:${data.phone}`}
                 dir="ltr"
-                className="group flex h-full flex-col justify-between rounded-[26px] bg-[#f6f7fb] p-6 ring-1 ring-slate-100 transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-[0_8px_30px_rgba(17,24,39,0.08)] hover:ring-green-500"
+                className="group flex h-full flex-col justify-between rounded-[26px] bg-[#f6f7fb] p-6 ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-[0_8px_30px_rgba(17,24,39,0.08)] hover:ring-green-500"
               >
                 <span className="grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
                   <Phone className="size-5" />
@@ -63,7 +63,7 @@ export default function ContactInfo() {
             <Reveal delay={120}>
               <a
                 href={`mailto:${data.email}`}
-                className="group flex h-full flex-col justify-between rounded-[26px] bg-[#f6f7fb] p-6 ring-1 ring-slate-100 transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-[0_8px_30px_rgba(17,24,39,0.08)] hover:ring-green-500"
+                className="group flex h-full flex-col justify-between rounded-[26px] bg-[#f6f7fb] p-6 ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-[0_8px_30px_rgba(17,24,39,0.08)] hover:ring-green-500"
               >
                 <span className="grid size-12 place-items-center rounded-2xl bg-sky-50 text-sky-600">
                   <Mail className="size-5" />
@@ -84,7 +84,7 @@ export default function ContactInfo() {
                 href={data.whatsapp_link}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex h-full flex-col justify-between rounded-[26px] bg-[#f6f7fb] p-6 ring-1 ring-slate-100 transition-all duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-[0_8px_30px_rgba(17,24,39,0.08)] hover:ring-green-500"
+                className="group flex h-full flex-col justify-between rounded-[26px] bg-[#f6f7fb] p-6 ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-2 hover:bg-white hover:shadow-[0_8px_30px_rgba(17,24,39,0.08)] hover:ring-green-500"
               >
                 <span className="grid size-12 place-items-center rounded-2xl bg-green-100 text-green-600">
                   <FontAwesomeIcon icon={faWhatsapp} className="size-5" />

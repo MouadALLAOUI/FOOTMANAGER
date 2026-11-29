@@ -1,8 +1,9 @@
 import React from 'react'
-import { ArrowDown, ArrowUp, ChevronDown } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, TriangleAlert } from 'lucide-react'
 import { inputClass, selectClass } from '../../../components/dashboard/ui'
 import { PUNISHMENTS } from '../../../data/matchConstants'
 import PlayerSelector from './PlayerSelector'
+import { IconSlot } from '../../../components/ui/MatchIcons'
 
 const GOAL_TYPES = [
   { value: 'regular', labelKey: 'committee.result.goalTypes.regular' },
@@ -122,7 +123,7 @@ export default function EventForm({ type, form, setField, setForm, homeId, awayI
         )}
 
         <div className="flex items-center gap-2 pt-2">
-          <button className="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 text-xs font-black text-white shadow-xs transition-colors" onClick={onSubmit}>
+          <button className="flex-1 rounded-xl bg-lime hover:opacity-90 px-4 py-2.5 text-xs font-black text-lime-ink shadow-xs transition-colors" onClick={onSubmit}>
             {t('committee.result.savePlayerCorrection', 'تعديل اللاعب')}
           </button>
           {onCancel && (
@@ -151,7 +152,7 @@ export default function EventForm({ type, form, setField, setForm, homeId, awayI
             onClick={() => setForm((f) => ({ ...f, missed: true }))}
             className={`flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${form.missed ? 'border-slate-300 bg-slate-100 text-slate-700' : 'border-slate-200 text-slate-500'}`}
           >
-            ✖ {t('committee.result.ev.missedPenalty')}
+            {t('committee.result.ev.missedPenalty')}
           </button>
         </div>
       )}
@@ -191,21 +192,21 @@ export default function EventForm({ type, form, setField, setForm, homeId, awayI
               onClick={() => setForm((f) => ({ ...f, cardColor: 'yellow_card' }))}
               className={`flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${form.cardColor === 'yellow_card' ? 'border-amber-300 bg-amber-50 text-amber-700' : 'border-slate-200 text-slate-500'}`}
             >
-              🟨 {t('committee.result.yellow')}
+              {t('committee.result.yellow')}
             </button>
             <button
               type="button"
               onClick={() => setForm((f) => ({ ...f, cardColor: 'second_yellow' }))}
               className={`flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${form.cardColor === 'second_yellow' ? 'border-orange-300 bg-orange-50 text-orange-600' : 'border-slate-200 text-slate-500'}`}
             >
-              🟨🟥 {t('committee.result.secondYellow')}
+              {t('committee.result.secondYellow')}
             </button>
             <button
               type="button"
               onClick={() => setForm((f) => ({ ...f, cardColor: 'red_card' }))}
               className={`flex-1 rounded-xl border px-3 py-2 text-xs font-bold transition-colors ${form.cardColor === 'red_card' ? 'border-rose-300 bg-rose-50 text-rose-600' : 'border-slate-200 text-slate-500'}`}
             >
-              🟥 {t('committee.result.red')}
+              {t('committee.result.red')}
             </button>
           </div>
         </div>
@@ -222,7 +223,7 @@ export default function EventForm({ type, form, setField, setForm, homeId, awayI
                 onClick={() => setForm((f) => ({ ...f, punishment: p.value }))}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-bold transition-colors ${form.punishment === p.value ? 'border-green-300 bg-green-50 text-green-700' : 'border-slate-200 text-slate-500'}`}
               >
-                <span className="text-sm leading-none">{p.icon}</span>
+                <span className="text-sm leading-none"><IconSlot icon={p.icon} /></span>
                 {t(p.labelKey)}
               </button>
             ))}
@@ -356,7 +357,7 @@ export default function EventForm({ type, form, setField, setForm, homeId, awayI
 
       {((form.player_id && suspendedIds.includes(form.player_id)) || (form.assist_player_id && suspendedIds.includes(form.assist_player_id))) && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 flex items-start gap-2">
-          <span className="text-base">⚠️</span>
+          <span className="text-base"><TriangleAlert className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
           <div className="flex-1 space-y-1">
             <p className="font-bold">تنبيه إداري: اللاعب المختار مسجل كموقوف في سجل انضباط البطولة.</p>
             <label className="flex items-center gap-2 cursor-pointer pt-1 text-[11px] font-semibold text-amber-950">
@@ -378,7 +379,7 @@ export default function EventForm({ type, form, setField, setForm, homeId, awayI
         </p>
       )}
 
-      <button className="w-full rounded-md bg-green-500 px-4 py-2 font-semibold text-white" onClick={onSubmit}>
+      <button className="w-full rounded-md bg-lime px-4 py-2 font-semibold text-lime-ink" onClick={onSubmit}>
         {t('committee.result.addEventBtn')}
       </button>
     </div>

@@ -89,7 +89,7 @@ export default function EndMatchModal({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rose-600 py-3 text-xs font-black text-white shadow-sm transition-all hover:bg-rose-700 active:scale-98 disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rose-600 py-3 text-xs font-black text-white shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-rose-700 active:scale-98 disabled:opacity-50"
           >
             <Flag className="size-4" />
             <span>{busy ? 'جارٍ الإنهاء...' : 'نعم، إنهاء المباراة الآن'}</span>

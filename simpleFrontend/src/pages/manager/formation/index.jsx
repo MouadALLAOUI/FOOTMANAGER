@@ -755,9 +755,9 @@ export default function FormationPage() {
                     type="button"
                     onClick={() => guardAction(() => changeFormat(format))}
                     aria-pressed={state.format === format}
-                    className={`rounded-xl px-3.5 py-2 text-sm font-black transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                    className={`rounded-xl px-3.5 py-2 text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                       state.format === format
-                        ? 'bg-emerald-600 text-white shadow-md'
+                        ? 'bg-lime text-lime-ink shadow-md'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -1016,7 +1016,7 @@ export default function FormationPage() {
                       >
                         {tacticalOptions.map((option) => (
                           <option key={option.value} value={option.value}>
-                            {option.value} — {roleLabel(option.role)}
+                            {option.value}: {roleLabel(option.role)}
                           </option>
                         ))}
                       </select>
@@ -1038,7 +1038,7 @@ export default function FormationPage() {
                             aria-pressed={active}
                             className={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                               active
-                                ? 'bg-emerald-600 text-white shadow-sm'
+                                ? 'bg-lime text-lime-ink shadow-sm'
                                 : 'bg-white text-slate-500 ring-1 ring-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -1163,7 +1163,7 @@ export default function FormationPage() {
           style={{ left: drag.clientX, top: drag.clientY }}
           aria-hidden="true"
         >
-          <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-black text-white shadow-xl ${dropValid ? 'bg-emerald-600' : 'bg-rose-500'}`}>
+          <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-black text-lime-ink shadow-xl ${dropValid ? 'bg-lime' : 'bg-rose-500'}`}>
             {playersById[drag.playerId]?.number ?? '?'} · {playersById[drag.playerId]?.name}
           </span>
         </div>

@@ -49,6 +49,17 @@ class PublicTournamentController extends Controller
             ->with(['organizer', 'stadium'])
             ->visible();
 
+        if ($request->filled('city_id')) {
+            $city = \App\Domains\Shared\Models\City::query()->find((int) $request->query('city_id'));
+            if ($city) {
+                $query->where(function ($q) use ($city) {
+                    $q->whereHas('stadium', fn ($s) => $s->where('city_id', $city->id))
+                        ->orWhere('location', 'like', '%'.$city->name_ar.'%')
+                        ->orWhere('location', 'like', '%'.$city->name.'%');
+                });
+            }
+        }
+
         if ($request->filled('status')) {
             $status = $request->query('status');
             if ($status === Tournament::STATUS_OPEN_FOR_REGISTRATION) {

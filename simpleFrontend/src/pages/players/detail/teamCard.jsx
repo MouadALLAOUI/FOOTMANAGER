@@ -89,7 +89,7 @@ export default function PlayerTeamCard({ player }) {
             <div className="w-full sm:w-auto flex justify-end shrink-0">
               <Link
                 to={`/teams/${team.id}`}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-emerald-600 hover:border-emerald-500 hover:text-white px-3.5 py-2 text-xs font-bold text-slate-200 transition-all shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-emerald-600 hover:border-emerald-500 hover:text-white px-3.5 py-2 text-xs font-bold text-slate-200 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-xs"
               >
                 <span>ملف الفريق</span>
                 <ChevronLeft className="size-3.5 rtl:rotate-0 ltr:rotate-180" />

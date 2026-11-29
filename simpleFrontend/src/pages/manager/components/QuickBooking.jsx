@@ -54,7 +54,7 @@ export default function QuickBooking() {
       title={t('ov.quick.title')}
       subtitle={t('ov.quick.subtitle')}
     >
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Field label={t('ov.common.city')}>
           <Select
             value={city}
@@ -113,7 +113,7 @@ export default function QuickBooking() {
                   <p className="truncate text-sm font-extrabold text-slate-900">{s.name}</p>
                   <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-slate-400">
                     <MapPin className="size-3 text-green-500" />
-                    {s.city} {s.type ? `• ${s.type}` : ''}
+                    {s.city} {s.type ? `، ${s.type}` : ''}
                   </p>
                   {typeof s.price_per_team === 'number' && s.price_per_team > 0 && (
                     <p className="mt-0.5 text-xs font-black text-slate-700">

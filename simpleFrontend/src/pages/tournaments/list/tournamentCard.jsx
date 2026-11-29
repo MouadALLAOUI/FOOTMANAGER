@@ -9,22 +9,22 @@ const STATUS_BADGE = {
   in_progress: {
     labelKey: 'status.in_progress',
     fallback: 'جارية',
-    cls: 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313]',
+    cls: 'bg-lime dark:bg-[#D0FF38] text-lime-ink',
   },
   open_for_registration: {
     labelKey: 'status.open_for_registration',
     fallback: 'التسجيل مفتوح',
-    cls: 'bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] border border-[#B8F000]/50 dark:border-[#D0FF38]/30',
+    cls: 'bg-lime/30 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38] border border-lime/50 dark:border-[#D0FF38]/30',
   },
   registration_closed: {
     labelKey: 'status.registration_closed',
     fallback: 'قادمة',
-    cls: 'bg-[#E9ECE7] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] border border-[#E1E5DF] dark:border-[#303832]',
+    cls: 'bg-paper-2 dark:bg-[#252B27] text-ink dark:text-on-ink border border-line dark:border-[#303832]',
   },
   completed: {
     labelKey: 'status.completed',
     fallback: 'منتهية',
-    cls: 'bg-[#E9ECE7] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] border border-[#E1E5DF] dark:border-[#303832]',
+    cls: 'bg-paper-2 dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] border border-line dark:border-[#303832]',
   },
   cancelled: {
     labelKey: 'status.cancelled',
@@ -43,11 +43,11 @@ export default function TournamentCard({ tour }) {
     <article className="h-full">
       <Link
         to={`/tournaments/${tour.slug || tour.id}`}
-        className="group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 text-[#111313] dark:text-[#F5F7F2] shadow-2xs transition-all hover:border-[#B8F000] dark:hover:border-[#D0FF38]/60 active:scale-[0.99]"
+        className="group flex h-full items-center justify-between gap-3.5 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 text-ink dark:text-on-ink shadow-2xs transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-lime dark:hover:border-[#D0FF38]/60 active:scale-[0.99]"
       >
         {/* Right in RTL: Thumbnail / Trophy Visual */}
         <div
-          className="relative size-18 sm:size-20 shrink-0 overflow-hidden rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#111313]"
+          className="relative size-18 sm:size-20 shrink-0 overflow-hidden rounded-xl border border-line dark:border-[#303832] bg-ink"
           style={thumbImg ? undefined : coverStyle(tour)}
         >
           {thumbImg ? (
@@ -60,7 +60,7 @@ export default function TournamentCard({ tour }) {
               className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="grid size-full place-items-center bg-gradient-to-br from-[#1B201D] to-[#111313] text-[#B8F000]">
+            <div className="grid size-full place-items-center bg-gradient-to-br from-[#1B201D] to-ink text-lime">
               <Trophy className="size-8 stroke-[2]" />
             </div>
           )}
@@ -68,14 +68,14 @@ export default function TournamentCard({ tour }) {
 
         {/* Center in RTL: Tournament Name + Metadata */}
         <div className="min-w-0 flex-1 space-y-1.5">
-          <h3 className="truncate text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2] group-hover:text-[#16834A] dark:group-hover:text-[#D0FF38] transition-colors">
+          <h3 className="truncate text-sm sm:text-base font-black text-ink dark:text-on-ink group-hover:text-[#16834A] dark:group-hover:text-[#D0FF38] transition-colors">
             {tour.name}
           </h3>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-muted dark:text-[#B2B9B3]">
             {tour.teams_count > 0 && (
-              <span className="inline-flex items-center gap-1 text-[#111313] dark:text-[#F5F7F2]">
-                <Users className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+              <span className="inline-flex items-center gap-1 text-ink dark:text-on-ink">
+                <Users className="size-3.5 text-muted dark:text-[#B2B9B3]" />
                 <span>{t('committee.tournaments.teamsCount', { count: tour.teams_count })}</span>
               </span>
             )}
@@ -88,7 +88,7 @@ export default function TournamentCard({ tour }) {
           </div>
 
           {dates && (
-            <div className="flex items-center gap-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+            <div className="flex items-center gap-1 text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
               <CalendarDays className="size-3 shrink-0" />
               <span className="truncate">{dates}</span>
             </div>
@@ -115,7 +115,7 @@ export default function TournamentCard({ tour }) {
 
 export function CardSkeleton() {
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-2xs">
+    <div className="flex items-center gap-3.5 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-2xs">
       <Skeleton className="size-18 sm:size-20 shrink-0 rounded-xl" />
       <div className="flex-1 space-y-2">
         <Skeleton className="h-4 w-2/3" />

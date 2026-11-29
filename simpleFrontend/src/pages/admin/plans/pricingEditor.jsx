@@ -25,6 +25,7 @@ export default function PricingEditor({ value, onChange }) {
         <Select value={value.billing_interval} onChange={(e) => onChange({ billing_interval: e.target.value })}>
           <option value="monthly">{t('admin.plans.monthly')}</option>
           <option value="yearly">{t('admin.plans.yearly')}</option>
+          <option value="per_tournament">{t('admin.plans.perTournament', 'لكل بطولة')}</option>
         </Select>
       </Field>
       <div className="flex items-end pb-3">

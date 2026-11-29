@@ -71,7 +71,7 @@ export default function TabBar({ tabs, active, onChange, t }) {
             role="tab"
             aria-selected={selected}
             onClick={() => onChange(tab.id)}
-            className={`relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border transition-all duration-150 select-none active:scale-95 shadow-xs ${
+            className={`relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150 select-none active:scale-95 shadow-xs ${
               selected
                 ? `${cfg.bgActive} border-transparent shadow-md font-black`
                 : `bg-white ${cfg.bgInactive} font-bold text-slate-700`

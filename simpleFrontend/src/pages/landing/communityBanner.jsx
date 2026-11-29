@@ -2,9 +2,11 @@ import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faFutbol } from '@fortawesome/free-solid-svg-icons'
 import { faFacebook, faInstagram } from '@fortawesome/free-brands-svg-icons'
+import { useSocialLinks } from '../../lib/socialLinks'
 
 export default function CommunityBanner({ theme = 'dark' }) {
   const { t } = useTranslation()
+  const socialLinks = useSocialLinks()
 
   return (
     <section
@@ -38,24 +40,28 @@ export default function CommunityBanner({ theme = 'dark' }) {
           </div>
 
           <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+            {socialLinks.facebook && (
             <a
-              href="https://facebook.com"
+              href={socialLinks.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12 sm:h-13 w-full sm:w-auto justify-center items-center gap-2.5 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 px-7 text-xs sm:text-sm font-black text-[#111313] shadow-md transition-all active:scale-98"
+              className="flex h-12 sm:h-13 w-full sm:w-auto justify-center items-center gap-2.5 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-7 text-xs sm:text-sm font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98"
             >
               <FontAwesomeIcon icon={faFacebook} className="size-4" />
               <span>{t('landing.footer.banner.facebook')}</span>
             </a>
+            )}
+            {socialLinks.instagram && (
             <a
-              href="https://instagram.com"
+              href={socialLinks.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12 sm:h-13 w-full sm:w-auto justify-center items-center gap-2.5 rounded-lg border-2 border-white/30 hover:bg-white/10 px-7 text-xs sm:text-sm font-black text-white transition-all active:scale-98"
+              className="flex h-12 sm:h-13 w-full sm:w-auto justify-center items-center gap-2.5 rounded-lg border-2 border-white/30 hover:bg-white/10 px-7 text-xs sm:text-sm font-black text-white transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98"
             >
               <FontAwesomeIcon icon={faInstagram} className="size-4" />
               <span>{t('landing.footer.banner.instagram')}</span>
             </a>
+            )}
           </div>
         </div>
       </div>

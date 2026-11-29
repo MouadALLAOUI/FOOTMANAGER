@@ -73,6 +73,7 @@ class Tournament extends Model
         'category',
         'description',
         'rules',
+        'regulations',
         'logo_path',
         'cover_path',
         'primary_color',
@@ -133,6 +134,7 @@ class Tournament extends Model
     {
         return [
             'uuid' => 'string',
+            'regulations' => 'array',
             'start_date' => 'date',
             'end_date' => 'date',
             'first_match_day' => 'date',

@@ -64,7 +64,7 @@ export default function ProgressHeader({
           <div className="w-24 sm:w-32">
             <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 ring-1 ring-slate-200/60">
               <div
-                className="h-full rounded-full bg-gradient-to-l from-emerald-500 to-green-500 transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-l from-emerald-500 to-green-500 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -88,10 +88,10 @@ export default function ProgressHeader({
 
             if (isCurrent) {
               badgeClass = 'bg-white border-emerald-500 text-emerald-700 shadow-sm ring-2 ring-emerald-500/20'
-              iconClass = 'bg-emerald-600 text-white'
+              iconClass = 'bg-lime text-lime-ink'
             } else if (isCompleted) {
               badgeClass = 'bg-emerald-50/60 border-emerald-200 text-emerald-800 hover:bg-emerald-50'
-              iconClass = 'bg-emerald-500 text-white'
+              iconClass = 'bg-lime text-lime-ink'
             } else if (needsAttention) {
               badgeClass = 'bg-amber-50/70 border-amber-300 text-amber-800'
               iconClass = 'bg-amber-500 text-white'
@@ -103,7 +103,7 @@ export default function ProgressHeader({
                 type="button"
                 disabled={!isAccessible}
                 onClick={() => isAccessible && onStepClick(step.id)}
-                className={`group flex shrink-0 items-center gap-2 rounded-2xl border px-3.5 py-2 text-start transition-all disabled:opacity-50 disabled:cursor-not-allowed ${badgeClass}`}
+                className={`group flex shrink-0 items-center gap-2 rounded-2xl border px-3.5 py-2 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] disabled:opacity-50 disabled:cursor-not-allowed ${badgeClass}`}
                 title={step.desc}
               >
                 <span className={`grid size-6 shrink-0 place-items-center rounded-xl text-xs font-black transition-colors ${iconClass}`}>

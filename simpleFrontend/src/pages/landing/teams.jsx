@@ -120,11 +120,11 @@ function ContactModal({ team, open, onClose, onOpenProfile }) {
         {/* Manager Details */}
         <div className="mt-5 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500 text-sm font-bold text-white shadow-sm">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime text-sm font-bold text-lime-ink shadow-sm">
               <FontAwesomeIcon icon={faUser} className="size-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-bold text-slate-400">
                 {t('landing.teams.manager')}
               </p>
               <p className="truncate text-sm font-extrabold text-slate-800">
@@ -184,7 +184,7 @@ function TeamLandingCard({ team, onChallenge, onContact, onOpenProfile, isOwnTea
   const levelStyle = levelColors[levelKey] || levelColors.intermediate
 
   return (
-    <article className="group flex w-[85%] max-w-[320px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[28px] border border-slate-100 bg-white p-6 shadow-[0_8px_30px_rgba(17,24,39,0.06)] transition-all duration-300 ease-out hover:-translate-y-2 hover:border-emerald-200 hover:shadow-[0_24px_50px_rgba(16,185,129,0.12)]">
+    <article className="group flex w-[85%] max-w-[320px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[28px] border border-slate-100 bg-white p-6 shadow-[0_8px_30px_rgba(17,24,39,0.06)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:border-emerald-200 hover:shadow-[0_24px_50px_rgba(16,185,129,0.12)]">
       <div>
         {/* Card Header: Level badge & City */}
         <div className="flex items-center justify-between gap-2">
@@ -199,7 +199,7 @@ function TeamLandingCard({ team, onChallenge, onContact, onOpenProfile, isOwnTea
 
           {team.level && (
             <span
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide ${levelStyle}`}
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-black ${levelStyle}`}
             >
               {t(`matchesPage.teams.levels.${team.level}`)}
             </span>
@@ -212,7 +212,7 @@ function TeamLandingCard({ team, onChallenge, onContact, onOpenProfile, isOwnTea
             type="button"
             onClick={() => onOpenProfile(team)}
             aria-label={team.name}
-            className="group/logo relative grid size-24 place-items-center rounded-full bg-slate-50 p-2 shadow-md ring-4 ring-slate-100 transition-all duration-300 hover:scale-105 hover:ring-emerald-200 cursor-pointer"
+            className="group/logo relative grid size-24 place-items-center rounded-full bg-slate-50 p-2 shadow-md ring-4 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:scale-105 hover:ring-emerald-200 cursor-pointer"
           >
             <TeamLogo
               team={team}
@@ -243,15 +243,15 @@ function TeamLandingCard({ team, onChallenge, onContact, onOpenProfile, isOwnTea
         <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl border border-slate-100 bg-slate-50/60 p-2.5 text-center">
           <div>
             <p className="text-sm font-black text-emerald-600 tabular-nums">{team.points ?? 0}</p>
-            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{t('landing.teams.points')}</p>
+            <p className="text-[9px] font-bold text-slate-400">{t('landing.teams.points')}</p>
           </div>
           <div className="border-x border-slate-200/70">
             <p className="text-sm font-black text-slate-800 tabular-nums">{team.matches_played ?? 0}</p>
-            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{t('landing.teams.matches')}</p>
+            <p className="text-[9px] font-bold text-slate-400">{t('landing.teams.matches')}</p>
           </div>
           <div>
             <p className="text-sm font-black text-slate-800 tabular-nums">{team.wins ?? 0}</p>
-            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{t('landing.teams.wins')}</p>
+            <p className="text-[9px] font-bold text-slate-400">{t('landing.teams.wins')}</p>
           </div>
         </div>
       </div>
@@ -262,7 +262,7 @@ function TeamLandingCard({ team, onChallenge, onContact, onOpenProfile, isOwnTea
           <button
             type="button"
             onClick={() => onOpenProfile(team)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 px-4 text-xs font-black uppercase tracking-wider text-slate-700 transition hover:bg-slate-200 cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 px-4 text-xs font-black text-slate-700 transition hover:bg-slate-200 cursor-pointer"
           >
             <FontAwesomeIcon icon={faShieldHalved} className="size-4 text-emerald-600" />
             <span>{t('landing.teams.yourTeam') || 'فريقك'}</span>
@@ -271,7 +271,7 @@ function TeamLandingCard({ team, onChallenge, onContact, onOpenProfile, isOwnTea
           <button
             type="button"
             onClick={() => onChallenge(team)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 text-xs font-black uppercase tracking-wider text-white shadow-md shadow-emerald-600/25 transition-all duration-300 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-600/35 active:scale-[0.98] cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-lime px-4 text-xs font-black text-lime-ink shadow-md shadow-emerald-600/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:opacity-90 hover:shadow-lg hover:shadow-emerald-600/35 active:scale-[0.98] cursor-pointer"
           >
             <FontAwesomeIcon icon={faHandshake} className="size-4" />
             <span>{t('landing.teams.challenge')}</span>

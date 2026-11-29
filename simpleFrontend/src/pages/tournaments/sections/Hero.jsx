@@ -6,15 +6,15 @@ import { useToast } from '../../../components/ui/Toast'
 
 const STATUS_BADGE = {
   open_for_registration: {
-    cls: 'bg-[#B8F000] text-[#111313] shadow-xs',
+    cls: 'bg-lime text-lime-ink shadow-xs',
     fallback: 'التسجيل مفتوح',
   },
   registration_closed: {
-    cls: 'bg-[#FFC857] text-[#111313] shadow-xs',
+    cls: 'bg-[#FFC857] text-ink shadow-xs',
     fallback: 'التسجيل مغلق',
   },
   in_progress: {
-    cls: 'bg-[#B8F000] text-[#111313] shadow-xs',
+    cls: 'bg-lime text-lime-ink shadow-xs',
     fallback: 'جارية',
   },
   completed: {
@@ -40,14 +40,14 @@ export default function Hero({ tour, embedded = false }) {
       navigator.clipboard.writeText(shortTourUrl)
       setCopiedLink(true)
       setTimeout(() => setCopiedLink(false), 2200)
-      toast.success('تم نسخ الرابط بنجاح! 📋')
+      toast.success('تم نسخ الرابط بنجاح! ')
     } catch {
       toast.error('تعذر نسخ الرابط تلقائياً')
     }
   }
 
   const handleWhatsAppShare = () => {
-    const msg = `🏆 *تابع تفاصيل وجدول مباريات بطولة ${tour.name}* ⚽\n\nشاهد نتائج المباريات وترتيب الفرق والإحصائيات مباشرة على منصة أجي نقصرو:\n\n🔗 رابط البطولة المباشر:\n${shortTourUrl}\n\n🇲🇦 منصة أجي نقصرو`
+    const msg = `*تابع تفاصيل وجدول مباريات بطولة ${tour.name}* \n\nشاهد نتائج المباريات وترتيب الفرق والإحصائيات مباشرة على منصة أجي نقصرو:\n\n رابط البطولة المباشر:\n${shortTourUrl}\n\n🇲🇦 منصة أجي نقصرو`
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank')
   }
 
@@ -56,7 +56,7 @@ export default function Hero({ tour, embedded = false }) {
   const lang = i18n.language
 
   const statusMeta = STATUS_BADGE[tour.status] || {
-    cls: 'bg-[#B8F000] text-[#111313]',
+    cls: 'bg-lime text-lime-ink',
     fallback: t(`status.${tour.status}`),
   }
   const statusLabel =
@@ -70,9 +70,9 @@ export default function Hero({ tour, embedded = false }) {
     (tour.tournament_format ? t(`committee.tournaments.formats.${tour.tournament_format}`) : 'بطولة محلية')
   const subtitleText = [categoryLabel, teamsCount ? `${teamsCount} فريقاً` : null]
     .filter(Boolean)
-    .join(' • ')
+    .join('، ')
 
-  const venue = [tour.location, tour.stadium?.name].filter(Boolean).join(' • ')
+  const venue = [tour.location, tour.stadium?.name].filter(Boolean).join('، ')
   const dates = formatTournamentDateRange(tour.start_date, tour.end_date, lang)
 
   return (
@@ -111,7 +111,7 @@ export default function Hero({ tour, embedded = false }) {
               {statusLabel}
             </span>
             {tour.registration_open && tour.status !== 'open_for_registration' && (
-              <span className="inline-flex items-center rounded-full bg-[#179955] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black text-white">
+              <span className="inline-flex items-center rounded-full bg-lime px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black text-lime-ink">
                 {t('status.open_for_registration')}
               </span>
             )}
@@ -121,9 +121,9 @@ export default function Hero({ tour, embedded = false }) {
             <button
               type="button"
               onClick={handleCopyLink}
-              className={`inline-flex h-7 sm:h-8 items-center gap-1 rounded-full px-2.5 text-[10px] sm:text-xs font-bold transition-all cursor-pointer ${
+              className={`inline-flex h-7 sm:h-8 items-center gap-1 rounded-full px-2.5 text-[10px] sm:text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                 copiedLink
-                  ? 'bg-[#179955] text-white'
+                  ? 'bg-lime text-lime-ink'
                   : 'bg-black/45 hover:bg-black/65 text-white/90 border border-white/15 backdrop-blur-xs'
               }`}
               title="نسخ الرابط السريع للبطولة"
@@ -135,7 +135,7 @@ export default function Hero({ tour, embedded = false }) {
             <button
               type="button"
               onClick={handleWhatsAppShare}
-              className="inline-flex h-7 sm:h-8 items-center gap-1 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 px-2.5 text-[10px] sm:text-xs font-bold text-[#B8F000] backdrop-blur-xs transition-all active:scale-95 cursor-pointer"
+              className="inline-flex h-7 sm:h-8 items-center gap-1 rounded-full bg-black/45 hover:bg-black/65 border border-white/15 px-2.5 text-[10px] sm:text-xs font-bold text-lime backdrop-blur-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 cursor-pointer"
               title="مشاركة رابط البطولة عبر واتساب"
             >
               <MessageCircle className="size-3" />
@@ -159,19 +159,19 @@ export default function Hero({ tour, embedded = false }) {
               )}
               {tour.views_count != null && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 border border-white/15 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-white/95 backdrop-blur-xs">
-                  <Eye className="size-3.5 text-[#B8F000]" />
+                  <Eye className="size-3.5 text-lime" />
                   <span>{Number(tour.views_count).toLocaleString('ar-MA')} مشاهدة</span>
                 </span>
               )}
               {venue && (
                 <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-bold text-white/85">
-                  <MapPin className="size-3 text-[#B8F000]" />
+                  <MapPin className="size-3 text-lime" />
                   <span>{venue}</span>
                 </span>
               )}
               {dates && (
                 <span className="hidden md:inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-bold text-white/85">
-                  <CalendarDays className="size-3 text-[#B8F000]" />
+                  <CalendarDays className="size-3 text-lime" />
                   <span>{dates}</span>
                 </span>
               )}
@@ -180,7 +180,7 @@ export default function Hero({ tour, embedded = false }) {
 
           {/* Trophy / Tournament Logo */}
           <div className="relative shrink-0">
-            <div className="relative grid size-14 sm:size-20 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#B8F000]/25 to-black/60 border border-white/20 shadow-lg">
+            <div className="relative grid size-14 sm:size-20 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-lime/25 to-black/60 border border-white/20 shadow-lg">
               {tour.logo_url ? (
                 <img src={tour.logo_url} alt={tour.name} className="size-full object-cover" />
               ) : (

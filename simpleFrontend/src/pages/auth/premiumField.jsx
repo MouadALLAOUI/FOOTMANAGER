@@ -3,7 +3,7 @@ import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import FieldError from '../../components/ui/FieldError'
 
 const inputBase =
-  'h-[58px] w-full rounded-2xl border text-[15px] font-semibold text-slate-900 outline-none transition-all duration-300 placeholder:text-transparent focus:bg-white focus:ring-4'
+  'h-[58px] w-full rounded-2xl border text-[15px] font-semibold text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 placeholder:text-transparent focus:bg-white focus:ring-4'
 
 const inputState = (error) =>
   error
@@ -11,7 +11,7 @@ const inputState = (error) =>
     : 'border-slate-200 bg-slate-50 hover:border-slate-300 focus:border-green-500 focus:ring-green-500/15'
 
 const labelBase =
-  'pointer-events-none absolute start-[48px] top-[9px] text-[11px] font-bold transition-all duration-300 ease-out peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[15px] peer-placeholder-shown:font-semibold peer-placeholder-shown:text-slate-400 peer-focus:top-[9px] peer-focus:-translate-y-0 peer-focus:text-[11px] peer-focus:font-bold'
+  'pointer-events-none absolute start-[48px] top-[9px] text-[11px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-[15px] peer-placeholder-shown:font-semibold peer-placeholder-shown:text-slate-400 peer-focus:top-[9px] peer-focus:-translate-y-0 peer-focus:text-[11px] peer-focus:font-bold'
 
 const labelState = (error) =>
   error

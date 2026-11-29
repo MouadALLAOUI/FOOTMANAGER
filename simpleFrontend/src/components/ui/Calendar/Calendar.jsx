@@ -128,9 +128,9 @@ export default function Calendar({
                   key={d.id}
                   type="button"
                   onClick={() => onDaySelect?.(d.date)}
-                  className={`flex flex-col items-center justify-center px-3 py-2 rounded-2xl min-w-[58px] transition-all cursor-pointer ${
+                  className={`flex flex-col items-center justify-center px-3 py-2 rounded-2xl min-w-[58px] transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                     isSelected
-                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
+                      ? 'bg-lime text-lime-ink shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
                       : d.isToday
                         ? 'bg-emerald-50 border border-emerald-300 text-emerald-800'
                         : 'bg-white border border-slate-200/80 text-slate-700 hover:bg-slate-50'
@@ -179,7 +179,7 @@ export default function Calendar({
                     key={slot.id}
                     type="button"
                     onClick={() => onEventClick?.(event)}
-                    className={`w-full min-h-[56px] rounded-2xl border p-3 flex items-center justify-between text-start transition-all active:scale-[0.99] cursor-pointer shadow-2xs ${
+                    className={`w-full min-h-[56px] rounded-2xl border p-3 flex items-center justify-between text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.99] cursor-pointer shadow-2xs ${
                       isPending
                         ? 'border-amber-300 bg-gradient-to-l from-amber-50/80 to-white hover:border-amber-400'
                         : isSub
@@ -249,7 +249,7 @@ export default function Calendar({
                     key={slot.id}
                     type="button"
                     onClick={() => onSlotClick?.(slot)}
-                    className="w-full min-h-[52px] rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 flex items-center justify-between text-start transition-all hover:bg-slate-100/70 cursor-pointer"
+                    className="w-full min-h-[52px] rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 flex items-center justify-between text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-100/70 cursor-pointer"
                   >
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="grid size-9 place-items-center rounded-xl bg-slate-200 text-slate-600 font-black text-xs tracking-tight">
@@ -298,7 +298,7 @@ export default function Calendar({
                   key={slot.id}
                   type="button"
                   onClick={() => onSlotClick?.(slot)}
-                  className="group w-full min-h-[56px] rounded-2xl border border-emerald-200/90 bg-white hover:bg-emerald-50/40 p-3 flex items-center justify-between text-start transition-all hover:border-emerald-400 hover:shadow-xs active:scale-[0.99] cursor-pointer"
+                  className="group w-full min-h-[56px] rounded-2xl border border-emerald-200/90 bg-white hover:bg-emerald-50/40 p-3 flex items-center justify-between text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-emerald-400 hover:shadow-xs active:scale-[0.99] cursor-pointer"
                 >
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="grid size-9 place-items-center rounded-xl bg-slate-100 group-hover:bg-emerald-100 text-slate-800 group-hover:text-emerald-800 font-black text-xs tracking-tight transition-colors">
@@ -317,7 +317,7 @@ export default function Calendar({
                   </div>
 
                   <div className="shrink-0">
-                    <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-700 border border-emerald-200/70 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-2xs">
+                    <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-700 border border-emerald-200/70 group-hover:bg-emerald-600 group-hover:text-white transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-2xs">
                       <Plus className="size-3.5" />
                       <span>حجز</span>
                     </span>

@@ -14,14 +14,15 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { toBlob } from 'html-to-image'
-import { inlineAllImages } from '../../../lib/cardExportUtils'
+import { renderCardToBlob } from '../../../lib/cardExportUtils'
+import { useShareTemplateId } from '../../../lib/shareCardTemplates'
 import TeamLogo from '../../../components/profile/TeamLogo'
 import { toast } from '../../../components/ui/Toast/toastStore'
 import { formatPositionArabic } from './header'
 
 export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
   const cardRef = useRef(null)
+  const templateId = useShareTemplateId()
   const [generating, setGenerating] = useState(false)
   const [copied, setCopied] = useState(false)
   const [imgError, setImgError] = useState(false)
@@ -46,17 +47,7 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
 
   const generateCardBlob = async () => {
     if (!cardRef.current) return null
-    try {
-      await inlineAllImages(cardRef.current)
-    } catch {}
-
-    return toBlob(cardRef.current, {
-      cacheBust: false,
-      skipFonts: true,
-      pixelRatio: 3,
-      quality: 0.95,
-      filter: (node) => !node?.classList?.contains?.('no-share-capture'),
-    })
+    return renderCardToBlob(cardRef.current, { pixelRatio: 3, backgroundColor: '#0A101D' })
   }
 
   const handleShare = async () => {
@@ -187,13 +178,12 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
         <div className="shrink min-h-0 flex items-center justify-center overflow-hidden my-auto w-full">
           <div
             ref={cardRef}
+            data-theme={templateId}
             style={{
-              maxHeight: 'calc(100dvh - 200px)',
+              width: 'min(320px, 72vw, calc((100dvh - 230px) * 0.5625))',
               aspectRatio: '9 / 16',
-              width: 'auto',
-              maxWidth: '320px',
             }}
-            className="relative flex flex-col justify-between overflow-hidden rounded-2xl shadow-2xl ring-1 ring-slate-800 bg-gradient-to-b from-[#0B132B] via-[#0F172A] to-[#060A14] p-3.5 sm:p-4 text-white select-none w-full"
+            className="share-card relative flex flex-col justify-between overflow-hidden rounded-2xl shadow-2xl ring-1 ring-slate-800 bg-gradient-to-b from-[#0B132B] via-[#0F172A] to-[#060A14] p-4 sm:p-5 text-white select-none w-full"
           >
             {/* Atmospheric Background & Field Lines */}
             <div className="pointer-events-none absolute -top-16 -start-16 size-48 rounded-full bg-emerald-500/20 blur-3xl" />
@@ -208,10 +198,10 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
                   AN
                 </span>
                 <div className="text-start leading-tight">
-                  <span className="block text-[11px] font-black text-white tracking-wider">
+                  <span className="block text-[11px] font-black text-white">
                     أجي نقصرو
                   </span>
-                  <span className="block text-[7px] font-bold text-emerald-400 tracking-widest uppercase">
+                  <span className="block text-[7px] font-bold text-emerald-400">
                     AJI NQSSRO
                   </span>
                 </div>
@@ -227,8 +217,8 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
             <div className="relative z-10 flex flex-col items-center text-center my-auto py-1">
               {/* Photo Frame */}
               <div className="relative">
-                <div className="size-16 sm:size-20 rounded-2xl p-0.5 bg-gradient-to-tr from-emerald-400 via-emerald-500 to-amber-400 shadow-lg shadow-emerald-950/60">
-                  <div className="size-full overflow-hidden rounded-[14px] bg-slate-900 grid place-items-center">
+                <div className="size-24 sm:size-28 rounded-3xl p-1 bg-gradient-to-tr from-emerald-400 via-emerald-500 to-amber-400 shadow-lg shadow-emerald-950/60">
+                  <div className="size-full overflow-hidden rounded-[20px] bg-slate-900 grid place-items-center">
                     {hasPhoto ? (
                       <img
                         src={player.avatar_url}
@@ -252,22 +242,22 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
               </div>
 
               {/* Name & Position */}
-              <h4 className="mt-1.5 text-sm sm:text-base font-black text-white tracking-tight leading-snug">
+              <h4 className="mt-2 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
                 {player.name}
               </h4>
 
               <div className="mt-0.5 flex items-center gap-1">
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 text-[9px] font-black text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-black text-emerald-300">
                   <Shield className="size-2.5 text-emerald-400" />
                   <span>{formatPositionArabic(player.position)}</span>
                 </span>
                 {player.team ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[9px] font-bold text-slate-300">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800/80 px-2 py-0.5 text-[11px] font-bold text-slate-300">
                     <TeamLogo team={player.team} className="size-3 rounded-xs" />
                     <span>{player.team.name}</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-full border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 text-[9px] font-bold text-sky-300">
+                  <span className="inline-flex items-center rounded-full border border-sky-500/30 bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-300">
                     لاعب حر
                   </span>
                 )}
@@ -280,9 +270,9 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-1.5">
                 <div className="flex items-center justify-center gap-1 text-emerald-400 mb-0.5">
                   <Flame className="size-2.5 text-emerald-400" />
-                  <span className="text-[8px] font-bold text-slate-400">الأهداف</span>
+                  <span className="text-[10px] font-bold text-slate-400">الأهداف</span>
                 </div>
-                <span className="text-base font-black text-white tabular-nums leading-none">
+                <span className="text-xl font-black text-white tabular-nums leading-none">
                   {stats?.goals ?? 0}
                 </span>
               </div>
@@ -291,9 +281,9 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-1.5">
                 <div className="flex items-center justify-center gap-1 text-amber-400 mb-0.5">
                   <Trophy className="size-2.5 text-amber-400" />
-                  <span className="text-[8px] font-bold text-slate-400">البطولات</span>
+                  <span className="text-[10px] font-bold text-slate-400">البطولات</span>
                 </div>
-                <span className="text-base font-black text-white tabular-nums leading-none">
+                <span className="text-xl font-black text-white tabular-nums leading-none">
                   {stats?.tournaments_count ?? 0}
                 </span>
               </div>
@@ -302,9 +292,9 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
               <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-1.5">
                 <div className="flex items-center justify-center gap-1 text-sky-400 mb-0.5">
                   <Users className="size-2.5 text-sky-400" />
-                  <span className="text-[8px] font-bold text-slate-400">المباريات</span>
+                  <span className="text-[10px] font-bold text-slate-400">المباريات</span>
                 </div>
-                <span className="text-base font-black text-white tabular-nums leading-none">
+                <span className="text-xl font-black text-white tabular-nums leading-none">
                   {stats?.matches_played ?? 0}
                 </span>
               </div>
@@ -313,7 +303,7 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
             {/* 4. Card Bottom Branding & URL */}
             <div className="relative z-10 border-t border-slate-800/80 pt-2 flex items-center justify-between text-[8px] text-slate-400 font-bold">
               <span>منصة كرة القدم الأولى بالمغرب</span>
-              <span className="text-emerald-400 font-extrabold tracking-wider">
+              <span className="text-emerald-400 font-extrabold">
                 ajin9essro.com
               </span>
             </div>
@@ -327,7 +317,7 @@ export default function PlayerShareModal({ isOpen, onClose, player, stats }) {
             type="button"
             onClick={handleShare}
             disabled={generating}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-emerald-400 py-2.5 px-4 text-xs sm:text-sm font-black text-white shadow-lg shadow-emerald-950/60 ring-1 ring-emerald-400/30 transition-all cursor-pointer disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-emerald-400 py-2.5 px-4 text-xs sm:text-sm font-black text-white shadow-lg shadow-emerald-950/60 ring-1 ring-emerald-400/30 transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer disabled:opacity-60"
           >
             {generating ? (
               <>

@@ -1,11 +1,14 @@
 import { Document, Page, View, Text, Image, StyleSheet, Font } from '@react-pdf/renderer'
-import w400 from '../../../../fonts/static/NotoKufiArabic-400.ttf'
-import w600 from '../../../../fonts/static/NotoKufiArabic-600.ttf'
-import w700 from '../../../../fonts/static/NotoKufiArabic-700.ttf'
-import w800 from '../../../../fonts/static/NotoKufiArabic-800.ttf'
+import w400 from '../../../../fonts/static/Tajawal-Regular.ttf'
+import w600 from '../../../../fonts/static/Tajawal-Bold.ttf'
+import w700 from '../../../../fonts/static/Tajawal-Bold.ttf'
+import w800 from '../../../../fonts/static/Tajawal-ExtraBold.ttf'
+
+// Font family used by every style in this report. Tajawal (OFL, static files) renders Arabic correctly in react-pdf.
+const FONT = 'Tajawal'
 
 Font.register({
-  family: 'NotoKufiArabic',
+  family: FONT,
   fonts: [
     { src: w400, fontWeight: 400 },
     { src: w600, fontWeight: 600 },
@@ -14,783 +17,802 @@ Font.register({
   ],
 })
 
-function fmtDate(value) {
-  if (!value) return ''
-  const d = new Date(value)
-  if (isNaN(d.getTime())) return ''
-  return new Intl.DateTimeFormat('ar-MA', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(d)
+const C = {
+  brand: '#047857',
+  brandSoft: '#ecfdf5',
+  brandLine: '#a7f3d0',
+  ink: '#0f172a',
+  text: '#1f2937',
+  muted: '#64748b',
+  line: '#e2e8f0',
+  zebra: '#f8fafc',
+  head: '#0f172a',
+  gold: '#b45309',
+  goldSoft: '#fef3c7',
+  silverSoft: '#f1f5f9',
+  red: '#be123c',
+  green: '#047857',
+}
+
+const PAGE_PADDING_X = 32
+const CONTENT_W = 595.28 - PAGE_PADDING_X * 2 // usable width of an A4 page with our margins
+
+const styles = StyleSheet.create({
+  page: {
+    paddingTop: 40,
+    paddingBottom: 60,
+    paddingHorizontal: PAGE_PADDING_X,
+    fontFamily: FONT,
+    fontSize: 9,
+    color: C.text,
+    backgroundColor: '#ffffff',
+  },
+
+  // Fixed footer on every page
+  footer: {
+    position: 'absolute',
+    bottom: 24,
+    left: PAGE_PADDING_X,
+    right: PAGE_PADDING_X,
+    flexDirection: 'row-reverse',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: C.line,
+    paddingTop: 7,
+  },
+  footerText: { fontSize: 7.5, color: C.muted },
+  footerBrand: { fontSize: 7.5, fontWeight: 700, color: C.brand },
+
+  // Cover
+  coverBand: {
+    flexDirection: 'row-reverse',
+    alignItems: 'center',
+    paddingBottom: 16,
+    marginBottom: 16,
+    borderBottomWidth: 2,
+    borderBottomColor: C.brand,
+  },
+  coverLogo: {
+    width: 64,
+    height: 64,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: C.line,
+    marginLeft: 14,
+  },
+  coverLogoFallback: {
+    width: 64,
+    height: 64,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: C.line,
+    backgroundColor: C.zebra,
+    marginLeft: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  coverTitleBox: {
+    width: CONTENT_W - 78,
+  },
+  brandPill: {
+    alignSelf: 'flex-end',
+    backgroundColor: C.brandSoft,
+    borderWidth: 1,
+    borderColor: C.brandLine,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginBottom: 6,
+  },
+  brandPillText: { fontSize: 8, fontWeight: 800, color: C.brand },
+  tournamentTitle: { fontSize: 20, fontWeight: 800, color: C.ink, textAlign: 'right' },
+  metaLine: { fontSize: 9, color: C.muted, textAlign: 'right', marginTop: 3 },
+
+  statusBox: {
+    borderRadius: 10,
+    borderWidth: 1,
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+    marginBottom: 14,
+    alignItems: 'center',
+  },
+  statusBoxDone: { backgroundColor: C.brandSoft, borderColor: C.brandLine },
+  statusBoxLive: { backgroundColor: C.goldSoft, borderColor: '#fde68a' },
+  statusText: { fontSize: 10, fontWeight: 800, color: C.ink },
+
+  statRow: {
+    flexDirection: 'row-reverse',
+    justifyContent: 'space-between',
+    marginBottom: 14,
+  },
+  statCard: {
+    width: (CONTENT_W - 24) / 4,
+    borderWidth: 1,
+    borderColor: C.line,
+    backgroundColor: C.zebra,
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  statNumber: { fontSize: 17, fontWeight: 800, color: C.ink },
+  statLabel: { fontSize: 7.5, fontWeight: 600, color: C.muted, marginTop: 2, textAlign: 'center' },
+
+  honorRow: {
+    flexDirection: 'row-reverse',
+    justifyContent: 'space-between',
+    marginBottom: 16,
+  },
+  honorCard: {
+    width: (CONTENT_W - 12) / 2,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    padding: 12,
+    alignItems: 'center',
+  },
+  honorCardChampion: { backgroundColor: C.goldSoft, borderColor: '#fde68a' },
+  honorCardRunner: { backgroundColor: C.silverSoft, borderColor: '#cbd5e1' },
+  honorLabel: { fontSize: 8.5, fontWeight: 800, color: C.muted, marginBottom: 4 },
+  honorLabelGold: { fontSize: 8.5, fontWeight: 800, color: C.gold, marginBottom: 4 },
+  honorName: { fontSize: 13, fontWeight: 800, color: C.ink, textAlign: 'center' },
+
+  // Section heading
+  sectionTitle: {
+    fontSize: 13,
+    fontWeight: 800,
+    color: C.ink,
+    textAlign: 'right',
+    width: CONTENT_W,
+  },
+  sectionMeta: {
+    fontSize: 8,
+    color: C.muted,
+    textAlign: 'right',
+    width: CONTENT_W,
+    marginTop: 2,
+  },
+  sectionRule: {
+    borderBottomWidth: 1.5,
+    borderBottomColor: C.brand,
+    width: CONTENT_W,
+    marginTop: 5,
+    marginBottom: 10,
+  },
+  subTitle: {
+    fontSize: 10,
+    fontWeight: 800,
+    color: C.brand,
+    textAlign: 'right',
+    width: CONTENT_W,
+    marginTop: 10,
+    marginBottom: 5,
+  },
+  block: { marginBottom: 14 },
+
+  // Tables (RTL: first column is on the right; rows use row-reverse)
+  table: {
+    width: CONTENT_W,
+    borderWidth: 1,
+    borderColor: C.line,
+    borderRadius: 6,
+  },
+  thRow: {
+    flexDirection: 'row-reverse',
+    backgroundColor: C.head,
+    alignItems: 'center',
+    minHeight: 22,
+  },
+  tr: {
+    flexDirection: 'row-reverse',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: C.line,
+    minHeight: 22,
+  },
+  trZebra: { backgroundColor: C.zebra },
+  trTop: { backgroundColor: '#fefce8' },
+  cell: {
+    paddingHorizontal: 5,
+    paddingVertical: 4,
+    justifyContent: 'center',
+  },
+  thText: {
+    fontSize: 8,
+    fontWeight: 800,
+    color: '#ffffff',
+    textAlign: 'center',
+  },
+  tdText: {
+    fontSize: 8.5,
+    color: C.text,
+    textAlign: 'center',
+  },
+  tdStrong: {
+    fontSize: 8.5,
+    fontWeight: 700,
+    color: C.ink,
+    textAlign: 'center',
+  },
+  tdName: {
+    fontSize: 8.5,
+    fontWeight: 700,
+    color: C.ink,
+    textAlign: 'right',
+  },
+  tdMuted: {
+    fontSize: 8,
+    color: C.muted,
+    textAlign: 'right',
+  },
+  teamCell: {
+    flexDirection: 'row-reverse',
+    alignItems: 'center',
+  },
+  teamLogo: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    marginLeft: 6,
+  },
+  scoreBox: {
+    backgroundColor: C.head,
+    borderRadius: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    alignSelf: 'center',
+  },
+  scoreText: { fontSize: 9, fontWeight: 800, color: '#ffffff' },
+
+  empty: {
+    padding: 12,
+    borderRadius: 8,
+    backgroundColor: C.zebra,
+    fontSize: 9,
+    color: C.muted,
+    textAlign: 'center',
+    width: CONTENT_W,
+  },
+  note: {
+    fontSize: 7.5,
+    color: C.muted,
+    textAlign: 'right',
+    width: CONTENT_W,
+    marginTop: 6,
+  },
+
+  // Signatures
+  sigRow: {
+    flexDirection: 'row-reverse',
+    justifyContent: 'space-between',
+    marginTop: 30,
+  },
+  sigBox: {
+    width: (CONTENT_W - 20) / 2,
+    alignItems: 'center',
+  },
+  sigTitle: { fontSize: 10, fontWeight: 800, color: C.ink, marginBottom: 46 },
+  sigLine: {
+    width: '80%',
+    borderTopWidth: 1,
+    borderTopColor: C.ink,
+    paddingTop: 4,
+    alignItems: 'center',
+  },
+  sigHint: { fontSize: 7.5, color: C.muted },
+})
+
+// ---------------------------------------------------------------------------
+// helpers
+// ---------------------------------------------------------------------------
+
+const EVENT_LABELS = {
+  goal: 'هدف',
+  penalty_goal: 'هدف (ركلة جزاء)',
+  own_goal: 'هدف عكسي',
+  missed_penalty: 'ركلة جزاء ضائعة',
+  yellow_card: 'بطاقة صفراء',
+  second_yellow: 'إنذار ثانٍ',
+  red_card: 'بطاقة حمراء',
+}
+const SCORING_OR_CARD = new Set(Object.keys(EVENT_LABELS))
+
+const STATUS_LABELS = {
+  finished: 'منتهية',
+  scheduled: 'مجدولة',
+  live: 'جارية',
+  postponed: 'مؤجلة',
+  cancelled: 'ملغاة',
+}
+
+// Numeric dd/mm/yyyy (and optional HH:mm). Digits keep their order inside right-to-left text.
+function fmtDate(value, withTime = false) {
+  if (!value) return '—'
+  const d = new Date(String(value).replace(' ', 'T'))
+  if (isNaN(d.getTime())) return '—'
+  const dd = String(d.getDate()).padStart(2, '0')
+  const mm = String(d.getMonth() + 1).padStart(2, '0')
+  const base = `${dd}/${mm}/${d.getFullYear()}`
+  if (!withTime) return base
+  const hh = String(d.getHours()).padStart(2, '0')
+  const min = String(d.getMinutes()).padStart(2, '0')
+  return `${base} ${hh}:${min}`
 }
 
 function img(images, url) {
   return url && images?.has(url) ? url : null
 }
 
-const C = {
-  emerald: '#059669',
-  emeraldDark: '#065f46',
-  emeraldLight: '#ecfdf5',
-  emeraldBorder: '#a7f3d0',
-  gold: '#d97706',
-  goldBg: '#fef3c7',
-  goldBorder: '#fde68a',
-  silverBg: '#f1f5f9',
-  silverBorder: '#cbd5e1',
-  bronzeBg: '#ffedd5',
-  bronzeBorder: '#fed7aa',
-  dark: '#0f172a',
-  text: '#1e293b',
-  muted: '#64748b',
-  light: '#f8fafc',
-  line: '#e2e8f0',
-  cardBg: '#ffffff',
+function teamName(t) {
+  return t?.name || t?.team?.name || '—'
 }
 
-const styles = StyleSheet.create({
-  page: {
-    paddingTop: 36,
-    paddingBottom: 48,
-    paddingHorizontal: 36,
-    fontFamily: 'NotoKufiArabic',
-    fontSize: 9,
-    color: C.text,
-    backgroundColor: '#ffffff',
-  },
-  // Fixed header & footer
-  footer: {
-    position: 'absolute',
-    bottom: 20,
-    left: 36,
-    right: 36,
-    flexDirection: 'row-reverse',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderTopWidth: 1,
-    borderTopColor: C.line,
-    paddingTop: 8,
-    fontSize: 8,
-    color: C.muted,
-  },
-  footerBrand: {
-    fontWeight: 700,
-    color: C.emerald,
-  },
+function teamLogo(images, t) {
+  return img(images, t?.logo_url || t?.team?.logo_url)
+}
 
-  // Cover / Overview Section
-  coverHeader: {
-    flexDirection: 'row-reverse',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderBottomWidth: 2,
-    borderBottomColor: C.emerald,
-    paddingBottom: 16,
-    marginBottom: 20,
-  },
-  coverLogoBox: {
-    width: 60,
-    height: 60,
-    borderRadius: 14,
-    backgroundColor: C.light,
-    borderWidth: 1,
-    borderColor: C.line,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  coverTitleCol: {
-    flex: 1,
-    alignItems: 'flex-end',
-    paddingLeft: 16,
-  },
-  platformPill: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    backgroundColor: C.emeraldLight,
-    borderWidth: 1,
-    borderColor: C.emeraldBorder,
-    borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    marginBottom: 6,
-  },
-  platformPillText: {
-    fontSize: 8,
-    fontWeight: 800,
-    color: C.emeraldDark,
-  },
-  tournamentTitle: {
-    fontSize: 20,
-    fontWeight: 800,
-    color: C.dark,
-    textAlign: 'right',
-  },
-  tournamentMeta: {
-    fontSize: 9,
-    color: C.muted,
-    marginTop: 4,
-    textAlign: 'right',
-  },
+function sgnDiff(n) {
+  const v = Number(n ?? 0)
+  return v > 0 ? `+${v}` : `${v}`
+}
 
-  // Status Banner
-  statusBannerCompleted: {
-    backgroundColor: C.emeraldLight,
-    borderWidth: 1,
-    borderColor: C.emeraldBorder,
-    borderRadius: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    marginBottom: 18,
-    alignItems: 'center',
-  },
-  statusBannerProgress: {
-    backgroundColor: '#fef3c7',
-    borderWidth: 1,
-    borderColor: '#fde68a',
-    borderRadius: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    marginBottom: 18,
-    alignItems: 'center',
-  },
-  statusBannerText: {
-    fontSize: 10,
-    fontWeight: 800,
-    color: C.dark,
-  },
+// Generic table: columns = [{ label, w (pt), align?: 'right'|'center', render?(row, idx) }]
+function Table({ columns, rows, rowKey, rowStyle, empty }) {
+  if (!rows || rows.length === 0) {
+    return <Text style={styles.empty}>{empty || 'لا توجد بيانات متاحة'}</Text>
+  }
+  return (
+    <View style={styles.table}>
+      <View style={styles.thRow} fixed>
+        {columns.map((col) => (
+          <View key={col.label} style={[styles.cell, { width: col.w }]}>
+            <Text style={styles.thText}>{col.label}</Text>
+          </View>
+        ))}
+      </View>
+      {rows.map((row, idx) => (
+        <View key={rowKey ? rowKey(row, idx) : idx} style={[styles.tr, idx % 2 === 1 ? styles.trZebra : {}, rowStyle?.(row, idx) || {}]} wrap={false}>
+          {columns.map((col) => (
+            <View key={col.label} style={[styles.cell, { width: col.w }]}>
+              {col.render ? col.render(row, idx) : <Text style={styles.tdText}>{String(row[col.key] ?? '—')}</Text>}
+            </View>
+          ))}
+        </View>
+      ))}
+    </View>
+  )
+}
 
-  // Stat Counter Grid (Row-reverse for RTL)
-  statsGrid: {
-    flexDirection: 'row-reverse',
-    justifyContent: 'space-between',
-    marginBottom: 20,
-  },
-  statCard: {
-    width: '23%',
-    backgroundColor: C.light,
-    borderWidth: 1,
-    borderColor: C.line,
-    borderRadius: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 8,
-    alignItems: 'center',
-  },
-  statNumber: {
-    fontSize: 16,
-    fontWeight: 800,
-    color: C.dark,
-  },
-  statLabel: {
-    fontSize: 8,
-    fontWeight: 600,
-    color: C.muted,
-    marginTop: 2,
-    textAlign: 'center',
-  },
+function TeamCell({ images, team, bold }) {
+  const logo = teamLogo(images, team)
+  return (
+    <View style={styles.teamCell}>
+      {logo ? <Image src={logo} style={styles.teamLogo} /> : null}
+      <Text style={bold ? styles.tdName : styles.tdMuted}>{teamName(team)}</Text>
+    </View>
+  )
+}
 
-  // Honors Section (Champion & Runner-up)
-  honorsRow: {
-    flexDirection: 'row-reverse',
-    justifyContent: 'space-between',
-    marginBottom: 20,
-  },
-  championCard: {
-    width: '48%',
-    backgroundColor: C.goldBg,
-    borderWidth: 1.5,
-    borderColor: C.goldBorder,
-    borderRadius: 12,
-    padding: 12,
-    alignItems: 'center',
-  },
-  runnerUpCard: {
-    width: '48%',
-    backgroundColor: C.silverBg,
-    borderWidth: 1.5,
-    borderColor: C.silverBorder,
-    borderRadius: 12,
-    padding: 12,
-    alignItems: 'center',
-  },
-  honorBadgeText: {
-    fontSize: 9,
-    fontWeight: 800,
-    color: C.gold,
-    marginBottom: 6,
-  },
-  runnerUpBadgeText: {
-    fontSize: 9,
-    fontWeight: 800,
-    color: C.muted,
-    marginBottom: 6,
-  },
-  honorTeamLogo: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    marginBottom: 4,
-  },
-  honorTeamName: {
-    fontSize: 13,
-    fontWeight: 800,
-    color: C.dark,
-    textAlign: 'center',
-  },
+function SectionHead({ title, meta }) {
+  return (
+    <View wrap={false}>
+      <Text style={styles.sectionTitle}>{title}</Text>
+      {meta ? <Text style={styles.sectionMeta}>{meta}</Text> : null}
+      <View style={styles.sectionRule} />
+    </View>
+  )
+}
 
-  // Section Heading
-  sectionHead: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    borderBottomWidth: 1.5,
-    borderBottomColor: C.emerald,
-    paddingBottom: 6,
-    marginBottom: 12,
-    marginTop: 6,
-  },
-  sectionTitle: {
-    fontSize: 13,
-    fontWeight: 800,
-    color: C.dark,
-    textAlign: 'right',
-  },
-  sectionSubtitle: {
-    fontSize: 8.5,
-    color: C.muted,
-    marginRight: 8,
-  },
+function Footer({ tournamentName, brand, generated }) {
+  return (
+    <View style={styles.footer} fixed>
+      <Text style={styles.footerBrand}>{brand}</Text>
+      <Text style={styles.footerText}>{tournamentName} — تاريخ الاستخراج: {generated}</Text>
+      <Text style={styles.footerText} render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
+    </View>
+  )
+}
 
-  // Awards Grid
-  awardsGrid: {
-    flexDirection: 'row-reverse',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    marginBottom: 16,
-  },
-  awardItem: {
-    width: '31%',
-    backgroundColor: C.light,
-    borderWidth: 1,
-    borderColor: C.line,
-    borderRadius: 10,
-    padding: 10,
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  awardLabel: {
-    fontSize: 8,
-    fontWeight: 700,
-    color: C.muted,
-    marginBottom: 3,
-  },
-  awardValue: {
-    fontSize: 11,
-    fontWeight: 800,
-    color: C.dark,
-    textAlign: 'center',
-  },
-  awardSub: {
-    fontSize: 8,
-    fontWeight: 600,
-    color: C.emerald,
-    marginTop: 2,
-  },
-
-  // Standings Table Styles (Row-reverse for native RTL in React-PDF)
-  table: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: C.line,
-    borderRadius: 8,
-    overflow: 'hidden',
-    marginBottom: 20,
-  },
-  tableHeaderRow: {
-    flexDirection: 'row-reverse',
-    backgroundColor: '#0f172a',
-    paddingVertical: 7,
-    paddingHorizontal: 6,
-    alignItems: 'center',
-  },
-  tableHeaderCell: {
-    fontSize: 8,
-    fontWeight: 800,
-    color: '#ffffff',
-    textAlign: 'center',
-  },
-  tableRow: {
-    flexDirection: 'row-reverse',
-    borderBottomWidth: 1,
-    borderBottomColor: C.line,
-    paddingVertical: 6,
-    paddingHorizontal: 6,
-    alignItems: 'center',
-  },
-  tableRowTop1: {
-    backgroundColor: '#fefce8',
-  },
-  tableRowTop2: {
-    backgroundColor: '#f8fafc',
-  },
-  tableRowTop3: {
-    backgroundColor: '#fff7ed',
-  },
-  tableCell: {
-    fontSize: 8.5,
-    color: C.text,
-    textAlign: 'center',
-  },
-  tableCellTeam: {
-    fontSize: 9,
-    fontWeight: 700,
-    color: C.dark,
-    textAlign: 'right',
-    paddingRight: 6,
-  },
-  tableCellPts: {
-    fontSize: 10,
-    fontWeight: 800,
-    color: C.emeraldDark,
-    textAlign: 'center',
-  },
-
-  // Match Cards
-  matchCard: {
-    flexDirection: 'row-reverse',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: C.light,
-    borderWidth: 1,
-    borderColor: C.line,
-    borderRadius: 8,
-    paddingVertical: 7,
-    paddingHorizontal: 12,
-    marginBottom: 6,
-  },
-  matchTeamHome: {
-    width: '38%',
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-  },
-  matchTeamAway: {
-    width: '38%',
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  matchTeamName: {
-    fontSize: 9,
-    fontWeight: 700,
-    color: C.dark,
-  },
-  matchTeamLogo: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    marginHorizontal: 5,
-  },
-  matchScoreBox: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#0f172a',
-    borderRadius: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-  },
-  matchScoreNum: {
-    fontSize: 11,
-    fontWeight: 800,
-    color: '#ffffff',
-  },
-  matchScoreDash: {
-    fontSize: 10,
-    fontWeight: 700,
-    color: '#94a3b8',
-    marginHorizontal: 4,
-  },
-  roundHeader: {
-    fontSize: 10,
-    fontWeight: 800,
-    color: C.emeraldDark,
-    backgroundColor: C.emeraldLight,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderRadius: 6,
-    marginBottom: 6,
-    marginTop: 8,
-    textAlign: 'right',
-  },
-
-  // Scorers Table
-  scorersTable: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: C.line,
-    borderRadius: 8,
-    overflow: 'hidden',
-    marginTop: 6,
-  },
-  scorersHeader: {
-    flexDirection: 'row-reverse',
-    backgroundColor: C.dark,
-    paddingVertical: 6,
-    paddingHorizontal: 8,
-  },
-  scorersRow: {
-    flexDirection: 'row-reverse',
-    borderBottomWidth: 1,
-    borderBottomColor: C.line,
-    paddingVertical: 5,
-    paddingHorizontal: 8,
-    alignItems: 'center',
-  },
-})
+// ---------------------------------------------------------------------------
+// document
+// ---------------------------------------------------------------------------
 
 export default function TournamentPdfDocument({ data, images, appName }) {
-  const { tournament, teams = [], fixtures = [], standings, statistics } = data || {}
+  const {
+    tournament,
+    teams = [],
+    fixtures = [],
+    standings,
+    statistics = {},
+    sponsors = [],
+    partners = [],
+  } = data || {}
   if (!tournament) return null
 
   const isCompleted = tournament.status === 'completed'
-  const brand = appName || 'AJI NQSSRO • أجي نقصروا'
+  const brand = appName || 'أجي نقصرو'
   const logo = img(images, tournament.logo_url)
+  const generated = fmtDate(new Date().toISOString(), true)
+  const docTitle = isCompleted ? 'التقرير الختامي الرسمي' : 'تقرير البطولة (مرحلي)'
 
-  const finishedMatches = (fixtures || []).filter((f) => f.match?.status === 'finished')
+  const summary = statistics?.summary || {}
+  const standingRows = standings?.groups?.[0]?.rows || []
+  const records = statistics?.records || {}
 
-  const totalGoals =
-    statistics?.summary?.total_goals ??
-    finishedMatches.reduce((s, f) => s + Number(f.match?.home_score ?? 0) + Number(f.match?.away_score ?? 0), 0)
+  const finished = fixtures.filter((f) => f.match?.status === 'finished')
+  const totalGoals = summary.total_goals ?? finished.reduce((s, f) => s + Number(f.match?.home_score ?? 0) + Number(f.match?.away_score ?? 0), 0)
+  const avgGoals = summary.average_goals_per_match ?? (finished.length ? Number((totalGoals / finished.length).toFixed(2)) : 0)
 
-  const goalsPerMatch = finishedMatches.length ? (totalGoals / finishedMatches.length).toFixed(1) : '0.0'
+  const champion = isCompleted ? (tournament.winner_team || statistics?.champion || standingRows[0]?.team || null) : null
+  const runnerUp = isCompleted ? (tournament.runner_up_team || standingRows[1]?.team || null) : null
 
-  const standingsRows = standings?.groups?.[0]?.rows || []
+  const matchdays = [...new Set(fixtures.map((f) => f.matchday).filter((m) => m != null))].sort((a, b) => a - b)
+  const fixturesByDay = matchdays.length
+    ? matchdays.map((m) => ({ key: `md-${m}`, title: `الجولة ${m}`, items: fixtures.filter((f) => f.matchday === m) }))
+    : [{ key: 'all', title: 'كل المباريات', items: fixtures }]
 
-  // Champion and Runner-up
-  const champion = isCompleted ? (tournament.winner_team || standingsRows[0]?.team || null) : null
-  const runnerUp = isCompleted ? (tournament.runner_up_team || standingsRows[1]?.team || null) : null
+  // Matches that have goal / card events recorded
+  const eventMatches = fixtures.filter((f) => (f.match?.events || []).some((e) => SCORING_OR_CARD.has(e.type)))
 
-  // Top Scorer
-  const topScorer = (statistics?.scorers || []).length > 0 && statistics.scorers[0].count > 0 ? statistics.scorers[0] : null
+  const scorers = statistics?.top_scorers || []
+  const assists = statistics?.top_assists || []
+  const yellow = statistics?.yellow_cards || []
+  const red = statistics?.red_cards || []
+  const own = statistics?.own_goals || []
 
-  // Best attack & defense
-  const bestAttack = statistics?.best_attack || null
-  const bestDefense = statistics?.best_defense || null
+  const bestAttack = statistics?.best_attack
+  const bestDefense = statistics?.best_defense
+  const bestGk = statistics?.best_goalkeeper
 
-  // Group finished matches by matchday or round
-  const matchesByRound = new Map()
-  finishedMatches.forEach((f) => {
-    const roundKey = f.round_name || (f.matchday ? `الجولة ${f.matchday}` : 'المباريات الرسمية')
-    if (!matchesByRound.has(roundKey)) matchesByRound.set(roundKey, [])
-    matchesByRound.get(roundKey).push(f)
-  })
+  const coverFacts = [
+    ['الطبعة', tournament.edition],
+    ['الفئة', tournament.category],
+    ['المكان', tournament.location],
+    ['تاريخ البداية', fmtDate(tournament.start_date)],
+    ['تاريخ النهاية', fmtDate(tournament.end_date)],
+    ['عدد الفرق', String(teams.length)],
+  ].filter(([, v]) => v && v !== '—')
 
-  const generatedDate = new Intl.DateTimeFormat('ar-MA', {
-    dateStyle: 'long',
-    timeStyle: 'short',
-  }).format(new Date())
+  const keyRecords = [
+    ['هداف البطولة', scorers[0] ? `${scorers[0].name} (${scorers[0].count} أهداف)` : 'لم يُحسم بعد'],
+    ['أقوى خط هجوم', bestAttack ? `${teamName(bestAttack)} (${bestAttack.goals ?? 0} هدف)` : 'لم يُحسم بعد'],
+    ['أقوى خط دفاع', bestDefense ? `${teamName(bestDefense)} (${bestDefense.goals_against ?? 0} هدف في المرمى)` : 'لم يُحسم بعد'],
+    ['أفضل حارس مرمى', bestGk?.name || bestGk?.player?.name || 'لم يُحسم بعد'],
+    ['أكبر نتيجة فوز', records.biggest_win
+      ? `${teamName(records.biggest_win.home_team)} ${records.biggest_win.home_score} - ${records.biggest_win.away_score} ${teamName(records.biggest_win.away_team)}`
+      : 'لا توجد بيانات'],
+    ['أكثر الأهداف في مباراة', records.most_goals_in_match
+      ? `${teamName(records.most_goals_in_match.home_team)} ${records.most_goals_in_match.home_score} - ${records.most_goals_in_match.away_score} ${teamName(records.most_goals_in_match.away_team)}`
+      : 'لا توجد بيانات'],
+    ['أكثر الفرق شباكاً نظيفة', records.most_clean_sheets?.name ? `${records.most_clean_sheets.name} (${records.most_clean_sheets.count ?? 0})` : 'لا توجد بيانات'],
+  ]
 
   return (
-    <Document title={`${tournament.name} - ${isCompleted ? 'التقرير الختامي' : 'تقرير البطولة'}`}>
-      
-      {/* ==================== PAGE 1: OVERVIEW & HONORS ==================== */}
+    <Document title={`${tournament.name} — ${docTitle}`} author={brand} subject="تقرير بطولة">
+      {/* ============================ 1. COVER ============================ */}
       <Page size="A4" style={styles.page}>
-        {/* Cover Header */}
-        <View style={styles.coverHeader}>
+        <View style={styles.coverBand}>
           {logo ? (
-            <Image src={logo} style={styles.coverLogoBox} />
+            <Image src={logo} style={styles.coverLogo} />
           ) : (
-            <View style={styles.coverLogoBox}>
-              <Text style={{ fontSize: 24, fontWeight: 800, color: C.emerald }}>
-                {tournament.name?.charAt(0) || 'T'}
-              </Text>
+            <View style={styles.coverLogoFallback}>
+              <Text style={{ fontSize: 22, fontWeight: 800, color: C.brand }}>{(tournament.name || 'T').charAt(0)}</Text>
             </View>
           )}
-
-          <View style={styles.coverTitleCol}>
-            <View style={styles.platformPill}>
-              <Text style={styles.platformPillText}>AJI NQSSRO • أجي نقصروا</Text>
+          <View style={styles.coverTitleBox}>
+            <View style={styles.brandPill}>
+              <Text style={styles.brandPillText}>{brand}</Text>
             </View>
             <Text style={styles.tournamentTitle}>{tournament.name}</Text>
-            <Text style={styles.tournamentMeta}>
-              {[tournament.edition, tournament.category, tournament.location].filter(Boolean).join(' • ')}
-            </Text>
-            <Text style={styles.tournamentMeta}>
-              {fmtDate(tournament.start_date)}
-              {tournament.end_date ? ` — ${fmtDate(tournament.end_date)}` : ''}
-            </Text>
+            <Text style={styles.metaLine}>{docTitle}</Text>
           </View>
         </View>
 
-        {/* Status Banner */}
-        <View style={isCompleted ? styles.statusBannerCompleted : styles.statusBannerProgress}>
-          <Text style={styles.statusBannerText}>
-            {isCompleted
-              ? 'التقرير الختامي الرسمي — البطولة مكتملة رسمياً ✓'
-              : 'تقرير مجريات البطولة — مرحلي (البطولة لا تزال جارية)'}
+        <View style={[styles.statusBox, isCompleted ? styles.statusBoxDone : styles.statusBoxLive]}>
+          <Text style={styles.statusText}>
+            {isCompleted ? 'البطولة مكتملة رسمياً' : 'البطولة لا تزال جارية — الأرقام مرحلية'}
           </Text>
         </View>
 
-        {/* Big Stat Counters */}
-        <View style={styles.statsGrid}>
+        <View style={styles.statRow}>
           <View style={styles.statCard}>
             <Text style={styles.statNumber}>{teams.length}</Text>
-            <Text style={styles.statLabel}>أندية مشاركة</Text>
+            <Text style={styles.statLabel}>فريقاً مشاركاً</Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statNumber}>{finishedMatches.length}</Text>
-            <Text style={styles.statLabel}>مباريات منتهية</Text>
+            <Text style={styles.statNumber}>{finished.length}</Text>
+            <Text style={styles.statLabel}>مباراة منتهية</Text>
           </View>
           <View style={styles.statCard}>
             <Text style={styles.statNumber}>{totalGoals}</Text>
             <Text style={styles.statLabel}>إجمالي الأهداف</Text>
           </View>
           <View style={styles.statCard}>
-            <Text style={styles.statNumber}>{goalsPerMatch}</Text>
-            <Text style={styles.statLabel}>معدل الأهداف / مباراة</Text>
+            <Text style={styles.statNumber}>{avgGoals}</Text>
+            <Text style={styles.statLabel}>متوسط الأهداف للمباراة</Text>
           </View>
         </View>
 
-        {/* Champion & Runner-up (ONLY when completed) */}
         {isCompleted && champion && (
-          <View style={styles.honorsRow}>
-            <View style={styles.championCard}>
-              <Text style={styles.honorBadgeText}>بطل البطولة 🏆</Text>
-              {img(images, champion.logo_url) && (
-                <Image src={champion.logo_url} style={styles.honorTeamLogo} />
-              )}
-              <Text style={styles.honorTeamName}>{champion.name}</Text>
+          <View style={styles.honorRow}>
+            <View style={[styles.honorCard, styles.honorCardChampion]}>
+              <Text style={styles.honorLabelGold}>بطل البطولة</Text>
+              <Text style={styles.honorName}>{teamName(champion)}</Text>
             </View>
-
-            <View style={styles.runnerUpCard}>
-              <Text style={styles.runnerUpBadgeText}>وصيف البطولة 🥈</Text>
-              {runnerUp && img(images, runnerUp.logo_url) && (
-                <Image src={runnerUp.logo_url} style={styles.honorTeamLogo} />
-              )}
-              <Text style={styles.honorTeamName}>{runnerUp?.name || '—'}</Text>
+            <View style={[styles.honorCard, styles.honorCardRunner]}>
+              <Text style={styles.honorLabel}>وصيف البطولة</Text>
+              <Text style={styles.honorName}>{teamName(runnerUp)}</Text>
             </View>
           </View>
         )}
 
-        {/* Verified Awards Section */}
-        <View style={styles.sectionHead}>
-          <Text style={styles.sectionTitle}>الجوائز والأرقام المميزة المعتمدة</Text>
-        </View>
+        <SectionHead title="معلومات البطولة" />
+        <Table
+          columns={[
+            { label: 'البيان', w: 180, render: (r) => <Text style={styles.tdName}>{r[0]}</Text> },
+            { label: 'القيمة', w: CONTENT_W - 180, render: (r) => <Text style={styles.tdText}>{r[1]}</Text> },
+          ]}
+          rows={coverFacts}
+          rowKey={(r) => r[0]}
+          empty="لا توجد معلومات إضافية"
+        />
 
-        <View style={styles.awardsGrid}>
-          <View style={styles.awardItem}>
-            <Text style={styles.awardLabel}>هداف البطولة ⚽</Text>
-            <Text style={styles.awardValue}>{topScorer ? topScorer.name : 'قيد التحديد'}</Text>
-            {topScorer && (
-              <Text style={styles.awardSub}>{topScorer.count} أهداف {topScorer.team?.name ? `(${topScorer.team.name})` : ''}</Text>
-            )}
-          </View>
-
-          <View style={styles.awardItem}>
-            <Text style={styles.awardLabel}>أقوى خط هجوم 🔥</Text>
-            <Text style={styles.awardValue}>{bestAttack?.team?.name || 'قيد التحديد'}</Text>
-            {bestAttack?.goals_for != null && (
-              <Text style={styles.awardSub}>{bestAttack.goals_for} هدفاً مسجلاً</Text>
-            )}
-          </View>
-
-          <View style={styles.awardItem}>
-            <Text style={styles.awardLabel}>أقوى خط دفاع 🛡️</Text>
-            <Text style={styles.awardValue}>{bestDefense?.team?.name || 'قيد التحديد'}</Text>
-            {bestDefense?.goals_against != null && (
-              <Text style={styles.awardSub}>استقبل {bestDefense.goals_against} أهداف</Text>
-            )}
-          </View>
-        </View>
-
-        {/* Highlights summary */}
-        {statistics?.summary?.clean_sheets != null && (
-          <View style={[styles.statsGrid, { marginTop: 10 }]}>
-            <View style={[styles.statCard, { width: '48%' }]}>
-              <Text style={styles.statNumber}>{statistics.summary.clean_sheets}</Text>
-              <Text style={styles.statLabel}>مباريات بشباك نظيفة (Clean Sheet)</Text>
-            </View>
-            <View style={[styles.statCard, { width: '48%' }]}>
-              <Text style={styles.statNumber}>
-                {statistics.summary.biggest_win?.margin
-                  ? `${statistics.summary.biggest_win.home_score} - ${statistics.summary.biggest_win.away_score}`
-                  : '—'}
-              </Text>
-              <Text style={styles.statLabel}>أكبر نتيجة فوز مسجلة</Text>
-            </View>
-          </View>
-        )}
-
-        {/* Footer */}
-        <View style={styles.footer} fixed>
-          <Text style={styles.footerBrand}>AJI NQSSRO • ajin9essro.com</Text>
-          <Text>{tournament.name} • تاريخ الاستخراج: {generatedDate}</Text>
-          <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
-        </View>
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
       </Page>
 
-      {/* ==================== PAGE 2: OFFICIAL STANDINGS ==================== */}
+      {/* ============================ 2. RECORDS + TEAMS ============================ */}
       <Page size="A4" style={styles.page}>
-        <View style={styles.sectionHead}>
-          <Text style={styles.sectionTitle}>
-            {isCompleted ? 'جدول الترتيب النهائي المعتمد' : 'جدول الترتيب الحالي للبطولة'}
-          </Text>
-          <Text style={styles.sectionSubtitle}>
-            {standingsRows.length} أندية
-          </Text>
-        </View>
+        <SectionHead title="أبرز الأرقام والسجلات" meta="أرقام معتمدة من سجل المباريات المنتهية" />
+        <Table
+          columns={[
+            { label: 'السجل', w: 180, render: (r) => <Text style={styles.tdName}>{r[0]}</Text> },
+            { label: 'التفاصيل', w: CONTENT_W - 180, render: (r) => <Text style={styles.tdText}>{r[1]}</Text> },
+          ]}
+          rows={keyRecords}
+          rowKey={(r) => r[0]}
+        />
 
-        {standingsRows.length === 0 ? (
-          <View style={{ padding: 20, alignItems: 'center' }}>
-            <Text style={{ fontSize: 10, color: C.muted }}>لا تتوفر بيانات ترتيب معتمدة حتى الآن</Text>
-          </View>
-        ) : (
-          <View style={styles.table}>
-            {/* Header: Row-reverse places '#' on far right, 'pts' on far left */}
-            <View style={styles.tableHeaderRow} fixed>
-              <Text style={[styles.tableHeaderCell, { width: '6%' }]}>#</Text>
-              <Text style={[styles.tableHeaderCell, { width: '36%', textAlign: 'right', paddingRight: 6 }]}>الفريق</Text>
-              <Text style={[styles.tableHeaderCell, { width: '7%' }]}>لعب</Text>
-              <Text style={[styles.tableHeaderCell, { width: '7%' }]}>فاز</Text>
-              <Text style={[styles.tableHeaderCell, { width: '7%' }]}>تعادل</Text>
-              <Text style={[styles.tableHeaderCell, { width: '7%' }]}>خسر</Text>
-              <Text style={[styles.tableHeaderCell, { width: '7%' }]}>له</Text>
-              <Text style={[styles.tableHeaderCell, { width: '7%' }]}>عليه</Text>
-              <Text style={[styles.tableHeaderCell, { width: '7%' }]}>فارق</Text>
-              <Text style={[styles.tableHeaderCell, { width: '9%' }]}>نقاط</Text>
-            </View>
+        <View style={{ height: 18 }} />
+        <SectionHead title="الفرق المشاركة" meta={`${teams.length} فريقاً`} />
+        <Table
+          columns={[
+            { label: '#', w: 28, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+            { label: 'الفريق', w: 165, render: (t) => <TeamCell images={images} team={t.team || t} bold /> },
+            { label: 'المدينة', w: 78, render: (t) => <Text style={styles.tdText}>{t.team?.city || '—'}</Text> },
+            { label: 'الفئة', w: 66, render: (t) => <Text style={styles.tdText}>{t.team?.category || '—'}</Text> },
+            { label: 'اللاعبون', w: 56, render: (t) => <Text style={styles.tdText}>{String(t.team?.players_count ?? '—')}</Text> },
+            { label: 'المسير', w: 138, render: (t) => <Text style={styles.tdMuted}>{t.team?.manager_name || '—'}</Text> },
+          ]}
+          rows={teams}
+          rowKey={(t, i) => t.id ?? i}
+          empty="لا توجد فرق مسجلة"
+        />
 
-            {standingsRows.map((row, idx) => {
-              const rank = idx + 1
-              const rowStyle = rank === 1 ? styles.tableRowTop1 : rank === 2 ? styles.tableRowTop2 : rank === 3 ? styles.tableRowTop3 : {}
-
-              return (
-                <View key={row.team_id || idx} style={[styles.tableRow, rowStyle]} wrap={false}>
-                  <Text style={[styles.tableCell, { width: '6%', fontWeight: rank <= 3 ? 800 : 600 }]}>
-                    {rank === 1 ? '🥇 1' : rank === 2 ? '🥈 2' : rank === 3 ? '🥉 3' : rank}
-                  </Text>
-                  <View style={{ width: '36%', flexDirection: 'row-reverse', alignItems: 'center' }}>
-                    {img(images, row.team?.logo_url) && (
-                      <Image src={row.team.logo_url} style={{ width: 14, height: 14, borderRadius: 7, marginLeft: 4 }} />
-                    )}
-                    <Text style={styles.tableCellTeam}>{row.team?.name || '—'}</Text>
-                  </View>
-                  <Text style={[styles.tableCell, { width: '7%' }]}>{row.played ?? 0}</Text>
-                  <Text style={[styles.tableCell, { width: '7%' }]}>{row.wins ?? 0}</Text>
-                  <Text style={[styles.tableCell, { width: '7%' }]}>{row.draws ?? 0}</Text>
-                  <Text style={[styles.tableCell, { width: '7%' }]}>{row.losses ?? 0}</Text>
-                  <Text style={[styles.tableCell, { width: '7%' }]}>{row.goals_for ?? 0}</Text>
-                  <Text style={[styles.tableCell, { width: '7%' }]}>{row.goals_against ?? 0}</Text>
-                  <Text style={[styles.tableCell, { width: '7%', fontWeight: 700, color: (row.goal_difference ?? 0) >= 0 ? C.emeraldDark : '#e11d48' }]}>
-                    {(row.goal_difference ?? 0) >= 0 ? `+${row.goal_difference}` : row.goal_difference}
-                  </Text>
-                  <Text style={[styles.tableCellPts, { width: '9%' }]}>{row.points ?? 0}</Text>
-                </View>
-              )
-            })}
-          </View>
+        {sponsors.length > 0 && (
+          <>
+            <View style={{ height: 18 }} />
+            <SectionHead title="الرعاة" meta={`${sponsors.length} راعياً`} />
+            <Table
+              columns={[
+                { label: '#', w: 28, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+                { label: 'الراعي', w: 260, render: (s) => <Text style={styles.tdName}>{s.name || s.title || '—'}</Text> },
+                { label: 'المستوى', w: CONTENT_W - 288, render: (s) => <Text style={styles.tdText}>{s.level || s.tier || '—'}</Text> },
+              ]}
+              rows={sponsors}
+              rowKey={(s, i) => s.id ?? i}
+            />
+          </>
         )}
 
-        {/* Standings Notes */}
-        <View style={{ marginTop: 10, padding: 8, backgroundColor: C.light, borderRadius: 6 }}>
-          <Text style={{ fontSize: 7.5, color: C.muted, textAlign: 'right' }}>
-            * يتم احتساب الترتيب الرسمي استناداً إلى مجموع النقاط، فارق الأهداف، ثم الأهداف المسجلة وفق لائحة البطولة المعتمدة.
-          </Text>
-        </View>
-
-        {/* Footer */}
-        <View style={styles.footer} fixed>
-          <Text style={styles.footerBrand}>AJI NQSSRO • ajin9essro.com</Text>
-          <Text>{tournament.name} • جدول الترتيب</Text>
-          <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
-        </View>
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
       </Page>
 
-      {/* ==================== PAGE 3+: MATCH RESULTS & TOP SCORERS ==================== */}
+      {/* ============================ 3. STANDINGS ============================ */}
       <Page size="A4" style={styles.page}>
-        <View style={styles.sectionHead}>
-          <Text style={styles.sectionTitle}>نتائج المباريات المكتملة والمعتمدة</Text>
-          <Text style={styles.sectionSubtitle}>
-            {finishedMatches.length} مباراة منتهية
-          </Text>
-        </View>
+        <SectionHead
+          title={isCompleted ? 'جدول الترتيب النهائي' : 'جدول الترتيب الحالي'}
+          meta={`${standingRows.length} فريقاً`}
+        />
+        <Table
+          columns={[
+            { label: 'المركز', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+            { label: 'الفريق', w: 147, render: (r) => <TeamCell images={images} team={r.team} bold /> },
+            { label: 'لعب', w: 44, key: 'played' },
+            { label: 'فاز', w: 44, key: 'wins' },
+            { label: 'تعادل', w: 44, key: 'draws' },
+            { label: 'خسر', w: 44, key: 'losses' },
+            { label: 'له', w: 44, key: 'goals_for' },
+            { label: 'عليه', w: 44, key: 'goals_against' },
+            { label: 'الفارق', w: 44, render: (r) => <Text style={[styles.tdStrong, { color: Number(r.goal_difference ?? 0) >= 0 ? C.green : C.red }]}>{sgnDiff(r.goal_difference)}</Text> },
+            { label: 'النقاط', w: 46, render: (r) => <Text style={[styles.tdStrong, { color: C.brand, fontSize: 9.5 }]}>{String(r.points ?? 0)}</Text> },
+          ].map((c) => (c.key && !c.render ? { ...c, render: (r) => <Text style={styles.tdText}>{String(r[c.key] ?? 0)}</Text> } : c))}
+          rows={standingRows}
+          rowKey={(r, i) => r.team_id ?? i}
+          rowStyle={(r, i) => (i === 0 ? styles.trTop : {})}
+          empty="لا تتوفر بيانات ترتيب بعد"
+        />
+        <Text style={styles.note}>
+          الترتيب يُحسب حسب مجموع النقاط، ثم فارق الأهداف، ثم الأهداف المسجلة، وفق لائحة البطولة.
+        </Text>
 
-        {finishedMatches.length === 0 ? (
-          <View style={{ padding: 20, alignItems: 'center' }}>
-            <Text style={{ fontSize: 10, color: C.muted }}>لا تتوفر مباريات منتهية حتى الآن</Text>
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
+      </Page>
+
+      {/* ============================ 4. FIXTURES ============================ */}
+      <Page size="A4" style={styles.page}>
+        <SectionHead title="جدول المباريات والنتائج" meta={`${fixtures.length} مباراة — ${finished.length} منتهية`} />
+        {fixturesByDay.map((day) => (
+          <View key={day.key} style={styles.block}>
+            <Text style={styles.subTitle}>{day.title}</Text>
+            <Table
+              columns={[
+                { label: '#', w: 26, render: (_, i) => <Text style={styles.tdMuted}>{String(i + 1)}</Text> },
+                { label: 'المضيف', w: 132, render: (f) => <TeamCell images={images} team={f.home_team} bold /> },
+                {
+                  label: 'النتيجة',
+                  w: 70,
+                  render: (f) => {
+                    const m = f.match
+                    if (m?.status === 'finished') {
+                      return (
+                        <View style={styles.scoreBox}>
+                          <Text style={styles.scoreText}>{`${m.home_score ?? 0} - ${m.away_score ?? 0}`}</Text>
+                        </View>
+                      )
+                    }
+                    return <Text style={styles.tdMuted}>{STATUS_LABELS[m?.status] || STATUS_LABELS[f.status] || '—'}</Text>
+                  },
+                },
+                { label: 'الضيف', w: 132, render: (f) => <TeamCell images={images} team={f.away_team} bold /> },
+                { label: 'التاريخ', w: 96, render: (f) => <Text style={styles.tdText}>{fmtDate(f.scheduled_at, true)}</Text> },
+                { label: 'الملعب', w: CONTENT_W - 26 - 132 - 70 - 132 - 96, render: (f) => <Text style={styles.tdMuted}>{f.stadium?.name || '—'}</Text> },
+              ]}
+              rows={day.items}
+              rowKey={(f, i) => f.id ?? i}
+              empty="لا توجد مباريات في هذه الجولة"
+            />
           </View>
+        ))}
+
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
+      </Page>
+
+      {/* ============================ 5. MATCH EVENTS ============================ */}
+      <Page size="A4" style={styles.page}>
+        <SectionHead title="تفاصيل المباريات: الأهداف والبطاقات" meta={`${eventMatches.length} مباراة مسجّلة بالأحداث`} />
+        {eventMatches.length === 0 ? (
+          <Text style={styles.empty}>لم تُسجَّل أحداث المباريات (الأهداف والبطاقات) بعد</Text>
         ) : (
-          Array.from(matchesByRound.entries()).map(([roundTitle, roundMatches]) => (
-            <View key={roundTitle} style={{ marginBottom: 12 }}>
-              <Text style={styles.roundHeader}>{roundTitle}</Text>
-              {roundMatches.map((f) => (
-                <View key={f.id} style={styles.matchCard} wrap={false}>
-                  {/* Home Team (Right) */}
-                  <View style={styles.matchTeamHome}>
-                    {img(images, f.home_team?.logo_url) && (
-                      <Image src={f.home_team.logo_url} style={styles.matchTeamLogo} />
-                    )}
-                    <Text style={styles.matchTeamName}>{f.home_team?.name || '—'}</Text>
-                  </View>
-
-                  {/* Isolated Score Box (Center) */}
-                  <View style={styles.matchScoreBox}>
-                    <Text style={styles.matchScoreNum}>{f.match?.home_score ?? 0}</Text>
-                    <Text style={styles.matchScoreDash}>-</Text>
-                    <Text style={styles.matchScoreNum}>{f.match?.away_score ?? 0}</Text>
-                  </View>
-
-                  {/* Away Team (Left) */}
-                  <View style={styles.matchTeamAway}>
-                    <Text style={styles.matchTeamName}>{f.away_team?.name || '—'}</Text>
-                    {img(images, f.away_team?.logo_url) && (
-                      <Image src={f.away_team.logo_url} style={styles.matchTeamLogo} />
-                    )}
-                  </View>
-                </View>
-              ))}
-            </View>
-          ))
-        )}
-
-        {/* Compact Top Scorers Table if available */}
-        {(statistics?.scorers || []).length > 0 && (
-          <View style={{ marginTop: 14 }} wrap={false}>
-            <View style={styles.sectionHead}>
-              <Text style={styles.sectionTitle}>قائمة هدافي البطولة ⚽</Text>
-            </View>
-
-            <View style={styles.scorersTable}>
-              <View style={styles.scorersHeader}>
-                <Text style={[styles.tableHeaderCell, { width: '10%' }]}>#</Text>
-                <Text style={[styles.tableHeaderCell, { width: '50%', textAlign: 'right', paddingRight: 6 }]}>اللاعب</Text>
-                <Text style={[styles.tableHeaderCell, { width: '25%', textAlign: 'right' }]}>الفريق</Text>
-                <Text style={[styles.tableHeaderCell, { width: '15%' }]}>الأهداف</Text>
+          eventMatches.map((f) => {
+            const evs = (f.match?.events || [])
+              .filter((e) => SCORING_OR_CARD.has(e.type))
+              .sort((a, b) => (a.minute ?? 0) - (b.minute ?? 0))
+            return (
+              <View key={f.id} style={styles.block} wrap={false}>
+                <Text style={styles.subTitle}>
+                  {`${teamName(f.home_team)} ${f.match?.home_score ?? 0} - ${f.match?.away_score ?? 0} ${teamName(f.away_team)}`}
+                </Text>
+                <Table
+                  columns={[
+                    { label: 'الدقيقة', w: 50, render: (e) => <Text style={styles.tdStrong}>{e.minute != null ? `${e.minute}'` : '—'}</Text> },
+                    { label: 'الحدث', w: 120, render: (e) => <Text style={styles.tdText}>{EVENT_LABELS[e.type] || e.type}</Text> },
+                    { label: 'اللاعب', w: 160, render: (e) => <Text style={styles.tdName}>{e.player?.name || '—'}</Text> },
+                    { label: 'صانع اللعب', w: 110, render: (e) => <Text style={styles.tdMuted}>{e.assist_player?.name || '—'}</Text> },
+                    { label: 'الفريق', w: CONTENT_W - 50 - 120 - 160 - 110, render: (e) => <Text style={styles.tdMuted}>{e.team?.name || '—'}</Text> },
+                  ]}
+                  rows={evs}
+                  rowKey={(e, i) => e.id ?? i}
+                  empty="لا توجد أحداث"
+                />
               </View>
-
-              {statistics.scorers.slice(0, 8).map((sc, scIdx) => (
-                <View key={sc.player_id || scIdx} style={styles.scorersRow}>
-                  <Text style={[styles.tableCell, { width: '10%', fontWeight: scIdx === 0 ? 800 : 500 }]}>
-                    {scIdx + 1}
-                  </Text>
-                  <Text style={[styles.tableCellTeam, { width: '50%' }]}>{sc.name}</Text>
-                  <Text style={[styles.tableCell, { width: '25%', textAlign: 'right', color: C.muted }]}>
-                    {sc.team?.name || '—'}
-                  </Text>
-                  <Text style={[styles.tableCellPts, { width: '15%' }]}>{sc.count}</Text>
-                </View>
-              ))}
-            </View>
-          </View>
+            )
+          })
         )}
 
-        {/* Footer */}
-        <View style={styles.footer} fixed>
-          <Text style={styles.footerBrand}>AJI NQSSRO • ajin9essro.com</Text>
-          <Text>{tournament.name} • نتائج المباريات</Text>
-          <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
-        </View>
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
       </Page>
 
+      {/* ============================ 6. PLAYER STATISTICS ============================ */}
+      <Page size="A4" style={styles.page}>
+        <SectionHead title="إحصائيات اللاعبين" meta="هدافون، صناع أهداف، بطاقات، أهداف عكسية" />
+
+        <Text style={styles.subTitle}>هدافو البطولة</Text>
+        <Table
+          columns={[
+            { label: '#', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+            { label: 'اللاعب', w: 230, render: (p) => <Text style={styles.tdName}>{p.name || '—'}</Text> },
+            { label: 'الفريق', w: 191, render: (p) => <Text style={styles.tdMuted}>{p.team_name || '—'}</Text> },
+            { label: 'الأهداف', w: CONTENT_W - 30 - 230 - 191, render: (p) => <Text style={[styles.tdStrong, { color: C.brand }]}>{String(p.count ?? 0)}</Text> },
+          ]}
+          rows={scorers}
+          rowKey={(p, i) => p.player_id ?? i}
+          empty="لم تُسجَّل أهداف بعد"
+        />
+
+        <Text style={styles.subTitle}>صناع الأهداف</Text>
+        <Table
+          columns={[
+            { label: '#', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+            { label: 'اللاعب', w: 230, render: (p) => <Text style={styles.tdName}>{p.name || '—'}</Text> },
+            { label: 'الفريق', w: 191, render: (p) => <Text style={styles.tdMuted}>{p.team_name || '—'}</Text> },
+            { label: 'التمريرات الحاسمة', w: CONTENT_W - 30 - 230 - 191, render: (p) => <Text style={styles.tdStrong}>{String(p.count ?? 0)}</Text> },
+          ]}
+          rows={assists}
+          rowKey={(p, i) => p.player_id ?? i}
+          empty="لا توجد بيانات"
+        />
+
+        <Text style={styles.subTitle}>البطاقات الصفراء</Text>
+        <Table
+          columns={[
+            { label: '#', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+            { label: 'اللاعب', w: 230, render: (p) => <Text style={styles.tdName}>{p.name || '—'}</Text> },
+            { label: 'الفريق', w: 191, render: (p) => <Text style={styles.tdMuted}>{p.team_name || '—'}</Text> },
+            { label: 'العدد', w: CONTENT_W - 30 - 230 - 191, render: (p) => <Text style={styles.tdStrong}>{String(p.count ?? 0)}</Text> },
+          ]}
+          rows={yellow}
+          rowKey={(p, i) => p.player_id ?? i}
+          empty="لا توجد بطاقات صفراء"
+        />
+
+        <Text style={styles.subTitle}>البطاقات الحمراء</Text>
+        <Table
+          columns={[
+            { label: '#', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+            { label: 'اللاعب', w: 230, render: (p) => <Text style={styles.tdName}>{p.name || '—'}</Text> },
+            { label: 'الفريق', w: 191, render: (p) => <Text style={styles.tdMuted}>{p.team_name || '—'}</Text> },
+            { label: 'العدد', w: CONTENT_W - 30 - 230 - 191, render: (p) => <Text style={[styles.tdStrong, { color: C.red }]}>{String(p.count ?? 0)}</Text> },
+          ]}
+          rows={red}
+          rowKey={(p, i) => p.player_id ?? i}
+          empty="لا توجد بطاقات حمراء"
+        />
+
+        {own.length > 0 && (
+          <>
+            <Text style={styles.subTitle}>أهداف عكسية</Text>
+            <Table
+              columns={[
+                { label: '#', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+                { label: 'اللاعب', w: 230, render: (p) => <Text style={styles.tdName}>{p.name || '—'}</Text> },
+                { label: 'الفريق', w: 191, render: (p) => <Text style={styles.tdMuted}>{p.team_name || '—'}</Text> },
+                { label: 'العدد', w: CONTENT_W - 30 - 230 - 191, render: (p) => <Text style={styles.tdStrong}>{String(p.count ?? 0)}</Text> },
+              ]}
+              rows={own}
+              rowKey={(p, i) => p.player_id ?? i}
+            />
+          </>
+        )}
+
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
+      </Page>
+
+      {/* ============================ 7. APPROVAL ============================ */}
+      <Page size="A4" style={styles.page}>
+        <SectionHead title="الاعتماد والتوقيع" />
+        <Text style={{ fontSize: 9, color: C.text, textAlign: 'right', width: CONTENT_W }}>
+          تم إعداد هذا التقرير من سجلات البطولة المعتمدة على منصة {brand} بتاريخ {generated}.
+          {isCompleted
+            ? ' وتُعد الأرقام والترتيب الواردة فيه نهائية بعد اعتماد لجنة البطولة.'
+            : ' وتُعد الأرقام والترتيب مرحلية، ولم تُعتمد نهائياً بعد.'}
+        </Text>
+
+        <View style={styles.sigRow}>
+          <View style={styles.sigBox}>
+            <Text style={styles.sigTitle}>رئيس لجنة البطولة</Text>
+            <View style={styles.sigLine}>
+              <Text style={styles.sigHint}>الاسم والتوقيع والتاريخ</Text>
+            </View>
+          </View>
+          <View style={styles.sigBox}>
+            <Text style={styles.sigTitle}>المصادقة (المنصة / الجهة المنظمة)</Text>
+            <View style={styles.sigLine}>
+              <Text style={styles.sigHint}>الختم والتوقيع</Text>
+            </View>
+          </View>
+        </View>
+
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
+      </Page>
     </Document>
   )
 }

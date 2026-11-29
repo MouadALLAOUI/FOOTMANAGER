@@ -302,7 +302,7 @@ export default function Team() {
                   <option value="">{t('dash.unspecified')}</option>
                   {stadiums.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.name} — {s.city}
+                      {s.name}، {s.city}
                     </option>
                   ))}
                 </select>

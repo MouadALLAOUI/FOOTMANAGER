@@ -8,9 +8,10 @@ import { SectionError } from '../../../components/errors'
 import { Card, SectionTitle, Skeleton, Stat, Badge } from '../../../components/dashboard/ui'
 import { Donut, Bars, AreaTrend } from '../../../components/dashboard/charts'
 import RangeFilter, { rangeForPreset } from '../../../components/analytics/RangeFilter'
+import TabbedGrid from '../../../components/analytics/TabbedGrid'
 
 const formColors = {
-  win: 'bg-green-500 text-white',
+  win: 'bg-lime text-lime-ink',
   loss: 'bg-rose-500 text-white',
   draw: 'bg-slate-300 text-slate-700',
 }
@@ -137,11 +138,11 @@ export default function TeamAnalytics() {
       {statsErrorState && <SectionError state={statsErrorState} onRetry={refetchStats} />}
 
       {statsLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-[26px]" />)}
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {statCards.map((s) => (
             <Stat key={s.label} icon={s.icon} label={s.label} value={s.value} accent={s.accent} />
           ))}
@@ -155,8 +156,7 @@ export default function TeamAnalytics() {
       )}
 
       {!statsLoading && !statsErrorState && (
-        <div className="mt-6 grid gap-5 lg:grid-cols-2">
-          <Card title={t('manager.analytics.results')}>
+<TabbedGrid className="mt-6">          <Card title={t('manager.analytics.results')}>
             {resultsDonut.length === 0 ? (
               <p className="py-10 text-center text-sm text-slate-400">{t('manager.analytics.empty')}</p>
             ) : (
@@ -251,7 +251,7 @@ export default function TeamAnalytics() {
               ))}
             </div>
           </Card>
-        </div>
+        </TabbedGrid>
       )}
 
       {/* Player + booking fallback when both breakdowns empty but stats loaded */}

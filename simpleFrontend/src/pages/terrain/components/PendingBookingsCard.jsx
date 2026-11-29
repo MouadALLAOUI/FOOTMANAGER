@@ -55,7 +55,7 @@ export default function PendingBookingsCard({ bookings = [], busy = false, onVie
           {bookings.map((b) => (
             <div
               key={b.id}
-              className="flex flex-col justify-between rounded-xl border border-amber-100 bg-white p-3 shadow-xs hover:border-amber-300 transition-all"
+              className="flex flex-col justify-between rounded-xl border border-amber-100 bg-white p-3 shadow-xs hover:border-amber-300 transition-[color,background-color,border-color,opacity,transform,box-shadow]"
             >
               <div className="flex items-start justify-between gap-2">
                 <button type="button" className="min-w-0 flex-1 text-start" onClick={() => onView?.(b)}>
@@ -63,7 +63,7 @@ export default function PendingBookingsCard({ bookings = [], busy = false, onVie
                     {b.title}
                   </p>
                   <p className="mt-0.5 truncate text-[11px] font-semibold text-slate-500">
-                    {[b.subtitle, b.startTime && `${b.startTime} - ${b.endTime}`].filter(Boolean).join(' • ')}
+                    {[b.subtitle, b.startTime && `${b.startTime} - ${b.endTime}`].filter(Boolean).join('، ')}
                   </p>
                 </button>
                 <div className="shrink-0 rounded-lg bg-emerald-50 px-2 py-0.5 text-center border border-emerald-200">
@@ -76,7 +76,7 @@ export default function PendingBookingsCard({ bookings = [], busy = false, onVie
                 <Button
                   size="sm"
                   variant="soft"
-                  className="flex-1 text-xs py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+                  className="flex-1 text-xs py-1.5 bg-lime hover:opacity-90 text-lime-ink font-bold"
                   disabled={busy}
                   onClick={() => onApprove?.(b.metadata.bookingId)}
                 >

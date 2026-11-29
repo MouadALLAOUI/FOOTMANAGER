@@ -44,7 +44,7 @@ export default function AboutHero() {
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
           <Link
             to="/register"
-            className="btn-ripple flex h-[56px] items-center gap-2.5 rounded-2xl bg-green-500 px-8 text-sm font-bold text-white shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0"
+            className="btn-ripple flex h-[56px] items-center gap-2.5 rounded-2xl bg-lime px-8 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0"
           >
             <FontAwesomeIcon icon={faUserPlus} className="size-5" />
             {t('about.hero.ctaJoin')}
@@ -52,7 +52,7 @@ export default function AboutHero() {
           <button
             type="button"
             onClick={explore}
-            className="flex h-[56px] items-center gap-2.5 rounded-2xl border border-white/25 px-8 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-green-400 hover:text-green-300 active:translate-y-0"
+            className="flex h-[56px] items-center gap-2.5 rounded-2xl border border-white/25 px-8 text-sm font-bold text-white backdrop-blur-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-green-400 hover:text-green-300 active:translate-y-0"
           >
             <FontAwesomeIcon icon={faArrowDown} className="size-5" />
             {t('about.hero.ctaExplore')}

@@ -57,7 +57,7 @@ function TeamCell({ team, fallbackLabel = 'فريق غير محدد', align = 's
       />
       <span
         dir="auto"
-        className={`min-w-0 truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] ${
+        className={`min-w-0 truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink ${
           hasId ? 'group-hover/team:text-[#179955] dark:group-hover/team:text-[#D0FF38] transition-colors' : ''
         }`}
       >
@@ -74,7 +74,7 @@ function TeamCell({ team, fallbackLabel = 'فريق غير محدد', align = 's
     <Link
       to={`/teams/${team.id}`}
       onClick={(e) => e.stopPropagation()}
-      className="group/team block min-w-0 rounded-xl p-1 -m-1 transition-colors hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+      className="group/team block min-w-0 rounded-xl p-1 -m-1 transition-colors hover:bg-paper dark:hover:bg-[#252B27]"
       title={`عرض ملف ${displayName}`}
     >
       {content}
@@ -103,14 +103,14 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
   }
 
   return (
-    <section className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-6 shadow-2xs space-y-4">
+    <section className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-6 shadow-2xs space-y-4">
       {/* Header & Filter Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
+          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
             <History className="size-4" />
           </span>
-          <h2 className="text-base sm:text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h2 className="text-base sm:text-lg font-black text-ink dark:text-on-ink">
             سجل المباريات والنتائج
           </h2>
           {live.length > 0 && (
@@ -121,7 +121,7 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] p-1 border border-[#E1E5DF] dark:border-[#303832]">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-xl bg-paper dark:bg-[#252B27] p-1 border border-line dark:border-[#303832]">
           {TABS.map((tItem) => {
             const active = tab === tItem.key
             return (
@@ -129,18 +129,18 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
                 key={tItem.key}
                 type="button"
                 onClick={() => setTab(tItem.key)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition-all cursor-pointer ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                   active
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink'
                 }`}
               >
                 <span>{tItem.label}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
                     active
-                      ? 'bg-[#111313]/15 text-[#111313]'
-                      : 'bg-white dark:bg-[#1B201D] text-[#65706A] dark:text-[#B2B9B3]'
+                      ? 'bg-ink/15 text-ink'
+                      : 'bg-white dark:bg-[#1B201D] text-muted dark:text-[#B2B9B3]'
                   }`}
                 >
                   {counts[tItem.key]}
@@ -153,16 +153,16 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
 
       {/* Matches List */}
       {visibleList.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] py-10 px-4 text-center">
-          <Swords className="size-7 text-[#65706A] dark:text-[#B2B9B3] mb-2" />
-          <p className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] py-10 px-4 text-center">
+          <Swords className="size-7 text-muted dark:text-[#B2B9B3] mb-2" />
+          <p className="text-sm font-black text-ink dark:text-on-ink">
             {tab === 'upcoming'
               ? 'لا توجد مباريات قادمة مبرمجة حالياً'
               : tab === 'recent'
                 ? 'لا توجد نتائج مباريات مسجلة بعد'
                 : 'لا توجد مباريات مسجلة لهذا الفريق حتى الآن'}
           </p>
-          <p className="mt-1 text-xs text-[#65706A] dark:text-[#B2B9B3] max-w-sm">
+          <p className="mt-1 text-xs text-muted dark:text-[#B2B9B3] max-w-sm">
             ستظهر هنا جميع المباريات الرسمية في البطولات واللقاءات الودية فور جدولتها أو اعتماد نتائجها.
           </p>
         </div>
@@ -205,27 +205,27 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
                       }
                     : undefined
                 }
-                className={`rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5 sm:p-4 transition-all ${
+                className={`rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5 sm:p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   canOpenModal
-                    ? 'cursor-pointer hover:border-[#B8F000] dark:hover:border-[#D0FF38] hover:bg-white dark:hover:bg-[#1B201D]'
+                    ? 'cursor-pointer hover:border-lime dark:hover:border-[#D0FF38] hover:bg-white dark:hover:bg-[#1B201D]'
                     : ''
                 } ${m.groupColor ? 'border-s-4' : ''}`}
                 style={m.groupColor ? { borderInlineStartColor: m.groupColor.hex } : undefined}
               >
                 {/* Top Meta Row */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#E1E5DF]/70 dark:border-[#303832]/70">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-line/70 dark:border-[#303832]/70">
                   <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                     {m.tournamentKey ? (
                       <Link
                         to={`/tournaments/${encodeURIComponent(m.tournamentKey)}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 rounded-full bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] hover:border-[#B8F000] dark:hover:border-[#D0FF38] px-2.5 py-0.5 text-[11px] font-black text-[#111313] dark:text-[#F5F7F2] transition-colors max-w-[200px] sm:max-w-xs"
+                        className="inline-flex items-center gap-1 rounded-full bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] hover:border-lime dark:hover:border-[#D0FF38] px-2.5 py-0.5 text-[11px] font-black text-ink dark:text-on-ink transition-colors max-w-[200px] sm:max-w-xs"
                       >
                         <Trophy className="size-3 shrink-0 text-[#179955] dark:text-[#D0FF38]" />
                         <span className="truncate">{m.tournamentName}</span>
                       </Link>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-2.5 py-0.5 text-[11px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-2.5 py-0.5 text-[11px] font-black text-muted dark:text-[#B2B9B3]">
                         <Swords className="size-3 shrink-0 text-[#179955] dark:text-[#D0FF38]" />
                         <span>{m.tournamentName || 'مباراة ودية'}</span>
                       </span>
@@ -241,7 +241,7 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
                     )}
 
                     {m.roundName && (
-                      <span className="rounded-full bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-2 py-0.5 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                      <span className="rounded-full bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-2 py-0.5 text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                         {m.roundName}
                       </span>
                     )}
@@ -287,23 +287,23 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
                   {/* Center Score / VS Pill */}
                   <div className="flex flex-col items-center justify-center min-w-[76px] sm:min-w-[100px] text-center">
                     {(isFinished || isLive) && m.homeScore != null && m.awayScore != null ? (
-                      <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1.5 shadow-2xs">
-                        <span className="text-base sm:text-lg font-black tabular-nums text-[#111313] dark:text-[#D0FF38]">
+                      <div className="inline-flex items-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1.5 shadow-2xs">
+                        <span className="text-base sm:text-lg font-black tabular-nums text-ink dark:text-[#D0FF38]">
                           {m.homeScore}
                         </span>
-                        <span className="text-xs font-black text-[#65706A] dark:text-[#B2B9B3]">-</span>
-                        <span className="text-base sm:text-lg font-black tabular-nums text-[#111313] dark:text-[#D0FF38]">
+                        <span className="text-xs font-black text-muted dark:text-[#B2B9B3]">-</span>
+                        <span className="text-base sm:text-lg font-black tabular-nums text-ink dark:text-[#D0FF38]">
                           {m.awayScore}
                         </span>
                       </div>
                     ) : (
-                      <span className="inline-flex items-center justify-center rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1 text-xs sm:text-sm font-black text-[#65706A] dark:text-[#B2B9B3]">
+                      <span className="inline-flex items-center justify-center rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1 text-xs sm:text-sm font-black text-muted dark:text-[#B2B9B3]">
                         VS
                       </span>
                     )}
 
                     {isFinished && m.homePen != null && m.awayPen != null && (
-                      <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] tabular-nums">
+                      <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-muted dark:text-[#B2B9B3] tabular-nums">
                         <span>ترجيح:</span>
                         <span>{m.homePen}</span>
                         <span>-</span>
@@ -321,7 +321,7 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
 
                 {/* Footer Row: Date, Stadium, Details / Live CTA */}
                 {(dayText || timeText || m.stadiumName || canOpenModal || m.publicToken || m.inviteToken) && (
-                  <div className="mt-2.5 pt-2.5 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                  <div className="mt-2.5 pt-2.5 border-t border-line/70 dark:border-[#303832]/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
                       {(dayText || timeText) && (
                         <span className="inline-flex items-center gap-1">
@@ -363,7 +363,7 @@ export default function TeamMatchHistory({ matches, onOpenMatch }) {
                         <Link
                           to={`/matches/invite/${encodeURIComponent(m.inviteToken)}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-2.5 py-1 text-[10px] font-black text-[#111313] hover:brightness-95 transition-all"
+                          className="inline-flex items-center gap-1 rounded-lg bg-lime dark:bg-[#D0FF38] px-2.5 py-1 text-[10px] font-black text-lime-ink hover:brightness-95 transition-[color,background-color,border-color,opacity,transform,box-shadow]"
                         >
                           <ExternalLink className="size-3" />
                           <span>عرض التحدي</span>

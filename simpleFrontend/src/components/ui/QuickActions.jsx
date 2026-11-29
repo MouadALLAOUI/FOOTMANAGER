@@ -7,7 +7,7 @@ function ActionIcon({ action, className }) {
   return <Icon className={className} />
 }
 
-export default function QuickActions({ open, onToggle, onClose, onSelect, actions = [], label, triggerClassName = '' }) {
+export default function QuickActions({ open, onToggle, onClose, onSelect, actions = [], label, triggerClassName = 'inline-flex' }) {
   const { t } = useTranslation()
 
   return (
@@ -17,7 +17,7 @@ export default function QuickActions({ open, onToggle, onClose, onSelect, action
         onClick={onToggle}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`inline-flex items-center gap-2 ${triggerClassName}`}
+        className={`items-center gap-2 ${triggerClassName}`}
       >
         <Plus className="size-4" />
         {t(label)}

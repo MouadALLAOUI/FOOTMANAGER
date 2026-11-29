@@ -10,7 +10,7 @@ export default function PlansErrorState({ message, onRetry }) {
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex h-[48px] items-center justify-center gap-2 rounded-2xl bg-green-500 px-6 text-sm font-bold text-white transition-colors hover:bg-green-400"
+        className="inline-flex h-[48px] items-center justify-center gap-2 rounded-2xl bg-lime px-6 text-sm font-bold text-lime-ink transition-colors hover:bg-green-400"
       >
         <RefreshCw className="size-4" />
         {t('pricing.page.plansRetry')}

@@ -83,7 +83,7 @@ export default function PlayerTeam() {
               )}
             </p>
             <p className="text-xs font-semibold text-slate-400">
-              {team.city || ''} {team.city && team.category ? '• ' : ''}{team.category === 'adult' ? 'كبار' : team.category === 'teenager' ? 'شباب' : team.category || ''}
+              {team.city || ''} {team.city && team.category ? '، ' : ''}{team.category === 'adult' ? 'كبار' : team.category === 'teenager' ? 'شباب' : team.category || ''}
             </p>
           </div>
           <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-600 ring-1 ring-emerald-200">

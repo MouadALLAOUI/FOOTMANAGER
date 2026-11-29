@@ -120,7 +120,7 @@ export default function Search({ city, onCityChange, date, onDateChange, onSubmi
           <div className="p-0 lg:ps-2">
             <button
               type="submit"
-              className="group flex h-full w-full items-center justify-center gap-2 rounded-[22px] bg-green-500 px-6 py-4 text-lg font-extrabold text-white shadow-lg shadow-green-500/30 transition hover:bg-green-600 active:scale-[0.98]"
+              className="group flex h-full w-full items-center justify-center gap-2 rounded-[22px] bg-lime px-6 py-4 text-lg font-extrabold text-lime-ink shadow-lg shadow-green-500/30 transition hover:opacity-90 active:scale-[0.98]"
             >
               <FontAwesomeIcon icon={faMagnifyingGlass} className="size-5 transition-transform group-hover:scale-110" />
               {t('landing.hero.search')}

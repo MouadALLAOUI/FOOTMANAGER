@@ -19,10 +19,10 @@ export default function FeaturedTournaments({ tournaments }) {
             <Sparkles className="size-3.5" />
             <span>{t('public.tournaments.upcoming.eyebrow', 'أبرز المسابقات')}</span>
           </div>
-          <h2 className="mt-1 text-xl font-black text-[#111313] dark:text-[#D0FF38] md:text-2xl">
+          <h2 className="mt-1 text-xl font-black text-ink dark:text-[#D0FF38] md:text-2xl">
             {t('public.tournaments.upcoming.title', 'البطولات المميزة والقادمة')}
           </h2>
-          <p className="mt-1 text-xs font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+          <p className="mt-1 text-xs font-semibold text-muted dark:text-[#B2B9B3]">
             {t('public.tournaments.upcoming.subtitle', 'بطولات مفتوحة للتسجيل أو جارية حالياً')}
           </p>
         </div>
@@ -46,7 +46,7 @@ export default function FeaturedTournaments({ tournaments }) {
             <Link
               key={tour.id}
               to={`/tournaments/${tour.slug || tour.id}`}
-              className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-xs transition-all duration-300 hover:-translate-y-1 sm:w-80"
+              className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-1 sm:w-80"
             >
               <div
                 className="relative flex h-24 items-center justify-between overflow-hidden px-4"
@@ -92,7 +92,7 @@ export default function FeaturedTournaments({ tournaments }) {
 
                 <div className="relative z-10 shrink-0">
                   {isOpen ? (
-                    <span className="rounded-full bg-green-500 px-2.5 py-1 text-[10px] font-black text-white shadow-[0_4px_12px_rgba(22,163,74,0.4)]">
+                    <span className="rounded-full bg-lime px-2.5 py-1 text-[10px] font-black text-lime-ink shadow-[0_4px_12px_rgba(22,163,74,0.4)]">
                       {tour.remaining_teams != null
                         ? t('public.tournaments.spotsLeft', { count: tour.remaining_teams })
                         : t('status.open_for_registration', 'التسجيل مفتوح')}
@@ -131,8 +131,8 @@ export default function FeaturedTournaments({ tournaments }) {
                   )}
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-3">
-                  <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <div className="mt-3 flex items-center justify-between border-t border-line dark:border-[#303832] pt-3">
+                  <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                     {tour.organizer?.name ? `${t('public.tournaments.organizer', 'المنظم')}: ${tour.organizer.name}` : ''}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-black text-[#16834A] dark:text-[#D0FF38] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform">

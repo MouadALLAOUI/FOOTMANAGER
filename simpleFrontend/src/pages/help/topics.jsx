@@ -39,7 +39,7 @@ export default function HelpTopics({ content }) {
               <Link
                 key={topic.id}
                 to={topic.to}
-                className="group relative overflow-hidden rounded-[26px] bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/60 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_60px_-16px_rgba(15,23,42,0.22)] hover:ring-green-500/60"
+                className="group relative overflow-hidden rounded-[26px] bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/60 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_24px_60px_-16px_rgba(15,23,42,0.22)] hover:ring-green-500/60"
               >
                 <div className="pointer-events-none absolute -end-10 -top-10 size-32 rounded-full bg-green-500/5 transition-transform duration-300 ease-out group-hover:scale-150" />
                 <span className="relative grid size-13 place-items-center rounded-2xl bg-green-500/10 text-green-600 transition-colors duration-300 group-hover:bg-green-500 group-hover:text-white">

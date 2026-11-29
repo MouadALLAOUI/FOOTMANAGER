@@ -42,7 +42,7 @@ export default function AddDayModal({ open, onClose, initialDate = '', existingD
 
         {alreadyExists && (
           <p className="rounded-xl border border-amber-300/60 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-xs font-bold text-amber-800 dark:text-amber-300">
-            هذا التاريخ موجود بالفعل في جدول الأيام — سيتم فتحه مباشرة.
+            هذا التاريخ موجود بالفعل في جدول الأيام. سيتم فتحه مباشرة.
           </p>
         )}
 

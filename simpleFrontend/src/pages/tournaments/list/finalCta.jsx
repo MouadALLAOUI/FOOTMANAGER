@@ -51,7 +51,7 @@ export default function FinalCta() {
             <button
               type="button"
               onClick={scrollToDirectory}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 text-xs font-black text-slate-900 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-100 sm:w-auto"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-6 text-xs font-black text-slate-900 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-slate-100 sm:w-auto"
             >
               <ArrowUp className="size-3.5" />
               <span>{t('public.tournaments.finalCta.exploreAll', 'تصفح كل البطولات')}</span>
@@ -61,7 +61,7 @@ export default function FinalCta() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 text-xs font-black text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-green-400 hover:bg-white/15 sm:w-auto"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 text-xs font-black text-white backdrop-blur-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-400 hover:bg-white/15 sm:w-auto"
             >
               <MessageCircle className="size-3.5 text-green-400" />
               <span>{t('public.tournaments.finalCta.contactUs', 'تواصل مع إدارة المنصة')}</span>

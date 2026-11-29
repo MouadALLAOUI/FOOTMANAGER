@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { UserPlus } from 'lucide-react'
 
 const PRIMARY_BUTTON =
-  'inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-green-500 px-7 text-sm font-bold text-white shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0'
+  'inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-lime px-7 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0'
 
 export default function UpgradeButton({ isCurrentPlan, isAuthenticated, actionLabel, onSubscribe }) {
   const { t } = useTranslation()

@@ -1,6 +1,39 @@
 import { useState } from 'react'
-import { Check, Copy, Link as LinkIcon, MessageCircle, Share2, Sparkles } from 'lucide-react'
+import { Check, Copy, MessageCircle, Share2 } from 'lucide-react'
 import { useToast } from '../ui/Toast'
+import { SHARE_TEMPLATES, setShareTemplateId, useShareTemplateId } from '../../lib/shareCardTemplates'
+
+// A row of one link: read-only field + copy button.
+function LinkRow({ label, url, copied, onCopy }) {
+  return (
+    <div className="space-y-1.5">
+      <p className="text-xs font-bold text-ink dark:text-on-ink">{label}</p>
+      <div className="flex items-center gap-2">
+        <input
+          type="text"
+          readOnly
+          value={url}
+          onClick={(e) => e.target.select()}
+          aria-label={label}
+          dir="ltr"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#101211] px-3 text-xs font-semibold text-ink dark:text-on-ink outline-none select-all"
+        />
+        <button
+          type="button"
+          onClick={onCopy}
+          className={`inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-black transition-colors cursor-pointer ${
+            copied
+              ? 'bg-lime text-lime-ink'
+              : 'border border-line dark:border-[#303832] bg-white dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#303832]'
+          }`}
+        >
+          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+          <span>{copied ? 'تم النسخ' : 'نسخ'}</span>
+        </button>
+      </div>
+    </div>
+  )
+}
 
 export default function QuickShareCard({
   tournament,
@@ -11,6 +44,7 @@ export default function QuickShareCard({
   const { toast } = useToast()
   const [copiedJoin, setCopiedJoin] = useState(false)
   const [copiedTour, setCopiedTour] = useState(false)
+  const templateId = useShareTemplateId()
 
   if (!tournament) return null
 
@@ -30,7 +64,7 @@ export default function QuickShareCard({
         setCopiedTour(true)
         setTimeout(() => setCopiedTour(false), 2200)
       }
-      toast.success('تم نسخ الرابط بنجاح! 📋')
+      toast.success('تم نسخ الرابط بنجاح!')
     } catch {
       toast.error('تعذر نسخ الرابط تلقائياً')
     }
@@ -51,29 +85,27 @@ export default function QuickShareCard({
   if (compact) {
     return (
       <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-        {/* Short Join Link Copy Button */}
         <button
           type="button"
           onClick={() => handleCopy(shortJoinUrl, true)}
-          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors cursor-pointer ${
             copiedJoin
-              ? 'border-emerald-500 bg-emerald-500 text-white shadow-xs'
-              : 'border-slate-300 bg-white text-slate-700 hover:border-emerald-500 hover:text-emerald-700 shadow-2xs'
+              ? 'border-lime bg-lime text-lime-ink'
+              : 'border-line dark:border-[#303832] bg-white dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#303832]'
           }`}
           title="نسخ رابط الانضمام المختصر"
         >
-          {copiedJoin ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-          <span>{copiedJoin ? 'تم النسخ! ✓' : 'نسخ رابط الانضمام'}</span>
+          {copiedJoin ? <Check className="size-4" /> : <Copy className="size-4" />}
+          <span>{copiedJoin ? 'تم النسخ' : 'نسخ رابط الانضمام'}</span>
         </button>
 
-        {/* WhatsApp Share Button */}
         <button
           type="button"
           onClick={() => handleWhatsAppShare(shortJoinUrl, true)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white px-3 py-1.5 text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-95"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-lime dark:bg-[#D0FF38] px-3 text-xs font-black text-lime-ink transition-colors hover:brightness-105 cursor-pointer"
           title="مشاركة رابط الانضمام عبر واتساب"
         >
-          <MessageCircle className="size-3.5" />
+          <MessageCircle className="size-4" />
           <span>مشاركة عبر واتساب</span>
         </button>
       </div>
@@ -81,23 +113,19 @@ export default function QuickShareCard({
   }
 
   return (
-    <div
-      className={`rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/20 via-slate-900/90 to-slate-950 p-4 sm:p-5 shadow-lg text-slate-100 ${className}`}
+    <section
+      aria-label="روابط المشاركة السريعة"
+      className={`rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-2xs text-ink dark:text-on-ink ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3 mb-3.5">
-        <div className="flex items-center gap-2.5">
-          <div className="grid size-9 place-items-center rounded-xl bg-emerald-500/20 text-[#10B981] ring-1 ring-emerald-500/40 shrink-0">
-            <Share2 className="size-4" />
-          </div>
-          <div>
-            <h4 className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
-              <span>روابط المشاركة السريعة</span>
-              <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.2 text-[10px] font-bold text-emerald-400">
-                روابط مختصرة
-              </span>
-            </h4>
-            <p className="text-[11px] text-slate-400">
-              شارك رابط التسجيل والبطولة بسهولة مع الفرق والمسيرين عبر واتساب.
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/15 text-lime-ink dark:text-[#D0FF38]">
+            <Share2 className="size-5" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="text-sm font-black text-ink dark:text-on-ink">روابط المشاركة</h3>
+            <p className="text-xs font-semibold text-muted dark:text-[#B2B9B3]">
+              أرسل رابط التسجيل للفرق أو رابط البطولة لجمهورك.
             </p>
           </div>
         </div>
@@ -105,76 +133,57 @@ export default function QuickShareCard({
         <button
           type="button"
           onClick={() => handleWhatsAppShare(shortJoinUrl, true)}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#10B981] hover:bg-emerald-600 text-white font-bold text-xs px-4 py-2.5 shadow-md shadow-emerald-950/50 transition-all shrink-0 cursor-pointer active:scale-95"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime dark:bg-[#D0FF38] px-4 text-sm font-black text-lime-ink transition-colors hover:brightness-105 cursor-pointer"
         >
           <MessageCircle className="size-4" />
-          <span>مشاركة سريعة عبر واتساب</span>
+          <span>مشاركة عبر واتساب</span>
         </button>
       </div>
 
-      <div className="space-y-3">
-        {/* رابط الانضمام المختصر */}
-        <div>
-          <label className="block text-[11px] font-bold text-slate-300 mb-1">
-            رابط انضمام وتسجيل الفرق المباشر:
-          </label>
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1 min-w-0">
-              <input
-                type="text"
-                readOnly
-                value={shortJoinUrl}
-                onClick={(e) => e.target.select()}
-                className="h-10 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-3 text-xs font-mono text-emerald-400 select-all outline-none"
-              />
-            </div>
-            <button
-              type="button"
-              onClick={() => handleCopy(shortJoinUrl, true)}
-              className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-2xl px-4 text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs ${
-                copiedJoin
-                  ? 'bg-emerald-500 text-white'
-                  : 'border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:border-emerald-500'
-              }`}
-            >
-              {copiedJoin ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-              <span>{copiedJoin ? 'تم النسخ!' : 'نسخ الرابط'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* رابط صفحة البطولة المختصر */}
-        {type === 'both' && (
-          <div>
-            <label className="block text-[11px] font-bold text-slate-300 mb-1">
-              رابط صفحة البطولة العامة:
-            </label>
-            <div className="flex items-center gap-2">
-              <div className="relative flex-1 min-w-0">
-                <input
-                  type="text"
-                  readOnly
-                  value={shortTourUrl}
-                  onClick={(e) => e.target.select()}
-                  className="h-10 w-full rounded-2xl border border-slate-700 bg-slate-950/80 px-3 text-xs font-mono text-slate-300 select-all outline-none"
-                />
-              </div>
+      {/* Design of the shareable cards (match, summary and player cards) */}
+      <div className="mt-4 space-y-2 border-t border-line dark:border-[#303832] pt-4">
+        <p className="text-xs font-bold text-ink dark:text-on-ink">تصميم البطاقات القابلة للمشاركة</p>
+        <div role="radiogroup" aria-label="تصميم البطاقة" className="grid gap-2 sm:grid-cols-3">
+          {SHARE_TEMPLATES.map((tpl) => {
+            const selected = templateId === tpl.id
+            return (
               <button
+                key={tpl.id}
                 type="button"
-                onClick={() => handleCopy(shortTourUrl, false)}
-                className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-2xl px-4 text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs ${
-                  copiedTour
-                    ? 'bg-emerald-500 text-white'
-                    : 'border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:border-emerald-500'
+                role="radio"
+                aria-checked={selected}
+                onClick={() => setShareTemplateId(tpl.id)}
+                className={`flex min-h-14 items-center gap-3 rounded-xl border p-2.5 text-start transition-colors cursor-pointer ${
+                  selected ? 'border-lime bg-lime/15' : 'border-line dark:border-[#303832] bg-white dark:bg-[#252B27] hover:bg-paper dark:hover:bg-[#303832]'
                 }`}
               >
-                {copiedTour ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-                <span>{copiedTour ? 'تم النسخ!' : 'نسخ الرابط'}</span>
+                <span className="size-9 shrink-0 rounded-lg ring-1 ring-black/10" style={{ background: tpl.swatch }} aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block text-xs font-black text-ink dark:text-on-ink">{tpl.label}</span>
+                  <span className="block text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">{tpl.hint}</span>
+                </span>
               </button>
-            </div>
-          </div>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="mt-4 space-y-4 border-t border-line dark:border-[#303832] pt-4">
+        <LinkRow
+          label="رابط التسجيل للفرق"
+          url={shortJoinUrl}
+          copied={copiedJoin}
+          onCopy={() => handleCopy(shortJoinUrl, true)}
+        />
+        {type === 'both' && (
+          <LinkRow
+            label="رابط صفحة البطولة العامة"
+            url={shortTourUrl}
+            copied={copiedTour}
+            onCopy={() => handleCopy(shortTourUrl, false)}
+          />
         )}
       </div>
-    </div>
+    </section>
   )
 }

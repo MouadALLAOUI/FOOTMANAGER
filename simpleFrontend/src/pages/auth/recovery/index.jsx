@@ -160,7 +160,7 @@ export default function RecoveryApply() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-green-500 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(22,163,74,0.28)] transition hover:bg-green-600 disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-lime py-3.5 text-sm font-bold text-lime-ink shadow-[0_8px_20px_rgba(22,163,74,0.28)] transition hover:opacity-90 disabled:opacity-50"
           >
             {loading ? (
               <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />

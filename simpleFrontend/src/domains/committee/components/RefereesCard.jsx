@@ -55,7 +55,7 @@ export default function RefereesCard({ referees, assigned, setAssigned, newRefNa
           inputMode="tel"
           className={`${inputClass} mt-2`}
         />
-        <button className="mt-2 w-full rounded-md bg-green-500 px-4 py-2 font-semibold text-white" onClick={addReferee} disabled={addingReferee}>
+        <button className="mt-2 w-full rounded-md bg-lime px-4 py-2 font-semibold text-lime-ink" onClick={addReferee} disabled={addingReferee}>
           <Plus className="size-4" />
           {t('committee.result.addRefereeBtn')}
         </button>

@@ -95,7 +95,7 @@ export default function DataTable({
                   type="button"
                   onClick={() => onTabChange(t.value)}
                   className={cn(
-                    'flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-bold transition-all duration-200',
+                    'flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200',
                     tabValue === t.value
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-500 hover:text-slate-800',
@@ -128,7 +128,7 @@ export default function DataTable({
                   onChange={(e) => setTerm(e.target.value)}
                   placeholder={searchPlaceholder || t('admin.table.search')}
                   aria-label={searchPlaceholder || t('admin.table.search')}
-                  className="h-9 w-full rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] ps-10 pe-4 text-xs sm:text-sm text-[#111313] dark:text-[#F5F7F2] outline-none transition-all placeholder-[#65706A] dark:placeholder-[#B2B9B3]/50 focus:border-[#B8F000] dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-[#B8F000]/25 sm:w-64"
+                  className="h-9 w-full rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] ps-10 pe-4 text-xs sm:text-sm text-ink dark:text-on-ink outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder-muted dark:placeholder-[#B2B9B3]/50 focus:border-lime dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-lime/25 sm:w-64"
                 />
               </div>
             )}
@@ -136,7 +136,7 @@ export default function DataTable({
         </div>
 
         {selectable && selected.length > 0 && (
-          <div className="fade-in flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#111313] dark:bg-[#252B27] px-4 py-2.5">
+          <div className="fade-in flex flex-wrap items-center justify-between gap-3 rounded-lg bg-ink dark:bg-[#252B27] px-4 py-2.5">
             <p className="text-xs font-bold text-white">
               {t('admin.table.selectedCount', { count: selected.length })}
             </p>
@@ -170,10 +170,78 @@ export default function DataTable({
           icon={Inbox}
         />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-start">
+        <>
+        <div className="md:hidden divide-y divide-line dark:divide-[#303832]">
+          {rows.map((row) => {
+            const id = row[rowKey]
+            const isSelected = selected.includes(id)
+            const titleCol = columns[0]
+            const restCols = columns.slice(1)
+            const cellValue = (col) => (col.render ? col.render(row) : row[col.key] ?? '—')
+            return (
+              <div
+                key={id}
+                onClick={onRowClick ? () => onRowClick(row) : undefined}
+                className={cn(
+                  'space-y-2.5 p-3.5',
+                  onRowClick && 'cursor-pointer active:bg-paper-2/40 dark:active:bg-[#252B27]/40',
+                  isSelected && 'bg-lime/15 dark:bg-[#D0FF38]/10',
+                )}
+              >
+                <div className="flex items-start gap-3">
+                  {selectable && (
+                    <input
+                      type="checkbox"
+                      checked={isSelected}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={() => toggleOne(id)}
+                      className="mt-1 size-5 shrink-0 rounded border-slate-300 accent-lime dark:accent-[#D0FF38]"
+                      aria-label={String(id)}
+                    />
+                  )}
+                  <div className="min-w-0 flex-1 text-sm font-bold text-ink dark:text-on-ink break-words">
+                    {titleCol ? cellValue(titleCol) : null}
+                  </div>
+                </div>
+                {restCols.length > 0 && (() => {
+                  const actionCols = restCols.filter((c) => c.key === 'actions')
+                  const dataCols = restCols.filter((c) => c.key !== 'actions')
+                  const field = (col) => (
+                    <div key={col.key} className="min-w-0">
+                      {typeof col.label === 'string' && col.label && (
+                        <dt className="font-bold text-muted dark:text-[#B2B9B3]">{col.label}</dt>
+                      )}
+                      <dd className="mt-0.5 break-words font-semibold text-ink dark:text-on-ink">{cellValue(col)}</dd>
+                    </div>
+                  )
+                  return (
+                    <>
+                      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-xs">{dataCols.slice(0, 2).map(field)}</dl>
+                      {dataCols.length > 2 && (
+                        <details className="group text-xs" onClick={(e) => e.stopPropagation()}>
+                          <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold text-ink">
+                            <span className="group-open:hidden">عرض التفاصيل</span>
+                            <span className="hidden group-open:inline">إخفاء التفاصيل</span>
+                          </summary>
+                          <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-3">{dataCols.slice(2).map(field)}</dl>
+                        </details>
+                      )}
+                      {actionCols.map((col) => (
+                        <div key={col.key} onClick={(e) => e.stopPropagation()} className="flex flex-wrap gap-2">
+                          {cellValue(col)}
+                        </div>
+                      ))}
+                    </>
+                  )
+                })()}
+              </div>
+            )
+          })}
+        </div>
+        <div className="hidden overflow-x-auto md:block">
+          <table className="w-full min-w-0 text-start xl:min-w-[720px]">
             <thead>
-              <tr className="border-b border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27]">
+              <tr className="border-b border-line dark:border-[#303832] bg-paper dark:bg-[#252B27]">
                 {selectable && (
                   <th className="w-12 px-5 py-3.5">
                     <input
@@ -183,12 +251,12 @@ export default function DataTable({
                         if (el) el.indeterminate = someSelected && !allSelected
                       }}
                       onChange={toggleAll}
-                      className="size-4 rounded border-slate-300 accent-[#B8F000] dark:accent-[#D0FF38]"
+                      className="size-4 rounded border-slate-300 accent-lime dark:accent-[#D0FF38]"
                     />
                   </th>
                 )}
                 {columns.map((col) => (
-                  <th key={col.key} className={cn('px-5 py-3.5 text-start text-[11px] font-black uppercase tracking-wider text-[#65706A] dark:text-[#B2B9B3]', col.className)}>
+                  <th key={col.key} className={cn('px-3 py-3 text-start text-[11px] xl:px-5 xl:py-3.5 font-black text-muted dark:text-[#B2B9B3]', col.className)}>
                     {headerCell(col)}
                   </th>
                 ))}
@@ -210,9 +278,9 @@ export default function DataTable({
                     }}
                     tabIndex={onRowClick ? 0 : undefined}
                     className={cn(
-                      'border-b border-[#E1E5DF]/50 dark:border-[#303832]/50 transition-colors last:border-0',
-                      onRowClick ? 'cursor-pointer hover:bg-[#E9ECE7]/40 dark:hover:bg-[#252B27]/40' : '',
-                      isSelected && 'bg-[#B8F000]/15 dark:bg-[#D0FF38]/10 text-[#111313] dark:text-[#F5F7F2]',
+                      'border-b border-line/50 dark:border-[#303832]/50 transition-colors last:border-0',
+                      onRowClick ? 'cursor-pointer hover:bg-paper-2/40 dark:hover:bg-[#252B27]/40' : '',
+                      isSelected && 'bg-lime/15 dark:bg-[#D0FF38]/10 text-lime-ink dark:text-on-ink',
                     )}
                     style={{ animationDelay: `${i * 20}ms` }}
                   >
@@ -222,12 +290,12 @@ export default function DataTable({
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleOne(id)}
-                          className="size-4 rounded border-slate-300 accent-[#B8F000] dark:accent-[#D0FF38]"
+                          className="size-4 rounded border-slate-300 accent-lime dark:accent-[#D0FF38]"
                         />
                       </td>
                     )}
                     {columns.map((col) => (
-                      <td key={col.key} className={cn('px-5 py-3.5 text-sm text-[#111313] dark:text-[#F5F7F2]', col.className)}>
+                      <td key={col.key} className={cn('px-3 py-3 text-sm text-ink dark:text-on-ink [overflow-wrap:anywhere] xl:px-5 xl:py-3.5', col.className)}>
                         {col.render ? col.render(row) : row[col.key] ?? '—'}
                       </td>
                     ))}
@@ -237,6 +305,7 @@ export default function DataTable({
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {!loading && rows.length > 0 && onPageChange && (

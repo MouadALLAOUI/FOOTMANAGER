@@ -58,9 +58,9 @@ export default function FilterToolbar({ filters, onToggle, onReset, sort, onSort
   }, [open])
 
   const chipClass = (category, value) =>
-    `rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ease-out ${
+    `rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out ${
       isActive(category, value)
-        ? 'bg-green-500 text-white shadow-[0_8px_20px_rgba(22,163,74,0.35)]'
+        ? 'bg-lime text-lime-ink shadow-[0_8px_20px_rgba(22,163,74,0.35)]'
         : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:ring-slate-300'
     }`
 
@@ -84,7 +84,7 @@ export default function FilterToolbar({ filters, onToggle, onReset, sort, onSort
   const mobileChips = <div className="flex items-center gap-2.5">{chipButtons}</div>
 
   const sortControl = (
-    <label className="relative flex h-11 items-center gap-2 rounded-lg bg-white dark:bg-[#1B201D] px-3 border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2]">
+    <label className="relative flex h-11 items-center gap-2 rounded-lg bg-white dark:bg-[#1B201D] px-3 border border-line dark:border-[#303832] text-ink dark:text-on-ink">
       <span className="text-xs font-semibold text-slate-400">{t('fieldsPage.toolbar.sortLabel')}</span>
       <select
         value={sort}
@@ -102,14 +102,14 @@ export default function FilterToolbar({ filters, onToggle, onReset, sort, onSort
   )
 
   const viewControl = (
-    <div className="flex h-11 items-center rounded-lg bg-[#E9ECE7] dark:bg-[#252B27] p-1">
+    <div className="flex h-11 items-center rounded-lg bg-paper-2 dark:bg-[#252B27] p-1">
       {(['grid', 'list']).map((mode) => (
         <button
           key={mode}
           type="button"
           aria-label={mode}
           onClick={() => onViewChange(mode)}
-          className={`grid size-9 place-items-center rounded-xl transition-all duration-300 ${
+          className={`grid size-9 place-items-center rounded-xl transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ${
             view === mode
               ? 'bg-white text-green-600 shadow-[0_4px_12px_rgba(17,24,39,0.12)]'
               : 'text-slate-500 hover:text-slate-800'
@@ -143,7 +143,7 @@ export default function FilterToolbar({ filters, onToggle, onReset, sort, onSort
         >
           <FontAwesomeIcon icon={faSliders} className="size-4" />
           {activeCount > 0 && (
-            <span className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-green-500 text-[10px] font-extrabold text-white shadow-md">
+            <span className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-lime text-[10px] font-extrabold text-lime-ink shadow-md">
               {activeCount}
             </span>
           )}
@@ -168,8 +168,8 @@ export default function FilterToolbar({ filters, onToggle, onReset, sort, onSort
               >
                 <div className="h-[6px] w-[70px] rounded-full bg-slate-200" />
               </div>
-              <div className="relative flex items-center justify-between border-b border-[#E1E5DF] dark:border-[#303832] pb-4">
-                <h3 className="flex items-center gap-2 text-lg font-extrabold text-[#111313] dark:text-[#F5F7F2]">
+              <div className="relative flex items-center justify-between border-b border-line dark:border-[#303832] pb-4">
+                <h3 className="flex items-center gap-2 text-lg font-extrabold text-ink dark:text-on-ink">
                   <FontAwesomeIcon icon={faSliders} className="size-5 text-[#16834A] dark:text-[#D0FF38]" />
                   {t('fieldsPage.toolbar.sortView')}
                 </h3>
@@ -177,7 +177,7 @@ export default function FilterToolbar({ filters, onToggle, onReset, sort, onSort
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label={t('common.close')}
-                  className="grid size-10 place-items-center rounded-full bg-slate-100 dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] transition hover:rotate-90 hover:text-[#111313] dark:hover:text-[#F5F7F2] cursor-pointer"
+                  className="grid size-10 place-items-center rounded-full bg-slate-100 dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] transition hover:rotate-90 hover:text-ink dark:hover:text-on-ink cursor-pointer"
                 >
                   <FontAwesomeIcon icon={faXmark} className="size-5" />
                 </button>
@@ -191,7 +191,7 @@ export default function FilterToolbar({ filters, onToggle, onReset, sort, onSort
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="h-12 w-full rounded-2xl bg-[#B8F000] dark:bg-[#D0FF38] text-sm font-black text-[#111313] transition-all hover:brightness-105 active:scale-95 cursor-pointer"
+                className="h-12 w-full rounded-2xl bg-lime dark:bg-[#D0FF38] text-sm font-black text-lime-ink transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:brightness-105 active:scale-95 cursor-pointer"
               >
                 {t('timePicker.ok')}
               </button>

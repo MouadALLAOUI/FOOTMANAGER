@@ -25,7 +25,7 @@ export default function CalendarEvent({ event, top, height, onClick }) {
       type="button"
       onClick={onClick}
       title={`${event.title} (${event.startTime} - ${event.endTime})`}
-      className={`absolute inset-x-1 z-10 flex flex-col justify-center overflow-hidden rounded-lg px-2 py-1 text-start transition-all hover:scale-[1.01] hover:shadow-md cursor-pointer ${
+      className={`absolute inset-x-1 z-10 flex flex-col justify-center overflow-hidden rounded-lg px-2 py-1 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-[1.01] hover:shadow-md cursor-pointer ${
         eventStyles[event.status] || eventStyles.booked
       } ${isSubscription ? 'ring-1 ring-white/60' : ''}`}
       style={{ top, height }}
@@ -41,7 +41,7 @@ export default function CalendarEvent({ event, top, height, onClick }) {
 
       {!compact && (
         <span className="relative mt-0.5 truncate text-[9px] font-bold opacity-90">
-          {event.startTime} — {event.endTime}
+          {event.startTime} إلى {event.endTime}
         </span>
       )}
 

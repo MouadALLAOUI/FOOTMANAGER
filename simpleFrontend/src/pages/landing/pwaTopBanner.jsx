@@ -71,11 +71,11 @@ export default function PwaTopBanner({ theme = 'dark', onVisibilityChange }) {
     return (
       <div
         role="status"
-        className="relative z-[var(--z-sticky)] w-full border-b bg-emerald-600 text-white border-emerald-500 py-2 px-4 shadow-md transition-all animate-fade-in"
+        className="relative z-[var(--z-sticky)] w-full border-b bg-lime text-lime-ink border-emerald-500 py-2 px-4 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] animate-fade-in"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 text-xs font-black sm:text-sm">
           <CheckCircle className="size-4 shrink-0 text-white" />
-          <span className="whitespace-nowrap">تم تثبيت التطبيق بنجاح! ⚽</span>
+          <span className="whitespace-nowrap">تم تثبيت التطبيق بنجاح! </span>
         </div>
       </div>
     )
@@ -88,7 +88,7 @@ export default function PwaTopBanner({ theme = 'dark', onVisibilityChange }) {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2 text-xs font-bold sm:px-6">
         <div className="flex shrink-0 items-center gap-2.5">
-          <span className="grid size-7 shrink-0 place-items-center rounded-md bg-[#B8F000]/20 text-[#D0FF38]">
+          <span className="grid size-7 shrink-0 place-items-center rounded-md bg-lime/20 text-[#D0FF38]">
             <Smartphone className="size-4" />
           </span>
           <p className="text-[11px] sm:text-xs font-extrabold text-white whitespace-nowrap">
@@ -100,7 +100,7 @@ export default function PwaTopBanner({ theme = 'dark', onVisibilityChange }) {
           <button
             type="button"
             onClick={handleInstall}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-1.5 text-[11px] font-black text-[#111313] shadow-xs transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-1.5 text-[11px] font-black text-lime-ink shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 cursor-pointer whitespace-nowrap"
           >
             <Download className="size-3.5" />
             <span>ثبّت الآن</span>

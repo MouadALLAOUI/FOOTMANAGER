@@ -51,7 +51,7 @@ export default function TeamSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1 ps-1.5 pe-2.5 transition-all hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500/20"
+        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1 ps-1.5 pe-2.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500/20"
         title="تبديل الفريق"
       >
         <TeamLogo
@@ -60,11 +60,11 @@ export default function TeamSwitcher() {
           className="size-8 rounded-lg shadow-sm"
           fontSize="text-xs"
         />
-        <div className="max-w-[130px] text-start sm:max-w-[160px]">
+        <div className="max-w-[96px] text-start sm:max-w-[160px]">
           <p className="truncate text-xs font-black text-slate-800 leading-tight">
             {currentTeam?.name || 'الفريق'}
           </p>
-          <p className="truncate text-[10px] font-semibold text-slate-400">
+          <p className="hidden truncate text-[10px] font-semibold text-slate-400 sm:block">
             {CATEGORY_NAMES[currentTeam?.category] || currentTeam?.category || 'فريق'}
             {currentTeam?.city ? ` · ${currentTeam.city}` : ''}
           </p>
@@ -120,7 +120,7 @@ export default function TeamSwitcher() {
                     </p>
                   </div>
                   {isSelected && (
-                    <span className="grid size-5 place-items-center rounded-full bg-green-500 text-white shadow-sm">
+                    <span className="grid size-5 place-items-center rounded-full bg-lime text-lime-ink shadow-sm">
                       <Check className="size-3" strokeWidth={3} />
                     </span>
                   )}

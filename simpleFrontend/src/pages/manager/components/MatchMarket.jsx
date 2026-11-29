@@ -48,7 +48,7 @@ export default function MatchMarket() {
             return (
               <div
                 key={m.id}
-                className="group relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-violet-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
+                className="group relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-violet-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
               >
                 <div className="pointer-events-none absolute -end-8 -top-8 size-24 rounded-full bg-violet-500/[0.06] blur-2xl" />
                 <div className="flex items-center gap-3">

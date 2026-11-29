@@ -130,6 +130,18 @@ class TournamentFixtureResource extends JsonResource
                 'ended_at' => $this->match->ended_at?->toIso8601String(),
                 'public_token' => $this->match->public_token ?? $this->match->ensurePublicToken(),
                 'public_url' => $this->match->publicUrl(),
+                'events' => $this->match->relationLoaded('events')
+                    ? $this->match->events->map(fn ($event) => [
+                        'id' => $event->id,
+                        'type' => $event->type?->value,
+                        'minute' => $event->minute,
+                        'added_time' => $event->added_time,
+                        'half' => $event->half,
+                        'team' => $event->team ? ['id' => $event->team->id, 'name' => $event->team->name] : null,
+                        'player' => $event->player ? ['id' => $event->player->id, 'name' => $event->player->name] : null,
+                        'assist_player' => $event->assistPlayer ? ['id' => $event->assistPlayer->id, 'name' => $event->assistPlayer->name] : null,
+                    ])->values()
+                    : null,
             ] : null),
             'public_token' => $this->match?->public_token ?? $this->publicToken(),
             'public_url' => $this->match?->publicUrl() ?? $this->publicUrl(),

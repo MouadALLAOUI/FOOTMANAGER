@@ -83,9 +83,9 @@ export default function MatchTimerBottomBar({
             <button
               type="button"
               onClick={onTogglePause}
-              className={`h-11 px-3 sm:px-3.5 rounded-2xl font-black text-xs flex items-center gap-1.5 transition-all select-none shadow-xs active:scale-95 ${
+              className={`h-11 px-3 sm:px-3.5 rounded-2xl font-black text-xs flex items-center gap-1.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none shadow-xs active:scale-95 ${
                 isPaused
-                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/20'
+                  ? 'bg-lime hover:opacity-90 text-lime-ink shadow-emerald-500/20'
                   : 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-500/20'
               }`}
               title={isPaused ? 'استئناف المؤقت' : 'إيقاف مؤقت'}
@@ -127,7 +127,7 @@ export default function MatchTimerBottomBar({
               type="button"
               onClick={onStartMatch}
               disabled={loading}
-              className="h-11 flex-1 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+              className="h-11 flex-1 rounded-2xl bg-lime hover:opacity-90 active:scale-98 text-lime-ink font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]"
             >
               <Play className="size-4 fill-current" />
               <span>بدء المباراة</span>
@@ -140,7 +140,7 @@ export default function MatchTimerBottomBar({
               type="button"
               onClick={onHalftime}
               disabled={loading}
-              className="h-11 flex-1 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 active:scale-98 text-slate-800 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-2xs transition-all"
+              className="h-11 flex-1 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 active:scale-98 text-slate-800 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-2xs transition-[color,background-color,border-color,opacity,transform,box-shadow]"
             >
               <Flag className="size-4 text-amber-600" />
               <span>استراحة الشوطين</span>
@@ -153,7 +153,7 @@ export default function MatchTimerBottomBar({
               type="button"
               onClick={onStartSecondHalf}
               disabled={loading}
-              className="h-11 flex-1 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-98 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+              className="h-11 flex-1 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-98 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]"
             >
               <StepForward className="size-4" />
               <span>بدء الشوط الثاني</span>
@@ -166,7 +166,7 @@ export default function MatchTimerBottomBar({
               type="button"
               onClick={onFinishSecondHalf}
               disabled={loading}
-              className="h-11 flex-1 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 active:scale-98 text-slate-800 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-2xs transition-all"
+              className="h-11 flex-1 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 active:scale-98 text-slate-800 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-2xs transition-[color,background-color,border-color,opacity,transform,box-shadow]"
             >
               <Flag className="size-4 text-emerald-600" />
               <span>إنهاء المباراة</span>
@@ -179,7 +179,7 @@ export default function MatchTimerBottomBar({
               type="button"
               onClick={onSubmitResult}
               disabled={loading}
-              className="h-12 flex-1 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-98 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 ring-2 ring-emerald-500/20 transition-all select-none"
+              className="h-12 flex-1 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-98 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 ring-2 ring-emerald-500/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none"
             >
               <Send className="size-4" />
               <span className="truncate">

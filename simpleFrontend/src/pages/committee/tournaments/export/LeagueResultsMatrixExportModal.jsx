@@ -305,7 +305,7 @@ export default function LeagueResultsMatrixExportModal({
               type="button"
               disabled={isLoading || downloading || sharing}
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition-all shadow-md disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-lime hover:opacity-90 active:scale-95 text-lime-ink text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-md disabled:opacity-50"
             >
               {downloading ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
               <span>{downloading ? 'جاري الحفظ...' : 'حفظ الصورة'}</span>
@@ -315,7 +315,7 @@ export default function LeagueResultsMatrixExportModal({
               type="button"
               disabled={isLoading || downloading || sharing}
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-bold border border-slate-700 transition-all shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-bold border border-slate-700 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-sm disabled:opacity-50"
             >
               {sharing ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" />}
               <span>{sharing ? 'جاري المشاركة...' : 'مشاركة'}</span>
@@ -355,17 +355,17 @@ export default function LeagueResultsMatrixExportModal({
                 <div className="flex items-start justify-between border-b border-slate-800/80 pb-5 mb-5">
                   <div>
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                         <Trophy className="size-3.5" />
-                        AJI NQSSRO • أجي نقصروا
+                        AJI NQSSRO، أجي نقصروا
                       </span>
-                      <span className="text-xs text-slate-400 font-semibold">• {tournament?.edition || 'الدوري العام'}</span>
+                      <span className="text-xs text-slate-400 font-semibold">{tournament?.edition || 'الدوري العام'}</span>
                     </div>
                     <h1 className="text-2xl font-black text-white tracking-tight font-heading">
                       {tournament?.name}
                     </h1>
                     <p className="text-xs text-slate-400 font-medium mt-1">
-                      مصفوفة النتائج والمواجهات المباشرة المعتمدة • الترتيب الحالي للفرق
+                      مصفوفة النتائج والمواجهات المباشرة المعتمدة، الترتيب الحالي للفرق
                     </p>
                   </div>
 
@@ -483,7 +483,7 @@ export default function LeagueResultsMatrixExportModal({
                                     <div
                                       className={`h-9 w-full flex items-center justify-center rounded-lg font-black text-xs shadow-xs tracking-tight ${
                                         isWin
-                                          ? 'bg-emerald-600 text-white shadow-emerald-950 ring-1 ring-emerald-400/40'
+                                          ? 'bg-lime text-lime-ink shadow-emerald-950 ring-1 ring-emerald-400/40'
                                           : isLoss
                                             ? 'bg-rose-600/90 text-white shadow-rose-950 ring-1 ring-rose-400/30'
                                             : 'bg-amber-500/25 text-amber-200 border border-amber-500/40'
@@ -598,7 +598,7 @@ export default function LeagueResultsMatrixExportModal({
 
                   {/* Platform Watermark */}
                   <div className="text-start text-[11px] text-slate-500 font-medium">
-                    منصة أجي نقصروا لإدارة الدوريات والبطولات الرياضية • ajinqssro.com
+                    منصة أجي نقصروا لإدارة الدوريات والبطولات الرياضية، ajinqssro.com
                   </div>
                 </div>
               </div>
@@ -624,7 +624,7 @@ export default function LeagueResultsMatrixExportModal({
               type="button"
               disabled={isLoading || downloading || sharing}
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition-all shadow-md disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-lime hover:opacity-90 active:scale-95 text-lime-ink text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-md disabled:opacity-50"
             >
               {downloading ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
               <span>حفظ الصورة (PNG)</span>

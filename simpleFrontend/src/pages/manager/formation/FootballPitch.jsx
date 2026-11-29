@@ -87,7 +87,7 @@ export default function FootballPitch({
         className="pointer-events-none absolute right-2.5 top-1/2 z-0 flex -translate-y-1/2 flex-col items-center gap-1 rounded-full border border-white/25 bg-slate-950/45 px-1 py-2 text-[8px] font-black text-white/90 shadow-sm backdrop-blur-sm"
         title={t('formation.attackDirection', 'اتجاه الهجوم')}
       >
-        <span className="[writing-mode:vertical-rl] tracking-widest select-none text-white/85">
+        <span className="[writing-mode:vertical-rl] select-none text-white/85">
           {t('formation.attackDirection', 'اتجاه الهجوم')}
         </span>
         <ArrowDown className="size-3 text-emerald-300 animate-pulse" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function FootballPitch({
       {/* Live Drag Target Ghost on Pitch */}
       {dragGhost && (
         <div
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 transition-[left,top] duration-75 ease-out"
+          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 duration-75 ease-out"
           style={{ left: `${dragGhost.x * 100}%`, top: `${dragGhost.y * 100}%` }}
         >
           <div className="relative grid size-11 sm:size-12 place-items-center rounded-full border-2 border-dashed border-amber-300 bg-amber-400/30 text-white font-black shadow-xl ring-4 ring-amber-300/40 backdrop-blur-sm">
@@ -165,7 +165,7 @@ export default function FootballPitch({
               className="relative cursor-grab focus:outline-none"
             >
               <span
-                className={`relative grid size-11 place-items-center rounded-full border-2 bg-white font-black text-emerald-900 shadow-lg transition-all sm:size-12 ${
+                className={`relative grid size-11 place-items-center rounded-full border-2 bg-white font-black text-emerald-900 shadow-lg transition-[color,background-color,border-color,opacity,transform,box-shadow] sm:size-12 ${
                   dragging
                     ? 'scale-110 border-amber-400 ring-4 ring-amber-300/60'
                     : selected

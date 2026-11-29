@@ -42,7 +42,7 @@ export default function CalendarSlot({ slot, top, height, onClick }) {
       type="button"
       onClick={onClick}
       title={`${slot.startTime} - ${slot.endTime} (${t('terrain.calendar.available', 'متاح للحجز')})`}
-      className="group absolute inset-x-1 flex items-center justify-center overflow-hidden rounded-lg border border-emerald-100/40 bg-emerald-50/15 transition-all hover:border-emerald-400 hover:bg-emerald-50/80 hover:shadow-xs active:scale-[0.99] cursor-pointer"
+      className="group absolute inset-x-1 flex items-center justify-center overflow-hidden rounded-lg border border-emerald-100/40 bg-emerald-50/15 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-emerald-400 hover:bg-emerald-50/80 hover:shadow-xs active:scale-[0.99] cursor-pointer"
       style={{ top, height }}
     >
       {/* Corner subtle hour hint */}

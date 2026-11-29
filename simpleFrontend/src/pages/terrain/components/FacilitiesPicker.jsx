@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, RefreshCw, Search } from 'lucide-react'
+import { Check, RefreshCw, Search, MapPin } from 'lucide-react'
 
 export default function FacilitiesPicker({ facilities, selected, onChange, loading, error, onRetry }) {
   const { t } = useTranslation()
@@ -60,7 +60,7 @@ export default function FacilitiesPicker({ facilities, selected, onChange, loadi
           onChange={(e) => setQuery(e.target.value)}
           placeholder="ابحث عن مرافق…"
           aria-label="ابحث عن مرافق"
-          className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+          className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
         />
         <Search className="absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
       </div>
@@ -74,18 +74,18 @@ export default function FacilitiesPicker({ facilities, selected, onChange, loadi
               role="checkbox"
               aria-checked={on}
               onClick={() => toggle(f.id)}
-              className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-start transition-all ${
+              className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 on
                   ? 'border-green-200 bg-green-50 text-slate-900'
                   : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
               }`}
             >
-              <span className="text-base">{f.icon || '🏟️'}</span>
+              <span className="text-base">{f.icon || MapPin}</span>
               <span className="min-w-0 flex-1 truncate text-xs font-bold">{f.name}</span>
               <span
                 aria-hidden="true"
                 className={`grid size-5 shrink-0 place-items-center rounded-full transition-colors ${
-                  on ? 'bg-green-500 text-white' : 'border border-slate-200 text-transparent'
+                  on ? 'bg-lime text-lime-ink' : 'border border-slate-200 text-transparent'
                 }`}
               >
                 <Check className="size-3" strokeWidth={3} />

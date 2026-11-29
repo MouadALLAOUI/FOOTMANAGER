@@ -148,7 +148,7 @@ export default function Tournaments() {
           type="button"
           onClick={() => setShowHidden(false)}
           className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
-            !showHidden ? 'bg-green-500 text-white shadow-[0_8px_20px_rgba(22,163,74,0.3)]' : 'text-slate-500 hover:bg-slate-50'
+            !showHidden ? 'bg-lime text-lime-ink shadow-[0_8px_20px_rgba(22,163,74,0.3)]' : 'text-slate-500 hover:bg-slate-50'
           }`}
         >
           <Eye className="size-4" />
@@ -189,7 +189,7 @@ export default function Tournaments() {
               key={tour.id}
               type="button"
               onClick={() => navigate(`/committee/tournaments/${tour.id}`)}
-              className="rounded-3xl border border-slate-200/70 bg-white p-5 text-start shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
+              className="rounded-3xl border border-slate-200/70 bg-white p-5 text-start shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="grid size-11 place-items-center rounded-2xl bg-green-50 text-green-500">
@@ -263,7 +263,7 @@ export default function Tournaments() {
                 <select className={selectClass} value={form.stadium_id} onChange={set('stadium_id')}>
                   <option value="">—</option>
                   {(stadiums || []).map((s) => (
-                    <option key={s.id} value={s.id}>{s.name}{s.city ? ` • ${s.city}` : ''}</option>
+                    <option key={s.id} value={s.id}>{s.name}{s.city ? `، ${s.city}` : ''}</option>
                   ))}
                 </select>
               </Field>

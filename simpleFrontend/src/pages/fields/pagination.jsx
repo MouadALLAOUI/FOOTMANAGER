@@ -19,7 +19,7 @@ export default function Pagination({ page, pageCount, onChange }) {
   const pages = pageList(page, pageCount)
 
   const navClass = (disabled) =>
-    `flex h-12 items-center gap-2 rounded-2xl px-5 text-sm font-bold transition-all duration-300 ${
+    `flex h-12 items-center gap-2 rounded-2xl px-5 text-sm font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ${
       disabled
         ? 'cursor-not-allowed text-slate-300'
         : 'text-slate-600 hover:-translate-y-0.5 hover:text-green-600 hover:shadow-[0_10px_25px_rgba(22,163,74,0.25)]'
@@ -40,9 +40,9 @@ export default function Pagination({ page, pageCount, onChange }) {
           <button
             type="button"
             onClick={() => onChange(p)}
-            className={`grid size-12 place-items-center rounded-2xl text-sm font-bold transition-all duration-300 ${
+            className={`grid size-12 place-items-center rounded-2xl text-sm font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ${
               page === p
-                ? 'bg-green-500 text-white shadow-[0_10px_25px_rgba(22,163,74,0.4)]'
+                ? 'bg-lime text-lime-ink shadow-[0_10px_25px_rgba(22,163,74,0.4)]'
                 : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:-translate-y-0.5 hover:text-green-600 hover:ring-green-300'
             }`}
           >

@@ -59,11 +59,11 @@ export default function JourneyShareModal({ open, onClose, journeyData, team }) 
         {/* Visual Share Card Preview */}
         <div
           id="journey-share-card"
-          className="relative overflow-hidden rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-gradient-to-b from-[#111313] via-[#1B201D] to-[#111313] p-5 text-white shadow-xl"
+          className="relative overflow-hidden rounded-3xl border border-line dark:border-[#303832] bg-gradient-to-b from-ink via-[#1B201D] to-ink p-5 text-white shadow-xl"
         >
           {/* Subtle Glows */}
           <div className="absolute -top-12 -start-12 size-36 rounded-full bg-[#179955]/30 blur-2xl" />
-          <div className="absolute -bottom-12 -end-12 size-36 rounded-full bg-[#B8F000]/20 blur-2xl" />
+          <div className="absolute -bottom-12 -end-12 size-36 rounded-full bg-lime/20 blur-2xl" />
 
           {/* Header */}
           <div className="relative flex items-center justify-between border-b border-white/10 pb-4">
@@ -84,7 +84,18 @@ export default function JourneyShareModal({ open, onClose, journeyData, team }) 
             {summary?.is_champion ? (
               <span className="flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-black text-amber-400 ring-1 ring-amber-400/30">
                 <Crown className="size-3.5" />
-                البطل
+                البطل </span>
+            ) : summary?.is_runner_up ? (
+              <span className="flex items-center gap-1 rounded-full bg-slate-300/20 px-2.5 py-1 text-xs font-black text-slate-200 ring-1 ring-slate-400/30">
+                الوصيف
+              </span>
+            ) : summary?.is_third_place ? (
+              <span className="flex items-center gap-1 rounded-full bg-amber-600/20 px-2.5 py-1 text-xs font-black text-amber-300 ring-1 ring-amber-500/30">
+                المركز الثالث
+              </span>
+            ) : summary?.is_fourth_place ? (
+              <span className="flex items-center gap-1 rounded-full bg-slate-400/20 px-2.5 py-1 text-xs font-black text-slate-300 ring-1 ring-slate-400/30">
+                4️⃣ المركز الرابع
               </span>
             ) : (
               <span className="rounded-full bg-[#179955]/20 px-2.5 py-1 text-xs font-bold text-[#42D889] ring-1 ring-[#179955]/40">
@@ -114,7 +125,7 @@ export default function JourneyShareModal({ open, onClose, journeyData, team }) 
             <div className="relative mb-3 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-xs">
               <span className="text-[#B2B9B3]">{group.group_name}</span>
               <span className="font-bold text-white">
-                المركز {group.rank} • {group.points} نقطة
+                المركز {group.rank}، {group.points} نقطة
               </span>
             </div>
           )}
@@ -130,11 +141,18 @@ export default function JourneyShareModal({ open, onClose, journeyData, team }) 
                   <span className="text-[#B2B9B3]">{stg.round_name}</span>
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-white">ضد {stg.opponent?.name || 'TBD'}</span>
-                    {stg.status === 'completed' && stg.won && (
+                    {stg.stage === 'third_place' && stg.status === 'completed' && stg.won ? (
+                      <span className="text-[10px] font-bold text-amber-400">برونزية</span>
+                    ) : stg.stage === 'third_place' && stg.status === 'completed' && !stg.won ? (
+                      <span className="text-[10px] font-bold text-slate-300">المركز 4</span>
+                    ) : stg.advanced_to_third_place ? (
+                      <span className="text-[10px] font-bold text-amber-400">إلى الترتيب </span>
+                    ) : stg.status === 'completed' && stg.won ? (
                       <span className="text-[10px] font-bold text-[#42D889]">تأهل ✓</span>
-                    )}
-                    {stg.status === 'eliminated' && (
+                    ) : stg.status === 'eliminated' ? (
                       <span className="text-[10px] font-bold text-red-400">أُقصي ✗</span>
+                    ) : (
+                      <span className="text-[10px] font-bold text-[#42D889]">جارية</span>
                     )}
                   </div>
                 </div>
@@ -144,7 +162,7 @@ export default function JourneyShareModal({ open, onClose, journeyData, team }) 
 
           {/* Footer Branding */}
           <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] text-[#B2B9B3]">
-            <span>منصة أجي نقصرو — AJI NQSSRO</span>
+            <span>منصة أجي نقصرو، AJI NQSSRO</span>
             <span className="font-mono">ajinqssro.com</span>
           </div>
         </div>

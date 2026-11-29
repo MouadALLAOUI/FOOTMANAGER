@@ -18,7 +18,7 @@ export function useTournamentExportData(tournamentId) {
           await Promise.all([
             api.get(`/committee/tournaments/${tournamentId}`),
             api.get(`/committee/tournaments/${tournamentId}/teams`),
-            api.get(`/committee/tournaments/${tournamentId}/fixtures`),
+            api.get(`/committee/tournaments/${tournamentId}/fixtures`, { params: { with_events: 1 } }),
             api.get(`/committee/tournaments/${tournamentId}/standings`),
             api.get(`/committee/tournaments/${tournamentId}/statistics`),
             api.get(`/committee/tournaments/${tournamentId}/news`),

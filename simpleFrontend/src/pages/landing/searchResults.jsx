@@ -52,7 +52,7 @@ function FieldCard({ card, liked, onToggleLike, onBook }) {
   const { t, i18n } = useTranslation()
 
   return (
-    <article className="group flex flex-col gap-5 rounded-[20px] bg-white dark:bg-[#1B201D] p-4 shadow-sm ring-1 ring-[#E1E5DF] dark:ring-[#303832] transition-all duration-300 ease-out hover:-translate-y-1 md:flex-row md:items-center">
+    <article className="group flex flex-col gap-5 rounded-[20px] bg-white dark:bg-[#1B201D] p-4 shadow-sm ring-1 ring-line dark:ring-[#303832] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 md:flex-row md:items-center">
       <div className="relative h-[170px] w-full shrink-0 overflow-hidden rounded-2xl bg-slate-900 md:w-[280px]">
         <div className="absolute inset-0 bg-[radial-gradient(120%_60%_at_50%_0%,rgba(255,255,255,0.25),transparent_60%)]" />
         <img
@@ -63,7 +63,7 @@ function FieldCard({ card, liked, onToggleLike, onBook }) {
           onError={hideBrokenImage}
           className="relative size-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.05]"
         />
-        <span className="absolute top-3 end-3 rounded-full bg-emerald-600 dark:bg-[#D0FF38] px-3 py-1 text-xs font-black text-white dark:text-[#101211] shadow-md">
+        <span className="absolute top-3 end-3 rounded-full bg-lime dark:bg-[#D0FF38] px-3 py-1 text-xs font-black text-lime-ink dark:text-[#101211] shadow-md">
           {t('landing.results.available')}
         </span>
         <button
@@ -85,28 +85,28 @@ function FieldCard({ card, liked, onToggleLike, onBook }) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="bidi-plaintext min-w-0 truncate text-lg font-extrabold text-[#111313] dark:text-[#F5F7F2]">{card.name}</h3>
+          <h3 className="bidi-plaintext min-w-0 truncate text-lg font-extrabold text-ink dark:text-on-ink">{card.name}</h3>
           {card.rating != null && (
             <span className="flex shrink-0 items-center gap-1 text-sm font-bold text-amber-500 dark:text-amber-400">
               <FontAwesomeIcon icon={faStar} className="size-4 text-amber-400" />
               {card.rating}
-              <span className="font-medium text-[#65706A] dark:text-[#B2B9B3]">({formatCount(card.reviews, i18n.language)})</span>
+              <span className="font-medium text-muted dark:text-[#B2B9B3]">({formatCount(card.reviews, i18n.language)})</span>
             </span>
           )}
         </div>
-        <p className="flex items-center gap-1.5 text-sm text-[#65706A] dark:text-[#B2B9B3]">
-          <FontAwesomeIcon icon={faMapPin} className="size-4 shrink-0 text-[#65706A] dark:text-[#B2B9B3]" />
+        <p className="flex items-center gap-1.5 text-sm text-muted dark:text-[#B2B9B3]">
+          <FontAwesomeIcon icon={faMapPin} className="size-4 shrink-0 text-muted dark:text-[#B2B9B3]" />
           <span className="bidi-plaintext min-w-0 truncate">{card.location}</span>
         </p>
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-[#65706A] dark:text-[#B2B9B3]">
-          <FontAwesomeIcon icon={faClock} className="size-4 text-[#65706A] dark:text-[#B2B9B3]" />
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-muted dark:text-[#B2B9B3]">
+          <FontAwesomeIcon icon={faClock} className="size-4 text-muted dark:text-[#B2B9B3]" />
           {card.isOpen ? t('landing.fields.openNow') : t('landing.fields.closed')}
         </p>
         <div className="flex flex-wrap gap-2">
           {(card.chips || []).map((chip) => (
             <span
               key={chip}
-              className="rounded-full bg-[#E9ECE7] dark:bg-[#252B27] px-3 py-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]"
+              className="rounded-full bg-paper-2 dark:bg-[#252B27] px-3 py-1 text-[11px] font-semibold text-muted dark:text-[#B2B9B3]"
             >
               {t(`landing.results.chips.${chip}`)}
             </span>
@@ -114,17 +114,17 @@ function FieldCard({ card, liked, onToggleLike, onBook }) {
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#E1E5DF] dark:border-[#303832] pt-4 md:flex-col md:items-end md:justify-center md:border-0 md:border-s md:pt-0 md:ps-6">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line dark:border-[#303832] pt-4 md:flex-col md:items-end md:justify-center md:border-0 md:border-s md:pt-0 md:ps-6">
         <div className="text-end">
           <p className="text-xl font-extrabold text-[#16834A] dark:text-[#D0FF38]">
             {formatCount(card.price, i18n.language)} {t('fieldsPage.card.currency')}
           </p>
-          <p className="mt-0.5 text-xs text-[#65706A] dark:text-[#B2B9B3]">{t('landing.results.perHour')}</p>
+          <p className="mt-0.5 text-xs text-muted dark:text-[#B2B9B3]">{t('landing.results.perHour')}</p>
         </div>
         <button
           type="button"
           onClick={() => onBook(card)}
-          className="flex h-11 items-center gap-2 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 px-6 text-sm font-black text-[#111313] dark:text-[#101211] shadow-xs transition-all duration-300 ease-out active:scale-95 cursor-pointer"
+          className="flex h-11 items-center gap-2 rounded-xl bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-6 text-sm font-black text-lime-ink dark:text-[#101211] shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out active:scale-95 cursor-pointer"
         >
           <FontAwesomeIcon icon={faCalendarCheck} className="size-4" />
           {t('landing.results.book')}
@@ -140,23 +140,23 @@ function MatchCard({ card, accent, onChallenge }) {
   return (
     <article
       style={{ '--accent': accent.color }}
-      className="group flex flex-wrap items-center gap-5 rounded-[20px] bg-white dark:bg-[#1B201D] p-5 shadow-sm ring-1 ring-[#E1E5DF] dark:ring-[#303832] transition-all duration-300 ease-out hover:-translate-y-1"
+      className="group flex flex-wrap items-center gap-5 rounded-[20px] bg-white dark:bg-[#1B201D] p-5 shadow-sm ring-1 ring-line dark:ring-[#303832] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-1"
     >
       <div
-        className={`grid size-14 shrink-0 place-items-center rounded-full shadow-md ring-4 ring-[#E1E5DF] dark:ring-[#303832] transition-transform duration-300 ease-out group-hover:scale-105 ${accent.soft}`}
+        className={`grid size-14 shrink-0 place-items-center rounded-full shadow-md ring-4 ring-line dark:ring-[#303832] transition-transform duration-300 ease-out group-hover:scale-105 ${accent.soft}`}
       >
         <FontAwesomeIcon icon={faFutbol} className="size-8 text-[var(--accent)]" />
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="bidi-plaintext min-w-0 truncate text-lg font-extrabold text-[#111313] dark:text-[#F5F7F2]">{card.team}</h3>
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-[#65706A] dark:text-[#B2B9B3]">
-            <FontAwesomeIcon icon={faTrophy} className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+          <h3 className="bidi-plaintext min-w-0 truncate text-lg font-extrabold text-ink dark:text-on-ink">{card.team}</h3>
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-muted dark:text-[#B2B9B3]">
+            <FontAwesomeIcon icon={faTrophy} className="size-3.5 text-muted dark:text-[#B2B9B3]" />
             {t(`landing.matches.levels.${card.level}`)}
           </span>
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-[#65706A] dark:text-[#B2B9B3]">
+        <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-muted dark:text-[#B2B9B3]">
           <span className="flex min-w-0 items-center gap-1.5">
             <FontAwesomeIcon icon={faMapPin} className="size-3.5 shrink-0 text-slate-400" />
             <span className="bidi-plaintext truncate">{card.city}</span>
@@ -299,7 +299,7 @@ export default function SearchResultsSheet({ open, city, onClose }) {
       />
 
       <div
-        className={`fixed inset-x-0 bottom-0 z-[var(--z-modal)] mx-auto flex h-[90dvh] max-h-[calc(100dvh-32px)] w-full max-w-[1100px] flex-col rounded-t-[32px] bg-white dark:bg-[#1B201D] border-t border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2] shadow-[0_-25px_70px_rgba(2,6,23,0.4)] transition-transform duration-[350ms] ease-out ${
+        className={`fixed inset-x-0 bottom-0 z-[var(--z-modal)] mx-auto flex h-[90dvh] max-h-[calc(100dvh-32px)] w-full max-w-[1100px] flex-col rounded-t-[32px] bg-white dark:bg-[#1B201D] border-t border-line dark:border-[#303832] text-ink dark:text-on-ink shadow-[0_-25px_70px_rgba(2,6,23,0.4)] transition-transform duration-[350ms] ease-out ${
           visible ? 'translate-y-0' : 'translate-y-full'
         } ${dragging ? '!transition-none' : ''}`}
         style={dragging ? { transform: `translateY(${dragY}px)` } : undefined}
@@ -318,23 +318,23 @@ export default function SearchResultsSheet({ open, city, onClose }) {
             type="button"
             aria-label={t('common.close')}
             onClick={onClose}
-            className="absolute end-5 top-1 grid size-11 place-items-center rounded-full bg-[#E9ECE7] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] ring-1 ring-[#E1E5DF] dark:ring-[#303832] transition-all duration-300 ease-out hover:rotate-90 active:scale-95 cursor-pointer"
+            className="absolute end-5 top-1 grid size-11 place-items-center rounded-full bg-paper-2 dark:bg-[#252B27] text-ink dark:text-on-ink ring-1 ring-line dark:ring-[#303832] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:rotate-90 active:scale-95 cursor-pointer"
           >
             <FontAwesomeIcon icon={faXmark} className="size-5" />
           </button>
           <div className="text-center">
-            <h2 className="text-2xl font-black text-[#111313] dark:text-[#D0FF38]">{t('landing.results.title')}</h2>
-            <p className="mt-1 text-sm text-[#65706A] dark:text-[#B2B9B3]">
-              {formatCount(fieldsTotal, i18n.language)} {t('landing.results.tabs.fields')} •{' '}
+            <h2 className="text-2xl font-black text-ink dark:text-[#D0FF38]">{t('landing.results.title')}</h2>
+            <p className="mt-1 text-sm text-muted dark:text-[#B2B9B3]">
+              {formatCount(fieldsTotal, i18n.language)} {t('landing.results.tabs.fields')}، {' '}
               {formatCount(matchesTotal, i18n.language)} {t('landing.results.tabs.matches')}
             </p>
           </div>
         </div>
 
         <div className="px-8">
-          <div className="relative mx-auto max-w-[420px] rounded-2xl bg-[#E9ECE7] dark:bg-[#252B27] p-1 border border-[#E1E5DF] dark:border-[#303832]">
+          <div className="relative mx-auto max-w-[420px] rounded-2xl bg-paper-2 dark:bg-[#252B27] p-1 border border-line dark:border-[#303832]">
             <div
-              className="absolute inset-y-1 start-1 w-[calc(50%-4px)] rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] shadow-xs transition-transform duration-300 ease-out"
+              className="absolute inset-y-1 start-1 w-[calc(50%-4px)] rounded-xl bg-lime dark:bg-[#D0FF38] shadow-xs transition-transform duration-300 ease-out"
               style={{ transform: `translateX(${tab * (isRtl ? -100 : 100)}%)` }}
             />
             <div className="relative grid grid-cols-2">
@@ -342,7 +342,7 @@ export default function SearchResultsSheet({ open, city, onClose }) {
                 type="button"
                 onClick={() => setTab(0)}
                 className={`z-10 flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-black transition-colors duration-300 cursor-pointer ${
-                  tab === 0 ? 'text-[#111313]' : 'text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2]'
+                  tab === 0 ? 'text-ink' : 'text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink'
                 }`}
               >
                 <FontAwesomeIcon icon={faFutbol} className="size-5" />
@@ -352,7 +352,7 @@ export default function SearchResultsSheet({ open, city, onClose }) {
                 type="button"
                 onClick={() => setTab(1)}
                 className={`z-10 flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-black transition-colors duration-300 cursor-pointer ${
-                  tab === 1 ? 'text-[#111313]' : 'text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2]'
+                  tab === 1 ? 'text-ink' : 'text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink'
                 }`}
               >
                 <FontAwesomeIcon icon={faFutbol} className="size-5" />
@@ -393,16 +393,16 @@ export default function SearchResultsSheet({ open, city, onClose }) {
           ) : (
             <div className="flex h-full flex-col items-center justify-center py-16 text-center">
               <FontAwesomeIcon icon={faFutbol} className="size-24 text-slate-300 dark:text-slate-700" />
-              <h3 className="mt-6 text-xl font-extrabold text-[#111313] dark:text-[#F5F7F2]">
+              <h3 className="mt-6 text-xl font-extrabold text-ink dark:text-on-ink">
                 {t('landing.results.empty.title')}
               </h3>
-              <p className="mt-2 max-w-sm text-sm text-[#65706A] dark:text-[#B2B9B3]">
+              <p className="mt-2 max-w-sm text-sm text-muted dark:text-[#B2B9B3]">
                 {t('landing.results.empty.description')}
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-8 flex h-12 items-center rounded-2xl bg-[#B8F000] dark:bg-[#D0FF38] px-7 text-sm font-black text-[#111313] shadow-md transition-all duration-300 hover:brightness-105 active:scale-95 cursor-pointer"
+                className="mt-8 flex h-12 items-center rounded-2xl bg-lime dark:bg-[#D0FF38] px-7 text-sm font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:brightness-105 active:scale-95 cursor-pointer"
               >
                 {t('landing.results.empty.button')}
               </button>

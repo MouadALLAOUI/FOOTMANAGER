@@ -95,7 +95,7 @@ export default function CommunicationTab({ tournament, refresh }) {
   }
 
   const removeMessage = async (msg) => {
-    if (!window.confirm(t('committee.communication.deleteConfirm'))) return
+    if (!(await appConfirm(t('committee.communication.deleteConfirm')))) return
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/messages/${msg.id}`)
       toast.success(t('committee.communication.deleted'))

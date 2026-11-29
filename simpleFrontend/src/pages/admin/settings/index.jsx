@@ -8,6 +8,8 @@ import { PageHeader, Button, Card, Input, Toggle, Skeleton, Badge } from '../../
 import ModuleMaintenance from '../../../components/admin/ModuleMaintenance'
 import PageMaintenance from '../../../components/admin/PageMaintenance'
 import MascotBannerManager from '../../../components/admin/MascotBannerManager'
+import AchievementsManager from '../../../components/admin/AchievementsManager'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 const groups = () => [
   { key: 'platform', label: i18n.t('dash.platformInformation'), icon: Settings2, description: i18n.t('dash.nameContactDetailsSocialAccounts') },
@@ -29,6 +31,7 @@ export default function Settings() {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const [error, setError] = useState('')
+  const [section, setSection] = useState('platform')
 
   const settings = data?.settings || {}
 
@@ -76,6 +79,15 @@ export default function Settings() {
     }
   }
 
+  const sections = [
+    ...groups()
+      .filter((g) => (settings[g.key] || []).length > 0)
+      .map((g) => ({ key: g.key, label: g.label, dirty: (settings[g.key] || []).some((s) => s.key in values) })),
+    { key: "maintenance", label: "الصيانة", dirty: false },
+    { key: "mascot", label: "البانرات", dirty: false },
+    { key: "achievements", label: "الإنجازات", dirty: false },
+  ]
+
   if (loading) {
     return (
       <div>
@@ -114,17 +126,34 @@ export default function Settings() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="lg:col-span-2">
-          <MascotBannerManager />
-        </div>
-        <div className="lg:col-span-2">
-          <PageMaintenance />
-        </div>
-        <div className="lg:col-span-2">
-          <ModuleMaintenance />
-        </div>
+      <nav aria-label={t("dash.platformSettings")} className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        {sections.map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            onClick={() => setSection(tab.key)}
+            aria-current={section === tab.key ? "page" : undefined}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-2xl px-4 text-sm font-bold transition-colors ${
+              section === tab.key ? "bg-lime text-lime-ink" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+            }`}
+          >
+            {tab.label}
+            {tab.dirty && <span className="size-2 rounded-full bg-amber-500" aria-label={t("dash.unsavedChanges")} />}
+          </button>
+        ))}
+      </nav>
+
+      <div className="mx-auto max-w-3xl space-y-5">
+        {section === "mascot" && <MascotBannerManager />}
+        {section === "achievements" && <AchievementsManager />}
+        {section === "maintenance" && (
+          <>
+            <PageMaintenance />
+            <ModuleMaintenance />
+          </>
+        )}
         {groups().map((g) => {
+          if (section !== g.key) return null
           const list = settings[g.key] || []
           if (list.length === 0) return null
           const dirty = list.some((s) => s.key in values)
@@ -141,26 +170,27 @@ export default function Settings() {
                 {dirty && <Badge tone="amber" className="ms-auto">{t('dash.unsavedChanges')}</Badge>}
               </div>
               <Card>
-                <div className="space-y-5">
+                <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
                   {list.map((s) => {
                     const current = s.key in values ? values[s.key] : s.value
                     const original = s.value
                     const changed = s.key in values && String(values[s.key]) !== String(original)
+                    const wide = s.type === 'boolean' || s.key === 'announcement_text' || s.key === 'announcement_type'
                     return (
-                      <div key={s.key}>
-                        <div className="mb-2 flex items-center justify-between gap-3">
+                      <div key={s.key} className={wide ? 'sm:col-span-2' : ''}>
+                        <div className="mb-1.5 flex items-center justify-between gap-3">
                           <div>
                             <span className="text-xs font-bold text-slate-600">{s.label}</span>
-                            {s.description && <p className="text-[10px] text-slate-400 mt-0.5">{s.description}</p>}
+                            {s.description && <p className="truncate text-[10px] text-slate-400 mt-0.5">{s.description}</p>}
                           </div>
                           {changed && <span className="text-[10px] font-bold text-amber-500">{t('dash.changesSaved')}</span>}
                         </div>
                         {s.type === 'boolean' ? (
                           <div className="flex items-center justify-between rounded-2xl bg-slate-50/80 p-3">
                             <span className="text-xs text-slate-500">{current ? t('dash.enabled') : t('dash.disabled')}</span>
-                            <Toggle checked={Boolean(current)} onChange={(v) => {
+                            <Toggle checked={Boolean(current)} onChange={async (v) => {
                               if (v && s.key === 'maintenance_mode') {
-                                if (!window.confirm(t('dash.enableMaintenanceModeThePlatformWillBeHiddenFromAllUsers'))) return;
+                                if (!(await appConfirm(t('dash.enableMaintenanceModeThePlatformWillBeHiddenFromAllUsers')))) return;
                               }
                               setValue(s.key, s.type, v)
                             }} />
@@ -179,9 +209,9 @@ export default function Settings() {
                                 key={val}
                                 type="button"
                                 onClick={() => setValue(s.key, s.type, val)}
-                                className={`rounded-2xl px-4 py-2 text-xs font-bold transition-all ${
+                                className={`rounded-2xl px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                                   current === val
-                                    ? meta.tone === 'green' ? 'bg-emerald-500 text-white' : meta.tone === 'amber' ? 'bg-amber-500 text-white' : 'bg-sky-500 text-white'
+                                    ? meta.tone === 'green' ? 'bg-lime text-lime-ink' : meta.tone === 'amber' ? 'bg-amber-500 text-lime-ink' : 'bg-sky-500 text-lime-ink'
                                     : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
                                 }`}
                               >
@@ -199,13 +229,13 @@ export default function Settings() {
                               onChange={(e) => setValue(s.key, s.type, e.target.value)}
                             />
                             <p className="text-[10px] text-slate-400">
-                              💡 نصيحة: يمكنك كتابة عدة أخبار تفصل بينها بالرمز "|" لتظهر متحركة بالتناوب في الشريط العلوي لكافة صفحات المنصة وتطبيق الهاتف.
+                              نصيحة: يمكنك كتابة عدة أخبار تفصل بينها بالرمز "|" لتظهر متحركة بالتناوب في الشريط العلوي لكافة صفحات المنصة وتطبيق الهاتف.
                             </p>
                           </div>
                         ) : (
                           <Input
-                            type={s.key === 'contact_email' ? 'email' : (s.key === 'facebook_url' || s.key === 'instagram_url') ? 'url' : 'text'}
-                            placeholder={(s.key === 'facebook_url' || s.key === 'instagram_url') ? 'https://...' : undefined}
+                            type={s.key === 'contact_email' ? 'email' : s.key.endsWith('_url') ? 'url' : 'text'}
+                            placeholder={s.key.endsWith('_url') ? 'https://...' : undefined}
                             value={current ?? ''}
                             onChange={(e) => setValue(s.key, s.type, e.target.value)}
                           />

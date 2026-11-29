@@ -29,7 +29,7 @@ export default function SponsorsSection({ sponsors }) {
             )}
             {sp.name && sp.logo_url && <span className="text-[10px] font-bold text-slate-400">{sp.name}</span>}
             {sp.level && (
-              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-amber-600">
+              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[9px] font-black text-amber-600">
                 {sp.level}
               </span>
             )}

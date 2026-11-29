@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, Plus, RefreshCw, Users, X } from 'lucide-react'
+import { Check, Plus, RefreshCw, Users, X, CircleDot, RectangleVertical, Undo2 } from 'lucide-react'
 import api from '../../../api/client'
 import Jersey from '../../../pages/manager/live/components/Jersey'
 
@@ -9,8 +9,8 @@ import Jersey from '../../../pages/manager/live/components/Jersey'
  * - Rounded card with white background and crisp border/shadow
  * - Kit jersey graphic with shirt number (or photo)
  * - Top badges: Captain (C) on start, Number (#10) on end
- * - Goal count badge (⚽ N) when player scored
- * - Card indicator (🟨 / 🟥)
+ * - Goal count badge (N) when player scored
+ * - Card indicator (/ )
  * - Immediate touch target for one-tap event recording
  */
 function MatchPlayerCard({
@@ -31,7 +31,7 @@ function MatchPlayerCard({
       type="button"
       disabled={blocked || busy}
       onClick={onClick}
-      className={`group relative flex flex-col items-center justify-between rounded-2xl border p-2 text-center transition-all select-none min-h-[110px] sm:min-h-[120px] ${
+      className={`group relative flex flex-col items-center justify-between rounded-2xl border p-2 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none min-h-[110px] sm:min-h-[120px] ${
         blocked
           ? 'cursor-not-allowed border-slate-200 bg-slate-50/70 opacity-40'
           : busy
@@ -76,29 +76,29 @@ function MatchPlayerCard({
           />
         )}
 
-        {/* Goals Badge (⚽ 1 or ⚽ 2) */}
+        {/* Goals Badge (1 or 2) */}
         {stats.goals > 0 && (
           <span className="absolute -bottom-1 -start-1 flex items-center gap-0.5 rounded-full bg-slate-900 px-1.5 py-0.5 text-[9px] font-black text-white shadow">
-            <span>⚽</span>
+            <span><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
             {stats.goals > 1 && <span>{stats.goals}</span>}
           </span>
         )}
 
-        {/* Cards Badge (🟨 / 🟥) */}
+        {/* Cards Badge (/ ) */}
         {stats.redCard ? (
           <span className="absolute -bottom-1 -end-1 flex size-4 items-center justify-center rounded-sm bg-rose-600 text-[10px] shadow" title="بطاقة حمراء">
-            🟥
+            <RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-red-500 text-red-500" aria-hidden="true" />
           </span>
         ) : stats.yellowCard ? (
           <span className="absolute -bottom-1 -end-1 flex size-4 items-center justify-center rounded-sm bg-amber-400 text-[10px] shadow" title="بطاقة صفراء">
-            🟨
+            <RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-amber-400 text-amber-500" aria-hidden="true" />
           </span>
         ) : null}
 
         {/* Substituted out badge (informational only) */}
         {isSubbedOut && (
           <span className="absolute -top-1 -start-1 flex size-4 items-center justify-center rounded-full bg-slate-100 text-[9px] font-bold text-slate-600 border border-slate-200 shadow-xs" title="تم استبداله سابقاً">
-            ↩️
+            <Undo2 className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
           </span>
         )}
       </div>
@@ -344,7 +344,7 @@ function TeamRosterSection({
         <div className="mb-2.5 flex items-center justify-between text-xs font-black text-emerald-950">
           <div className="flex items-center gap-1.5">
             <span className="grid size-5 place-items-center rounded-lg bg-[#00C853] text-[11px] text-white">
-              ⚽
+              <CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
             </span>
             <span>اللاعبون الأساسيون ({onPitch.length})</span>
           </div>
@@ -384,7 +384,7 @@ function TeamRosterSection({
         <div className="mb-2.5 flex items-center justify-between text-xs font-black text-sky-950">
           <div className="flex items-center gap-1.5">
             <span className="grid size-5 place-items-center rounded-lg bg-sky-600 text-[11px] text-white">
-              🔄
+              <RefreshCw className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
             </span>
             <span>الاحتياط ({bench.length})</span>
           </div>

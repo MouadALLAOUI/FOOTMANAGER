@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import { useAuth, homeForRole } from '../../context/AuthContext'
 
 const primaryClass =
-  'btn-ripple inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-green-500 px-7 text-sm font-bold text-white shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 disabled:cursor-not-allowed disabled:opacity-70'
+  'btn-ripple inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-lime px-7 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 disabled:cursor-not-allowed disabled:opacity-70'
 
 const secondaryClass =
-  'inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-7 text-sm font-bold text-slate-700 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:text-slate-900 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500'
+  'inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-7 text-sm font-bold text-slate-700 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:text-slate-900 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500'
 
 function ActionButton({ label, to, onClick, variant = 'primary' }) {
   const className = variant === 'primary' ? primaryClass : secondaryClass
@@ -92,7 +92,7 @@ export default function ErrorPage({
         {statusCode ? (
           <p
             aria-hidden="true"
-            className="bg-gradient-to-b from-slate-300/70 to-slate-200/40 bg-clip-text text-[110px] font-black leading-none text-transparent select-none lg:text-[130px]"
+            className="text-[110px] font-black leading-none text-slate-300 select-none lg:text-[130px]"
           >
             {statusCode}
           </p>

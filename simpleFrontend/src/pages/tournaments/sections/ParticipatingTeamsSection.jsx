@@ -70,7 +70,7 @@ export default function ParticipatingTeamsSection({ teams, standings, loading = 
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="flex flex-col items-center justify-between rounded-2xl sm:rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-5 text-center shadow-2xs min-h-[170px]"
+              className="flex flex-col items-center justify-between rounded-2xl sm:rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-5 text-center shadow-2xs min-h-[170px]"
             >
               <Skeleton className="size-16 sm:size-20 rounded-2xl" />
               <Skeleton className="mt-3 h-4 w-24 rounded-md" />
@@ -86,12 +86,12 @@ export default function ParticipatingTeamsSection({ teams, standings, loading = 
     return (
       <div
         dir="rtl"
-        className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center shadow-2xs"
+        className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center shadow-2xs"
       >
-        <span className="grid size-14 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
+        <span className="grid size-14 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]">
           <Users className="size-6" />
         </span>
-        <p className="text-sm font-bold text-[#65706A] dark:text-[#B2B9B3]">
+        <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">
           {t('public.tournamentPage.noTeams', 'لا توجد فرق مشاركة مسجلة حتى الآن')}
         </p>
       </div>
@@ -106,7 +106,7 @@ export default function ParticipatingTeamsSection({ teams, standings, loading = 
           <span className="grid size-9 sm:size-10 place-items-center rounded-xl sm:rounded-2xl bg-[#10291B] dark:bg-[#10291B] text-[#D0FF38] shadow-xs shrink-0">
             <Users className="size-5 stroke-[2.2]" />
           </span>
-          <h2 className="text-base sm:text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h2 className="text-base sm:text-lg font-black text-ink dark:text-on-ink">
             الفرق المشاركة
           </h2>
         </div>
@@ -133,7 +133,7 @@ export default function ParticipatingTeamsSection({ teams, standings, loading = 
               key={item.id ?? team.id}
               to={team.id ? `/teams/${team.id}` : '#'}
               aria-label={`عرض ملف فريق ${team.name}`}
-              className="group relative flex flex-col items-center justify-between rounded-2xl sm:rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-5 text-center shadow-2xs hover:shadow-md hover:border-[#179955]/40 dark:hover:border-[#D0FF38]/40 hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.98] cursor-pointer min-h-[160px] sm:min-h-[180px]"
+              className="group relative flex flex-col items-center justify-between rounded-2xl sm:rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-5 text-center shadow-2xs hover:shadow-md hover:border-[#179955]/40 dark:hover:border-[#D0FF38]/40 hover:-translate-y-0.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200 active:scale-[0.98] cursor-pointer min-h-[160px] sm:min-h-[180px]"
             >
               {/* Prominent Centered Logo */}
               <div className="flex size-18 sm:size-24 items-center justify-center p-1 shrink-0">
@@ -146,7 +146,7 @@ export default function ParticipatingTeamsSection({ teams, standings, loading = 
               </div>
 
               {/* Team Name */}
-              <span className="mt-2.5 sm:mt-3 line-clamp-1 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] group-hover:text-[#179955] dark:group-hover:text-[#D0FF38] transition-colors w-full px-1">
+              <span className="mt-2.5 sm:mt-3 line-clamp-1 text-xs sm:text-sm font-black text-ink dark:text-on-ink group-hover:text-[#179955] dark:group-hover:text-[#D0FF38] transition-colors w-full px-1">
                 {team.name}
               </span>
 

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import useScrollLock from '../../../components/useScrollLock'
+import { IconSlot } from '../../../components/ui/MatchIcons'
 
 export default function EventTypePicker({ open, options, onPick, onClose }) {
   const { t } = useTranslation()
@@ -23,11 +24,11 @@ export default function EventTypePicker({ open, options, onPick, onClose }) {
           key={opt.type}
           type="button"
           onClick={() => onPick(opt.type)}
-          className={`flex min-h-[64px] flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-3 py-4 text-center text-xs font-black text-slate-700 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all active:scale-[0.97] ${
+          className={`flex min-h-[64px] flex-col items-center justify-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-3 py-4 text-center text-xs font-black text-slate-700 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.97] ${
             opt.primary ? 'border-green-300 bg-green-50 text-green-700 ring-1 ring-green-200' : 'hover:border-green-300 hover:bg-green-50 hover:text-green-700'
           }`}
         >
-          <span className="text-2xl leading-none">{opt.icon}</span>
+          <span className="text-2xl leading-none"><IconSlot icon={opt.icon} /></span>
           <span>{t(opt.labelKey)}</span>
         </button>
       ))}

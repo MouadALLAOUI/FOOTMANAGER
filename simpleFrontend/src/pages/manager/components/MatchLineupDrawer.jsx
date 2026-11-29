@@ -270,7 +270,7 @@ export default function MatchLineupDrawer({ matchRequestId, open, onClose }) {
     markChanged()
   }, [clearRolesFor, markChanged, selectedId])
 
-  // ── Drag & drop (pitch ↔ bench) ──────────────────────────────────────
+  // ── Drag & drop (pitch bench) ──────────────────────────────────────
 
   const hitTest = useCallback((clientX, clientY) => {
     const pitchRect = pitchRef.current?.getBoundingClientRect()
@@ -696,7 +696,7 @@ export default function MatchLineupDrawer({ matchRequestId, open, onClose }) {
                   type="button"
                   disabled={mutation.isPending}
                   onClick={() => mutation.mutate()}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-green-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-green-600/25 transition hover:bg-green-700 disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-lime px-4 py-3 text-sm font-bold text-lime-ink shadow-lg shadow-green-600/25 transition hover:opacity-90 disabled:opacity-50"
                 >
                   <Save className="size-4" aria-hidden="true" />
                   {mutation.isPending ? '…' : t('common.save')}

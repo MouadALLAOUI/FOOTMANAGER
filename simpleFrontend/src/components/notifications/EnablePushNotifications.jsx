@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BellOff, BellRing, Send, Smartphone } from 'lucide-react'
+import { BellOff, BellRing, Send, Smartphone, X } from 'lucide-react'
 import { useWebPush } from '../../hooks/useWebPush'
 import { Toggle } from '../dashboard/ui'
 import { useToast } from '../ui/Toast'
@@ -105,9 +106,25 @@ export function IosNudge() {
 export function PushEnableBanner() {
   const { t } = useTranslation()
   const { supported, permission, subscribed, busy, needsIOSHomeScreen, enable, sendTest } = useWebPush()
+  const [hiddenWhenBlocked, setHiddenWhenBlocked] = useState(() => {
+    try {
+      return localStorage.getItem('push-blocked-hidden') === '1'
+    } catch {
+      return false
+    }
+  })
+  const hideWhenBlocked = () => {
+    try {
+      localStorage.setItem('push-blocked-hidden', '1')
+    } catch {
+      /* storage unavailable: hide for this visit only */
+    }
+    setHiddenWhenBlocked(true)
+  }
   const { toast } = useToast()
+  const [showHelp, setShowHelp] = useState(false)
 
-  if (!supported) return null
+  if (!supported || (permission === false && hiddenWhenBlocked)) return null
 
   const confirm = async () => {
     if (permission === false) {
@@ -149,53 +166,75 @@ export function PushEnableBanner() {
     : {
         label: t('notifications.push.enable'),
         onClick: confirm,
-        cls: 'bg-emerald-500 hover:bg-emerald-600',
+        cls: 'bg-lime hover:opacity-90',
+        textCls: 'text-ink',
         icon: BellRing,
       }
 
+  const blocked = permission === false
+  const title = blocked
+    ? 'إشعارات المتصفح محظورة'
+    : subscribed
+      ? t('notifications.push.title')
+      : t('notifications.push.nudgeTitle')
+
   return (
-    <div className={`mb-4 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-start sm:justify-between ${
-      permission === false
-        ? 'border-rose-200 bg-rose-50 text-rose-900'
-        : 'border-emerald-200 bg-emerald-50 text-emerald-900'
-    }`}>
-      <div className="flex min-w-0 flex-1 items-start gap-3">
-        <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${
-          permission === false ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'
-        }`}>
-          {subscribed ? <BellRing className="size-4" /> : <BellOff className="size-4" />}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-extrabold">
-            {permission === false
-              ? 'إشعارات المتصفح محظورة'
-              : subscribed
-              ? t('notifications.push.title')
-              : t('notifications.push.nudgeTitle')}
-          </p>
-          <p className={`mt-0.5 text-[11px] leading-relaxed ${
-            permission === false ? 'text-rose-700' : 'text-emerald-700'
-          }`}>
-            {permission === false
-              ? 'قمت بحظر الإشعارات مسبقًا في هذا المتصفح. يمكنك فك الحظر يدويًا من إعدادات الموقع في شريط العنوان.'
-              : subscribed
-              ? t('notifications.push.testHint')
-              : t('notifications.push.nudgeBody')}
-          </p>
-          {needsIOSHomeScreen && <IosNudge />}
-        </div>
-      </div>
-      <div className="flex shrink-0 items-center justify-end sm:self-center ps-12 sm:ps-0">
-        <button
-          type="button"
-          onClick={primary.onClick}
-          disabled={busy || permission === false}
-          className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors disabled:opacity-50 ${primary.cls}`}
+    <div
+      role="status"
+      className={`mb-3 rounded-xl border px-3 py-2 ${
+        blocked ? 'border-rose-200 bg-rose-50 text-rose-900' : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+      }`}
+    >
+      <div className="flex items-center gap-2.5">
+        <span
+          className={`grid size-8 shrink-0 place-items-center rounded-lg ${
+            blocked ? 'bg-rose-100 text-rose-600' : 'bg-emerald-100 text-emerald-600'
+          }`}
         >
-          <primary.icon className="size-3.5" />
-          {primary.label}
-        </button>
+          {blocked ? <BellOff className="size-4" /> : <BellRing className="size-4" />}
+        </span>
+
+        <p className="min-w-0 flex-1 truncate text-xs font-extrabold">{title}</p>
+
+        {blocked ? (
+          <button
+            type="button"
+            onClick={() => setShowHelp((v) => !v)}
+            aria-expanded={showHelp}
+            className="h-9 shrink-0 rounded-lg px-2 text-xs font-bold text-rose-700 underline underline-offset-4"
+          >
+            {showHelp ? 'إخفاء الشرح' : 'كيف أفعّلها؟'}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={primary.onClick}
+            disabled={busy}
+            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-bold shadow-sm transition-colors disabled:opacity-50 ${primary.textCls || 'text-white'} ${primary.cls}`}
+          >
+            <primary.icon className="size-3.5" />
+            {primary.label}
+          </button>
+        )}
+
+        {blocked && (
+          <button
+            type="button"
+            onClick={hideWhenBlocked}
+            aria-label="إخفاء هذا التنبيه"
+            className="grid size-9 shrink-0 place-items-center rounded-lg text-rose-700 transition-colors hover:bg-rose-100"
+          >
+            <X className="size-4" />
+          </button>
+        )}
       </div>
+
+      {blocked && showHelp && (
+        <p className="mt-2 text-[11px] leading-snug text-rose-700">
+          قمت بحظر الإشعارات مسبقاً في هذا المتصفح. يمكنك فك الحظر من إعدادات الموقع في شريط العنوان.
+        </p>
+      )}
+      {needsIOSHomeScreen && <div className="mt-2"><IosNudge /></div>}
     </div>
   )
 }

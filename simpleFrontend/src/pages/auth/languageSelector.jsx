@@ -28,7 +28,7 @@ export default function LanguageSelector() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-green-400 hover:text-slate-900 hover:shadow-[0_10px_24px_rgba(34,197,94,0.15)] active:translate-y-0"
+        className="flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-green-400 hover:text-slate-900 hover:shadow-[0_10px_24px_rgba(34,197,94,0.15)] active:translate-y-0"
       >
         <FontAwesomeIcon icon={faGlobe} className="size-4 text-green-600" />
         {current.label}

@@ -94,7 +94,7 @@ function SubAdminForm({ permissions, onSubmit, onCancel, loading, initial }) {
         <div className="max-h-64 space-y-3 overflow-y-auto rounded-xl border border-slate-100 p-3">
           {Object.entries(groups).map(([group, perms]) => (
             <div key={group}>
-              <p className="mb-1.5 text-[10px] font-black uppercase tracking-wider text-slate-400">{group}</p>
+              <p className="mb-1.5 text-[10px] font-black text-slate-400">{group}</p>
               <div className="flex flex-wrap gap-1.5">
                 {perms.map((p) => {
                   const active = selectedPerms.includes(p.slug)
@@ -103,9 +103,9 @@ function SubAdminForm({ permissions, onSubmit, onCancel, loading, initial }) {
                       key={p.slug}
                       type="button"
                       onClick={() => togglePerm(p.slug)}
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                         active
-                          ? 'bg-green-500 text-white shadow-sm'
+                          ? 'bg-lime text-lime-ink shadow-sm'
                           : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
                       }`}
                     >

@@ -1,25 +1,27 @@
+import { CircleDot, Siren, RefreshCw, Activity, FileText } from 'lucide-react'
+import { YellowCardIcon, RedCardIcon } from '../components/ui/MatchIcons'
 export const QUICK_ACTIONS = [
-  { type: 'goal', icon: '⚽', labelKey: 'committee.result.actions.goal', primary: true },
-  { type: 'foul', icon: '🚦', labelKey: 'committee.result.actions.foul' },
-  { type: 'substitution', icon: '🔄', labelKey: 'committee.result.actions.substitution' },
-  { type: 'injury', icon: '🩹', labelKey: 'committee.result.actions.injury' },
-  { type: 'other', icon: '📝', labelKey: 'committee.result.actions.note' },
+  { type: 'goal', icon: CircleDot, labelKey: 'committee.result.actions.goal', primary: true },
+  { type: 'foul', icon: Siren, labelKey: 'committee.result.actions.foul' },
+  { type: 'substitution', icon: RefreshCw, labelKey: 'committee.result.actions.substitution' },
+  { type: 'injury', icon: Activity, labelKey: 'committee.result.actions.injury' },
+  { type: 'other', icon: FileText, labelKey: 'committee.result.actions.note' },
 ]
 
 export const TYPE_OPTIONS = [
-  { type: 'goal', icon: '⚽', labelKey: 'committee.result.ev.goal' },
-  { type: 'foul', icon: '🚦', labelKey: 'committee.result.ev.foul' },
-  { type: 'substitution', icon: '🔄', labelKey: 'committee.result.ev.substitution' },
-  { type: 'injury', icon: '🩹', labelKey: 'committee.result.ev.injury' },
-  { type: 'other', icon: '📝', labelKey: 'committee.result.ev.note' },
+  { type: 'goal', icon: CircleDot, labelKey: 'committee.result.ev.goal' },
+  { type: 'foul', icon: Siren, labelKey: 'committee.result.ev.foul' },
+  { type: 'substitution', icon: RefreshCw, labelKey: 'committee.result.ev.substitution' },
+  { type: 'injury', icon: Activity, labelKey: 'committee.result.ev.injury' },
+  { type: 'other', icon: FileText, labelKey: 'committee.result.ev.note' },
 ]
 
 export const PUNISHMENTS = [
-  { value: 'none', icon: '🚦', labelKey: 'committee.result.punishments.none' },
-  { value: 'yellow', icon: '🟨', labelKey: 'committee.result.punishments.yellow' },
-  { value: 'second_yellow', icon: '🟨🟥', labelKey: 'committee.result.punishments.secondYellow' },
-  { value: 'red', icon: '🟥', labelKey: 'committee.result.punishments.red' },
-  { value: 'penalty', icon: '⚽', labelKey: 'committee.result.punishments.penalty' },
+  { value: 'none', icon: Siren, labelKey: 'committee.result.punishments.none' },
+  { value: 'yellow', icon: YellowCardIcon, labelKey: 'committee.result.punishments.yellow' },
+  { value: 'second_yellow', icon: RedCardIcon, labelKey: 'committee.result.punishments.secondYellow' },
+  { value: 'red', icon: RedCardIcon, labelKey: 'committee.result.punishments.red' },
+  { value: 'penalty', icon: CircleDot, labelKey: 'committee.result.punishments.penalty' },
 ]
 
 export const GOAL_TYPES = [

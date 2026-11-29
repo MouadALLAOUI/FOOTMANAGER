@@ -56,11 +56,11 @@ export default function Overview() {
       />
 
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-32 rounded-3xl" />)}
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {statConfig.map((s) => (
             <Link key={s.key} to={s.to} className="block">
               <StatWidget icon={s.icon} label={s.label} value={stats[s.key] ?? 0} tone={s.tone} />
@@ -76,7 +76,7 @@ export default function Overview() {
               <Link
                 key={p.label}
                 to={p.to}
-                className="group rounded-3xl border border-slate-100 bg-slate-50/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:bg-white hover:shadow-lg"
+                className="group rounded-3xl border border-slate-100 bg-slate-50/60 p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:bg-white hover:shadow-lg"
               >
                 <div className="flex items-center justify-between">
                   <div className={`grid size-11 place-items-center rounded-2xl ${p.tone} text-white shadow-lg`}>

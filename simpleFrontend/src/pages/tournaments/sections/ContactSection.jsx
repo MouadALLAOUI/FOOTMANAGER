@@ -102,7 +102,7 @@ export default function ContactSection({ contact, tournamentKey }) {
               )}
               {visibleSocials.length > 0 && (
                 <div className="pt-1">
-                  <p className="mb-2 text-[11px] font-black uppercase tracking-wide text-slate-400">{t('public.contact.follow')}</p>
+                  <p className="mb-2 text-[11px] font-black text-slate-400">{t('public.contact.follow')}</p>
                   <div className="flex flex-wrap gap-2">
                     {visibleSocials.map((s) => (
                       <a
@@ -149,7 +149,7 @@ export default function ContactSection({ contact, tournamentKey }) {
           <button
             type="submit"
             disabled={busy}
-            className="btn-ripple inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-4 text-sm font-black text-white shadow-[0_12px_26px_-12px_rgba(22,163,74,0.6)] transition-colors hover:bg-green-700 disabled:opacity-60 sm:w-auto"
+            className="btn-ripple inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-lime px-4 text-sm font-black text-lime-ink shadow-[0_12px_26px_-12px_rgba(22,163,74,0.6)] transition-colors hover:opacity-90 disabled:opacity-60 sm:w-auto"
           >
             {busy ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
             {t(busy ? 'public.contact.sending' : 'public.contact.submit')}

@@ -21,7 +21,7 @@ export default function FeatureEditor({ features, onChange }) {
               feature.enabled ? 'border-green-200 bg-green-50/40' : 'border-slate-200 bg-white',
             )}
           >
-            <div className={cn('grid size-8 shrink-0 place-items-center rounded-xl', feature.enabled ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-300')}>
+            <div className={cn('grid size-8 shrink-0 place-items-center rounded-xl', feature.enabled ? 'bg-lime text-lime-ink' : 'bg-slate-100 text-slate-300')}>
               <Check className="size-4" strokeWidth={3} />
             </div>
             <div className="min-w-0 flex-1">
@@ -47,7 +47,7 @@ export default function FeatureEditor({ features, onChange }) {
             >
               <span
                 className={cn(
-                  'absolute top-0.5 size-5 rounded-full bg-white shadow transition-all duration-300',
+                  'absolute top-0.5 size-5 rounded-full bg-white shadow transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300',
                   feature.enabled ? 'start-[22px]' : 'start-0.5',
                 )}
               />
@@ -75,7 +75,7 @@ export default function FeatureEditor({ features, onChange }) {
                     min="0"
                     value={feature.value ?? 0}
                     onChange={(e) => onChange(index, { value: Math.max(0, Number(e.target.value)) })}
-                    className="h-9 w-24 rounded-xl border border-slate-200 px-3 text-center text-sm font-bold outline-none transition-all focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                    className="h-9 w-24 rounded-xl border border-slate-200 px-3 text-center text-sm font-bold outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
                   />
                 )}
               </>

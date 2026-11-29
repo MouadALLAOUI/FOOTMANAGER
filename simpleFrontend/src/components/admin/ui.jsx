@@ -23,9 +23,9 @@ export function Button({
   ...props
 }) {
   const styles = {
-    primary: 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] dark:text-[#101211] font-black hover:opacity-90 active:scale-[0.98] shadow-xs', secondary: 'bg-[#111313] dark:bg-[#252B27] text-[#F5F7F2] hover:bg-[#252B27] dark:hover:bg-[#303832] font-bold active:scale-[0.98]',
-    outline: 'border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#252B27]',
-    ghost: 'text-[#65706A] dark:text-[#B2B9B3] hover:bg-[#E9ECE7] dark:hover:bg-[#252B27] hover:text-[#111313] dark:hover:text-[#F5F7F2]',
+    primary: 'bg-lime dark:bg-[#D0FF38] text-lime-ink dark:text-[#101211] font-black hover:opacity-90 active:scale-[0.98] shadow-xs', secondary: 'bg-ink dark:bg-[#252B27] text-on-ink hover:bg-[#252B27] dark:hover:bg-[#303832] font-bold active:scale-[0.98]',
+    outline: 'border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#252B27]',
+    ghost: 'text-muted dark:text-[#B2B9B3] hover:bg-paper-2 dark:hover:bg-[#252B27] hover:text-ink dark:hover:text-on-ink',
     soft: 'bg-green-50 text-green-700 hover:bg-green-100',
     danger: 'bg-rose-500 text-white shadow-[0_8px_20px_rgba(244,63,94,0.28)] hover:bg-rose-600',
     dangerSoft: 'bg-rose-50 text-rose-600 hover:bg-rose-100',
@@ -45,7 +45,7 @@ export function Button({
       aria-busy={loading || undefined}
       disabled={loading || disabled}
       className={cn(
-        'inline-flex items-center justify-center gap-2 font-bold transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
         styles[variant] || styles.primary,
         sizes[size],
         className,
@@ -128,7 +128,7 @@ export function PageHeader({ title, subtitle, actions }) {
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
         <h1 className="text-2xl font-black tracking-tight text-slate-900">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-[#65706A] dark:text-[#B2B9B3]">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-sm text-muted dark:text-[#B2B9B3]">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-3">{actions}</div>}
     </div>
@@ -164,14 +164,14 @@ const statTones = {
 
 export function StatWidget({ icon: Icon, label, value, hint, tone = 'green' }) {
   const body = (
-    <div className="group relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs sm:text-[13px] font-semibold text-slate-500">{label}</p>
-          <p className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-black tracking-tight text-slate-900">{value}</p>
+    <div className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/70 bg-white p-3.5 sm:p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+        <div className={cn('grid size-9 sm:size-11 shrink-0 place-items-center rounded-2xl', statTones[tone])}>
+          <Icon className="size-4 sm:size-5" strokeWidth={2.2} />
         </div>
-        <div className={cn('grid size-10 sm:size-11 shrink-0 place-items-center rounded-2xl', statTones[tone])}>
-          <Icon className="size-4.5 sm:size-5" strokeWidth={2.2} />
+        <div className="min-w-0 sm:order-first">
+          <p className="line-clamp-2 text-[11px] sm:text-[13px] font-semibold leading-snug text-slate-500">{label}</p>
+          <p className="mt-1 sm:mt-2 text-xl sm:text-3xl font-black tracking-tight tabular-nums text-slate-900">{value}</p>
         </div>
       </div>
       {hint && <p className="mt-2.5 sm:mt-3 text-[11px] font-medium text-slate-500">{hint}</p>}
@@ -194,7 +194,7 @@ export function Field({ label, children, hint, required }) {
 }
 
 export const inputClass =
-  'h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10'
+  'h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10'
 
 export function Input(props) {
   return <input {...props} className={cn(inputClass, props.className)} />
@@ -230,7 +230,7 @@ export function Toggle({ checked, onChange, disabled, label, title }) {
     >
       <span
         className={cn(
-          'absolute top-1 size-5 rounded-full bg-white shadow transition-all duration-300',
+          'absolute top-1 size-5 rounded-full bg-white shadow transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300',
           checked ? 'start-6' : 'start-1',
         )}
       />
@@ -268,10 +268,10 @@ export function TableSkeleton({ rows = 5, columns = 4 }) {
 export function EmptyState({ icon: Icon = Inbox, title, description, action }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center">
-      <div className="grid size-16 place-items-center rounded-xl bg-[#E9ECE7] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
+      <div className="grid size-16 place-items-center rounded-xl bg-paper-2 dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]">
         <Icon className="size-8" strokeWidth={1.6} />
       </div>
-      <p className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">{title}</p>
+      <p className="text-sm font-black text-ink dark:text-on-ink">{title}</p>
       {description && <p className="max-w-sm text-xs leading-relaxed text-slate-500">{description}</p>}
       {action}
     </div>
@@ -296,17 +296,17 @@ export function Avatar({ name, src, className = 'size-10' }) {
 
 export function Tabs({ items, value, onChange }) {
   return (
-    <div className="inline-flex flex-wrap gap-1 rounded-lg bg-[#E9ECE7] dark:bg-[#252B27] p-1">
+    <div className="inline-flex flex-wrap gap-1 rounded-lg bg-paper-2 dark:bg-[#252B27] p-1">
       {items.map((item) => (
         <button
           key={item.value}
           type="button"
           onClick={() => onChange(item.value)}
           className={cn(
-            'flex items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-bold transition-all duration-150',
+            'flex items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150',
             value === item.value
-              ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] dark:text-[#101211] font-black shadow-xs'
-              : 'text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2]',
+              ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink dark:text-[#101211] font-black shadow-xs'
+              : 'text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink',
           )}
         >
           {item.icon && <item.icon className={cn('size-4', value === item.value ? 'text-green-600' : 'text-slate-400')} />}

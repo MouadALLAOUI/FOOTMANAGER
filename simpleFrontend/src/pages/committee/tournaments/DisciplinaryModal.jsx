@@ -1,21 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  AlertCircle,
-  AlertOctagon,
-  AlertTriangle,
-  CheckCircle2,
-  Filter,
-  Plus,
-  RefreshCw,
-  Search,
-  Shield,
-  ShieldAlert,
-  Trash2,
-  UserCheck,
-  UserX,
-  X,
-} from 'lucide-react'
+import { AlertCircle, AlertOctagon, AlertTriangle, CheckCircle2, Filter, Plus, RefreshCw, Search, Shield, ShieldAlert, Trash2, UserCheck, UserX, X, RectangleVertical } from 'lucide-react'
 import api from '../../../api/client'
 import { Button, Modal } from '../../../components/dashboard/ui'
 import { useToast } from '../../../components/ui/Toast'
@@ -164,7 +149,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
       ? `هل أنت متأكد من رغبتك في رفع العقوبة لنهاية الدوري عن اللاعب (${player.name})؟`
       : `هل أنت متأكد من رغبتك في رفع الإيقاف عن اللاعب (${player.name}) ليصبح متاحاً للمشاركة؟`
 
-    if (!confirm(promptMsg)) {
+    if (!(await appConfirm(promptMsg))) {
       return
     }
 
@@ -189,7 +174,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
   }
 
   const handleReinstateSuspension = async (player) => {
-    if (!confirm(`هل أنت متأكد من رغبتك في إلغاء العفو وإعادة تطبيق الإيقاف على اللاعب (${player.name})؟`)) {
+    if (!(await appConfirm(`هل أنت متأكد من رغبتك في إلغاء العفو وإعادة تطبيق الإيقاف على اللاعب (${player.name})؟`))) {
       return
     }
 
@@ -207,7 +192,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
   }
 
   const handleLiftTournamentLong = async (playerId, playerName) => {
-    if (!confirm(`هل أنت متأكد من رغبتك في رفع العقوبة لنهاية الدوري عن اللاعب (${playerName})؟`)) {
+    if (!(await appConfirm(`هل أنت متأكد من رغبتك في رفع العقوبة لنهاية الدوري عن اللاعب (${playerName})؟`))) {
       return
     }
 
@@ -241,7 +226,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
         is_suspended: isSusp && !isPardoned,
         is_pardoned: isPardoned,
         tournament_long: isTl,
-        status_label: p.status_label || p.eligibility_label || (isPardoned ? 'تم رفع الإيقاف بقرار اللجنة ✅' : isTl ? 'موقوف لكامل البطولة ⛔' : isSusp ? 'موقوف لمباراة واحدة ⚠️' : 'مؤهل للمشاركة'),
+        status_label: p.status_label || p.eligibility_label || (isPardoned ? 'تم رفع الإيقاف بقرار اللجنة ' : isTl ? 'موقوف لكامل البطولة ' : isSusp ? 'موقوف لمباراة واحدة ' : 'مؤهل للمشاركة'),
         group_yellows: Number(p.group_yellows ?? p.group_yellow_cards ?? 0),
         knockout_yellows: Number(p.knockout_yellows ?? p.knockout_yellow_cards ?? 0),
         second_yellows: Number(p.second_yellows ?? p.second_yellow_cards ?? 0),
@@ -294,7 +279,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
   return (
     <Modal open={open} onClose={onClose} size="xl" title="سجل الانضباط والبطاقات والعقوبات">
       {loading ? (
-        <div className="flex flex-col items-center justify-center py-20 text-[#65706A]">
+        <div className="flex flex-col items-center justify-center py-20 text-muted">
           <RefreshCw className="size-8 animate-spin text-[#179955]" />
           <p className="mt-3 text-sm font-bold">جاري تحميل سجل الانضباط والبطاقات...</p>
         </div>
@@ -302,9 +287,9 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
         <div className="space-y-5">
           {/* Summary Strip */}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 text-center">
-              <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">اللاعبون المسجلون بالبطاقات</span>
-              <p className="mt-1 text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 text-center">
+              <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">اللاعبون المسجلون بالبطاقات</span>
+              <p className="mt-1 text-lg font-black text-ink dark:text-on-ink">
                 {summary.total_players_tracked}
               </p>
             </div>
@@ -348,7 +333,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
             <div className="flex-1 space-y-0.5">
               <span className="font-bold">قواعد الانضباط المعتمدة: </span>
               <span className="text-[11px] opacity-90">
-                (A) إيقاف لنهاية الدوري لا يسقط بالتأهل • (B) إيقاف مباراة بسبب بطاقة حمراء أو إنذارين ينتقل للأدوار الإقصائية حتى يُستنفد • (C) تصفير عداد الإنذارات الفردية عند التأهل للأدوار الإقصائية مع الحفاظ على العقوبات السارية.
+                (A) إيقاف لنهاية الدوري لا يسقط بالتأهل، (B) إيقاف مباراة بسبب بطاقة حمراء أو إنذارين ينتقل للأدوار الإقصائية حتى يُستنفد، (C) تصفير عداد الإنذارات الفردية عند التأهل للأدوار الإقصائية مع الحفاظ على العقوبات السارية.
               </span>
             </div>
           </div>
@@ -361,8 +346,8 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                 onClick={() => setFilter('all')}
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   filter === 'all'
-                    ? 'bg-[#179955] text-white shadow-sm'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313]'
+                    ? 'bg-lime text-lime-ink shadow-sm'
+                    : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-ink'
                 }`}
               >
                 الكل ({allPlayers.length})
@@ -373,7 +358,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   filter === 'suspended'
                     ? 'bg-red-600 text-white shadow-sm'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-red-600'
+                    : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-red-600'
                 }`}
               >
                 الموقوفون حالياً ({allPlayers.filter((p) => p.is_suspended).length})
@@ -384,7 +369,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   filter === 'tournament_long'
                     ? 'bg-purple-700 text-white shadow-sm'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-purple-600'
+                    : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-purple-600'
                 }`}
               >
                 عقوبات لنهاية الدوري ({summary.tournament_long_count})
@@ -395,8 +380,8 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                   onClick={() => setFilter('pardoned')}
                   className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                     filter === 'pardoned'
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-emerald-600'
+                      ? 'bg-lime text-lime-ink shadow-sm'
+                      : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-emerald-600'
                   }`}
                 >
                   رفع الإيقاف ({allPlayers.filter((p) => p.is_pardoned).length})
@@ -408,7 +393,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   filter === 'warning'
                     ? 'bg-amber-600 text-white shadow-sm'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-amber-600'
+                    : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-amber-600'
                 }`}
               >
                 إنذار واحد (تحذير)
@@ -434,21 +419,21 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
 
           {/* Search Input */}
           <div className="relative">
-            <Search className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-[#65706A]" />
+            <Search className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ابحث باسم اللاعب أو اسم الفريق..."
-              className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-2 pe-3 ps-9 text-xs text-[#111313] dark:text-[#F5F7F2] placeholder-[#65706A] focus:border-[#179955] focus:outline-none"
+              className="w-full rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-2 pe-3 ps-9 text-xs text-ink dark:text-on-ink placeholder-muted focus:border-[#179955] focus:outline-none"
             />
           </div>
 
           {/* Players List */}
           {filteredPlayers.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] py-12 text-center">
-              <Shield className="size-10 text-[#65706A]/40" />
-              <p className="mt-2 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line dark:border-[#303832] py-12 text-center">
+              <Shield className="size-10 text-muted/40" />
+              <p className="mt-2 text-xs font-bold text-muted dark:text-[#B2B9B3]">
                 لا توجد سجلات انضباطية مطابقة للتصفية الحالية
               </p>
             </div>
@@ -464,7 +449,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                       ? 'border-red-300 dark:border-red-900/60 bg-red-50/50 dark:bg-red-950/20'
                       : player.is_pardoned
                       ? 'border-emerald-300 dark:border-emerald-900/60 bg-emerald-50/30 dark:bg-emerald-950/20'
-                      : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]'
+                      : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]'
                   }`}
                 >
                   {/* Player & Team Info */}
@@ -489,7 +474,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-xs text-[#111313] dark:text-[#F5F7F2] truncate">
+                        <span className="font-bold text-xs text-ink dark:text-on-ink truncate">
                           {player.name}
                         </span>
                         <span
@@ -506,7 +491,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                           {player.status_label || (player.is_suspended ? 'موقوف' : 'متاح')}
                         </span>
                       </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted dark:text-[#B2B9B3]">
                         {player.team_logo && (
                           <img src={player.team_logo} alt="" className="size-3.5 rounded object-cover" />
                         )}
@@ -528,7 +513,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                           }`}
                           title={summary.yellow_resets_applied ? 'تم تصفيرها بالتأهل' : 'إنذارات دور المجموعات'}
                         >
-                          <span>🟨</span>
+                          <span><RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-amber-400 text-amber-500" aria-hidden="true" /></span>
                           <span>{player.group_yellows} (م)</span>
                         </span>
                       )}
@@ -538,7 +523,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                           className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-1.5 py-0.5 font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
                           title="إنذارات الأدوار الإقصائية"
                         >
-                          <span>🟨</span>
+                          <span><RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-amber-400 text-amber-500" aria-hidden="true" /></span>
                           <span>{player.knockout_yellows} (إ)</span>
                         </span>
                       )}
@@ -548,7 +533,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                           className="inline-flex items-center gap-1 rounded-md bg-red-100 px-1.5 py-0.5 font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300"
                           title="طرد مباشر"
                         >
-                          <span>🟥</span>
+                          <span><RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-red-500 text-red-500" aria-hidden="true" /></span>
                           <span>{player.direct_reds}</span>
                         </span>
                       )}
@@ -558,7 +543,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                           className="inline-flex items-center gap-1 rounded-md bg-orange-100 px-1.5 py-0.5 font-bold text-orange-800 dark:bg-orange-900/40 dark:text-orange-300"
                           title="إنذاران في مباراة واحدة"
                         >
-                          <span>🟨🟥</span>
+                          <span></span>
                           <span>{player.second_yellows}</span>
                         </span>
                       )}
@@ -630,7 +615,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
           )}
 
           {/* Footer Action */}
-          <div className="flex justify-end border-t border-[#E1E5DF] dark:border-[#303832] pt-4">
+          <div className="flex justify-end border-t border-line dark:border-[#303832] pt-4">
             <Button variant="ghost" onClick={onClose}>
               إغلاق
             </Button>
@@ -655,7 +640,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
           </div>
 
           {loadingTeams ? (
-            <div className="flex items-center justify-center py-6 text-xs text-[#65706A]">
+            <div className="flex items-center justify-center py-6 text-xs text-muted">
               <RefreshCw className="size-4 animate-spin me-2 text-[#179955]" />
               جاري تحميل قوائم الفرق...
             </div>
@@ -663,7 +648,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
             <>
               {/* Select Team */}
               <div>
-                <label className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2] mb-1">
+                <label className="block text-xs font-bold text-ink dark:text-on-ink mb-1">
                   اختر الفريق
                 </label>
                 <select
@@ -672,7 +657,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                     setAddTeamId(e.target.value)
                     setAddPlayerId('')
                   }}
-                  className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2 text-xs text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none"
+                  className="w-full rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2 text-xs text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none"
                 >
                   <option value="">-- اختر الفريق --</option>
                   {teamsWithPlayers.map((team) => (
@@ -685,14 +670,14 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
 
               {/* Select Player */}
               <div>
-                <label className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2] mb-1">
+                <label className="block text-xs font-bold text-ink dark:text-on-ink mb-1">
                   اختر اللاعب
                 </label>
                 <select
                   value={addPlayerId}
                   disabled={!addTeamId || loadingPlayers}
                   onChange={(e) => setAddPlayerId(e.target.value)}
-                  className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2 text-xs text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none disabled:opacity-50"
+                  className="w-full rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2 text-xs text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none disabled:opacity-50"
                 >
                   <option value="">{loadingPlayers ? '-- جاري تحميل اللاعبين... --' : '-- اختر اللاعب --'}</option>
                   {teamPlayers.map((player) => (
@@ -705,7 +690,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
 
               {/* Justification Reason */}
               <div>
-                <label className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2] mb-1">
+                <label className="block text-xs font-bold text-ink dark:text-on-ink mb-1">
                   سبب العقوبة الإدارية (إلزامي)
                 </label>
                 <textarea
@@ -713,7 +698,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                   onChange={(e) => setAddReason(e.target.value)}
                   rows={3}
                   placeholder="مثال: سلوك غير رياضي تجاه الحكم، شجار في الممر، قرار انضباطي رقم 4..."
-                  className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 text-xs text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none"
+                  className="w-full rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 text-xs text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none"
                 />
               </div>
             </>
@@ -756,7 +741,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2] mb-2">
+            <label className="block text-xs font-bold text-ink dark:text-on-ink mb-2">
               حدد نطاق تصفير الإنذارات:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -764,7 +749,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                 className={`flex items-start gap-2 p-3 rounded-xl border cursor-pointer transition ${
                   resetScope === 'group'
                     ? 'border-[#179955] bg-[#179955]/10 dark:bg-[#179955]/20'
-                    : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]'
+                    : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]'
                 }`}
               >
                 <input
@@ -776,10 +761,10 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                   className="mt-0.5 text-[#179955] focus:ring-[#179955]"
                 />
                 <div>
-                  <span className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+                  <span className="block text-xs font-bold text-ink dark:text-on-ink">
                     إنذارات المجموعات فقط (القاعدة C)
                   </span>
-                  <span className="block text-[11px] text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                  <span className="block text-[11px] text-muted dark:text-[#B2B9B3] mt-0.5">
                     تصفير الإنذارات الفردية المحصلة في دور المجموعات عند التأهل للإقصائيات
                   </span>
                 </div>
@@ -789,7 +774,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                 className={`flex items-start gap-2 p-3 rounded-xl border cursor-pointer transition ${
                   resetScope === 'all'
                     ? 'border-[#179955] bg-[#179955]/10 dark:bg-[#179955]/20'
-                    : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]'
+                    : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]'
                 }`}
               >
                 <input
@@ -801,10 +786,10 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
                   className="mt-0.5 text-[#179955] focus:ring-[#179955]"
                 />
                 <div>
-                  <span className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+                  <span className="block text-xs font-bold text-ink dark:text-on-ink">
                     تصفير شامل لكافة الإنذارات
                   </span>
-                  <span className="block text-[11px] text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                  <span className="block text-[11px] text-muted dark:text-[#B2B9B3] mt-0.5">
                     تصفير جميع الإنذارات المتراكمة (المجموعات + الإقصائيات) لكافة اللاعبين
                   </span>
                 </div>
@@ -820,7 +805,7 @@ export default function DisciplinaryModal({ open, onClose, tournament, onUpdated
               variant="primary"
               loading={busyAction === 'reset_yellows'}
               onClick={handleResetYellows}
-              className="bg-[#179955] hover:bg-[#138047] text-white"
+              className="bg-lime hover:bg-[#138047] text-lime-ink"
             >
               تأكيد تصفير الإنذارات
             </Button>

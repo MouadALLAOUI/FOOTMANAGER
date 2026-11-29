@@ -59,14 +59,14 @@ export default function Step2FormatRules({ data, onChange }) {
                   key={opt.id}
                   type="button"
                   onClick={() => onChange('tournament_format', opt.id)}
-                  className={`flex flex-col justify-between rounded-2xl border p-4 text-start transition-all ${
+                  className={`flex flex-col justify-between rounded-2xl border p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     selected
                       ? 'border-emerald-500 bg-emerald-50/40 shadow-sm ring-2 ring-emerald-500/20'
                       : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/50'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className={`grid size-10 place-items-center rounded-xl ${selected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                    <div className={`grid size-10 place-items-center rounded-xl ${selected ? 'bg-lime text-lime-ink' : 'bg-slate-100 text-slate-600'}`}>
                       <Icon className="size-5" />
                     </div>
                     {opt.badge && (

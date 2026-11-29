@@ -59,7 +59,7 @@ export default function WorkingHoursEditor({ value, onChange }) {
               <div className="flex items-center gap-3">
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-lg text-[11px] font-black ${
-                    d.is_active ? 'bg-green-500 text-white' : 'bg-white text-slate-400 shadow-sm'
+                    d.is_active ? 'bg-lime text-lime-ink' : 'bg-white text-slate-400 shadow-sm'
                   }`}
                 >
                   {d.short}
@@ -95,7 +95,7 @@ export default function WorkingHoursEditor({ value, onChange }) {
                 <div className="flex items-center gap-3">
                   <span
                     className={`grid size-9 shrink-0 place-items-center rounded-xl text-xs font-black ${
-                      d.is_active ? 'bg-green-500 text-white' : 'bg-white text-slate-400 shadow-sm'
+                      d.is_active ? 'bg-lime text-lime-ink' : 'bg-white text-slate-400 shadow-sm'
                     }`}
                   >
                     {d.label.slice(0, 2)}

@@ -1,12 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Check,
-  Plus,
-  RefreshCw,
-  Sparkles,
-  AlertTriangle,
-} from 'lucide-react'
+import { Check, Plus, RefreshCw, Sparkles, AlertTriangle, TriangleAlert, Users, Timer, ChartColumn, FileText, CircleCheck } from 'lucide-react'
 import api from '../../../api/client'
 import { useToast } from '../../../components/ui/Toast'
 import { Button, Skeleton } from '../../../components/dashboard/ui'
@@ -31,6 +25,7 @@ import DelegatedMatchLinkModal from '../../../domains/committee/components/Deleg
 import OneTapEventSheet from '../../../domains/committee/components/OneTapEventSheet'
 import { QUICK_ACTIONS, REFEREE_ROLES } from '../../../data/matchConstants'
 import useScrollLock from '../../../components/useScrollLock'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 
 const uid = () => Math.random().toString(36).slice(2, 10)
@@ -205,9 +200,9 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
   const handleAwardDefaultPoints = async () => {
     if (!disciplinedTeamId || applyingDefaultPoints) return
     const defaultWinScore = tournament?.qualification_rules?.default_win_score || '3-0'
-    const confirmed = window.confirm(
+    const confirmed = (await appConfirm(
       `هل أنت متأكد من اعتماد الفوز الاعتباري (${defaultWinScore} و 3 نقاط) لصالح ${opponentTeamName} بسبب ${disciplineLabel} فريق ${disciplinedTeamName}؟\nسيتم احتساب النتيجة الاعتبارية وتحديث الترتيب فوراً.`
-    )
+    ))
     if (!confirmed) return
 
     setApplyingDefaultPoints(true)
@@ -602,7 +597,7 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
       minute: relMin,
       added_time: 0,
       half: curHalf,
-      description: `${t('committee.result.playerOut')}: ${playerOut.name} • ${t('committee.result.playerIn')}: ${playerIn.name}`,
+      description: `${t('committee.result.playerOut')}: ${playerOut.name}، ${t('committee.result.playerIn')}: ${playerIn.name}`,
       metadata: { out: playerOut.name, in: playerIn.name },
     }
 
@@ -704,7 +699,7 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
         return {
           ...base,
           assist_player_id: e.assist_player_id || null,
-          description: [e.player && `${t('committee.result.playerOut')}: ${e.player}`, e.assist_player && `${t('committee.result.playerIn')}: ${e.assist_player}`].filter(Boolean).join(' • ') || null,
+          description: [e.player && `${t('committee.result.playerOut')}: ${e.player}`, e.assist_player && `${t('committee.result.playerIn')}: ${e.assist_player}`].filter(Boolean).join('، ') || null,
           metadata: { out: e.player, in: e.assist_player },
         }
       case 'other':
@@ -1058,7 +1053,7 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
   }
 
   const deleteEvent = async (ev) => {
-    if (!window.confirm(t('committee.result.deleteConfirm'))) return
+    if (!(await appConfirm(t('committee.result.deleteConfirm')))) return
     const next = events.filter((e) => e._key !== ev._key)
     setEvents(next)
     setTimelineDirty(true)
@@ -1343,7 +1338,7 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
       <ModalShell onClose={onClose}>
         <div className="grid place-items-center px-6 py-20 text-center">
           <div>
-            <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-rose-50 text-2xl">⚠️</span>
+            <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-rose-50 text-2xl"><TriangleAlert className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
             <p className="mt-4 text-sm font-bold text-slate-700">{t('committee.result.loadFailed')}</p>
             <Button className="mt-4" size="sm" variant="outline" onClick={() => window.location.reload()}>
               <RefreshCw className="size-4" />
@@ -1386,7 +1381,7 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
         <div className="mx-3 sm:mx-6 my-2.5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 p-3 sm:p-4 shadow-sm" dir="rtl">
           <div className="flex items-center gap-3 min-w-0">
             <span className="grid size-9 sm:size-10 place-items-center rounded-xl bg-amber-500 text-white font-black text-base shrink-0">
-              ⚠️
+              <TriangleAlert className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
@@ -1479,11 +1474,11 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
                 onChange={openTab}
                 t={t}
                 tabs={[
-                  { id: 'players', icon: '👥', labelKey: 'committee.result.players' },
-                  { id: 'timeline', icon: '⏱', labelKey: 'committee.result.events' },
-                  { id: 'stats', icon: '📊', labelKey: 'committee.result.summary', badge: foulNotifCount },
-                  { id: 'notes', icon: '📝', labelKey: 'committee.result.matchNotes' },
-                  { id: 'presence', icon: '✅', labelKey: 'committee.presence.tab' },
+                  { id: 'players', icon: Users, labelKey: 'committee.result.players' },
+                  { id: 'timeline', icon: Timer, labelKey: 'committee.result.events' },
+                  { id: 'stats', icon: ChartColumn, labelKey: 'committee.result.summary', badge: foulNotifCount },
+                  { id: 'notes', icon: FileText, labelKey: 'committee.result.matchNotes' },
+                  { id: 'presence', icon: CircleCheck, labelKey: 'committee.presence.tab' },
                 ]}
               />
 
@@ -1706,7 +1701,7 @@ export default function MatchControlRoom({ fixture, tournament, onClose, onSaved
       />
 
       {successTick && (
-        <div className="pointer-events-none absolute end-4 top-16 z-20 flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1.5 text-[11px] font-black text-white shadow-lg score-pop">
+        <div className="pointer-events-none absolute end-4 top-16 z-20 flex items-center gap-1.5 rounded-full bg-lime px-3 py-1.5 text-[11px] font-black text-lime-ink shadow-lg score-pop">
           <Check className="size-3.5" />
           {t('committee.result.eventSaved')}
         </div>

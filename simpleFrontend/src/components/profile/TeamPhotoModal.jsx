@@ -138,7 +138,7 @@ export default function TeamPhotoModal({ open, onClose, team, onSuccess }) {
         {/* Selected File Preview Mode */}
         {preview ? (
           <div className="space-y-3">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-slate-900 shadow-inner">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-slate-900 shadow-inner">
               <img
                 src={preview}
                 alt="معاينة الصورة الجديدة"
@@ -166,7 +166,7 @@ export default function TeamPhotoModal({ open, onClose, team, onSuccess }) {
                 size="sm"
                 disabled={Boolean(busy)}
                 onClick={handleUpload}
-                className="bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] hover:brightness-95 cursor-pointer font-black"
+                className="bg-lime dark:bg-[#D0FF38] text-lime-ink hover:brightness-95 cursor-pointer font-black"
               >
                 {busy === 'upload' ? (
                   <>
@@ -185,7 +185,7 @@ export default function TeamPhotoModal({ open, onClose, team, onSuccess }) {
         ) : currentPhotoUrl ? (
           /* Current Photo Mode */
           <div className="space-y-3">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-slate-900 shadow-sm">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-slate-900 shadow-sm">
               <img
                 src={currentPhotoUrl}
                 alt={`الصورة الجماعية لفريق ${team?.name || ''}`}
@@ -243,7 +243,7 @@ export default function TeamPhotoModal({ open, onClose, team, onSuccess }) {
                   type="button"
                   size="sm"
                   onClick={() => inputRef.current?.click()}
-                  className="bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] hover:brightness-95 cursor-pointer font-black"
+                  className="bg-lime dark:bg-[#D0FF38] text-lime-ink hover:brightness-95 cursor-pointer font-black"
                 >
                   <Camera className="size-3.5" />
                   <span>تغيير الصورة</span>
@@ -263,18 +263,18 @@ export default function TeamPhotoModal({ open, onClose, team, onSuccess }) {
                 inputRef.current?.click()
               }
             }}
-            className="group relative flex aspect-[16/9] w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-6 text-center transition-all hover:border-[#179955] dark:hover:border-[#D0FF38] hover:bg-[#F7F8F5]/80 cursor-pointer"
+            className="group relative flex aspect-[16/9] w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-6 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-[#179955] dark:hover:border-[#D0FF38] hover:bg-paper/80 cursor-pointer"
           >
-            <div className="grid size-14 place-items-center rounded-2xl bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#179955] dark:text-[#D0FF38] shadow-xs group-hover:scale-105 transition-transform">
+            <div className="grid size-14 place-items-center rounded-2xl bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-[#179955] dark:text-[#D0FF38] shadow-xs group-hover:scale-105 transition-transform">
               <UploadCloud className="size-7" />
             </div>
-            <p className="mt-3 text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+            <p className="mt-3 text-sm font-black text-ink dark:text-on-ink">
               إضافة صورة جماعية
             </p>
-            <p className="mt-1 text-xs font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+            <p className="mt-1 text-xs font-semibold text-muted dark:text-[#B2B9B3]">
               اضغط هنا لاختيار صورة من جهازك (نسبة 16:9 مستحسنة)
             </p>
-            <span className="mt-2 text-[10px] font-bold text-[#65706A]/75 dark:text-[#B2B9B3]/75">
+            <span className="mt-2 text-[10px] font-bold text-muted/75 dark:text-[#B2B9B3]/75">
               JPG, PNG, WebP حتى 5MB
             </span>
           </div>

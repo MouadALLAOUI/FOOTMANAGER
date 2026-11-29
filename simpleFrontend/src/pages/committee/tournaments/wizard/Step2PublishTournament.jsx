@@ -57,7 +57,7 @@ export default function Step2PublishTournament({
   }
 
   const handleShareWhatsApp = () => {
-    const text = `🏆 *دعوة للمشاركة في بطولة ${tournament.name}*\n\nيسرنا الإعلان عن فتح باب التسجيل في البطولة عبر منصة "أجي نقصرو".\n\n🔗 رابط تفاصيل البطولة والتسجيل المباشر:\n${publicUrl}\n\nسارعوا بتسجيل فرقكم والمشاركة في المنافسات!`
+    const text = `*دعوة للمشاركة في بطولة ${tournament.name}*\n\nيسرنا الإعلان عن فتح باب التسجيل في البطولة عبر منصة "أجي نقصرو".\n\n رابط تفاصيل البطولة والتسجيل المباشر:\n${publicUrl}\n\nسارعوا بتسجيل فرقكم والمشاركة في المنافسات!`
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
 
@@ -107,7 +107,7 @@ export default function Step2PublishTournament({
                 type="button"
                 disabled={publishing}
                 onClick={handlePublish}
-                className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-sm sm:text-base shadow-xl shadow-[#10B981]/30 transition-all hover:scale-[1.02] active:scale-98 disabled:opacity-60 cursor-pointer"
+                className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-sm sm:text-base shadow-xl shadow-[#10B981]/30 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-[1.02] active:scale-98 disabled:opacity-60 cursor-pointer"
               >
                 {publishing ? (
                   <>
@@ -139,7 +139,7 @@ export default function Step2PublishTournament({
                 <button
                   type="button"
                   onClick={handleShareWhatsApp}
-                  className="flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-1 rounded-xl bg-lime hover:opacity-90 px-3 py-1.5 text-xs font-bold text-lime-ink transition-colors cursor-pointer"
                 >
                   <Share2 className="size-3.5" />
                   <span>واتساب</span>
@@ -150,7 +150,7 @@ export default function Step2PublishTournament({
                 <button
                   type="button"
                   onClick={onProceedToTeams}
-                  className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-sm shadow-md transition-all cursor-pointer"
+                  className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-sm shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
                 >
                   <span>المتابعة إلى إدارة وتسجيل الفرق المشاركة</span>
                   <ExternalLink className="size-4" />

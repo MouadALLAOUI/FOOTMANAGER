@@ -95,7 +95,7 @@ export default function GlobalSearch() {
     { key: 'players', title: t('ov.search.groupPlayers'), icon: UserPlus, items: (results.players || []).map((r) => ({ id: r.user_id, title: r.user?.name || r.full_name || t('ov.common.player'), sub: positionLabels[r.position] && t('ov.positions.' + r.position) || positionLabels[r.position] || t('ov.common.player'), onClick: () => openPlayer(r), img: r.player_profile?.avatar_url })) },
     { key: 'terrains', title: t('ov.search.groupTerrains'), icon: ShieldCheck, items: (results.terrains || []).map((tr) => ({ id: tr.id, title: tr.name, sub: tr.city, onClick: () => openBook({ terrain: tr, date: new Date().toISOString().slice(0, 10) }), img: coverThumb(tr) || tr.image_url })) },
     { key: 'matches', title: t('ov.search.groupMatches'), icon: Swords, items: (results.matches || []).map((m) => ({ id: m.id, title: m.host_team?.name || t('ov.common.match'), sub: m.stadium?.name || m.custom_terrain_name || '', onClick: () => openMatch(m) })) },
-    { key: 'bookings', title: t('ov.search.groupBookings'), icon: CalendarCheck, items: myBookings.map((b) => ({ id: b.id, title: b.terrain?.name || t('ov.common.booking'), sub: `${b.booking_date} • ${b.start_time}`, onClick: () => openBooking(b) })) },
+    { key: 'bookings', title: t('ov.search.groupBookings'), icon: CalendarCheck, items: myBookings.map((b) => ({ id: b.id, title: b.terrain?.name || t('ov.common.booking'), sub: `${b.booking_date}، ${b.start_time}`, onClick: () => openBooking(b) })) },
   ]
 
   return (

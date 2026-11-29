@@ -50,10 +50,10 @@ export default function ManagerProfile({ manager, team, className = '' }) {
                         <Link to={`/teams/${team.id}`} className="hover:text-emerald-600 transition-colors">
                           {team.name}
                         </Link>{' '}
-                        • {t('terrain.calendar.bookerRole')}
+                        ، {t('terrain.calendar.bookerRole')}
                       </>
                     ) : (
-                      `${team.name} • ${t('terrain.calendar.bookerRole')}`
+                      `${team.name}، ${t('terrain.calendar.bookerRole')}`
                     )
                   ) : (
                     t('terrain.calendar.bookerRole')

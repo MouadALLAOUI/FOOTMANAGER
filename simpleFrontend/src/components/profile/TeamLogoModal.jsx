@@ -146,7 +146,7 @@ export default function TeamLogoModal({ open, onClose, team, onSuccess }) {
               setTab('presets')
               setError('')
             }}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 transition-all ${
+            className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               tab === 'presets'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
@@ -166,7 +166,7 @@ export default function TeamLogoModal({ open, onClose, team, onSuccess }) {
               setTab('upload')
               setError('')
             }}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 transition-all ${
+            className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               tab === 'upload'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
@@ -213,7 +213,7 @@ export default function TeamLogoModal({ open, onClose, team, onSuccess }) {
                       type="button"
                       disabled={Boolean(busy)}
                       onClick={() => applyPreset(preset)}
-                      className="group relative flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-center transition-all hover:border-green-500 hover:shadow-md active:scale-95 disabled:pointer-events-none disabled:opacity-60"
+                      className="group relative flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-green-500 hover:shadow-md active:scale-95 disabled:pointer-events-none disabled:opacity-60"
                     >
                       <div className="relative grid size-20 place-items-center overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-100">
                         {preset.image_url ? (
@@ -273,7 +273,7 @@ export default function TeamLogoModal({ open, onClose, team, onSuccess }) {
                   {t('profile.avatar.dropzonePrompt', 'انقر لاختيار شعار، أو اسحبه إلى هنا')}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  JPG, PNG, WebP — {t('profile.avatar.maxSize', 'الحد الأقصى 2MB')}
+                  JPG, PNG, WebP: {t('profile.avatar.maxSize', 'الحد الأقصى 2MB')}
                 </p>
               </div>
             ) : (

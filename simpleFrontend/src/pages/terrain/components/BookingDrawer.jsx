@@ -57,7 +57,7 @@ export default function BookingDrawer({
     { label: t('dash.bookingType'), value: reservationTypeLabels[booking.reservation_type] || booking.reservation_type || '—', icon: Clock },
   ]
 
-  const subtitle = `#${booking.id} • ${bookingStatusLabels[booking.status] || booking.status}`
+  const subtitle = `#${booking.id}، ${bookingStatusLabels[booking.status] || booking.status}`
 
   const handleForceDelete = async () => {
     if (!booking) return
@@ -184,7 +184,7 @@ export default function BookingDrawer({
             href={booking.whatsapp_notification_url}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(16,185,129,0.3)] transition-colors hover:bg-emerald-600"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-lime py-3 text-sm font-extrabold text-lime-ink shadow-[0_8px_20px_rgba(16,185,129,0.3)] transition-colors hover:opacity-90"
           >
             <MessageCircle className="size-4" />
             {isGuest ? t('dash.messageTheCustomerViaWhatsapp') : t('dash.notifyTheManagerViaWhatsapp')}
@@ -225,12 +225,12 @@ export default function BookingDrawer({
         open={confirmDeleteOpen}
         onClose={() => !deleteBusy && setConfirmDeleteOpen(false)}
         title="تأكيد الحذف الإجباري للحجز"
-        subtitle={`حجز #${booking.id} • ${booking.terrain?.name || ''}`}
+        subtitle={`حجز #${booking.id}، ${booking.terrain?.name || ''}`}
         size="sm"
       >
         <div className="space-y-4">
           <div className="rounded-xl border border-rose-100 bg-rose-50 p-3 text-xs font-semibold text-rose-800 leading-relaxed">
-            ⚠️ هل أنت متأكد من رغبتك في حذف هذا الحجز إجبارياً؟
+            هل أنت متأكد من رغبتك في حذف هذا الحجز إجبارياً؟
             <br />
             سيتم إلغاء الحجز فوراً وتحرير موعد الملعب مباشرة دون انتظار طلب الإلغاء من المدير.
           </div>

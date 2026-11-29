@@ -32,7 +32,7 @@ export default function AboutProblem() {
             const Icon = icons[i % icons.length]
             return (
               <Reveal key={item.title} delay={i * 90}>
-                <article className="group h-full rounded-[26px] bg-white p-8 shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] hover:ring-rose-300">
+                <article className="group h-full rounded-[26px] bg-white p-8 shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] hover:ring-rose-300">
                   <div className="grid size-[62px] place-items-center rounded-2xl bg-rose-50 transition-colors duration-300 group-hover:bg-rose-100">
                     <FontAwesomeIcon
                       icon={Icon}

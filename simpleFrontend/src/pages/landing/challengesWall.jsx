@@ -95,7 +95,7 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
     <section aria-labelledby="registered-teams-heading" className="mx-auto w-full max-w-6xl px-4 sm:px-6 my-3 sm:my-4">
       {/* Outer Card with Stadium Atmosphere & Balanced Athletic Contrast */}
       <article
-        className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] border border-cyan-500/35 bg-[#0A161E] p-4 sm:p-6 text-white shadow-[0_16px_45px_rgba(6,182,212,0.18)] transition-all select-none"
+        className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] border border-cyan-500/35 bg-[#0A161E] p-4 sm:p-6 text-white shadow-[0_16px_45px_rgba(6,182,212,0.18)] transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -150,7 +150,7 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
         {/* Featured Card Content */}
         {currentTeam && (
           <div className="relative z-10">
-            <div className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-4 sm:p-5">
+            <div className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-4 sm:p-5">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 {/* Team Info */}
                 <div className="flex items-center gap-3.5 w-full sm:w-auto">
@@ -188,12 +188,12 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                       {currentTeam.id != null ? (
                         <Link
                           to={`/teams/${currentTeam.id}`}
-                          className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2] whitespace-nowrap hover:text-[#179955] dark:hover:text-[#D0FF38] hover:underline transition-colors"
+                          className="text-sm sm:text-base font-black text-ink dark:text-on-ink whitespace-nowrap hover:text-[#179955] dark:hover:text-[#D0FF38] hover:underline transition-colors"
                         >
                           {currentTeam.name}
                         </Link>
                       ) : (
-                        <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2] whitespace-nowrap">
+                        <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink whitespace-nowrap">
                           {currentTeam.name}
                         </h3>
                       )}
@@ -216,7 +216,7 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                       <span>{currentTeam.city}</span>
                       {currentTeam.manager?.name && (
                         <>
-                          <span className="text-slate-600">•</span>
+                          <span className="text-slate-600">،</span>
                           <span>المسير: {currentTeam.manager.name}</span>
                         </>
                       )}
@@ -225,10 +225,10 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                 </div>
 
                 {/* Team KPIs */}
-                <div className="flex items-center gap-3 sm:gap-4 shrink-0 bg-white dark:bg-[#101211] border border-[#E1E5DF] dark:border-[#303832] rounded-lg px-3 py-2 text-center w-full sm:w-auto justify-around">
+                <div className="flex items-center gap-3 sm:gap-4 shrink-0 bg-white dark:bg-[#101211] border border-line dark:border-[#303832] rounded-lg px-3 py-2 text-center w-full sm:w-auto justify-around">
                   <div>
                     <span className="block text-[10px] font-semibold text-slate-400">المباريات</span>
-                    <span className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] tabular-nums">{currentTeam.matches_played}</span>
+                    <span className="text-xs sm:text-sm font-black text-ink dark:text-on-ink tabular-nums">{currentTeam.matches_played}</span>
                   </div>
                   <div className="w-px h-6 bg-slate-800" />
                   <div>
@@ -275,14 +275,14 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                 <button
                   type="button"
                   onClick={() => handleChallengeClick(currentTeam)}
-                  className="w-full flex items-center justify-between py-3 px-5 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 text-[#111313] font-black text-xs sm:text-sm shadow-sm transition-all active:scale-98 cursor-pointer"
+                  className="w-full flex items-center justify-between py-3 px-5 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 text-lime-ink font-black text-xs sm:text-sm shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98 cursor-pointer"
                 >
                   <div className="size-7 sm:size-8 opacity-0" aria-hidden="true" />
                   <div className="flex items-center gap-2">
                     <Swords className="size-4" />
                     <span>تحدي في مباراة ودية</span>
                   </div>
-                  <span className="size-7 sm:size-8 rounded-md bg-black/10 grid place-items-center text-[#111313] shrink-0">
+                  <span className="size-7 sm:size-8 rounded-md bg-black/10 grid place-items-center text-ink shrink-0">
                     <ChevronLeft className="size-4 rtl:rotate-0 ltr:rotate-180" />
                   </span>
                 </button>
@@ -290,7 +290,7 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                 <button
                   type="button"
                   disabled
-                  className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-[#E9ECE7] dark:bg-[#252B27] border border-[#E1E5DF] dark:border-[#303832] text-[#65706A] dark:text-[#B2B9B3] font-bold text-xs sm:text-sm cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-paper-2 dark:bg-[#252B27] border border-line dark:border-[#303832] text-muted dark:text-[#B2B9B3] font-bold text-xs sm:text-sm cursor-not-allowed"
                   title="مسير الفريق غير متصل حالياً"
                 >
                   <span>مسير الفريق غير متصل حالياً</span>
@@ -305,7 +305,7 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                 <button
                   type="button"
                   onClick={() => setCurrentIndex((p) => (p > 0 ? p - 1 : total - 1))}
-                  className="grid size-8 place-items-center rounded-lg bg-white dark:bg-[#252B27] border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] transition-colors cursor-pointer"
+                  className="grid size-8 place-items-center rounded-lg bg-white dark:bg-[#252B27] border border-line dark:border-[#303832] text-ink dark:text-on-ink hover:bg-paper-2 transition-colors cursor-pointer"
                   aria-label="الفريق السابق"
                 >
                   <ChevronRight className="size-4" />
@@ -318,9 +318,9 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                       key={idx}
                       type="button"
                       onClick={() => setCurrentIndex(idx)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      className={`h-1.5 rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                         currentIndex === idx
-                          ? 'w-6 bg-[#B8F000] dark:bg-[#D0FF38]'
+                          ? 'w-6 bg-lime dark:bg-[#D0FF38]'
                           : 'w-1.5 bg-slate-700 hover:bg-slate-500'
                       }`}
                       aria-label={`فريق ${idx + 1}`}
@@ -331,7 +331,7 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
                 <button
                   type="button"
                   onClick={() => setCurrentIndex((p) => (p < total - 1 ? p + 1 : 0))}
-                  className="grid size-8 place-items-center rounded-lg bg-white dark:bg-[#252B27] border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] transition-colors cursor-pointer"
+                  className="grid size-8 place-items-center rounded-lg bg-white dark:bg-[#252B27] border border-line dark:border-[#303832] text-ink dark:text-on-ink hover:bg-paper-2 transition-colors cursor-pointer"
                   aria-label="الفريق التالي"
                 >
                   <ChevronLeft className="size-4" />

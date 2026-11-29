@@ -67,7 +67,7 @@ export default function RosterSelectionModal({
           <span className="text-xs font-bold text-emerald-800">
             عدد اللاعبين الحاضرين يتجاوز الحد المسموح به في البطولة
           </span>
-          <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-black text-white">
+          <span className="rounded-full bg-lime px-2.5 py-0.5 text-xs font-black text-lime-ink">
             {count}/{matchRosterLimit}
           </span>
         </div>
@@ -80,7 +80,7 @@ export default function RosterSelectionModal({
                 key={p.id}
                 type="button"
                 onClick={() => togglePlayer(p.id)}
-                className={`flex flex-col items-center justify-between rounded-2xl border p-2.5 text-center transition-all ${
+                className={`flex flex-col items-center justify-between rounded-2xl border p-2.5 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   isChecked
                     ? 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/20 shadow-sm'
                     : 'border-slate-200 bg-white hover:border-slate-300'
@@ -93,7 +93,7 @@ export default function RosterSelectionModal({
                     className="h-10 w-9"
                   />
                   {isChecked && (
-                    <span className="absolute -top-1 -end-1 grid size-4 place-items-center rounded-full bg-emerald-600 text-[10px] text-white">
+                    <span className="absolute -top-1 -end-1 grid size-4 place-items-center rounded-full bg-lime text-[10px] text-lime-ink">
                       ✓
                     </span>
                   )}
@@ -111,7 +111,7 @@ export default function RosterSelectionModal({
             type="button"
             disabled={count === 0}
             onClick={handleSave}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 py-3 text-xs font-black text-white shadow-sm transition-all hover:bg-emerald-700 active:scale-98 disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-lime py-3 text-xs font-black text-lime-ink shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-98 disabled:opacity-50"
           >
             <Check className="size-4" />
             <span>حفظ القائمة ({count} لاعبين)</span>

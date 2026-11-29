@@ -26,6 +26,7 @@ import TimeSlotPicker from '../../../components/TimeSlotPicker'
 import useTerrainSlots from '../../../hooks/useTerrainSlots'
 import { buildTimeSlots } from '../../../lib/timeSlots'
 import OverrideWarningModal from './OverrideWarningModal'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 export default function RescheduleDrawer({
   fixture,
@@ -215,10 +216,10 @@ export default function RescheduleDrawer({
       >
         <div className="space-y-3.5" dir="rtl">
           {/* 1. Opening Match Toggle + Team A vs Team B Card (Matches Reference Image 1 Right Screen) */}
-          <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-4 shadow-2xs">
+          <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-4 shadow-2xs">
             {/* Opening Match Toggle Row */}
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 px-3 py-1 text-xs font-black text-[#111313] dark:text-[#D0FF38]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-lime/30 dark:bg-[#D0FF38]/20 px-3 py-1 text-xs font-black text-lime-ink dark:text-[#D0FF38]">
                 <Trophy className="size-3.5" />
                 <span>المباراة الافتتاحية</span>
               </span>
@@ -231,7 +232,7 @@ export default function RescheduleDrawer({
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
                   isOpeningMatch
                     ? 'bg-[#1F9D55] dark:bg-[#30D158]'
-                    : 'bg-[#E1E5DF] dark:bg-[#303832]'
+                    : 'bg-line dark:bg-[#303832]'
                 }`}
               >
                 <span
@@ -245,19 +246,19 @@ export default function RescheduleDrawer({
             {/* Teams Row */}
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 pt-1">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="truncate text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                <span className="truncate text-sm font-black text-ink dark:text-on-ink">
                   {fixture.home_team?.id != null ? <Link to={`/teams/${fixture.home_team.id}`} onClick={() => onClose?.()} className="hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors">{fixture.home_team.name}</Link> : (fixture.home_team?.name || 'الفريق الأول')}
                 </span>
                 <TeamAvatar team={fixture.home_team} to={fixture.home_team?.id != null ? `/teams/${fixture.home_team.id}` : undefined} onClick={() => onClose?.()} className="size-9 shrink-0" />
               </div>
 
-              <span className="rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="rounded-lg bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-muted dark:text-[#B2B9B3]">
                 VS
               </span>
 
               <div className="flex items-center justify-end gap-2.5 min-w-0">
                 <TeamAvatar team={fixture.away_team} to={fixture.away_team?.id != null ? `/teams/${fixture.away_team.id}` : undefined} onClick={() => onClose?.()} className="size-9 shrink-0" />
-                <span className="truncate text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                <span className="truncate text-sm font-black text-ink dark:text-on-ink">
                   {fixture.away_team?.id != null ? <Link to={`/teams/${fixture.away_team.id}`} onClick={() => onClose?.()} className="hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors">{fixture.away_team.name}</Link> : (fixture.away_team?.name || 'الفريق الثاني')}
                 </span>
               </div>
@@ -266,32 +267,32 @@ export default function RescheduleDrawer({
 
           {/* Nearest Available Slot Suggestion Banner */}
           {loadingNearest ? (
-            <div className="flex items-center gap-2 rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] border border-[#E1E5DF] dark:border-[#303832] p-3 text-xs text-[#65706A] dark:text-[#B2B9B3]">
+            <div className="flex items-center gap-2 rounded-2xl bg-paper dark:bg-[#252B27] border border-line dark:border-[#303832] p-3 text-xs text-muted dark:text-[#B2B9B3]">
               <Loader2 className="size-4 animate-spin text-[#1F9D55] dark:text-[#D0FF38]" />
               <span>جاري فحص أقرب موعد متاح للمباراة...</span>
             </div>
           ) : nearestSlot ? (
-            <div className="rounded-2xl border border-[#B8F000] dark:border-[#D0FF38]/40 bg-[#B8F000]/15 dark:bg-[#D0FF38]/10 p-3.5 space-y-2">
+            <div className="rounded-2xl border border-lime dark:border-[#D0FF38]/40 bg-lime/15 dark:bg-[#D0FF38]/10 p-3.5 space-y-2">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                <div className="flex items-center gap-1.5 text-xs font-black text-ink dark:text-on-ink">
                   <Sparkles className="size-4 text-[#1F9D55] dark:text-[#D0FF38]" />
                   <span>أقرب موعد متاح ومؤهل للمباراة:</span>
                 </div>
-                <span className="rounded-md bg-[#111313] dark:bg-[#D0FF38] text-white dark:text-[#111313] px-2 py-0.5 text-[10px] font-black">
+                <span className="rounded-md bg-ink dark:bg-[#D0FF38] text-white dark:text-ink px-2 py-0.5 text-[10px] font-black">
                   مقترح ذكي
                 </span>
               </div>
-              <div className="flex items-center justify-between text-xs text-[#111313] dark:text-[#F5F7F2] font-bold">
+              <div className="flex items-center justify-between text-xs text-ink dark:text-on-ink font-bold">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-white dark:bg-[#1B201D] px-2 py-0.5 border border-[#E1E5DF] dark:border-[#303832]">
-                    {nearestSlot.day_name ? `${nearestSlot.day_name} • ` : ''}
+                  <span className="rounded-lg bg-white dark:bg-[#1B201D] px-2 py-0.5 border border-line dark:border-[#303832]">
+                    {nearestSlot.day_name ? `${nearestSlot.day_name}، ` : ''}
                     {nearestSlot.date}
                   </span>
-                  <span className="flex items-center gap-1 text-[#65706A] dark:text-[#B2B9B3]">
+                  <span className="flex items-center gap-1 text-muted dark:text-[#B2B9B3]">
                     <Clock className="size-3" />
                     {nearestSlot.time}
                   </span>
-                  <span className="flex items-center gap-1 text-[#65706A] dark:text-[#B2B9B3]">
+                  <span className="flex items-center gap-1 text-muted dark:text-[#B2B9B3]">
                     <MapPin className="size-3" />
                     {nearestSlot.stadium_name || nearestSlot.stadium?.name}
                   </span>
@@ -306,48 +307,48 @@ export default function RescheduleDrawer({
           {/* 2. Interactive Rows: Date, Time, Stadium, Group */}
           <div className="space-y-2">
             {/* التاريخ */}
-            <label className="flex items-center justify-between gap-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3 cursor-pointer hover:border-[#B8F000] transition">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
-                <CalendarDays className="size-4 text-[#65706A] dark:text-[#B2B9B3]" />
+            <label className="flex items-center justify-between gap-3 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3 cursor-pointer hover:border-lime transition">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-ink dark:text-on-ink">
+                <CalendarDays className="size-4 text-muted dark:text-[#B2B9B3]" />
                 <span>التاريخ</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] hidden sm:inline">
+                <span className="text-xs font-bold text-muted dark:text-[#B2B9B3] hidden sm:inline">
                   {formattedArabicDate}
                 </span>
                 <input
                   type="date"
                   value={form.date}
                   onChange={set('date')}
-                  className="rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-[#111313] dark:text-[#F5F7F2] focus:outline-none"
+                  className="rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-ink dark:text-on-ink focus:outline-none"
                 />
               </div>
             </label>
 
             {/* التوقيت */}
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] overflow-hidden">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] overflow-hidden">
               <button
                 type="button"
                 onClick={() => setTimePickerOpen((v) => !v)}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start cursor-pointer hover:bg-[#F7F8F5]/60 dark:hover:bg-[#252B27]/50 transition"
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start cursor-pointer hover:bg-paper/60 dark:hover:bg-[#252B27]/50 transition"
               >
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
-                  <Clock className="size-4 text-[#65706A] dark:text-[#B2B9B3]" />
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-ink dark:text-on-ink">
+                  <Clock className="size-4 text-muted dark:text-[#B2B9B3]" />
                   <span>التوقيت</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+                  <span className="text-sm font-black text-ink dark:text-on-ink font-mono tabular-nums">
                     {form.time}
                   </span>
                   <ChevronDown
-                    className={`size-4 text-[#65706A] dark:text-[#B2B9B3] transition-transform ${
+                    className={`size-4 text-muted dark:text-[#B2B9B3] transition-transform ${
                       timePickerOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </div>
               </button>
               {timePickerOpen && (
-                <div className="border-t border-[#E1E5DF] dark:border-[#303832] p-3 bg-[#F7F8F5]/50 dark:bg-[#252B27]/40">
+                <div className="border-t border-line dark:border-[#303832] p-3 bg-paper/50 dark:bg-[#252B27]/40">
                   <TimeSlotPicker
                     selectedTime={form.time}
                     onChange={(v) => {
@@ -364,15 +365,15 @@ export default function RescheduleDrawer({
             </div>
 
             {/* الملعب */}
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-2.5">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] shrink-0">
-                <MapPin className="size-4 text-[#65706A] dark:text-[#B2B9B3]" />
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-2.5">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-ink dark:text-on-ink shrink-0">
+                <MapPin className="size-4 text-muted dark:text-[#B2B9B3]" />
                 <span>الملعب</span>
               </div>
               <select
                 value={form.stadium_id}
                 onChange={set('stadium_id')}
-                className="max-w-[200px] rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-1.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] focus:outline-none"
+                className="max-w-[200px] rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-1.5 text-xs font-black text-ink dark:text-on-ink focus:outline-none"
               >
                 <option value="">
                   {fixture.stadium?.name ? `${fixture.stadium.name} (الحالي)` : 'اختر الملعب'}
@@ -386,9 +387,9 @@ export default function RescheduleDrawer({
             </div>
 
             {/* المجموعة / الجولة */}
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
-                <Layers className="size-4 text-[#65706A] dark:text-[#B2B9B3]" />
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3">
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-black text-ink dark:text-on-ink">
+                <Layers className="size-4 text-muted dark:text-[#B2B9B3]" />
                 <span>المجموعة</span>
               </div>
               {groupColor ? (
@@ -397,7 +398,7 @@ export default function RescheduleDrawer({
                   <span>{groupOrRoundLabel}</span>
                 </span>
               ) : (
-                <span className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                <span className="text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                   {groupOrRoundLabel}
                 </span>
               )}
@@ -405,8 +406,8 @@ export default function RescheduleDrawer({
           </div>
 
           {/* 3. حالة المباراة (Match Status Selector Card) */}
-          <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-2.5">
-            <p className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+          <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-2.5">
+            <p className="text-xs sm:text-sm font-black text-ink dark:text-on-ink">
               حالة المباراة
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -415,8 +416,8 @@ export default function RescheduleDrawer({
                 onClick={() => setStatusChoice('scheduled')}
                 className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs font-black transition cursor-pointer ${
                   statusChoice === 'scheduled'
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]'
                 }`}
               >
                 <CalendarDays className="size-3.5" />
@@ -434,8 +435,8 @@ export default function RescheduleDrawer({
                 }}
                 className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs font-black transition cursor-pointer ${
                   statusChoice === 'live'
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]'
                 }`}
               >
                 <Play className="size-3.5" />
@@ -453,8 +454,8 @@ export default function RescheduleDrawer({
                 }}
                 className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs font-black transition cursor-pointer ${
                   statusChoice === 'completed'
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]'
                 }`}
               >
                 <Check className="size-3.5 stroke-[2.8]" />
@@ -464,13 +465,13 @@ export default function RescheduleDrawer({
           </div>
 
           {/* 4. النتيجة (اختياري) Score Card */}
-          <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-3">
+          <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                <span className="text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                   النتيجة
                 </span>
-                <span className="text-xs font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="text-xs font-semibold text-muted dark:text-[#B2B9B3]">
                   (اختياري)
                 </span>
               </div>
@@ -496,16 +497,16 @@ export default function RescheduleDrawer({
                 placeholder="—"
                 value={homeScore}
                 onChange={(e) => setHomeScore(e.target.value)}
-                className="h-11 w-16 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-center text-lg font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums focus:outline-none focus:border-[#B8F000]"
+                className="h-11 w-16 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-center text-lg font-black text-ink dark:text-on-ink font-mono tabular-nums focus:outline-none focus:border-lime"
               />
-              <span className="text-lg font-black text-[#65706A] dark:text-[#B2B9B3]">:</span>
+              <span className="text-lg font-black text-muted dark:text-[#B2B9B3]">:</span>
               <input
                 type="number"
                 min="0"
                 placeholder="—"
                 value={awayScore}
                 onChange={(e) => setAwayScore(e.target.value)}
-                className="h-11 w-16 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-center text-lg font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums focus:outline-none focus:border-[#B8F000]"
+                className="h-11 w-16 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-center text-lg font-black text-ink dark:text-on-ink font-mono tabular-nums focus:outline-none focus:border-lime"
               />
               <TeamAvatar team={fixture.away_team} to={fixture.away_team?.id != null ? `/teams/${fixture.away_team.id}` : undefined} onClick={() => onClose?.()} className="size-9 shrink-0" />
             </div>
@@ -518,14 +519,14 @@ export default function RescheduleDrawer({
           )}
 
           {/* 5. Sticky Bottom Lime CTA ("✓ حفظ التعديلات") */}
-          <div className="sticky bottom-0 -mx-6 flex flex-col sm:flex-row gap-2 border-t border-[#E1E5DF] dark:border-[#303832] bg-white/95 dark:bg-[#1B201D]/95 px-6 py-4 backdrop-blur">
+          <div className="sticky bottom-0 -mx-6 flex flex-col sm:flex-row gap-2 border-t border-line dark:border-[#303832] bg-white/95 dark:bg-[#1B201D]/95 px-6 py-4 backdrop-blur">
             {integrated ? (
               <>
                 <button
                   type="button"
                   disabled={busy || busyConfirm}
                   onClick={() => confirm(false)}
-                  className="flex-1 flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#B8F000] dark:bg-[#D0FF38] text-sm font-black text-[#111313] shadow-xs transition active:scale-98 cursor-pointer"
+                  className="flex-1 flex h-12 items-center justify-center gap-2 rounded-2xl bg-lime dark:bg-[#D0FF38] text-sm font-black text-lime-ink shadow-xs transition active:scale-98 cursor-pointer"
                 >
                   <CheckCircle2 className="size-4" />
                   <span>{busyConfirm ? 'جاري الحفظ...' : 'حفظ وتأكيد الحجز'}</span>
@@ -534,7 +535,7 @@ export default function RescheduleDrawer({
                   type="button"
                   disabled={busy || busyConfirm}
                   onClick={() => save(false)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-4 text-xs font-black text-[#111313] dark:text-[#F5F7F2] transition cursor-pointer"
+                  className="flex h-12 items-center justify-center gap-2 rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-4 text-xs font-black text-ink dark:text-on-ink transition cursor-pointer"
                 >
                   <CalendarDays className="size-4" />
                   <span>حفظ كمسودة</span>
@@ -545,7 +546,7 @@ export default function RescheduleDrawer({
                 type="button"
                 disabled={busy}
                 onClick={() => save(false)}
-                className="w-full flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#B8F000] dark:bg-[#D0FF38] hover:opacity-95 text-sm sm:text-base font-black text-[#111313] shadow-xs transition active:scale-[0.99] cursor-pointer"
+                className="w-full flex h-12 items-center justify-center gap-2 rounded-2xl bg-lime dark:bg-[#D0FF38] hover:opacity-95 text-sm sm:text-base font-black text-lime-ink shadow-xs transition active:scale-[0.99] cursor-pointer"
               >
                 <Check className="size-5 stroke-[2.8]" />
                 <span>{busy ? 'جاري الحفظ...' : 'حفظ التعديلات'}</span>
@@ -558,7 +559,7 @@ export default function RescheduleDrawer({
       <OverrideWarningModal
         isOpen={Boolean(warningModalData)}
         onClose={() => setWarningModalData(null)}
-        onConfirm={() => {
+        onConfirm={async () => {
           if (warningModalData?.action === 'confirm') {
             confirm(true)
           } else {

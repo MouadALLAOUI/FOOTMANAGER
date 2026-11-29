@@ -56,8 +56,7 @@ export default function SubstitutionModal({
         {/* Player Out (اللاعب الخارج) */}
         <div className="mt-4 rounded-2xl border border-rose-100 bg-rose-50/50 p-3">
           <p className="mb-2 text-[11px] font-black text-rose-700">
-            اللاعب الخارج (مغادر أرضية الملعب) ⬅️
-          </p>
+            اللاعب الخارج (مغادر أرضية الملعب) </p>
           <div className="flex items-center gap-3">
             <Jersey
               number={playerOut.number}
@@ -79,8 +78,7 @@ export default function SubstitutionModal({
         <div className="mt-4">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-xs font-black text-slate-700">
-              اختر اللاعب البديل (الداخل) ➡️
-            </p>
+              اختر اللاعب البديل (الداخل) </p>
             <span className="text-[11px] font-bold text-slate-400">
               {availableSubstitutes.length} بدلاء متاحين
             </span>
@@ -99,7 +97,7 @@ export default function SubstitutionModal({
                     key={sub.id}
                     type="button"
                     onClick={() => setSelectedSubId(sub.id)}
-                    className={`flex flex-col items-center justify-between rounded-2xl border p-2 text-center transition-all ${
+                    className={`flex flex-col items-center justify-between rounded-2xl border p-2 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       isSelected
                         ? 'border-emerald-500 bg-emerald-50/70 ring-2 ring-emerald-500/20 shadow-sm'
                         : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'
@@ -126,7 +124,7 @@ export default function SubstitutionModal({
             type="button"
             disabled={!selectedSubId || busy}
             onClick={handleConfirm}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 py-3 text-xs font-black text-white shadow-sm transition-all hover:bg-emerald-700 active:scale-98 disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-lime py-3 text-xs font-black text-lime-ink shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-98 disabled:opacity-50"
           >
             <Check className="size-4" />
             <span>{busy ? 'جارٍ الحفظ...' : 'تأكيد التبديل'}</span>

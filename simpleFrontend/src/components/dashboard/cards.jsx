@@ -68,7 +68,7 @@ export function MatchCard({ match, actions, onClick, onTeamClick }) {
 
   return (
     <div
-      className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
+      className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
       onClick={(e) => {
         // Action buttons inside the card handle themselves; letting their
         // clicks bubble would also fire the card's open-details handler.
@@ -237,7 +237,7 @@ export function BookingCard({ booking, actions }) {
   }
 
   return (
-    <div className="group overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]">
+    <div className="group overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]">
       <div className="flex gap-4 p-5">
         {terrain.image_url ? (
           <img loading="lazy" decoding="async" src={terrain.thumbnail_url || terrain.image_url} alt="" className="size-16 shrink-0 rounded-2xl object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -252,7 +252,7 @@ export function BookingCard({ booking, actions }) {
               <p className="truncate text-sm font-extrabold text-slate-900">{safeStr(terrain.name, t('ov.common.terrain'))}</p>
               <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-slate-400">
                 <MapPin className="size-3 text-green-500" />
-                {safeStr(terrain.city, '—')} {terrain.type ? `• ${safeStr(terrain.type)}` : ''}
+                {safeStr(terrain.city, '—')} {terrain.type ? `، ${safeStr(terrain.type)}` : ''}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -306,9 +306,9 @@ export function BookingCard({ booking, actions }) {
                         e.stopPropagation()
                         setSelectedDate(d.date)
                       }}
-                      className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold transition-all ${
+                      className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                         isSelected
-                          ? 'bg-green-600 text-white shadow-xs'
+                          ? 'bg-lime text-lime-ink shadow-xs'
                           : d.is_today
                           ? 'bg-green-100 text-green-800 ring-1 ring-green-300'
                           : d.is_past
@@ -317,7 +317,7 @@ export function BookingCard({ booking, actions }) {
                       }`}
                     >
                       {new Date(d.date + 'T00:00:00').toLocaleDateString('ar-MA', { day: 'numeric', month: 'short' })}
-                      {d.is_today ? ' (اليوم)' : d.is_next ? ' • القادم' : ''}
+                      {d.is_today ? ' (اليوم)' : d.is_next ? '، القادم' : ''}
                     </button>
                   )
                 })}
@@ -358,7 +358,7 @@ export function PlayerCard({ player, actions, subtitle }) {
   const skill = profile?.skill_level
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]">
+    <div className="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]">
       <div className="pointer-events-none absolute -end-10 -top-10 size-32 rounded-full bg-green-500/[0.05] blur-2xl" />
       <div className="flex items-start gap-4">
         {photo ? (

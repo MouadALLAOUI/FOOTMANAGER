@@ -4,11 +4,11 @@ import { usePublicTeamProfile } from '../../api/queries'
 import { Modal, Skeleton, Badge, Button } from '../dashboard/ui'
 import TeamLogo from './TeamLogo'
 
-function Stat({ label, value, accent = 'text-[#111313] dark:text-[#F5F7F2]' }) {
+function Stat({ label, value, accent = 'text-ink dark:text-on-ink' }) {
   return (
-    <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 text-center">
+    <div className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 text-center">
       <p className={`text-base font-black tabular-nums ${accent}`}>{value ?? '—'}</p>
-      <p className="mt-0.5 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">{label}</p>
+      <p className="mt-0.5 text-[10px] font-bold text-muted dark:text-[#B2B9B3]">{label}</p>
     </div>
   )
 }
@@ -17,9 +17,9 @@ function InfoRow({ icon: Icon, label, value }) {
   if (value == null || value === '') return null
   return (
     <div className="flex items-center gap-2.5 text-sm">
-      <Icon className="size-4 shrink-0 text-[#65706A] dark:text-[#B2B9B3]" />
-      <span className="shrink-0 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">{label}:</span>
-      <span className="min-w-0 truncate font-extrabold text-[#111313] dark:text-[#F5F7F2]">{value}</span>
+      <Icon className="size-4 shrink-0 text-muted dark:text-[#B2B9B3]" />
+      <span className="shrink-0 text-xs font-bold text-muted dark:text-[#B2B9B3]">{label}:</span>
+      <span className="min-w-0 truncate font-extrabold text-ink dark:text-on-ink">{value}</span>
     </div>
   )
 }
@@ -68,22 +68,22 @@ export default function TeamProfileModal({ team, onClose }) {
       }
     >
       {!team && !info ? (
-        <p className="py-10 text-center text-sm font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+        <p className="py-10 text-center text-sm font-semibold text-muted dark:text-[#B2B9B3]">
           {t('profile.public.loadFailed')}
         </p>
       ) : (
         <div className="space-y-4" dir="rtl">
           {/* Identity header — rendered immediately from team data */}
-          <div className="flex items-center gap-3.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
+          <div className="flex items-center gap-3.5 rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
             <TeamLogo
               team={display}
               className="size-16 shrink-0"
               rounded="rounded-2xl"
-              ring="ring-1 ring-[#E1E5DF] dark:ring-[#303832]"
+              ring="ring-1 ring-line dark:ring-[#303832]"
               fontSize="text-xl"
             />
             <div className="min-w-0 flex-1">
-              <h4 className="break-words text-base sm:text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
+              <h4 className="break-words text-base sm:text-lg font-black text-ink dark:text-on-ink">
                 {display.name || '—'}
               </h4>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -100,22 +100,22 @@ export default function TeamProfileModal({ team, onClose }) {
 
           {/* Manager Info (shown whenever real manager data exists from backend profile or committee team) */}
           {managerName && (
-            <div className="flex items-center gap-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5">
+            <div className="flex items-center gap-3 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5">
               {managerAvatar ? (
                 <img src={managerAvatar} alt="" className="size-11 shrink-0 rounded-full object-cover" loading="lazy" />
               ) : (
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 text-sm font-black text-[#111313] dark:text-[#D0FF38]">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-lime/30 dark:bg-[#D0FF38]/20 text-sm font-black text-lime-ink dark:text-[#D0FF38]">
                   {managerName.slice(0, 1)}
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <p className="flex items-center gap-1.5 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                   <Trophy className="size-3.5 text-[#179955] dark:text-[#D0FF38]" />
                   <span>{t('profile.public.manager') || 'مسير الفريق'}</span>
                 </p>
-                <p className="truncate text-sm font-black text-[#111313] dark:text-[#F5F7F2]">{managerName}</p>
+                <p className="truncate text-sm font-black text-ink dark:text-on-ink">{managerName}</p>
                 {managerCity && (
-                  <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                  <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
                     <MapPin className="size-3" />
                     <span>{managerCity}</span>
                   </p>
@@ -126,7 +126,7 @@ export default function TeamProfileModal({ team, onClose }) {
 
           {/* Details Card (City, Players Count, Founded Year, Association, Description) */}
           {(playersCount != null || display.city || display.founded_year || display.association_name || display.description) && (
-            <div className="space-y-2.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4">
+            <div className="space-y-2.5 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4">
               {playersCount != null && (
                 <InfoRow icon={Users} label={t('profile.public.playersCount') || 'عدد اللاعبين'} value={playersCount} />
               )}
@@ -139,12 +139,12 @@ export default function TeamProfileModal({ team, onClose }) {
               )}
               {display.description && (
                 <div className="flex items-start gap-2.5 text-sm pt-1">
-                  <Target className="mt-0.5 size-4 shrink-0 text-[#65706A] dark:text-[#B2B9B3]" />
+                  <Target className="mt-0.5 size-4 shrink-0 text-muted dark:text-[#B2B9B3]" />
                   <div className="min-w-0 flex-1">
-                    <span className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                    <span className="text-xs font-bold text-muted dark:text-[#B2B9B3]">
                       {t('profile.public.description') || 'نبذة'}:{' '}
                     </span>
-                    <span className="text-xs sm:text-sm leading-relaxed text-[#111313] dark:text-[#F5F7F2]">
+                    <span className="text-xs sm:text-sm leading-relaxed text-ink dark:text-on-ink">
                       {display.description}
                     </span>
                   </div>
@@ -178,13 +178,13 @@ export default function TeamProfileModal({ team, onClose }) {
 
           {/* Private Team Notice (without hiding basic identity/manager/players_count above) */}
           {!isLoading && isPrivate && !hasPublicStats && (
-            <div className="flex items-start gap-2.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
-              <Lock className="mt-0.5 size-4 shrink-0 text-[#65706A] dark:text-[#B2B9B3]" />
+            <div className="flex items-start gap-2.5 rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
+              <Lock className="mt-0.5 size-4 shrink-0 text-muted dark:text-[#B2B9B3]" />
               <div>
-                <p className="text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+                <p className="text-xs font-bold text-ink dark:text-on-ink">
                   {t('profile.public.teamPrivate') || 'الملف الكامل للفريق خاص'}
                 </p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-[#65706A] dark:text-[#B2B9B3]">
+                <p className="mt-0.5 text-[11px] leading-relaxed text-muted dark:text-[#B2B9B3]">
                   {t('profile.public.teamPrivateDesc') || 'تم عرض المعلومات الأساسية المتوفرة لهذا الفريق.'}
                 </p>
               </div>
@@ -193,18 +193,18 @@ export default function TeamProfileModal({ team, onClose }) {
 
           {/* Weekly Bookings Section (compact when empty, detailed when booked) */}
           {!isLoading && (weeklyBookings.length > 0 || !isNotFound) && (
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5]/70 dark:bg-[#252B27]/60 p-3.5 space-y-2.5">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-paper/70 dark:bg-[#252B27]/60 p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-7 place-items-center rounded-lg bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 text-[#111313] dark:text-[#D0FF38]">
+                  <span className="grid size-7 place-items-center rounded-lg bg-lime/25 dark:bg-[#D0FF38]/15 text-lime-ink dark:text-[#D0FF38]">
                     <CalendarDays className="size-4" />
                   </span>
-                  <h5 className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                  <h5 className="text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                     الحجوزات والمواعيد الأسبوعية
                   </h5>
                 </div>
                 {weeklyBookings.length > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 px-2 py-0.5 text-[10px] font-black text-[#111313] dark:text-[#D0FF38]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-lime/30 dark:bg-[#D0FF38]/20 px-2 py-0.5 text-[10px] font-black text-lime-ink dark:text-[#D0FF38]">
                     <Sparkles className="size-2.5" />
                     <span>{weeklyBookings.length} موعد</span>
                   </span>
@@ -212,7 +212,7 @@ export default function TeamProfileModal({ team, onClose }) {
               </div>
 
               {weeklyBookings.length === 0 ? (
-                <p className="text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                <p className="text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
                   لا توجد حجوزات أسبوعية دائمة مسجلة لهذا الفريق حالياً.
                 </p>
               ) : (
@@ -220,18 +220,18 @@ export default function TeamProfileModal({ team, onClose }) {
                   {recurringBookings.map((b) => (
                     <div
                       key={b.id}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#179955] text-white font-black text-xs">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-lime text-lime-ink font-black text-xs">
                           {b.day_name ? b.day_name.slice(0, 3) : 'يوم'}
                         </span>
                         <div className="min-w-0">
-                          <p className="text-xs font-extrabold text-[#111313] dark:text-[#F5F7F2]">
+                          <p className="text-xs font-extrabold text-ink dark:text-on-ink">
                             كل يوم {b.day_name || 'أسبوعي'}
                           </p>
                           {b.terrain && (
-                            <p className="flex items-center gap-1 text-[11px] text-[#65706A] dark:text-[#B2B9B3] font-medium truncate mt-0.5">
+                            <p className="flex items-center gap-1 text-[11px] text-muted dark:text-[#B2B9B3] font-medium truncate mt-0.5">
                               <MapPin className="size-3 shrink-0" />
                               <span className="truncate">{b.terrain.name}</span>
                               {b.terrain.city && <span>({b.terrain.city})</span>}
@@ -241,7 +241,7 @@ export default function TeamProfileModal({ team, onClose }) {
                       </div>
 
                       {b.start_time && (
-                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-[#111313] dark:text-[#F5F7F2] border border-[#E1E5DF] dark:border-[#303832] self-start sm:self-auto shrink-0">
+                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-ink dark:text-on-ink border border-line dark:border-[#303832] self-start sm:self-auto shrink-0">
                           <Clock className="size-3 text-[#179955] dark:text-[#D0FF38]" />
                           <span className="tabular-nums" dir="ltr">{b.start_time} - {b.end_time}</span>
                         </div>
@@ -252,18 +252,18 @@ export default function TeamProfileModal({ team, onClose }) {
                   {otherBookings.map((b) => (
                     <div
                       key={b.id}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] font-black text-xs">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink font-black text-xs">
                           {b.day_name ? b.day_name.slice(0, 3) : 'موعد'}
                         </span>
                         <div className="min-w-0">
-                          <p className="text-xs font-extrabold text-[#111313] dark:text-[#F5F7F2]">
+                          <p className="text-xs font-extrabold text-ink dark:text-on-ink">
                             {b.day_name || ''} {b.booking_date || ''}
                           </p>
                           {b.terrain && (
-                            <p className="flex items-center gap-1 text-[11px] text-[#65706A] dark:text-[#B2B9B3] font-medium truncate mt-0.5">
+                            <p className="flex items-center gap-1 text-[11px] text-muted dark:text-[#B2B9B3] font-medium truncate mt-0.5">
                               <MapPin className="size-3 shrink-0" />
                               <span className="truncate">{b.terrain.name}</span>
                             </p>
@@ -272,8 +272,8 @@ export default function TeamProfileModal({ team, onClose }) {
                       </div>
 
                       {b.start_time && (
-                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-[#111313] dark:text-[#F5F7F2] border border-[#E1E5DF] dark:border-[#303832] self-start sm:self-auto shrink-0">
-                          <Clock className="size-3 text-[#65706A] dark:text-[#B2B9B3]" />
+                        <div className="inline-flex items-center gap-1.5 rounded-lg bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs font-black text-ink dark:text-on-ink border border-line dark:border-[#303832] self-start sm:self-auto shrink-0">
+                          <Clock className="size-3 text-muted dark:text-[#B2B9B3]" />
                           <span className="tabular-nums" dir="ltr">{b.start_time} - {b.end_time}</span>
                         </div>
                       )}

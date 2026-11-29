@@ -153,7 +153,7 @@ export default function TimeSlotPicker({
                 aria-disabled={disabled || undefined}
                 disabled={disabled}
                 className={[
-                  'rounded-xl border px-2 py-2 text-center text-sm font-semibold transition-all duration-150',
+                  'rounded-xl border px-2 py-2 text-center text-sm font-semibold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-150',
                   disabled
                     ? 'cursor-not-allowed border-slate-200 bg-gray-100 text-slate-400 opacity-50'
                     : selected
@@ -196,7 +196,7 @@ export default function TimeSlotPicker({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="flex h-11 w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-all hover:border-slate-300 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+        className="flex h-11 w-full items-center justify-between gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-slate-300 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
       >
         <span className="flex min-w-0 items-center gap-2">
           <Clock className="size-4 shrink-0 text-slate-400" />

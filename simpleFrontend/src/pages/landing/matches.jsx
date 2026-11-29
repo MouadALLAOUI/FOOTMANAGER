@@ -46,7 +46,7 @@ function MatchCard({ card, accent, onChallenge }) {
   return (
     <article
       style={{ '--accent': accent.color }}
-      className="group w-[82%] max-w-[320px] shrink-0 snap-start overflow-hidden rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.18)]"
+      className="group w-[82%] max-w-[320px] shrink-0 snap-start overflow-hidden rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.18)]"
     >
       <div className="relative text-center">
         <span

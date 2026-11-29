@@ -4,19 +4,16 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   Bell,
   CalendarDays,
-  ChevronLeft,
   Home,
+  LayoutDashboard,
   LogIn,
   LogOut,
   MapPin,
   Moon,
-  Radio,
   Settings,
   Smartphone,
   Sun,
   Trophy,
-  User,
-  UserPlus,
   X,
   Zap,
 } from 'lucide-react'
@@ -39,6 +36,62 @@ function getRoleLabel(role) {
   if (role === 'committee') return 'لجنة تنظيمية'
   if (role === 'terrain_owner') return 'صاحب ملعب'
   return 'لاعب'
+}
+
+// A navigation row in the drawer: one destination, one line.
+function NavRow({ icon: Icon, label, active, onClick, live }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-current={active ? 'page' : undefined}
+      className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-bold transition-colors cursor-pointer ${
+        active
+          ? 'bg-lime/25 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]'
+          : 'text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]'
+      }`}
+    >
+      <span
+        className={`grid size-8 shrink-0 place-items-center rounded-lg ${
+          active
+            ? 'bg-lime text-lime-ink dark:bg-[#D0FF38] dark:text-ink'
+            : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]'
+        }`}
+      >
+        <Icon className="size-4" />
+      </span>
+      <span className="flex-1 text-start">{label}</span>
+      {live && (
+        <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[10px] font-black text-rose-600 dark:text-rose-400">
+          مباشر
+        </span>
+      )}
+    </button>
+  )
+}
+
+// A square action tile used for account and appearance actions.
+function DrawerTile({ icon: Icon, label, onClick, badge, tone = 'default' }) {
+  const tones = {
+    default: 'bg-white dark:bg-[#252B27] text-ink dark:text-on-ink border border-line dark:border-[#303832] hover:bg-paper dark:hover:bg-[#303832]',
+    primary: 'bg-lime dark:bg-[#D0FF38] text-lime-ink hover:brightness-105',
+    danger: 'bg-rose-500/10 text-[#D93636] dark:text-[#FF6868] hover:bg-rose-500/15',
+  }
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`relative flex min-h-16 flex-col items-start justify-between gap-2 rounded-2xl p-3 text-start text-xs font-black transition-colors cursor-pointer ${tones[tone]}`}
+    >
+      <Icon className="size-5" aria-hidden="true" />
+      <span>{label}</span>
+      {badge > 0 && (
+        <span className="absolute end-2 top-2 min-w-5 rounded-full bg-[#D92D20] px-1.5 text-center text-[10px] font-black leading-5 text-white">
+          {badge > 9 ? '9+' : badge}
+        </span>
+      )}
+    </button>
+  )
 }
 
 export default function SidebarNav({ isOpen, onClose, onOpenNotifications }) {
@@ -137,7 +190,7 @@ export default function SidebarNav({ isOpen, onClose, onOpenNotifications }) {
         role="dialog"
         aria-modal="true"
         aria-label="القائمة الرئيسية"
-        className={`fixed inset-y-0 start-0 flex h-[100dvh] w-[82vw] max-w-[340px] sm:w-80 flex-col bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] shadow-2xl transition-transform duration-300 ease-out select-none border-e border-[#E1E5DF] dark:border-[#303832] ${
+        className={`fixed inset-y-0 start-0 flex h-[100dvh] w-[82vw] max-w-[340px] sm:w-80 flex-col bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink shadow-2xl transition-transform duration-300 ease-out select-none border-e border-line dark:border-[#303832] ${
           visible ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -145,7 +198,7 @@ export default function SidebarNav({ isOpen, onClose, onOpenNotifications }) {
         <div className="relative overflow-hidden bg-gradient-to-br from-[#0D2418] to-[#08170F] text-white p-4.5 pt-[calc(1.125rem+var(--safe-top-offset,0px))] border-b border-[#179955]/30">
           {/* Subtle Glow */}
           <div
-            className="absolute -end-10 -top-10 size-32 rounded-full bg-[#B8F000]/15 blur-2xl pointer-events-none"
+            className="absolute -end-10 -top-10 size-32 rounded-full bg-lime/15 blur-2xl pointer-events-none"
             aria-hidden="true"
           />
 
@@ -159,7 +212,7 @@ export default function SidebarNav({ isOpen, onClose, onOpenNotifications }) {
               <img
                 src="/logo.jpeg"
                 alt="شعار أجي نقصرو"
-                className="size-9 shrink-0 rounded-xl object-cover ring-2 ring-[#B8F000]/50 shadow-md transition-transform group-hover:scale-105"
+                className="h-9 w-auto aspect-[3/2] shrink-0 rounded-lg bg-white object-contain ring-2 ring-lime/50 shadow-md transition-transform group-hover:scale-105"
               />
               <div className="min-w-0">
                 <span className="block text-base font-black tracking-tight text-white leading-tight">
@@ -182,339 +235,112 @@ export default function SidebarNav({ isOpen, onClose, onOpenNotifications }) {
           </div>
         </div>
 
-        {/* Scrollable Navigation Body */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-5 no-scrollbar">
-          {/* SECTION A — اكتشف المنصة */}
-          <section aria-labelledby="section-a-heading" className="space-y-1.5">
-            <div
-              id="section-a-heading"
-              className="px-3 pb-1 text-[11px] font-black tracking-wider text-[#65706A] dark:text-[#B2B9B3] uppercase"
-            >
+        {/* Body: compact so that everything fits a phone screen; scrolls only on very small devices */}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-3 space-y-4 no-scrollbar">
+          {/* SECTION A: browse */}
+          <section aria-labelledby="section-a-heading" className="space-y-1">
+            <h2 id="section-a-heading" className="px-2 pb-0.5 text-[11px] font-black text-muted dark:text-[#B2B9B3]">
               اكتشف المنصة
-            </div>
-
-            {/* 1. الرئيسية */}
-            <button
-              type="button"
-              onClick={() => handleNav('/')}
-              className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all cursor-pointer ${
-                isItemActive('/', true)
-                  ? 'bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] font-black shadow-2xs'
-                  : 'text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`grid size-8 place-items-center rounded-lg transition-colors ${
-                    isItemActive('/', true)
-                      ? 'bg-[#179955] text-white dark:bg-[#D0FF38] dark:text-[#111313]'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
-                  }`}
-                >
-                  <Home className="size-4.5" />
-                </span>
-                <span>الرئيسية</span>
-              </div>
-              <ChevronLeft className="size-4 opacity-40" />
-            </button>
-
-            {/* 2. البطولات */}
-            <button
-              type="button"
-              onClick={() => handleNav('/tournaments')}
-              className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all cursor-pointer ${
-                isItemActive('/tournaments')
-                  ? 'bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] font-black shadow-2xs'
-                  : 'text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`grid size-8 place-items-center rounded-lg transition-colors ${
-                    isItemActive('/tournaments')
-                      ? 'bg-[#179955] text-white dark:bg-[#D0FF38] dark:text-[#111313]'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
-                  }`}
-                >
-                  <Trophy className="size-4.5" />
-                </span>
-                <span>البطولات</span>
-              </div>
-              <ChevronLeft className="size-4 opacity-40" />
-            </button>
-
-            {/* 3. المباريات المباشرة */}
-            <button
-              type="button"
+            </h2>
+            <NavRow icon={Home} label="الرئيسية" active={isItemActive('/', true)} onClick={() => handleNav('/')} />
+            <NavRow icon={Trophy} label="البطولات" active={isItemActive('/tournaments')} onClick={() => handleNav('/tournaments')} />
+            <NavRow
+              icon={CalendarDays}
+              label="المباريات"
+              live
+              active={isItemActive('/matches')}
               onClick={() => handleNav('/matches')}
-              className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all cursor-pointer ${
-                location.pathname === '/live'
-                  ? 'bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] font-black shadow-2xs'
-                  : 'text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="relative grid size-8 place-items-center rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400">
-                  <Radio className="size-4.5" />
-                  <span className="absolute -top-0.5 -end-0.5 size-2 rounded-full bg-rose-500 animate-ping" />
-                  <span className="absolute -top-0.5 -end-0.5 size-2 rounded-full bg-rose-500" />
-                </span>
-                <span>المباريات المباشرة</span>
-              </div>
-              <span className="rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-black text-rose-600 dark:text-rose-400">
-                مباشر
-              </span>
-            </button>
-
-            {/* 4. المباريات */}
-            <button
-              type="button"
-              onClick={() => handleNav('/matches')}
-              className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all cursor-pointer ${
-                isItemActive('/matches') && location.pathname !== '/live'
-                  ? 'bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] font-black shadow-2xs'
-                  : 'text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`grid size-8 place-items-center rounded-lg transition-colors ${
-                    isItemActive('/matches') && location.pathname !== '/live'
-                      ? 'bg-[#179955] text-white dark:bg-[#D0FF38] dark:text-[#111313]'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
-                  }`}
-                >
-                  <CalendarDays className="size-4.5" />
-                </span>
-                <span>المباريات</span>
-              </div>
-              <ChevronLeft className="size-4 opacity-40" />
-            </button>
-
-            {/* 5. الملاعب */}
-            <button
-              type="button"
-              onClick={() => handleNav('/fields')}
-              className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold transition-all cursor-pointer ${
-                isItemActive('/fields') || isItemActive('/stadiums')
-                  ? 'bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] font-black shadow-2xs'
-                  : 'text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`grid size-8 place-items-center rounded-lg transition-colors ${
-                    isItemActive('/fields') || isItemActive('/stadiums')
-                      ? 'bg-[#179955] text-white dark:bg-[#D0FF38] dark:text-[#111313]'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
-                  }`}
-                >
-                  <MapPin className="size-4.5" />
-                </span>
-                <span>الملاعب</span>
-              </div>
-              <ChevronLeft className="size-4 opacity-40" />
-            </button>
+            />
+            <NavRow icon={MapPin} label="الملاعب" active={isItemActive('/fields')} onClick={() => handleNav('/fields')} />
           </section>
 
-          {/* Separator */}
-          <div className="h-px bg-[#E1E5DF] dark:bg-[#303832] mx-2" aria-hidden="true" />
-
-          {/* SECTION B — حسابك */}
-          <section aria-labelledby="section-b-heading" className="space-y-1.5">
-            <div
-              id="section-b-heading"
-              className="px-3 pb-1 text-[11px] font-black tracking-wider text-[#65706A] dark:text-[#B2B9B3] uppercase"
-            >
+          {/* SECTION B: account */}
+          <section aria-labelledby="section-b-heading" className="space-y-2">
+            <h2 id="section-b-heading" className="px-2 pb-0.5 text-[11px] font-black text-muted dark:text-[#B2B9B3]">
               حسابك
-            </div>
+            </h2>
 
-            {/* Authenticated User Card */}
             {user ? (
-              <div className="mb-2 rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] p-3 border border-[#E1E5DF] dark:border-[#303832]">
-                <div className="flex items-center gap-3">
-                  {user.avatar_url ? (
-                    <img
-                      src={user.avatar_url}
-                      alt=""
-                      className="size-10 rounded-xl object-cover ring-1 ring-emerald-500/30"
-                    />
-                  ) : (
-                    <div className="grid size-10 place-items-center rounded-xl bg-[#179955] text-white font-black text-sm">
-                      {user.name?.trim()?.charAt(0)?.toUpperCase() || 'U'}
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-black truncate">{user.name}</p>
-                    <div className="mt-0.5 flex items-center gap-1.5 flex-wrap">
-                      <span className="rounded-full bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 px-2 py-0.5 text-[10px] font-black text-[#111313] dark:text-[#D0FF38]">
-                        {getRoleLabel(user.role)}
-                      </span>
-                    </div>
-                  </div>
+              <div className="flex items-center gap-3 rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3">
+                {user.avatar_url ? (
+                  <img src={user.avatar_url} alt="" className="size-10 shrink-0 rounded-xl object-cover" />
+                ) : (
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime text-sm font-black text-lime-ink">
+                    {user.name?.trim()?.charAt(0)?.toUpperCase() || 'U'}
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-black text-ink dark:text-on-ink">{user.name}</p>
+                  <p className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">{getRoleLabel(user.role)}</p>
                 </div>
               </div>
             ) : (
-              <div className="mb-2 rounded-2xl bg-gradient-to-br from-[#179955]/10 to-[#B8F000]/10 border border-[#179955]/20 p-3">
-                <p className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
-                  مرحباً بك في أجي نقصرو!
-                </p>
-                <p className="text-[11px] font-medium text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
-                  سجّل دخولك للوصول إلى لوحة التحكم ومبارياتك
-                </p>
-              </div>
+              <p className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 text-xs font-bold text-muted dark:text-[#B2B9B3]">
+                سجّل دخولك لمتابعة مبارياتك وإدارة فريقك.
+              </p>
             )}
 
-            {/* 1. الملف الشخصي */}
-            <button
-              type="button"
-              onClick={() => {
-                if (user) {
-                  handleNav(homeForRole(user.role))
-                } else {
-                  handleNav('/login?redirect=profile')
-                }
-              }}
-              className="w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] transition-all cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid size-8 place-items-center rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
-                  <User className="size-4.5" />
-                </span>
-                <span>الملف الشخصي</span>
-              </div>
-              <ChevronLeft className="size-4 opacity-40" />
-            </button>
-
-            {/* 2. الإشعارات */}
-            <button
-              type="button"
-              onClick={() => {
-                onClose()
-                if (user) {
-                  if (onOpenNotifications) onOpenNotifications()
-                } else {
-                  handleNav('/login?redirect=notifications')
-                }
-              }}
-              className="w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] transition-all cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
-                <span className="relative grid size-8 place-items-center rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
-                  <Bell className="size-4.5" />
-                  {unread > 0 && (
-                    <span className="absolute -top-1 -end-1 grid min-w-[16px] h-4 place-items-center rounded-full px-1 text-[9px] font-black text-white bg-rose-600 animate-pulse">
-                      {unread > 9 ? '9+' : unread}
-                    </span>
-                  )}
-                </span>
-                <span>الإشعارات</span>
-              </div>
-              {unread > 0 ? (
-                <span className="rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-black text-rose-600 dark:text-rose-400">
-                  {unread} جديد
-                </span>
-              ) : (
-                <ChevronLeft className="size-4 opacity-40" />
-              )}
-            </button>
-
-            {/* 3. الإعدادات */}
-            <button
-              type="button"
-              onClick={() => {
-                if (user) {
-                  handleNav(getSettingsPath(user.role))
-                } else {
-                  handleNav('/login?redirect=settings')
-                }
-              }}
-              className="w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] transition-all cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid size-8 place-items-center rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
-                  <Settings className="size-4.5" />
-                </span>
-                <span>الإعدادات</span>
-              </div>
-              <ChevronLeft className="size-4 opacity-40" />
-            </button>
-
-            {/* 4. تسجيل الدخول أو الخروج */}
             {user ? (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#D93636] dark:text-[#FF6868] hover:bg-rose-500/10 transition-all cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="grid size-8 place-items-center rounded-lg bg-rose-500/10 text-[#D93636] dark:text-[#FF6868]">
-                    <LogOut className="size-4.5" />
-                  </span>
-                  <span>تسجيل الخروج</span>
-                </div>
-                <ChevronLeft className="size-4 opacity-40" />
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <DrawerTile
+                  icon={LayoutDashboard}
+                  label="لوحة التحكم"
+                  tone="primary"
+                  onClick={() => handleNav(homeForRole(user.role))}
+                />
+                <DrawerTile
+                  icon={Bell}
+                  label="الإشعارات"
+                  badge={unread}
+                  onClick={() => {
+                    onClose()
+                    if (onOpenNotifications) onOpenNotifications()
+                  }}
+                />
+                <DrawerTile icon={Settings} label="الإعدادات" onClick={() => handleNav(getSettingsPath(user.role))} />
+                <DrawerTile icon={LogOut} label="تسجيل الخروج" tone="danger" onClick={handleLogout} />
+              </div>
             ) : (
-              <div className="pt-2 space-y-1.5">
+              <div className="grid gap-2">
                 <button
                   type="button"
                   onClick={() => handleNav('/login')}
-                  className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-[#111313] dark:bg-[#252B27] text-white hover:brightness-110 px-4 py-2.5 text-sm font-bold transition-all cursor-pointer shadow-xs"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink dark:bg-[#252B27] px-4 text-sm font-black text-white transition-colors hover:brightness-110 cursor-pointer"
                 >
-                  <LogIn className="size-4.5 text-[#B8F000]" />
+                  <LogIn className="size-4 text-lime" />
                   <span>تسجيل الدخول</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNav('/register-player')}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] hover:brightness-105 px-4 py-2.5 text-xs font-black transition-all cursor-pointer shadow-xs"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-lime dark:bg-[#D0FF38] px-4 text-sm font-black text-lime-ink transition-colors hover:brightness-105 cursor-pointer"
                 >
                   <Zap className="size-4" />
-                  <span>سجّل كلاعب (مجاناً)</span>
+                  <span>سجّل كلاعب</span>
                 </button>
               </div>
             )}
           </section>
         </div>
 
-        {/* Footer Utilities (Theme & PWA) */}
-        <div className="border-t border-[#E1E5DF] dark:border-[#303832] p-3 space-y-1.5 bg-[#F7F8F5]/60 dark:bg-[#161B18]/60">
-          <button
-            type="button"
+        {/* Footer: appearance and install, always visible */}
+        <div className="grid grid-cols-2 gap-2 border-t border-line dark:border-[#303832] bg-paper/60 dark:bg-[#161B18]/60 p-3">
+          <DrawerTile
+            icon={isDark ? Sun : Moon}
+            label={isDark ? 'الوضع النهاري' : 'الوضع الداكن'}
             onClick={toggleTheme}
-            className="w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] hover:bg-white dark:hover:bg-[#252B27] hover:text-[#111313] dark:hover:text-[#F5F7F2] transition-colors cursor-pointer"
-          >
-            <div className="flex items-center gap-2.5">
-              {isDark ? (
-                <Sun className="size-4 text-amber-400" />
-              ) : (
-                <Moon className="size-4 text-slate-600" />
-              )}
-              <span>{isDark ? 'الوضع النهاري' : 'الوضع الداكن'}</span>
-            </div>
-            <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
-              {isDark ? 'مُفعّل' : 'مُعطّل'}
-            </span>
-          </button>
-
-          {!isStandalone() && (
-            <button
-              type="button"
+          />
+          {!isStandalone() ? (
+            <DrawerTile
+              icon={Smartphone}
+              label="تثبيت التطبيق"
               onClick={() => {
                 onClose()
                 triggerPwaInstall()
               }}
-              className="w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] hover:bg-white dark:hover:bg-[#252B27] hover:text-[#111313] dark:hover:text-[#F5F7F2] transition-colors cursor-pointer"
-            >
-              <div className="flex items-center gap-2.5">
-                <Smartphone className="size-4 text-[#179955] dark:text-[#D0FF38]" />
-                <span>تثبيت التطبيق</span>
-              </div>
-              <span className="text-[10px] bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] px-1.5 py-0.5 rounded-md font-bold">
-                PWA
-              </span>
-            </button>
+            />
+          ) : (
+            <span aria-hidden="true" />
           )}
         </div>
       </aside>

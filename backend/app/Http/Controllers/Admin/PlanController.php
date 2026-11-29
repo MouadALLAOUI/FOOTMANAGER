@@ -7,6 +7,7 @@ use App\Domains\Subscription\Models\Feature;
 use App\Domains\Subscription\Models\Plan;
 use App\Domains\Subscription\Models\PlanFeature;
 use App\Domains\Subscription\Resources\AdminPlanResource;
+use App\Domains\Subscription\Services\SubscriptionService;
 use App\Http\Requests\Admin\ReorderPlansRequest;
 use App\Http\Requests\Admin\StorePlanRequest;
 use App\Http\Requests\Admin\SyncPlanFeaturesRequest;
@@ -31,6 +32,7 @@ class PlanController extends Controller
         return response()->json([
             'plans' => AdminPlanResource::collection($plans),
             'features' => $features,
+            'subscriptions_enabled' => app(SubscriptionService::class)->subscriptionsEnabled(),
         ]);
     }
 

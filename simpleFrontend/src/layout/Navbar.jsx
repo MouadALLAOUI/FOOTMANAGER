@@ -128,13 +128,13 @@ export default function Navbar() {
   const linkClass = (key) =>
     `relative text-xs lg:text-sm font-bold whitespace-nowrap transition-colors ${
       active === key
-        ? 'text-[#111313] dark:text-[#F5F7F2]'
-        : 'text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2]'
+        ? 'text-ink dark:text-on-ink'
+        : 'text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink'
     }`
 
   return (
     <header
-      className="sticky top-0 z-[var(--z-header)] h-14 min-h-[56px] max-h-[56px] w-full bg-white dark:bg-[#1B201D] border-b border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2] shadow-xs select-none transition-colors"
+      className="sticky top-0 z-[var(--z-header)] h-14 min-h-[56px] max-h-[56px] w-full bg-white dark:bg-[#1B201D] border-b border-line dark:border-[#303832] text-ink dark:text-on-ink shadow-xs select-none transition-colors"
       style={{ paddingTop: 'var(--safe-top-offset, 0px)' }}
     >
       <div className="mx-auto flex h-14 items-center justify-between px-4 sm:px-6 w-full max-w-7xl">
@@ -151,11 +151,11 @@ export default function Navbar() {
             <img
               src="/logo.jpeg"
               alt="أجي نقصرو"
-              className="size-8 sm:size-9 shrink-0 rounded-lg object-cover border border-[#E1E5DF] dark:border-[#303832] transition-transform duration-200 group-hover:scale-105"
+              className="h-8 sm:h-9 w-auto aspect-[3/2] shrink-0 rounded-md bg-white object-contain border border-line dark:border-[#303832] transition-transform duration-200 group-hover:scale-105"
             />
             <div className="leading-tight">
-              <p className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">أجي نقصرو</p>
-              <p className="hidden text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] sm:block">{t('landing.nav.tagline')}</p>
+              <p className="text-sm sm:text-base font-black text-ink dark:text-on-ink">أجي نقصرو</p>
+              <p className="hidden text-[10px] font-bold text-muted dark:text-[#B2B9B3] sm:block">{t('landing.nav.tagline')}</p>
             </div>
           </a>
         </div>
@@ -170,7 +170,7 @@ export default function Navbar() {
             >
               {t(`landing.nav.links.${key}`)}
               <span
-                className={`absolute -bottom-1 start-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#B8F000] dark:bg-[#D0FF38] transition-all duration-200 ease-out rtl:translate-x-1/2 ${
+                className={`absolute -bottom-1 start-1/2 h-[2px] -translate-x-1/2 rounded-full bg-lime dark:bg-[#D0FF38] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200 ease-out rtl:translate-x-1/2 ${
                   active === key ? 'w-full' : 'w-0'
                 }`}
               />
@@ -185,16 +185,16 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={isDark ? 'الوضع النهاري' : 'الوضع الداكن'}
             title={isDark ? 'الوضع النهاري' : 'الوضع الداكن'}
-            className="grid size-9 place-items-center rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2] transition-colors cursor-pointer"
+            className="grid size-9 place-items-center rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink transition-colors cursor-pointer"
           >
-            {isDark ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4 text-[#111313]" />}
+            {isDark ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4 text-ink" />}
           </button>
 
           {/* Language Toggle Button */}
           <button
             type="button"
             onClick={toggleLang}
-            className="hidden h-9 items-center gap-1.5 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#252B27] px-2.5 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] transition-colors hover:bg-[#E9ECE7] dark:hover:bg-[#303832] md:flex lg:px-3 cursor-pointer"
+            className="hidden h-9 items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#252B27] px-2.5 text-xs font-bold text-ink dark:text-on-ink transition-colors hover:bg-paper-2 dark:hover:bg-[#303832] md:flex lg:px-3 cursor-pointer"
           >
             <FontAwesomeIcon icon={faGlobe} className="size-3.5" />
             <span className="hidden lg:inline">{currentLang}</span>
@@ -205,7 +205,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => navigate(homeForRole(user.role))}
-                className="flex h-9 items-center gap-1.5 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] dark:text-[#101211] font-black px-3.5 text-xs shadow-xs transition-all hover:opacity-90 active:scale-95 whitespace-nowrap cursor-pointer"
+                className="flex h-9 items-center gap-1.5 rounded-lg bg-lime dark:bg-[#D0FF38] text-lime-ink dark:text-[#101211] font-black px-3.5 text-xs shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 <FontAwesomeIcon icon={faGaugeHigh} className="size-3.5" />
                 {t('landing.nav.dashboard')}
@@ -213,7 +213,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex h-9 items-center gap-1.5 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#252B27] px-3 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] hover:text-[#D93636] transition-all active:scale-95 whitespace-nowrap cursor-pointer"
+                className="flex h-9 items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#252B27] px-3 text-xs font-bold text-muted dark:text-[#B2B9B3] hover:text-[#D93636] transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 <FontAwesomeIcon icon={faArrowRightFromBracket} className="size-3.5" />
                 {t('landing.nav.logout')}
@@ -224,7 +224,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => navigate('/login')}
-                className="flex h-9 items-center gap-1.5 rounded-lg bg-[#111313] dark:bg-[#252B27] text-[#F5F7F2] px-3.5 text-xs font-bold transition-all hover:bg-[#252B27] dark:hover:bg-[#303832] active:scale-95 whitespace-nowrap cursor-pointer"
+                className="flex h-9 items-center gap-1.5 rounded-lg bg-ink dark:bg-[#252B27] text-on-ink px-3.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-[#252B27] dark:hover:bg-[#303832] active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 <FontAwesomeIcon icon={faUser} className="size-3.5" />
                 {t('landing.nav.login')}
@@ -233,7 +233,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => navigate('/register')}
-                className="flex h-9 items-center gap-1.5 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] dark:text-[#101211] font-black px-4 text-xs shadow-xs transition-all hover:opacity-90 active:scale-95 whitespace-nowrap cursor-pointer"
+                className="flex h-9 items-center gap-1.5 rounded-lg bg-lime dark:bg-[#D0FF38] text-lime-ink dark:text-[#101211] font-black px-4 text-xs shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 <FontAwesomeIcon icon={faPlus} className="size-3.5" />
                 {t('landing.nav.addField')}
@@ -246,7 +246,7 @@ export default function Navbar() {
               type="button"
               onClick={() => navigate('/register')}
               aria-label={t('landing.nav.addField')}
-              className="flex h-9 items-center gap-1.5 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] dark:text-[#101211] font-black px-3 text-xs shadow-xs transition-all hover:opacity-90 active:scale-95 md:hidden cursor-pointer"
+              className="flex h-9 items-center gap-1.5 rounded-lg bg-lime dark:bg-[#D0FF38] text-lime-ink dark:text-[#101211] font-black px-3 text-xs shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-95 md:hidden cursor-pointer"
             >
               <FontAwesomeIcon icon={faPlus} className="size-3.5" />
               <span className="hidden sm:inline">{t('landing.nav.addField')}</span>
@@ -257,7 +257,7 @@ export default function Navbar() {
             type="button"
             aria-label={t('landing.nav.menu')}
             onClick={() => setOpen(true)}
-            className="grid size-9 place-items-center rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] transition-colors md:hidden cursor-pointer"
+            className="grid size-9 place-items-center rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#252B27] text-ink dark:text-on-ink transition-colors md:hidden cursor-pointer"
           >
             <FontAwesomeIcon icon={faBars} className="size-4" />
           </button>
@@ -280,26 +280,26 @@ export default function Navbar() {
               role="dialog"
               aria-modal="true"
               aria-label={t('landing.nav.menu')}
-              className={`fixed inset-y-0 start-0 flex h-[100dvh] w-72 max-w-[85vw] flex-col bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] border-e border-[#E1E5DF] dark:border-[#303832] shadow-xl transition-transform duration-300 ease-out select-none ${
+              className={`fixed inset-y-0 start-0 flex h-[100dvh] w-72 max-w-[85vw] flex-col bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink border-e border-line dark:border-[#303832] shadow-xl transition-transform duration-300 ease-out select-none ${
                 visible
                   ? 'translate-x-0'
                   : 'translate-x-full rtl:-translate-x-full'
               }`}
             >
-              <div className="flex h-14 items-center justify-between border-b border-[#E1E5DF] dark:border-[#303832] px-5">
+              <div className="flex h-14 items-center justify-between border-b border-line dark:border-[#303832] px-5">
                 <div className="flex items-center gap-2.5">
                   <img
                     src="/logo.jpeg"
                     alt=""
-                    className="size-8 rounded-lg object-cover border border-[#E1E5DF] dark:border-[#303832]"
+                    className="h-8 w-auto aspect-[3/2] rounded-md bg-white object-contain border border-line dark:border-[#303832]"
                   />
-                  <p className="text-base font-black text-[#111313] dark:text-[#F5F7F2]">أجي نقصرو</p>
+                  <p className="text-base font-black text-ink dark:text-on-ink">أجي نقصرو</p>
                 </div>
                 <button
                   type="button"
                   aria-label={t('common.close')}
                   onClick={() => setOpen(false)}
-                  className="grid size-9 place-items-center rounded-lg text-[#65706A] dark:text-[#B2B9B3] transition-colors hover:bg-[#E9ECE7] dark:hover:bg-[#252B27] cursor-pointer"
+                  className="grid size-9 place-items-center rounded-lg text-muted dark:text-[#B2B9B3] transition-colors hover:bg-paper-2 dark:hover:bg-[#252B27] cursor-pointer"
                 >
                   <FontAwesomeIcon icon={faXmark} className="size-5" />
                 </button>
@@ -313,8 +313,8 @@ export default function Navbar() {
                     onClick={() => goTo(key)}
                     className={`flex w-full items-center rounded-lg px-4 py-3 text-start text-sm font-bold transition-colors ${
                       active === key
-                        ? 'bg-[#B8F000]/20 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]'
-                        : 'text-[#65706A] dark:text-[#B2B9B3] hover:bg-[#E9ECE7] dark:hover:bg-[#252B27] hover:text-[#111313] dark:hover:text-[#F5F7F2]'
+                        ? 'bg-lime/20 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]'
+                        : 'text-muted dark:text-[#B2B9B3] hover:bg-paper-2 dark:hover:bg-[#252B27] hover:text-ink dark:hover:text-on-ink'
                     }`}
                   >
                     {t(`landing.nav.links.${key}`)}
@@ -322,23 +322,23 @@ export default function Navbar() {
                 ))}
               </nav>
 
-              <div className="space-y-2.5 border-t border-[#E1E5DF] dark:border-[#303832] p-4">
+              <div className="space-y-2.5 border-t border-line dark:border-[#303832] p-4">
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="flex h-10 w-full items-center justify-between rounded-lg border border-[#E1E5DF] dark:border-[#303832] px-4 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] transition-colors hover:bg-[#E9ECE7] dark:hover:bg-[#252B27]"
+                  className="flex h-10 w-full items-center justify-between rounded-lg border border-line dark:border-[#303832] px-4 text-xs font-bold text-ink dark:text-on-ink transition-colors hover:bg-paper-2 dark:hover:bg-[#252B27]"
                 >
                   <span className="flex items-center gap-2">
                     {isDark ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4" />}
                     <span>{isDark ? 'الوضع النهاري' : 'الوضع الداكن'}</span>
                   </span>
-                  <span className="text-[10px] text-[#65706A] dark:text-[#B2B9B3]">{isDark ? 'مُفعّل' : 'معطّل'}</span>
+                  <span className="text-[10px] text-muted dark:text-[#B2B9B3]">{isDark ? 'مُفعّل' : 'معطّل'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={toggleLang}
-                  className="flex h-10 w-full items-center gap-2 rounded-lg border border-[#E1E5DF] dark:border-[#303832] px-4 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] transition-colors hover:bg-[#E9ECE7] dark:hover:bg-[#252B27]"
+                  className="flex h-10 w-full items-center gap-2 rounded-lg border border-line dark:border-[#303832] px-4 text-xs font-bold text-ink dark:text-on-ink transition-colors hover:bg-paper-2 dark:hover:bg-[#252B27]"
                 >
                   <FontAwesomeIcon icon={faGlobe} className="size-4" />
                   {currentLang}
@@ -349,7 +349,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() => navigate(homeForRole(user.role))}
-                      className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-xs font-black text-[#111313] dark:text-[#101211] shadow-xs hover:opacity-90"
+                      className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] text-xs font-black text-lime-ink dark:text-[#101211] shadow-xs hover:opacity-90"
                     >
                       <FontAwesomeIcon icon={faGaugeHigh} className="size-4" />
                       {t('landing.nav.dashboard')}
@@ -357,7 +357,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#E1E5DF] dark:border-[#303832] text-xs font-bold text-[#D93636] dark:text-[#FF6868] hover:bg-rose-50/20"
+                      className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line dark:border-[#303832] text-xs font-bold text-[#D93636] dark:text-[#FF6868] hover:bg-rose-50/20"
                     >
                       <FontAwesomeIcon icon={faArrowRightFromBracket} className="size-4" />
                       {t('landing.nav.logout')}
@@ -367,7 +367,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => navigate('/login')}
-                    className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#111313] dark:bg-[#252B27] text-xs font-bold text-[#F5F7F2] hover:bg-[#252B27] dark:hover:bg-[#303832]"
+                    className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink dark:bg-[#252B27] text-xs font-bold text-on-ink hover:bg-[#252B27] dark:hover:bg-[#303832]"
                   >
                     <FontAwesomeIcon icon={faUser} className="size-4" />
                     {t('landing.nav.login')}

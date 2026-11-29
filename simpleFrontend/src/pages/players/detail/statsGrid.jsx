@@ -58,7 +58,7 @@ export default function PlayerStatsGrid({ stats }) {
       id: 'cards',
       title: 'السجل الانضباطي',
       value: hasCards
-        ? `${stats.yellow_cards ?? 0} صفراء • ${stats.red_cards ?? 0} حمراء`
+        ? `${stats.yellow_cards ?? 0} صفراء، ${stats.red_cards ?? 0} حمراء`
         : 'سجل نظيف (بدون بطاقات)',
       icon: hasCards ? ShieldAlert : CheckCircle,
       color: hasCards ? 'text-rose-400' : 'text-emerald-400',
@@ -90,7 +90,7 @@ export default function PlayerStatsGrid({ stats }) {
           return (
             <div
               key={item.id}
-              className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-gradient-to-b from-[#0F172A] to-[#0A101D] p-4 shadow-md transition-all hover:border-slate-700 hover:shadow-lg"
+              className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-gradient-to-b from-[#0F172A] to-[#0A101D] p-4 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-slate-700 hover:shadow-lg"
             >
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-xs font-bold text-slate-400 truncate">

@@ -87,7 +87,7 @@ export default function ProductionUpcomingMatches() {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-black text-white shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-lime hover:opacity-90 px-4 py-2 text-xs font-black text-lime-ink shadow-xs transition-colors"
             >
               <Plus className="size-3.5" />
               <span>{isRtl ? 'إنشاء مباراة ودية' : 'Create Match'}</span>
@@ -128,7 +128,7 @@ export default function ProductionUpcomingMatches() {
             return (
               <div
                 key={m.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs hover:border-emerald-300 hover:shadow-sm transition-all"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs hover:border-emerald-300 hover:shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]"
               >
                 {/* Badge */}
                 <div className="flex justify-center pb-2">
@@ -223,7 +223,7 @@ export default function ProductionUpcomingMatches() {
                   <button
                     type="button"
                     onClick={() => setMatch(m)}
-                    className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 text-xs font-black text-white shadow-xs transition-colors"
+                    className="w-full rounded-xl bg-lime hover:opacity-90 py-2.5 text-xs font-black text-lime-ink shadow-xs transition-colors"
                   >
                     {isRtl ? 'عرض التفاصيل' : 'View Details'}
                   </button>

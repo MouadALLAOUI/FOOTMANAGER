@@ -25,11 +25,11 @@ export default function TeamsSection({ teams, loading = false }) {
 
   if (list.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
-        <span className="grid size-14 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
+        <span className="grid size-14 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]">
           <Users className="size-6" />
         </span>
-        <p className="text-sm font-bold text-[#65706A] dark:text-[#B2B9B3]">{t('public.tournamentPage.noTeams')}</p>
+        <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">{t('public.tournamentPage.noTeams')}</p>
       </div>
     )
   }
@@ -38,14 +38,14 @@ export default function TeamsSection({ teams, loading = false }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]">
+          <span className="grid size-8 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]">
             <Users className="size-4" />
           </span>
-          <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink">
             {hasAssignedGroups ? 'المجموعات والفرق المشاركة' : t('public.tournamentPage.registeredTeams', { count: list.length })}
           </h3>
         </div>
-        <span className="rounded-full bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-1 text-xs font-black text-[#111313] dark:text-[#D0FF38] border border-[#E1E5DF] dark:border-[#303832]">
+        <span className="rounded-full bg-paper dark:bg-[#252B27] px-3 py-1 text-xs font-black text-ink dark:text-[#D0FF38] border border-line dark:border-[#303832]">
           {list.length} فريقاً
         </span>
       </div>
@@ -54,7 +54,7 @@ export default function TeamsSection({ teams, loading = false }) {
       {hasAssignedGroups ? (
         <DrawGroups teams={list} />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] divide-y divide-[#E1E5DF]/70 dark:divide-[#303832]/70 px-3 py-1.5 shadow-2xs">
+        <div className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] divide-y divide-line/70 dark:divide-[#303832]/70 px-3 py-1.5 shadow-2xs">
           {list.map((p) => {
             const team = p.team
             if (team?.id != null) {
@@ -62,16 +62,16 @@ export default function TeamsSection({ teams, loading = false }) {
                 <Link
                   key={p.id}
                   to={`/teams/${team.id}`}
-                  className="group flex w-full items-center justify-between gap-3 py-2.5 px-1.5 rounded-xl text-start transition-colors hover:bg-[#F7F8F5]/70 dark:hover:bg-[#252B27]/60"
+                  className="group flex w-full items-center justify-between gap-3 py-2.5 px-1.5 rounded-xl text-start transition-colors hover:bg-paper/70 dark:hover:bg-[#252B27]/60"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <TeamAvatar team={team} className="size-8 shrink-0" />
-                    <span className="min-w-0 truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] group-hover:text-[#179955] dark:group-hover:text-[#D0FF38] transition-colors">
+                    <span className="min-w-0 truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink group-hover:text-[#179955] dark:group-hover:text-[#D0FF38] transition-colors">
                       {team.name}
                     </span>
                   </div>
                   {team.city && (
-                    <span className="shrink-0 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                    <span className="shrink-0 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                       {team.city}
                     </span>
                   )}
@@ -85,12 +85,12 @@ export default function TeamsSection({ teams, loading = false }) {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <TeamAvatar team={team} className="size-8 shrink-0" />
-                  <span className="min-w-0 truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                  <span className="min-w-0 truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                     {team.name}
                   </span>
                 </div>
                 {team.city && (
-                  <span className="shrink-0 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                  <span className="shrink-0 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                     {team.city}
                   </span>
                 )}

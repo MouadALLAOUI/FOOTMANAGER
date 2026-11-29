@@ -92,7 +92,7 @@ export default function ProfileAppearance({ className = 'mt-6' }) {
                     disabled={busy === 'color'}
                     aria-label={c.id}
                     title={c.id}
-                    className={`grid size-8 place-items-center rounded-full transition-all hover:scale-110 active:scale-95 disabled:opacity-50 ${
+                    className={`grid size-8 place-items-center rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-110 active:scale-95 disabled:opacity-50 ${
                       active ? 'ring-2 ring-slate-400 ring-offset-2' : ''
                     }`}
                     style={{ backgroundColor: c.value }}
@@ -125,7 +125,7 @@ export default function ProfileAppearance({ className = 'mt-6' }) {
                     disabled={Boolean(busy) || Boolean(busy.startsWith('p'))}
                     onClick={() => applyPreset(p)}
                     title={p.name}
-                    className="relative grid size-14 place-items-center overflow-hidden rounded-full ring-1 ring-slate-200 transition-all hover:scale-110 hover:ring-violet-300 active:scale-95 disabled:opacity-60"
+                    className="relative grid size-14 place-items-center overflow-hidden rounded-full ring-1 ring-slate-200 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-110 hover:ring-violet-300 active:scale-95 disabled:opacity-60"
                   >
                     <img
                       src={p.image_thumbnail_url || p.image_url}

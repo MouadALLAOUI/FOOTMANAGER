@@ -72,7 +72,7 @@ export default function MatchManagementModal({
     toast.success(message, {
       duration: 9000,
       action: {
-        label: 'تراجع ↩',
+        label: 'تراجع ',
         onClick: async () => {
           try {
             const res = await api.post(
@@ -416,7 +416,7 @@ export default function MatchManagementModal({
               {/* ACTION 1 TILE */}
               <button
                 type="button"
-                className="w-full text-start rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-400 hover:bg-emerald-50/20 transition-all flex items-start gap-3.5 group"
+                className="w-full text-start rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-400 hover:bg-emerald-50/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] flex items-start gap-3.5 group"
                 onClick={() => {
                   setActiveView('swap_schedule')
                   loadScheduleCandidates()
@@ -441,7 +441,7 @@ export default function MatchManagementModal({
               {/* ACTION 2 TILE */}
               <button
                 type="button"
-                className="w-full text-start rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-400 hover:bg-emerald-50/20 transition-all flex items-start gap-3.5 group"
+                className="w-full text-start rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-400 hover:bg-emerald-50/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] flex items-start gap-3.5 group"
                 onClick={() => {
                   setActiveView('change_side')
                   loadEligibleTeams(selectedSide)
@@ -466,7 +466,7 @@ export default function MatchManagementModal({
               {/* ACTION 3 TILE */}
               <button
                 type="button"
-                className="w-full text-start rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-400 hover:bg-emerald-50/20 transition-all flex items-start gap-3.5 group"
+                className="w-full text-start rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-400 hover:bg-emerald-50/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] flex items-start gap-3.5 group"
                 onClick={() => setActiveView('swap_roles')}
               >
                 <div className="size-10 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -488,7 +488,7 @@ export default function MatchManagementModal({
               {/* ACTION 4 TILE */}
               <button
                 type="button"
-                className="w-full text-start rounded-2xl border border-emerald-200/90 bg-emerald-50/30 p-4 shadow-2xs hover:border-emerald-500 hover:bg-emerald-50/60 transition-all flex items-start gap-3.5 group"
+                className="w-full text-start rounded-2xl border border-emerald-200/90 bg-emerald-50/30 p-4 shadow-2xs hover:border-emerald-500 hover:bg-emerald-50/60 transition-[color,background-color,border-color,opacity,transform,box-shadow] flex items-start gap-3.5 group"
                 onClick={() => {
                   setActiveView('reschedule_slot')
                   loadPostponeSuggestions()
@@ -561,7 +561,7 @@ export default function MatchManagementModal({
                         return (
                           <div
                             key={item.fixture_id}
-                            className={`rounded-2xl border p-3 cursor-pointer transition-all ${
+                            className={`rounded-2xl border p-3 cursor-pointer transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                               isSelected
                                 ? 'border-emerald-500 bg-emerald-50/70 shadow-xs'
                                 : 'border-slate-200 bg-white hover:border-slate-300'
@@ -599,7 +599,7 @@ export default function MatchManagementModal({
                       العودة للقائمة
                     </Button>
                     <Button
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4"
+                      className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold px-4"
                       disabled={!selectedSwapMatchId || swapScheduleBusy}
                       onClick={handleSwapScheduleSubmit}
                     >
@@ -626,7 +626,7 @@ export default function MatchManagementModal({
                         return (
                           <div
                             key={item.fixture_id}
-                            className={`rounded-2xl border p-3 cursor-pointer transition-all ${
+                            className={`rounded-2xl border p-3 cursor-pointer transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                               isSelected
                                 ? 'border-amber-500 bg-amber-50/70 shadow-xs'
                                 : 'border-slate-200 bg-white hover:border-slate-300'
@@ -676,7 +676,7 @@ export default function MatchManagementModal({
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
-                    className={`rounded-2xl border p-3 text-start transition-all ${
+                    className={`rounded-2xl border p-3 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       selectedSide === 'home'
                         ? 'border-emerald-500 bg-emerald-50/80 text-emerald-950 font-black shadow-2xs'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold'
@@ -697,7 +697,7 @@ export default function MatchManagementModal({
 
                   <button
                     type="button"
-                    className={`rounded-2xl border p-3 text-start transition-all ${
+                    className={`rounded-2xl border p-3 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       selectedSide === 'away'
                         ? 'border-emerald-500 bg-emerald-50/80 text-emerald-950 font-black shadow-2xs'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold'
@@ -750,7 +750,7 @@ export default function MatchManagementModal({
                         {team.other_fixture
                           ? ` (مواجهة الجولة ${team.other_fixture.matchday} ستُستبدل تلقائياً)`
                           : ''}
-                        {team.has_rest_warning ? ' ⚠️ (تعارض فترة راحة - قابل للفرض)' : ''}
+                        {team.has_rest_warning ? ' (تعارض فترة راحة - قابل للفرض)' : ''}
                       </option>
                     ))}
                   </select>
@@ -766,7 +766,7 @@ export default function MatchManagementModal({
                   العودة للقائمة
                 </Button>
                 <Button
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4"
+                  className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold px-4"
                   disabled={!selectedNewTeamId || changeSideBusy || loadingTeams}
                   onClick={() => handleChangeSideSubmit(false)}
                 >
@@ -844,7 +844,7 @@ export default function MatchManagementModal({
                     <div
                       key={sug.id || idx}
                       className={
-                        'rounded-2xl border p-3.5 shadow-2xs flex items-center justify-between gap-3 transition-all ' +
+                        'rounded-2xl border p-3.5 shadow-2xs flex items-center justify-between gap-3 transition-[color,background-color,border-color,opacity,transform,box-shadow] ' +
                         (idx === 0
                           ? 'border-emerald-300 bg-emerald-50/40 ring-1 ring-emerald-200'
                           : 'border-slate-200 bg-white hover:border-slate-300')
@@ -853,12 +853,12 @@ export default function MatchManagementModal({
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           {idx === 0 && (
-                            <span className="rounded-lg bg-emerald-600 text-white px-2 py-0.5 text-[10px] font-black">
-                              ⭐ أقرب موعد
+                            <span className="rounded-lg bg-lime text-lime-ink px-2 py-0.5 text-[10px] font-black">
+                              أقرب موعد
                             </span>
                           )}
                           <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-black text-slate-800">
-                            {sug.day_name ? sug.day_name + ' • ' : ''}{sug.date}
+                            {sug.day_name ? sug.day_name + '، ' : ''}{sug.date}
                           </span>
                           <span className="flex items-center gap-1 text-[11px] font-bold text-slate-600">
                             <Clock className="size-3 text-slate-400" />
@@ -872,14 +872,14 @@ export default function MatchManagementModal({
                         {sug.has_rest_warning && (
                           <div className="pt-0.5">
                             <span className="inline-flex items-center gap-1 rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-bold">
-                              ⚠️ {sug.warning_message || 'تنبيه: تعارض مع فترة الراحة المحددة'}
+                              {sug.warning_message || 'تنبيه: تعارض مع فترة الراحة المحددة'}
                             </span>
                           </div>
                         )}
                       </div>
 
                       <Button
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 shrink-0"
+                        className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold px-3 py-1.5 shrink-0"
                         disabled={Boolean(applyingSuggestionId)}
                         onClick={() => handleApplySlotSuggestion(sug)}
                       >
@@ -908,8 +908,7 @@ export default function MatchManagementModal({
                     onClose()
                   }}
                 >
-                  موعد مخصص ⚙️
-                </Button>
+                  موعد مخصص </Button>
               </div>
 
               <div className="flex items-center justify-end border-t border-slate-100 pt-3">
@@ -957,7 +956,7 @@ export default function MatchManagementModal({
                       تحديد موعد وملعب يدوياً
                     </Button>
                     <Button
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                      className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold"
                       onClick={handleSkipHostSlot}
                     >
                       الإبقاء على الموعد الحالي
@@ -969,12 +968,12 @@ export default function MatchManagementModal({
                   {hostSlots.map((slot) => (
                     <div
                       key={slot.id}
-                      className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs flex items-center justify-between gap-3 hover:border-emerald-300 transition-all"
+                      className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs flex items-center justify-between gap-3 hover:border-emerald-300 transition-[color,background-color,border-color,opacity,transform,box-shadow]"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[11px] font-black text-emerald-800">
-                            {slot.day_name} • {slot.date}
+                            {slot.day_name}، {slot.date}
                           </span>
                           <span className="flex items-center gap-1 text-[11px] font-bold text-slate-600">
                             <Clock className="size-3 text-slate-400" />
@@ -988,7 +987,7 @@ export default function MatchManagementModal({
                       </div>
 
                       <Button
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 shrink-0"
+                        className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold px-3 py-1.5 shrink-0"
                         disabled={Boolean(applyingSlotId)}
                         onClick={() => handleApplyHostSlot(slot)}
                       >

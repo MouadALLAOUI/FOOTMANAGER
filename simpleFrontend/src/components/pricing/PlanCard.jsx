@@ -21,7 +21,7 @@ export default function PlanCard({
       }`}
     >
       {isCurrentPlan ? (
-        <span className="absolute -top-3.5 start-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-green-500 px-4 py-1.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(22,163,74,0.4)] rtl:translate-x-1/2">
+        <span className="absolute -top-3.5 start-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-lime px-4 py-1.5 text-xs font-bold text-lime-ink shadow-[0_8px_20px_rgba(22,163,74,0.4)] rtl:translate-x-1/2">
           {t('pricing.page.currentPlan')}
         </span>
       ) : plan.badge ? (

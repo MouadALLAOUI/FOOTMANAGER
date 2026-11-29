@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CalendarRange, Clock, Mail, Phone, User, Search, ShieldCheck, Loader2, Sparkles, Wrench } from 'lucide-react'
+import { CalendarRange, Clock, Mail, Phone, User, Search, ShieldCheck, Loader2, Sparkles, Wrench, Calendar } from 'lucide-react'
 import { Button, Field, FieldRow, inputClass, Modal } from '../../../components/dashboard/ui'
 import api from '../../../api/client'
 import { queryClient } from '../../../api/queryClient'
@@ -19,15 +19,15 @@ const DAY_LABELS = [
 ]
 
 const MODES = [
-  { key: 'single', label: '⚽ حجز فردي' },
-  { key: 'weekly_subscription', label: '🔄 أبونمان أسبوعي' },
-  { key: 'closure', label: '🔒 إغلاق موعد' },
+  { key: 'single', label: 'حجز فردي' },
+  { key: 'weekly_subscription', label: 'أبونمان أسبوعي' },
+  { key: 'closure', label: 'إغلاق موعد' },
 ]
 
 const ACTIVITY_TYPES = [
-  { value: 'match', label: 'مباراة عادية ⚽' },
-  { value: 'training', label: 'حصة تدريبية 🏃' },
-  { value: 'private', label: 'حجز خاص 🔒' },
+  { value: 'match', label: 'مباراة عادية ' },
+  { value: 'training', label: 'حصة تدريبية ' },
+  { value: 'private', label: 'حجز خاص ' },
 ]
 
 const CLOSURE_PRESETS = [
@@ -321,7 +321,7 @@ export default function GuestBookingModal({
   }
 
   const modalTitle = mode === 'closure' ? 'إغلاق موعد' : 'إدارة وتنظيم الموعد'
-  const modalSubtitle = terrainName ? `${terrainName} • ${activeDate}` : activeDate
+  const modalSubtitle = terrainName ? `${terrainName}، ${activeDate}` : activeDate
 
   return (
     <Modal
@@ -339,11 +339,11 @@ export default function GuestBookingModal({
               key={tab.key}
               type="button"
               onClick={() => setMode(tab.key)}
-              className={`rounded-xl py-2 px-1 text-xs sm:text-sm font-black transition-all cursor-pointer text-center ${
+              className={`rounded-xl py-2 px-1 text-xs sm:text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer text-center ${
                 mode === tab.key
                   ? mode === 'closure'
                     ? 'bg-slate-800 text-white shadow-sm'
-                    : 'bg-emerald-600 text-white shadow-sm'
+                    : 'bg-lime text-lime-ink shadow-sm'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
               }`}
             >
@@ -356,12 +356,12 @@ export default function GuestBookingModal({
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 p-3 text-xs">
           <div className="flex flex-wrap items-center gap-2.5 font-black text-emerald-950">
             <span className="flex items-center gap-1.5">
-              <span>📅</span>
+              <span><Calendar className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
               <span>{formatArabicDate(activeDate)}</span>
             </span>
             {form.start_time && (
               <>
-                <span className="text-emerald-300">•</span>
+                <span className="text-emerald-300">،</span>
                 <span className="flex items-center gap-1.5 font-mono text-xs sm:text-sm font-black text-emerald-800">
                   <Clock className="size-3.5 text-emerald-600" />
                   <span>الساعة {form.start_time} {form.end_time ? `— ${form.end_time}` : ''}</span>
@@ -388,9 +388,9 @@ export default function GuestBookingModal({
                   key={act.value}
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, booking_type: act.value }))}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
+                  className={`rounded-xl px-3.5 py-1.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                     form.booking_type === act.value
-                      ? 'bg-emerald-600 text-white shadow-xs ring-2 ring-emerald-600/20'
+                      ? 'bg-lime text-lime-ink shadow-xs ring-2 ring-emerald-600/20'
                       : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
@@ -518,7 +518,7 @@ export default function GuestBookingModal({
                     key={preset}
                     type="button"
                     onClick={() => setClosureReason(preset)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                       closureReason === preset
                         ? 'bg-slate-800 text-white shadow-2xs'
                         : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-100'
@@ -545,7 +545,7 @@ export default function GuestBookingModal({
                 <button
                   type="button"
                   onClick={() => setClientType('manager')}
-                  className={`flex-1 sm:flex-none rounded-lg px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
+                  className={`flex-1 sm:flex-none rounded-lg px-3.5 py-1.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                     clientType === 'manager'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800'
@@ -559,7 +559,7 @@ export default function GuestBookingModal({
                     setClientType('unregistered')
                     setSelectedManager(null)
                   }}
-                  className={`flex-1 sm:flex-none rounded-lg px-3.5 py-1.5 text-xs font-black transition-all cursor-pointer ${
+                  className={`flex-1 sm:flex-none rounded-lg px-3.5 py-1.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                     clientType === 'unregistered'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800'
@@ -574,10 +574,10 @@ export default function GuestBookingModal({
             {clientType === 'manager' && (
               <div className="space-y-3">
                 {selectedManager ? (
-                  <div className="rounded-2xl border-2 border-emerald-500/20 bg-emerald-50/40 p-4 transition-all">
+                  <div className="rounded-2xl border-2 border-emerald-500/20 bg-emerald-50/40 p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow]">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 font-black text-white shadow-xs text-sm">
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-lime font-black text-lime-ink shadow-xs text-sm">
                           {selectedManager.avatar_url ? (
                             <img src={selectedManager.avatar_url} alt="" className="size-full rounded-2xl object-cover" />
                           ) : (
@@ -746,7 +746,7 @@ export default function GuestBookingModal({
             className={`font-black shadow-md ${
               mode === 'closure'
                 ? 'bg-slate-800 hover:bg-slate-900 text-white shadow-slate-900/20'
-                : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/30'
+                : 'bg-lime hover:opacity-90 text-lime-ink shadow-emerald-600/30'
             }`}
           >
             {submitting ? (

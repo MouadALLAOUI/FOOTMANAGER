@@ -408,7 +408,7 @@ export default function StepSchedule({
           <button
             type="button"
             onClick={() => setHasRegular(true)}
-            className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-start transition-all ${
+            className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               hasRegular
                 ? 'border-emerald-500 bg-emerald-50/50 shadow-sm'
                 : 'border-slate-200 hover:border-slate-300'
@@ -417,7 +417,7 @@ export default function StepSchedule({
             <div
               className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border ${
                 hasRegular
-                  ? 'border-emerald-500 bg-emerald-500 text-white'
+                  ? 'border-emerald-500 bg-lime text-lime-ink'
                   : 'border-slate-300'
               }`}
             >
@@ -436,7 +436,7 @@ export default function StepSchedule({
           <button
             type="button"
             onClick={() => setHasRegular(false)}
-            className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-start transition-all ${
+            className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               !hasRegular
                 ? 'border-emerald-500 bg-emerald-50/50 shadow-sm'
                 : 'border-slate-200 hover:border-slate-300'
@@ -445,7 +445,7 @@ export default function StepSchedule({
             <div
               className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border ${
                 !hasRegular
-                  ? 'border-emerald-500 bg-emerald-500 text-white'
+                  ? 'border-emerald-500 bg-lime text-lime-ink'
                   : 'border-slate-300'
               }`}
             >
@@ -499,12 +499,12 @@ export default function StepSchedule({
               return (
                 <div
                   key={slot.id}
-                  className="relative rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4.5 text-start shadow-xs transition-all sm:p-5"
+                  className="relative rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4.5 text-start shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] sm:p-5"
                 >
                   {/* Slot Card Header */}
                   <div className="mb-4 flex items-center justify-between border-b border-slate-200/60 pb-3">
                     <div className="flex items-center gap-2">
-                      <span className="flex size-6 items-center justify-center rounded-lg bg-emerald-600 text-xs font-black text-white">
+                      <span className="flex size-6 items-center justify-center rounded-lg bg-lime text-xs font-black text-lime-ink">
                         {index + 1}
                       </span>
                       <span className="text-sm font-black text-slate-800">
@@ -539,9 +539,9 @@ export default function StepSchedule({
                             key={d.id}
                             type="button"
                             onClick={() => handleDayChange(slot.id, d.id)}
-                            className={`h-9 rounded-xl text-xs font-bold transition-all ${
+                            className={`h-9 rounded-xl text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                               isSel
-                                ? 'bg-emerald-600 text-white shadow-xs'
+                                ? 'bg-lime text-lime-ink shadow-xs'
                                 : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -570,7 +570,7 @@ export default function StepSchedule({
                               'platform'
                             )
                           }
-                          className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-all ${
+                          className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                             slot.venue_mode === 'platform'
                               ? 'bg-white text-emerald-700 shadow-2xs font-extrabold'
                               : 'text-slate-500 hover:text-slate-800'
@@ -587,7 +587,7 @@ export default function StepSchedule({
                               handleClearStadium(slot.id)
                             }
                           }}
-                          className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-all ${
+                          className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                             slot.venue_mode === 'custom'
                               ? 'bg-white text-emerald-700 shadow-2xs font-extrabold'
                               : 'text-slate-500 hover:text-slate-800'
@@ -606,7 +606,7 @@ export default function StepSchedule({
                         {slot.terrain_id && selectedStadium ? (
                           <div className="flex items-center justify-between rounded-xl border border-emerald-300 bg-emerald-50/70 p-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="grid size-8 place-items-center rounded-lg bg-emerald-600 text-white">
+                              <div className="grid size-8 place-items-center rounded-lg bg-lime text-lime-ink">
                                 <CheckCircle2 className="size-4.5" />
                               </div>
                               <div>
@@ -755,9 +755,9 @@ export default function StepSchedule({
                               'weekly_subscription'
                             )
                           }
-                          className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition-all ${
+                          className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                             slot.reservation_type === 'weekly_subscription'
-                              ? 'bg-emerald-600 text-white shadow-xs'
+                              ? 'bg-lime text-lime-ink shadow-xs'
                               : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'
                           }`}
                         >
@@ -769,9 +769,9 @@ export default function StepSchedule({
                           onClick={() =>
                             handleReservationTypeChange(slot.id, 'single')
                           }
-                          className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition-all ${
+                          className={`flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                             slot.reservation_type === 'single'
-                              ? 'bg-emerald-600 text-white shadow-xs'
+                              ? 'bg-lime text-lime-ink shadow-xs'
                               : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'
                           }`}
                         >
@@ -859,7 +859,7 @@ export default function StepSchedule({
                           />
                           {slot.booking_date && (
                             <p className="mt-1 text-[11px] font-medium text-emerald-700">
-                              📅 {formatDateAr(slot.booking_date)}
+                              {formatDateAr(slot.booking_date)}
                             </p>
                           )}
                         </div>
@@ -933,9 +933,9 @@ export default function StepSchedule({
                                       ts.start
                                     )
                                   }
-                                  className={`relative rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+                                  className={`relative rounded-xl px-3 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                                     isSelected
-                                      ? 'bg-emerald-600 text-white shadow-xs ring-2 ring-emerald-300'
+                                      ? 'bg-lime text-lime-ink shadow-xs ring-2 ring-emerald-300'
                                       : isAvailable
                                         ? 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-emerald-50 hover:ring-emerald-300'
                                         : isBooked
@@ -1008,9 +1008,9 @@ export default function StepSchedule({
                             onClick={() =>
                               handleUpdateSlot(slot.id, 'start_time', time)
                             }
-                            className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                            className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                               slot.start_time === time
-                                ? 'bg-emerald-600 text-white shadow-xs'
+                                ? 'bg-lime text-lime-ink shadow-xs'
                                 : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -1039,7 +1039,7 @@ export default function StepSchedule({
                       !slot.terrain_id &&
                       !slot.loadingSlots && (
                         <p className="mt-1 text-[11px] text-slate-400">
-                          ⬆ اختر ملعب أولاً لعرض الأوقات المتاحة
+                          اختر ملعب أولاً لعرض الأوقات المتاحة
                         </p>
                       )}
                   </div>
@@ -1050,7 +1050,7 @@ export default function StepSchedule({
                     slot.start_time && (
                       <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50/60 p-2.5">
                         <p className="text-[11px] font-bold leading-relaxed text-blue-800">
-                          💡 عند المتابعة، سيتم إرسال طلب حجز{' '}
+                          عند المتابعة، سيتم إرسال طلب حجز{' '}
                           {slot.reservation_type === 'weekly_subscription'
                             ? '(أبونمان أسبوعي)'
                             : '(مرة واحدة)'}{' '}
@@ -1066,7 +1066,7 @@ export default function StepSchedule({
             <button
               type="button"
               onClick={handleAddSlot}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-emerald-400/80 bg-emerald-50/40 py-3.5 text-xs font-extrabold text-emerald-700 transition-all hover:border-emerald-500 hover:bg-emerald-50 active:scale-[0.99]"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-emerald-400/80 bg-emerald-50/40 py-3.5 text-xs font-extrabold text-emerald-700 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-emerald-500 hover:bg-emerald-50 active:scale-[0.99]"
             >
               <Plus className="size-4" />
               <span>إضافة موعد أو ملعب آخر (+ ملعب مختلف)</span>

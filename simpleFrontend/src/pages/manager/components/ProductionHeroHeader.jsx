@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Hand } from 'lucide-react'
 import { useCommandCenter } from './CommandCenterContext'
 
 export default function ProductionHeroHeader() {
@@ -75,7 +75,7 @@ export default function ProductionHeroHeader() {
       <div className="relative z-10 max-w-2xl">
         {/* Welcome Hand & Name */}
         <div className="flex items-center gap-2">
-          <span className="text-2xl animate-wave">👋</span>
+          <span className="text-2xl animate-wave"><Hand className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
             {isRtl ? `مرحباً ${firstName}` : `Hello ${firstName}`}
           </h2>
@@ -101,7 +101,7 @@ export default function ProductionHeroHeader() {
             key={c.id}
             type="button"
             onClick={c.action}
-            className={`group relative flex flex-col items-center text-center p-4 sm:p-5 rounded-2xl sm:rounded-3xl border ${c.borderColor} ${c.bgColor} shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 ${c.hoverBorder} active:translate-y-0 active:scale-[0.99] cursor-pointer`}
+            className={`group relative flex flex-col items-center text-center p-4 sm:p-5 rounded-2xl sm:rounded-3xl border ${c.borderColor} ${c.bgColor} shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 ${c.hoverBorder} active:translate-y-0 active:scale-[0.99] cursor-pointer`}
           >
             {/* Action Illustration */}
             <div className="mb-3 h-14 sm:h-16 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">

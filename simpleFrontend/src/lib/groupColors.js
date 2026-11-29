@@ -143,17 +143,17 @@ const NEUTRAL_GROUP_COLOR = {
   key: 'neutral',
   name: 'محايد',
   hex: '#65706A',
-  dotCls: 'bg-[#65706A]',
-  stripeCls: 'bg-[#65706A]',
-  borderStartCls: 'border-s-4 border-s-[#E1E5DF] dark:border-s-[#303832]',
+  dotCls: 'bg-muted',
+  stripeCls: 'bg-muted',
+  borderStartCls: 'border-s-4 border-s-line dark:border-s-[#303832]',
   badgeCls:
-    'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] border border-[#E1E5DF] dark:border-[#303832]',
-  softCardCls: 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]',
-  headerBgCls: 'bg-[#F7F8F5] dark:bg-[#252B27]',
+    'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] border border-line dark:border-[#303832]',
+  softCardCls: 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]',
+  headerBgCls: 'bg-paper dark:bg-[#252B27]',
   activePillCls:
-    'border-[#111313] dark:border-[#D0FF38] bg-[#111313]/5 dark:bg-[#D0FF38]/15 text-[#111313] dark:text-[#F5F7F2]',
-  textCls: 'text-[#65706A] dark:text-[#B2B9B3]',
-  ringCls: 'ring-1 ring-[#E1E5DF] dark:ring-[#303832]',
+    'border-ink dark:border-[#D0FF38] bg-ink/5 dark:bg-[#D0FF38]/15 text-ink dark:text-on-ink',
+  textCls: 'text-muted dark:text-[#B2B9B3]',
+  ringCls: 'ring-1 ring-line dark:ring-[#303832]',
 }
 
 const CODE_INDEX_MAP = {

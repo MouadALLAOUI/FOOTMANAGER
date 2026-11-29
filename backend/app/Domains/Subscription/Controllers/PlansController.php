@@ -22,6 +22,7 @@ class PlansController extends Controller
         $plans = $this->subscriptionService->plans();
 
         return response()->json([
+            'subscriptions_enabled' => $this->subscriptionService->subscriptionsEnabled(),
             'plans' => $plans->map(fn (Plan $plan) => new PlanResource($plan))->all(),
         ]);
     }

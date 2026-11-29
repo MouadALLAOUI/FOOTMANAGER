@@ -19,7 +19,7 @@ export default function NotificationItem({ notification, busy, onMarkRead, onTog
 
   return (
     <div
-      className={`group rounded-3xl border bg-white p-4 text-start shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all ${
+      className={`group rounded-3xl border bg-white p-4 text-start shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
         n.is_read ? 'border-slate-200/70' : 'border-green-200 bg-green-50/30'
       }`}
     >

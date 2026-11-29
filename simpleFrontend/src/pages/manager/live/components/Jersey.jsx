@@ -17,7 +17,7 @@ export default function Jersey({
 
   return (
     <div className={`relative inline-flex items-center justify-center select-none ${className}`}>
-      <svg
+      <svg aria-hidden="true"
         viewBox="0 0 100 110"
         className="h-full w-full drop-shadow-sm transition-transform group-hover:scale-105"
         fill="none"

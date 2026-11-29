@@ -21,7 +21,7 @@ export default function PositionGrid({ availability, compact = false }) {
         return (
           <div
             key={pos}
-            className={`relative rounded-xl border p-3 transition-all ${meta.bg} ${meta.border} ${full ? 'opacity-60' : ''}`}
+            className={`relative rounded-xl border p-3 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${meta.bg} ${meta.border} ${full ? 'opacity-60' : ''}`}
           >
             <div className={`flex items-center gap-2 mb-2 ${meta.color}`}>
               <Icon className="w-4 h-4" />

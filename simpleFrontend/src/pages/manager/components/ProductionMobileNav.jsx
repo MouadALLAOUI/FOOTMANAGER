@@ -49,7 +49,7 @@ export default function ProductionMobileNav() {
         <div className="flex flex-col items-center justify-center flex-1 -mt-6">
           <Link
             to="/fields"
-            className="grid size-12 place-items-center rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/35 border-3 border-white active:scale-95 transition-all"
+            className="grid size-12 place-items-center rounded-full bg-lime hover:opacity-90 text-lime-ink shadow-lg shadow-emerald-600/35 border-3 border-white active:scale-95 transition-[color,background-color,border-color,opacity,transform,box-shadow]"
             aria-label="Book a stadium"
           >
             <Plus className="size-6 stroke-[3]" />

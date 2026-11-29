@@ -1,42 +1,19 @@
 import { useState, useRef, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import {
-  Camera,
-  CheckCircle2,
-  ChevronRight,
-  Clock,
-  FileText,
-  Loader2,
-  Phone,
-  Plus,
-  Shield,
-  Sparkles,
-  Trophy,
-  Trash2,
-  User,
-  Users,
-  X,
-  AlertCircle,
-  Share2,
-  MapPin,
-  Calendar,
-  MessageCircle,
-  RefreshCw,
-  Edit3,
-  HelpCircle,
-  ChevronDown,
-} from 'lucide-react'
+import { Camera, CheckCircle2, ChevronRight, Clock, FileText, Loader2, Phone, Plus, Shield, Sparkles, Trophy, Trash2, User, Users, X, AlertCircle, Share2, MapPin, Calendar, MessageCircle, RefreshCw, Edit3, HelpCircle, ChevronDown, TriangleAlert, Hand, Settings, CircleDot } from 'lucide-react'
 import api from '../../../api/client'
 import { useToast } from '../../../components/ui/Toast'
 import SEO from '../../../components/system/SEO'
 import { Modal } from '../../../components/dashboard/ui'
 import QuickShareCard from '../../../components/tournaments/QuickShareCard'
+import { IconSlot } from '../../../components/ui/MatchIcons'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 const POSITIONS = [
-  { value: 'goalkeeper', label: 'حارس مرمى', icon: '🧤' },
-  { value: 'defender', label: 'مدافع', icon: '🛡️' },
-  { value: 'midfielder', label: 'خط وسط', icon: '⚙️' },
-  { value: 'forward', label: 'مهاجم', icon: '⚽' },
+  { value: 'goalkeeper', label: 'حارس مرمى', icon: Hand },
+  { value: 'defender', label: 'مدافع', icon: Shield },
+  { value: 'midfielder', label: 'خط وسط', icon: Settings },
+  { value: 'forward', label: 'مهاجم', icon: CircleDot },
 ]
 
 const DAYS_OF_WEEK = [
@@ -338,8 +315,8 @@ export default function TournamentJoinPage() {
   }
 
   // Reset and allow submitting a new registration
-  const handleResetRegistration = () => {
-    if (window.confirm('هل تريد إلغاء لوحة الانتظار الحالية والعودة لنموذج التسجيل؟')) {
+  const handleResetRegistration = async () => {
+    if ((await appConfirm('هل تريد إلغاء لوحة الانتظار الحالية والعودة لنموذج التسجيل؟'))) {
       try {
         localStorage.removeItem(`pending_tournament_join_${slug}`)
       } catch {}
@@ -424,7 +401,7 @@ export default function TournamentJoinPage() {
                   </span>
                   <h1 className="text-xl font-black text-white">{submittedData.teamName}</h1>
                   <p className="text-xs text-slate-400">
-                    {submittedData.city} • بطولة {submittedData.tournamentName}
+                    {submittedData.city}، بطولة {submittedData.tournamentName}
                   </p>
                 </div>
               </div>
@@ -464,8 +441,7 @@ export default function TournamentJoinPage() {
                     <span className="text-xs font-black text-emerald-300">حجز ملعب القرب المقترح (نظام الدوري)</span>
                   </div>
                   <span className="rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 px-2 py-0.5 text-[10px] font-bold">
-                    تأكيد مسير الملعب مطلوب 🏟️
-                  </span>
+                    تأكيد مسير الملعب مطلوب </span>
                 </div>
                 <div className="text-xs text-slate-300 space-y-1">
                   <p>
@@ -553,10 +529,10 @@ export default function TournamentJoinPage() {
                 href={`https://wa.me/${orgPhoneClean}?text=${waOrganizerMsg}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#10B981] hover:bg-emerald-600 text-white font-bold text-xs px-5 py-3 shadow-lg shadow-emerald-950/40 transition-all shrink-0 w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#10B981] hover:bg-emerald-600 text-white font-bold text-xs px-5 py-3 shadow-lg shadow-emerald-950/40 transition-[color,background-color,border-color,opacity,transform,box-shadow] shrink-0 w-full sm:w-auto"
               >
                 <MessageCircle className="size-4" />
-                <span>مراسلة المنظم عبر واتساب 💬</span>
+                <span>مراسلة المنظم عبر واتساب </span>
               </a>
             </div>
           </div>
@@ -658,12 +634,12 @@ export default function TournamentJoinPage() {
               <Trophy className="size-6" />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-[10px] font-bold text-[#10B981] uppercase tracking-wider block mb-0.5">
-                استمارة تسجيل وانضمام فريق • {isLeagueFormat ? 'نظام الدوري' : 'بطولة مجمعة'}
+              <span className="text-[10px] font-bold text-[#10B981] block mb-0.5">
+                استمارة تسجيل وانضمام فريق، {isLeagueFormat ? 'نظام الدوري' : 'بطولة مجمعة'}
               </span>
               <h1 className="text-lg font-black text-white truncate">{tournament.name}</h1>
               <p className="text-xs text-slate-400 mt-0.5">
-                {tournament.location || 'الدار البيضاء'} • {tournament.teams_count || 8} فرق مطلوبة
+                {tournament.location || 'الدار البيضاء'}، {tournament.teams_count || 8} فرق مطلوبة
               </p>
             </div>
           </div>
@@ -804,7 +780,7 @@ export default function TournamentJoinPage() {
 
               {/* Pitch Manager Confirmation Warning Alert */}
               <div className="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5 text-xs text-amber-200 leading-relaxed font-medium">
-                ⚠️ <span className="font-bold">تنبيه هام لنظام الدوري:</span> يتطلب انضمام الفريق في الدوري تحديد ملعب القرب وتوقيت الحجز الأسبوعي المعتمد، ولا يعتبر التسجيل نهائياً إلا بعد تأكيد وموافقة مسير الملعب واللجنة المنظمة.
+                <TriangleAlert className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /> <span className="font-bold">تنبيه هام لنظام الدوري:</span> يتطلب انضمام الفريق في الدوري تحديد ملعب القرب وتوقيت الحجز الأسبوعي المعتمد، ولا يعتبر التسجيل نهائياً إلا بعد تأكيد وموافقة مسير الملعب واللجنة المنظمة.
               </div>
 
               {/* Stadium Selector */}
@@ -947,7 +923,7 @@ export default function TournamentJoinPage() {
                   >
                     {POSITIONS.map((pos) => (
                       <option key={pos.value} value={pos.value}>
-                        {pos.icon} {pos.label}
+                        <IconSlot icon={pos.icon} /> {pos.label}
                       </option>
                     ))}
                   </select>
@@ -968,7 +944,7 @@ export default function TournamentJoinPage() {
             <button
               type="button"
               onClick={addPlayerRow}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-700 hover:border-emerald-500 text-xs font-bold text-[#10B981] hover:bg-emerald-500/5 transition-all cursor-pointer"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-700 hover:border-emerald-500 text-xs font-bold text-[#10B981] hover:bg-emerald-500/5 transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
             >
               <Plus className="size-4" />
               <span>إضافة لاعب آخر إلى التشكيلة</span>
@@ -1003,7 +979,7 @@ export default function TournamentJoinPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-[#10B981] hover:bg-emerald-600 active:scale-98 text-white font-black text-sm shadow-xl shadow-emerald-950/50 transition-all cursor-pointer disabled:opacity-50"
+            className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-[#10B981] hover:bg-emerald-600 active:scale-98 text-white font-black text-sm shadow-xl shadow-emerald-950/50 transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer disabled:opacity-50"
           >
             {submitting ? (
               <>

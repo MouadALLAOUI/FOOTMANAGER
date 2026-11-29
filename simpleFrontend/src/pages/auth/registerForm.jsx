@@ -21,25 +21,26 @@ import { faFacebook, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../components/ui/Toast'
 import PremiumField from './premiumField'
+import { CircleDot, MapPin, Footprints, Building2, Circle } from 'lucide-react'
 
 const roles = [
   {
     id: 'manager',
     icon: faUserGroup,
-    emoji: '⚽',
+    emoji: CircleDot,
     title: 'مسير فريق',
-    badge: 'الأكثر طلباً 🔥',
+    badge: 'الأكثر طلباً ',
     desc: 'تنظيم المباريات والبحث عن خصوم وإدارة تشكيلة الفريق',
     features: ['تحدي ومبارزة الفرق', 'حجز الملاعب المتاحة', 'إدارة لاعبي التشكيلة'],
     accentBg: 'bg-emerald-500/10 text-emerald-600',
     hoverBorder: 'hover:border-emerald-500 hover:shadow-[0_16px_36px_rgba(16,185,129,0.14)]',
     badgeBg: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80',
-    iconBg: 'bg-emerald-500 text-white',
+    iconBg: 'bg-lime text-lime-ink',
   },
   {
     id: 'terrain_owner',
     icon: faBolt,
-    emoji: '🏟️',
+    emoji: MapPin,
     title: 'صاحب ملعب',
     badge: 'إدارة وتأجير الملاعب',
     desc: 'إدارة ملاعبك واستقبال حجوزات الفرق وتنظيم التوقيت اليومي',
@@ -52,7 +53,7 @@ const roles = [
   {
     id: 'player',
     icon: faShieldHalved,
-    emoji: '🏃',
+    emoji: Footprints,
     title: 'لاعب حر',
     badge: 'انضم لمباريات',
     desc: 'البحث عن فرق ومباريات شاغرة والانضمام لتشكيلات الملاعب',
@@ -65,7 +66,7 @@ const roles = [
   {
     id: 'committee',
     icon: faTrophy,
-    emoji: '🏢',
+    emoji: Building2,
     title: 'لجنة تنظيم دوريات',
     badge: 'دوريات وبطولات',
     desc: 'تنظيم بطولات كروية وجدولة المباريات ومتابعة الترتيب',
@@ -166,7 +167,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
         password_confirmation: form.password_confirmation,
       })
 
-      toast.success('تم إنشاء حسابك بنجاح! مرحباً بك في أجي نقصرو 🎉')
+      toast.success('تم إنشاء حسابك بنجاح! مرحباً بك في أجي نقصرو ')
 
       // Direct hand-off to role onboarding:
       if (role === 'manager') {
@@ -209,7 +210,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
               key={r.id}
               type="button"
               onClick={() => handleSelectRole(r.id)}
-              className={`group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 text-start transition-all duration-300 ease-out hover:-translate-y-1 ${r.hoverBorder} active:translate-y-0 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20`}
+              className={`group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 ${r.hoverBorder} active:translate-y-0 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -258,7 +259,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
         <button
           type="button"
           onClick={handleBackToRoles}
-          className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-500 transition-all hover:bg-slate-100 hover:text-slate-900 active:scale-95"
+          className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-extrabold text-slate-500 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-100 hover:text-slate-900 active:scale-95"
         >
           <FontAwesomeIcon icon={faArrowRight} className="size-3.5 ltr:rotate-180" />
           تغيير نوع الحساب
@@ -285,9 +286,9 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
         <button
           type="button"
           onClick={() => redirectToOAuth('google')}
-          className="group relative flex h-13 w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 text-sm font-black text-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md active:translate-y-0"
+          className="group relative flex h-13 w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 text-sm font-black text-slate-800 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md active:translate-y-0"
         >
-          <svg className="size-5 shrink-0" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="size-5 shrink-0" viewBox="0 0 24 24">
             <path
               fill="#4285F4"
               d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
@@ -315,7 +316,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
         <button
           type="button"
           onClick={() => redirectToOAuth('facebook')}
-          className="flex h-12 w-full items-center justify-center gap-3 rounded-2xl border border-[#1877F2]/20 bg-[#1877F2]/5 px-4 text-sm font-bold text-[#1877F2] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10 hover:shadow-md active:translate-y-0"
+          className="flex h-12 w-full items-center justify-center gap-3 rounded-2xl border border-[#1877F2]/20 bg-[#1877F2]/5 px-4 text-sm font-bold text-[#1877F2] shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10 hover:shadow-md active:translate-y-0"
         >
           <FontAwesomeIcon icon={faFacebook} className="size-5 shrink-0 text-[#1877F2]" />
           <span>المتابعة باستخدام Facebook</span>
@@ -371,7 +372,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
           className="flex items-center justify-between gap-3.5 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-3.5 transition-colors hover:border-green-300 hover:bg-green-50/30 cursor-pointer select-none"
         >
           <div className="flex items-center gap-3">
-            <div className="grid size-9 place-items-center rounded-xl bg-emerald-500 text-white shadow-sm">
+            <div className="grid size-9 place-items-center rounded-xl bg-lime text-lime-ink shadow-sm">
               <FontAwesomeIcon icon={faWhatsapp} className="size-5" />
             </div>
             <div>
@@ -398,7 +399,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
           <PremiumField
             id="reg-password"
             label="كلمة المرور (8 أحرف فأكثر)"
-            placeholder="••••••••"
+            placeholder={Circle}
             type={showPassword ? 'text' : 'password'}
             icon={<FontAwesomeIcon icon={faLock} className="size-[18px]" />}
             value={form.password}
@@ -410,7 +411,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-                className="absolute end-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl text-slate-400 transition-all hover:bg-slate-100 hover:text-green-600"
+                className="absolute end-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl text-slate-400 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-100 hover:text-green-600"
               >
                 <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} className="size-[18px]" />
               </button>
@@ -420,7 +421,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
           <PremiumField
             id="reg-password-confirm"
             label="تأكيد كلمة المرور"
-            placeholder="••••••••"
+            placeholder={Circle}
             type={showConfirmPassword ? 'text' : 'password'}
             icon={<FontAwesomeIcon icon={faLock} className="size-[18px]" />}
             value={form.password_confirmation}
@@ -432,7 +433,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
                 type="button"
                 onClick={() => setShowConfirmPassword((v) => !v)}
                 aria-label={showConfirmPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
-                className="absolute end-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl text-slate-400 transition-all hover:bg-slate-100 hover:text-green-600"
+                className="absolute end-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl text-slate-400 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-100 hover:text-green-600"
               >
                 <FontAwesomeIcon icon={showConfirmPassword ? faEyeSlash : faEye} className="size-[18px]" />
               </button>
@@ -444,7 +445,7 @@ export default function RegisterForm({ onRoleChange, selectedRole: controlledRol
         <button
           type="submit"
           disabled={busy}
-          className="btn-ripple mt-2 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl bg-green-500 text-[15px] font-black text-white shadow-[0_16px_36px_rgba(22,163,74,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-600 hover:shadow-[0_20px_45px_rgba(22,163,74,0.55)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-ripple mt-2 flex h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl bg-lime text-[15px] font-black text-lime-ink shadow-[0_16px_36px_rgba(22,163,74,0.4)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:opacity-90 hover:shadow-[0_20px_45px_rgba(22,163,74,0.55)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {busy ? (
             <>

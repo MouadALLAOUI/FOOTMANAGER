@@ -122,13 +122,13 @@ export default function NewMatchModal({ open, onClose, onSaved }) {
           minute: '2-digit',
         })
       : ''
-    const msg = `⚽ *تحدي مباراة ودية!*\nفريقنا يبحث عن منافس لمباراة كرة قدم!\n📍 *الملعب:* ${fieldName}\n📅 *الموعد:* ${matchDate}\n⚔️ *هل تقبل التحدي؟ أرسل طلب التحدي هنا:*\n${inviteUrl}`
+    const msg = `*تحدي مباراة ودية!*\nفريقنا يبحث عن منافس لمباراة كرة قدم!\n *الملعب:* ${fieldName}\n *الموعد:* ${matchDate}\n *هل تقبل التحدي؟ أرسل طلب التحدي هنا:*\n${inviteUrl}`
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank')
   }
 
   if (createdMatch) {
     return (
-      <Modal open={open} onClose={handleClose} title="تم نشر التحدي بنجاح! 🎉" subtitle="شارك الرابط لجلب المنافسين" size="md">
+      <Modal open={open} onClose={handleClose} title="تم نشر التحدي بنجاح! " subtitle="شارك الرابط لجلب المنافسين" size="md">
         <div className="space-y-4 text-center py-2">
           <div className="mx-auto grid size-16 place-items-center rounded-3xl bg-emerald-100 text-emerald-600">
             <CheckCircle2 className="size-8" />
@@ -155,7 +155,7 @@ export default function NewMatchModal({ open, onClose, onSaved }) {
 
           <div className="space-y-2 pt-2">
             <Button
-              className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
+              className="w-full bg-lime text-lime-ink hover:opacity-90"
               onClick={handleWhatsAppShare}
             >
               <MessageCircle className="size-4" />
@@ -193,7 +193,7 @@ export default function NewMatchModal({ open, onClose, onSaved }) {
               key={m.key}
               type="button"
               onClick={() => setMode(m.key)}
-              className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+              className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 mode === m.key ? 'bg-white text-slate-900 shadow' : 'text-slate-500 hover:text-slate-700'
               }`}
             >
@@ -208,7 +208,7 @@ export default function NewMatchModal({ open, onClose, onSaved }) {
               <option value="">{t('ov.newMatch.fieldPlaceholder')}</option>
               {stadiums.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.name} — {s.city} {s.price_per_team ? `(${s.price_per_team} ${t('ov.common.currency')})` : ''}
+                  {s.name}، {s.city} {s.price_per_team ? `(${s.price_per_team} ${t('ov.common.currency')})` : ''}
                 </option>
               ))}
             </select>

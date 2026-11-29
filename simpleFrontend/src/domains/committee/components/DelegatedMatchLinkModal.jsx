@@ -94,7 +94,7 @@ export default function DelegatedMatchLinkModal({
   }
 
   const handleRevoke = async () => {
-    if (!window.confirm('هل أنت متأكد من إلغاء هذا الرابط؟ سيتوقف فورا عن العمل.')) return
+    if (!(await appConfirm('هل أنت متأكد من إلغاء هذا الرابط؟ سيتوقف فورا عن العمل.'))) return
     setLoading(true)
     try {
       const res = await api.delete(
@@ -171,7 +171,7 @@ export default function DelegatedMatchLinkModal({
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold'
               }`}
             >
-              <span className="text-sm">وضع كامل 📋</span>
+              <span className="text-sm">وضع كامل </span>
               <span className="text-[10px] text-slate-500 mt-0.5 leading-tight">
                 تشكيلة، لاعبين، بطاقات، تبديلات
               </span>
@@ -186,7 +186,7 @@ export default function DelegatedMatchLinkModal({
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold'
               }`}
             >
-              <span className="text-sm">وضع بسيط ⚡</span>
+              <span className="text-sm">وضع بسيط </span>
               <span className="text-[10px] text-slate-500 mt-0.5 leading-tight">
                 أهداف وأخطاء للفرق فقط (بدون لاعبين)
               </span>
@@ -204,7 +204,7 @@ export default function DelegatedMatchLinkModal({
               اضغط الزر أدناه لتوليد رابط سري فريد لهذه المواجهة ومشاركته عبر واتساب مع مندوب المباراة.
             </p>
             <Button
-              className="w-full justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl shadow-xs"
+              className="w-full justify-center bg-lime hover:opacity-90 text-lime-ink font-black py-2.5 rounded-xl shadow-xs"
               loading={loading}
               onClick={() => handleGenerate(mode)}
             >

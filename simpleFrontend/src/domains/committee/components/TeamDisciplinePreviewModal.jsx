@@ -110,7 +110,7 @@ export default function TeamDisciplinePreviewModal({
               </Badge>
             </div>
             <p className="mt-0.5 text-xs font-semibold text-slate-500">
-              {team?.city ? `${team.city} • ` : ''}معرف الفريق: #{team?.id}
+              {team?.city ? `${team.city}، ` : ''}معرف الفريق: #{team?.id}
             </p>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function TeamDisciplinePreviewModal({
 
         {/* Toggle Option for applying default results immediately */}
         {remainingMatches.length > 0 && (
-          <label className="flex items-start gap-3 rounded-2xl border-2 border-emerald-500/30 bg-emerald-50/60 p-4 transition-all hover:bg-emerald-50 cursor-pointer shadow-xs">
+          <label className="flex items-start gap-3 rounded-2xl border-2 border-emerald-500/30 bg-emerald-50/60 p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-emerald-50 cursor-pointer shadow-xs">
             <input
               type="checkbox"
               checked={applyRemaining}
@@ -258,7 +258,7 @@ export default function TeamDisciplinePreviewModal({
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder={`اذكر سبب قرار ${actionLabel} لتوثيقه في سجل التدقيق الداخلي...`}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
           />
         </div>
 

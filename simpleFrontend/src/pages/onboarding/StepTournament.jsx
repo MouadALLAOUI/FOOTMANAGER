@@ -66,7 +66,7 @@ export default function StepTournament({ tournaments = [], onNext, onBack, onSki
                 <div
                   key={t.id}
                   onClick={() => setSelectedTournamentId(t.id)}
-                  className={`cursor-pointer rounded-2xl border-2 p-4 text-start transition-all ${
+                  className={`cursor-pointer rounded-2xl border-2 p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     isSelected
                       ? 'border-emerald-500 bg-emerald-50/30 shadow-sm'
                       : 'border-slate-200 hover:border-slate-300'
@@ -74,16 +74,16 @@ export default function StepTournament({ tournaments = [], onNext, onBack, onSki
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className={`grid size-10 shrink-0 place-items-center rounded-xl ${isSelected ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                      <div className={`grid size-10 shrink-0 place-items-center rounded-xl ${isSelected ? 'bg-lime text-lime-ink' : 'bg-slate-100 text-slate-500'}`}>
                         <Trophy className="size-5" />
                       </div>
                       <div>
                         <h3 className="text-sm font-extrabold text-slate-900">{t.name}</h3>
-                        <p className="text-xs text-slate-500">{t.location || 'المغرب'} • أقصى عدد لاعبين: {t.max_players_per_team || 15}</p>
+                        <p className="text-xs text-slate-500">{t.location || 'المغرب'}، أقصى عدد لاعبين: {t.max_players_per_team || 15}</p>
                       </div>
                     </div>
                     {isSelected && (
-                      <span className="flex size-6 items-center justify-center rounded-full bg-emerald-500 text-white">
+                      <span className="flex size-6 items-center justify-center rounded-full bg-lime text-lime-ink">
                         <CheckCircle2 className="size-4" strokeWidth={2.5} />
                       </span>
                     )}
@@ -102,19 +102,19 @@ export default function StepTournament({ tournaments = [], onNext, onBack, onSki
 
                 <div className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600">
                   <div className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold">•</span>
+                    <span className="text-emerald-600 font-bold">،</span>
                     <span><strong>احترام التوقيت:</strong> الحضور 15 دقيقة قبل انطلاق المقابلة، والتأخر لأكثر من 15 دقيقة يعتبر اعتذاراً.</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold">•</span>
+                    <span className="text-emerald-600 font-bold">،</span>
                     <span><strong>الروح الرياضية:</strong> أي سلوك غير لائق أو اعتداء لفظي يعرض اللاعب أو الفريق للإقصاء المباشر.</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold">•</span>
+                    <span className="text-emerald-600 font-bold">،</span>
                     <span><strong>التشكيلة الرسمية:</strong> لا يشارك في البطولة إلا اللاعبون المقيدون في اللائحة الرسمية المعتمدة.</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold">•</span>
+                    <span className="text-emerald-600 font-bold">،</span>
                     <span><strong>قرارات التحكيم:</strong> قرارات الحكام واللجنة المنظمة نهائية وملزمة لجميع الفرق.</span>
                   </div>
                 </div>

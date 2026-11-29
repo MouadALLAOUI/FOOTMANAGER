@@ -6,19 +6,19 @@ export default function TeamPool({ title, hint, allDrawnText, entries, onDragSta
     <div
       onDragOver={(e) => !locked && e.preventDefault()}
       onDrop={onDrop}
-      className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4"
+      className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4"
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#D0FF38]">
+          <span className="grid size-8 place-items-center rounded-xl bg-paper dark:bg-[#252B27] text-ink dark:text-[#D0FF38]">
             <Users className="size-4" />
           </span>
           <div>
-            <p className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{title}</p>
-            <p className="text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">{hint}</p>
+            <p className="text-xs font-black text-ink dark:text-on-ink">{title}</p>
+            <p className="text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">{hint}</p>
           </div>
         </div>
-        <span className="rounded-full bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 px-2.5 py-0.5 text-xs font-black text-[#111313] dark:text-[#D0FF38]">
+        <span className="rounded-full bg-lime/25 dark:bg-[#D0FF38]/15 px-2.5 py-0.5 text-xs font-black text-lime-ink dark:text-[#D0FF38]">
           {entries.length}
         </span>
       </div>

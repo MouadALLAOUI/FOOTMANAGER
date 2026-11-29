@@ -54,7 +54,7 @@ export default function ProductionOpenTournaments() {
           </div>
         </div>
       ) : activeTournament ? (
-        <div className="flex flex-col justify-between flex-1 rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:border-emerald-300 transition-all">
+        <div className="flex flex-col justify-between flex-1 rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:border-emerald-300 transition-[color,background-color,border-color,opacity,transform,box-shadow]">
             <div>
               {/* Banner with Badge */}
               <div className="relative h-24 sm:h-28 w-full bg-slate-800 overflow-hidden">
@@ -87,9 +87,9 @@ export default function ProductionOpenTournaments() {
 
                 <p className="text-xs font-bold text-slate-500">
                   {activeTournament.tournament_format === 'league'
-                    ? (isRtl ? 'دوري • نظام النقاط' : 'League • Round Robin')
+                    ? (isRtl ? 'دوري، نظام النقاط' : 'League، Round Robin')
                     : (isRtl ? 'بطولة مجموعات وإقصائيات' : 'Groups & Knockout')}
-                  {totalTeams > 0 ? ` • ${registeredTeams} / ${totalTeams} ${isRtl ? 'فرق' : 'teams'}` : ''}
+                  {totalTeams > 0 ? `، ${registeredTeams} / ${totalTeams} ${isRtl ? 'فرق' : 'teams'}` : ''}
                 </p>
 
                 {activeTournament.registration_deadline && (
@@ -133,7 +133,7 @@ export default function ProductionOpenTournaments() {
                 className={`w-full rounded-xl py-2.5 text-xs font-black transition-colors shadow-xs ${
                   isFull
                     ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
-                    : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    : 'bg-lime hover:opacity-90 text-lime-ink'
                 }`}
               >
                 {isFull

@@ -2,6 +2,37 @@ import { toBlob, toPng } from 'html-to-image'
 import api from '../api/client'
 import { toast } from '../components/ui/Toast/toastStore'
 
+const CAIRO_CSS_URL = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap'
+let cairoEmbedPromise = null
+
+/**
+ * Embeds the site font (Cairo) into the exported image, so text keeps the same
+ * face as the page instead of a system fallback. Returns null when the font
+ * cannot be fetched; the export then runs without it.
+ */
+export function embedSiteFontCss() {
+  if (!cairoEmbedPromise) {
+    cairoEmbedPromise = (async () => {
+      try {
+        const cssRes = await fetch(CAIRO_CSS_URL)
+        if (!cssRes.ok) return null
+        let css = await cssRes.text()
+        const urls = [...new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"]+/g) || [])]
+        for (const url of urls) {
+          const fontRes = await fetch(url)
+          if (!fontRes.ok) return null
+          const dataUrl = await blobToDataUrl(await fontRes.blob())
+          css = css.split(url).join(dataUrl)
+        }
+        return css
+      } catch {
+        return null
+      }
+    })()
+  }
+  return cairoEmbedPromise
+}
+
 /**
  * Converts a Blob to a Base64 data URL string.
  */
@@ -57,7 +88,7 @@ export async function urlToDataUrl(url, fallbackName = 'فريق', fallbackColor
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
     <rect width="120" height="120" rx="24" fill="${fallbackColor}" />
-    <text x="60" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="900" fill="#ffffff" text-anchor="middle" dominant-baseline="central">${initials}</text>
+    <text x="60" y="68" font-family="Cairo, system-ui, sans-serif" font-size="42" font-weight="900" fill="#ffffff" text-anchor="middle" dominant-baseline="central">${initials}</text>
   </svg>`
 
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
@@ -106,6 +137,27 @@ export async function inlineAllImages(rootElement) {
       }
     })
   )
+}
+
+/**
+ * Renders any card element to a PNG Blob with the site font and inlined images.
+ * Used by every share card so they all look the same.
+ */
+export async function renderCardToBlob(node, { pixelRatio = 2, backgroundColor = '#070B14' } = {}) {
+  if (!node) throw new Error('لم يتم العثور على البطاقة')
+  await inlineAllImages(node)
+  if (document.fonts && document.fonts.ready) await document.fonts.ready.catch(() => {})
+  const fontEmbedCSS = await embedSiteFontCss()
+  const blob = await toBlob(node, {
+    pixelRatio,
+    cacheBust: false,
+    skipFonts: !fontEmbedCSS,
+    fontEmbedCSS: fontEmbedCSS || undefined,
+    backgroundColor,
+    filter: (n) => !n?.classList?.contains?.('no-share-capture'),
+  })
+  if (!blob || blob.size === 0) throw new Error('توليد الصورة أنتج ملفاً فارغاً')
+  return blob
 }
 
 /**
@@ -164,7 +216,7 @@ export async function exportMatchCardToBlob(cardElement, options = {}) {
         <div class="flex items-center gap-2">
           <span class="grid size-6 place-items-center rounded-lg bg-emerald-500 text-slate-950 font-black text-[10px]">AN</span>
           <span class="text-white font-extrabold tracking-wide">أجي نقصرو</span>
-          <span class="text-[10px] text-emerald-400 font-semibold">• منصة كرة القدم الأولى بالمغرب</span>
+          <span class="text-[10px] text-emerald-400 font-semibold">منصة كرة القدم الأولى بالمغرب</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="text-amber-400 font-mono font-bold tracking-wider">ajin9essro.com</span>
@@ -209,10 +261,12 @@ export async function exportMatchCardToBlob(cardElement, options = {}) {
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 60)))
 
     // 5. Render to PNG Blob via html-to-image
+    const fontEmbedCSS = await embedSiteFontCss()
     const blob = await toBlob(clone, {
       pixelRatio,
       cacheBust: false,
-      skipFonts: true,
+      skipFonts: !fontEmbedCSS,
+      fontEmbedCSS: fontEmbedCSS || undefined,
       backgroundColor: '#070B14',
     })
 

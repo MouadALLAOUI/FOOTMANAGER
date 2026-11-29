@@ -78,7 +78,7 @@ export default function ProductionTeamStatistics() {
 
               {/* Circular Progress Gauge */}
               <div className="relative grid size-12 place-items-center">
-                <svg className="size-12 -rotate-90">
+                <svg aria-hidden="true" className="size-12 -rotate-90">
                   <circle
                     cx="24"
                     cy="24"

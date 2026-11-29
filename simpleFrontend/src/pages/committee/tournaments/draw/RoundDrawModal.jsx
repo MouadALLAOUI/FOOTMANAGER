@@ -1,21 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  AlertCircle,
-  AlertTriangle,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  Lock,
-  MapPin,
-  RefreshCw,
-  Shuffle,
-  Sparkles,
-  Swords,
-  Unlock,
-  UserCheck,
-  Users,
-} from 'lucide-react'
+import { AlertCircle, AlertTriangle, Calendar, CheckCircle2, Clock, Lock, MapPin, RefreshCw, Shuffle, Sparkles, Swords, Unlock, UserCheck, Users, Hourglass } from 'lucide-react'
 import api from '../../../../api/client'
 import { Button, Modal } from '../../../../components/dashboard/ui'
 import { useToast } from '../../../../components/ui/Toast'
@@ -178,7 +163,7 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
   }
 
   const handleUnlock = async () => {
-    if (!window.confirm(`هل أنت متأكد من فك قفل قرعة (${data?.round?.name || 'هذا الدور'}) وإعادتها لحالة المسودة للتعديل؟`)) {
+    if (!(await appConfirm(`هل أنت متأكد من فك قفل قرعة (${data?.round?.name || 'هذا الدور'}) وإعادتها لحالة المسودة للتعديل؟`))) {
       return
     }
     setUnlocking(true)
@@ -232,24 +217,24 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
       title={`إدارة وقرعة ومباريات ${data?.round?.name || round?.name || 'الدور الإقصائي'}`}
     >
       {loading ? (
-        <div className="flex flex-col items-center justify-center py-20 text-[#65706A]">
+        <div className="flex flex-col items-center justify-center py-20 text-muted">
           <RefreshCw className="size-8 animate-spin text-[#179955]" />
           <p className="mt-3 text-sm font-bold">جاري تحميل بيانات وتسكين الدور...</p>
         </div>
       ) : (
         <div className="space-y-5">
           {/* Header Summary Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
             <div className="flex items-center gap-3">
               <div className="grid size-10 place-items-center rounded-xl bg-[#179955]/15 text-[#179955] dark:text-[#42D889] font-black">
                 <Swords className="size-5" />
               </div>
               <div>
-                <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                <h4 className="text-sm font-black text-ink dark:text-on-ink">
                   {data?.round?.name || 'الدور الإقصائي'}
                 </h4>
-                <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
-                  {fixtures.length} مباريات • {fixtures.length * 2} فرق متنافسة
+                <p className="text-xs text-muted dark:text-[#B2B9B3]">
+                  {fixtures.length} مباريات، {fixtures.length * 2} فرق متنافسة
                 </p>
               </div>
             </div>
@@ -320,11 +305,11 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
           {/* Qualified Teams Pool */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h5 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+              <h5 className="text-xs font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                 <Users className="size-4 text-[#179955]" />
                 الفرق المتأهلة لهذا الدور ({qualifiedTeams.filter((t) => t.is_confirmed).length} من أصل {totalSlots} فرق مؤكدة):
               </h5>
-              <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                 تم تسكين {filledSlots} من {totalSlots}
               </span>
             </div>
@@ -337,22 +322,22 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
                     key={team.team_id || `unconfirmed_${idx}`}
                     className={`flex items-center gap-2.5 rounded-xl border p-2.5 transition text-xs ${
                       !team.is_confirmed
-                        ? 'border-dashed border-[#E1E5DF] dark:border-[#303832] opacity-60 bg-transparent'
+                        ? 'border-dashed border-line dark:border-[#303832] opacity-60 bg-transparent'
                         : isAssigned
                         ? 'border-[#179955]/30 bg-[#179955]/10 dark:bg-[#179955]/20 text-[#179955] dark:text-[#42D889]'
-                        : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2]'
+                        : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink'
                     }`}
                   >
                     {team.is_confirmed ? (
                       <TeamAvatar team={team} className="size-6 shrink-0" />
                     ) : (
                       <div className="grid size-6 place-items-center rounded-full bg-gray-200 dark:bg-gray-800 text-[10px]">
-                        ⏳
+                        <Hourglass className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-bold leading-tight">{team.name}</p>
-                      <p className="truncate text-[10px] text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                      <p className="truncate text-[10px] text-muted dark:text-[#B2B9B3] mt-0.5">
                         {team.source_label || (isAssigned ? 'مسكن في مواجهة' : 'متاح للتسكين')}
                       </p>
                     </div>
@@ -364,7 +349,7 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
 
           {/* Matches & Schedule Configuration Grid */}
           <div className="space-y-3">
-            <h5 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+            <h5 className="text-xs font-black text-ink dark:text-on-ink">
               مباريات ومواجهات وملاعب الدور ({fixtures.length} مباريات):
             </h5>
 
@@ -378,14 +363,14 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
                 return (
                   <div
                     key={fixture.id}
-                    className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-xs space-y-3"
+                    className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-xs space-y-3"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF]/60 dark:border-[#303832]/60 pb-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/60 dark:border-[#303832]/60 pb-2.5">
                       <div className="flex items-center gap-2">
-                        <span className="grid size-6 place-items-center rounded-lg bg-[#179955] text-white text-[11px] font-black">
+                        <span className="grid size-6 place-items-center rounded-lg bg-lime text-lime-ink text-[11px] font-black">
                           {idx + 1}
                         </span>
-                        <span className="font-bold text-xs text-[#111313] dark:text-[#F5F7F2]">
+                        <span className="font-bold text-xs text-ink dark:text-on-ink">
                           المباراة {idx + 1} ({data?.round?.name})
                         </span>
                       </div>
@@ -401,14 +386,14 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 items-center">
                       {/* Home Team */}
                       <div>
-                        <label className="block text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+                        <label className="block text-[11px] font-bold text-muted dark:text-[#B2B9B3] mb-1">
                           الفريق المستضيف (الطرف الأول)
                         </label>
                         <select
                           disabled={isLocked}
                           value={homeId || ''}
                           onChange={(e) => handleTeamChange(fixture.id, 'home', e.target.value)}
-                          className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-2 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none disabled:opacity-60"
+                          className="w-full rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-2 text-xs font-bold text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none disabled:opacity-60"
                         >
                           <option value="">-- اختر الفريق المستضيف --</option>
                           {qualifiedTeams
@@ -433,14 +418,14 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
 
                       {/* Away Team */}
                       <div>
-                        <label className="block text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+                        <label className="block text-[11px] font-bold text-muted dark:text-[#B2B9B3] mb-1">
                           الفريق الضيف (الطرف الثاني)
                         </label>
                         <select
                           disabled={isLocked}
                           value={awayId || ''}
                           onChange={(e) => handleTeamChange(fixture.id, 'away', e.target.value)}
-                          className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-2 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none disabled:opacity-60"
+                          className="w-full rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-2 text-xs font-bold text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none disabled:opacity-60"
                         >
                           <option value="">-- اختر الفريق الضيف --</option>
                           {qualifiedTeams
@@ -465,9 +450,9 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
                     </div>
 
                     {/* Schedule: Date/Time + Stadium */}
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 pt-1 border-t border-dashed border-[#E1E5DF]/60 dark:border-[#303832]/60">
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 pt-1 border-t border-dashed border-line/60 dark:border-[#303832]/60">
                       <div>
-                        <label className="block text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1 flex items-center gap-1">
+                        <label className="block text-[11px] font-bold text-muted dark:text-[#B2B9B3] mb-1 flex items-center gap-1">
                           <Calendar className="size-3 text-[#179955]" />
                           تاريخ وتوقيت المباراة
                         </label>
@@ -476,12 +461,12 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
                           disabled={isLocked}
                           value={currentAssignment.scheduled_at || ''}
                           onChange={(e) => handleScheduleChange(fixture.id, 'scheduled_at', e.target.value)}
-                          className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-1.5 text-xs text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none disabled:opacity-60"
+                          className="w-full rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-1.5 text-xs text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none disabled:opacity-60"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1 flex items-center gap-1">
+                        <label className="block text-[11px] font-bold text-muted dark:text-[#B2B9B3] mb-1 flex items-center gap-1">
                           <MapPin className="size-3 text-[#179955]" />
                           ملعب المباراة المخصص
                         </label>
@@ -489,7 +474,7 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
                           disabled={isLocked}
                           value={currentAssignment.stadium_id || ''}
                           onChange={(e) => handleScheduleChange(fixture.id, 'stadium_id', e.target.value)}
-                          className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-1.5 text-xs text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none disabled:opacity-60"
+                          className="w-full rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-1.5 text-xs text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none disabled:opacity-60"
                         >
                           <option value="">-- اختر الملعب --</option>
                           {stadiums.map((s) => (
@@ -507,7 +492,7 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
           </div>
 
           {/* Footer Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E1E5DF] dark:border-[#303832] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line dark:border-[#303832] pt-4">
             <Button variant="ghost" onClick={onClose} disabled={saving || unlocking}>
               إغلاق
             </Button>
@@ -518,7 +503,7 @@ export default function RoundDrawModal({ open, onClose, tournament, round, onSuc
                 loading={saving}
                 disabled={!isAllFilled || !canConfirm}
                 onClick={handleSaveAndConfirm}
-                className="bg-[#179955] hover:bg-[#138047] text-white font-bold"
+                className="bg-lime hover:bg-[#138047] text-lime-ink font-bold"
               >
                 <UserCheck className="size-4" />
                 تثبيت واعتماد برنامج {data?.round?.name || 'الدور'}

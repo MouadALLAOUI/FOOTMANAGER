@@ -3,7 +3,9 @@
 namespace App\Domains\Match\Listeners;
 
 use App\Domains\Match\Events\MatchStarted;
+use App\Domains\Match\Models\LiveMatchFollow;
 use App\Domains\Match\Notifications\MatchStartedNotification;
+use App\Domains\Notification\Services\NotificationService;
 use App\Domains\Player\Models\Player;
 use App\Domains\Shared\Support\TeamCache;
 use App\Models\User;
@@ -21,6 +23,9 @@ class MatchStartedListener implements ShouldQueue
             $event->match->away_team_id,
         ]);
 
+        // Users already told through their team, so they are not notified twice.
+        $notified = [];
+
         foreach ($teamIds as $teamId) {
             if (! $teamId) {
                 continue;
@@ -36,9 +41,26 @@ class MatchStartedListener implements ShouldQueue
             User::query()
                 ->whereIn('id', $userIds)
                 ->get()
-                ->each(function (User $user) use ($event, $teamId) {
+                ->each(function (User $user) use ($event, $teamId, &$notified) {
+                    $notified[$user->id] = true;
                     $user->notify(new MatchStartedNotification($event->match, (int) $teamId));
                 });
         }
+
+        // Followers of this live match link asked to hear when it starts.
+        LiveMatchFollow::query()
+            ->where('match_id', $event->match->id)
+            ->pluck('user_id')
+            ->reject(fn ($userId) => isset($notified[$userId]))
+            ->each(function ($userId) use ($event) {
+                NotificationService::push(
+                    (int) $userId,
+                    'live_match_started',
+                    'بدأت المباراة',
+                    'تابع المباراة مباشرة الآن.',
+                    ['match_id' => $event->match->id],
+                    "/matches/details/{$event->match->id}",
+                );
+            });
     }
 }

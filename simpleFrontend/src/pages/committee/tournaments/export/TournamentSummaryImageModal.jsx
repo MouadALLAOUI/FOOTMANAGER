@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { toBlob } from 'html-to-image'
-import { inlineAllImages } from '../../../../lib/cardExportUtils'
+import { renderCardToBlob } from '../../../../lib/cardExportUtils'
+import { useShareTemplateId } from '../../../../lib/shareCardTemplates'
 import {
   X,
   Download,
@@ -133,24 +133,11 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
     return null
   }, [statistics, standingsRows])
 
+  const templateId = useShareTemplateId()
+
   const generateBlob = async () => {
     if (!cardRef.current) return null
-    await inlineAllImages(cardRef.current)
-    try {
-      return await toBlob(cardRef.current, {
-        cacheBust: false,
-        skipFonts: true,
-        pixelRatio: 2,
-        filter: (node) => !node?.classList?.contains?.('no-share-capture'),
-      })
-    } catch (e1) {
-      console.warn('Summary capture primary failed, falling back:', e1)
-      return await toBlob(cardRef.current, {
-        cacheBust: true,
-        skipFonts: true,
-        pixelRatio: 1.5,
-      })
-    }
+    return renderCardToBlob(cardRef.current, { pixelRatio: 2, backgroundColor: '#0c1424' })
   }
 
   const handleDownload = async () => {
@@ -236,7 +223,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
-                <span>ملخص البطولة — صورة</span>
+                <span>ملخص البطولة: صورة</span>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                   isCompleted
                     ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
@@ -254,7 +241,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
               type="button"
               disabled={downloading || sharing}
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition-all shadow-md disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-lime hover:opacity-90 active:scale-95 text-lime-ink text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-md disabled:opacity-50"
             >
               {downloading ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
               <span>{downloading ? 'جاري الحفظ...' : 'حفظ الصورة'}</span>
@@ -264,7 +251,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
               type="button"
               disabled={downloading || sharing}
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-bold border border-slate-700 transition-all shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs font-bold border border-slate-700 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-sm disabled:opacity-50"
             >
               {sharing ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" />}
               <span>{sharing ? 'جاري المشاركة...' : 'مشاركة'}</span>
@@ -287,7 +274,8 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
             {/* THE EXPORTABLE SUMMARY CARD */}
             <div
               ref={cardRef}
-              className="w-[820px] max-w-[820px] shrink-0 rounded-3xl bg-gradient-to-br from-[#0c1424] via-[#0f172a] to-[#091520] p-8 text-white shadow-2xl border border-slate-800 font-sans"
+              data-theme={templateId}
+              className="share-card w-[820px] max-w-[820px] shrink-0 rounded-3xl bg-gradient-to-br from-[#0c1424] via-[#0f172a] to-[#091520] p-8 text-white shadow-2xl border border-slate-800 font-sans"
             >
               {/* Card Header & Branding */}
               <div className="flex items-start justify-between border-b border-slate-800/80 pb-6 mb-6">
@@ -304,12 +292,12 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
 
                   <div>
                     <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                         <Trophy className="size-3.5" />
-                        AJI NQSSRO • أجي نقصروا
+                        AJI NQSSRO، أجي نقصروا
                       </span>
                       {tournament?.edition && (
-                        <span className="text-xs text-slate-400 font-bold">• {tournament.edition}</span>
+                        <span className="text-xs text-slate-400 font-bold">{tournament.edition}</span>
                       )}
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                         isCompleted
@@ -342,7 +330,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
                 </div>
 
                 <div className="text-start bg-slate-900/90 border border-slate-800 px-4 py-2.5 rounded-2xl shadow-inner shrink-0">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  <p className="text-[10px] font-bold text-slate-400">
                     {isCompleted ? 'حالة البطولة' : 'المرحلة الحالية'}
                   </p>
                   <p className="text-xs font-black text-white mt-0.5">
@@ -398,7 +386,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 text-xs font-black text-amber-400">
                         <Sparkles className="size-3.5" />
-                        <span>بطل البطولة 🏆</span>
+                        <span>بطل البطولة </span>
                       </div>
                       <div className="flex items-center gap-2 mt-1">
                         <div className="size-6 shrink-0 rounded-full bg-slate-800 border border-slate-700 overflow-hidden">
@@ -416,7 +404,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 text-xs font-black text-slate-300">
-                        <span>وصيف البطولة 🥈</span>
+                        <span>وصيف البطولة </span>
                       </div>
                       <div className="flex items-center gap-2 mt-1">
                         <div className="size-6 shrink-0 rounded-full bg-slate-800 border border-slate-700 overflow-hidden">
@@ -433,7 +421,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
 
               {/* Verified Awards & Key Statistics */}
               <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 mb-6">
-                <h3 className="text-xs font-black text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <h3 className="text-xs font-black text-slate-300 mb-3 flex items-center gap-1.5">
                   <Award className="size-4 text-emerald-400" />
                   <span>الأرقام المميزة والجوائز المعتمدة</span>
                 </h3>
@@ -441,7 +429,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
                 <div className="grid grid-cols-3 gap-3">
                   {/* Top Scorer */}
                   <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
-                    <p className="text-[10px] font-bold text-slate-400">هداف البطولة ⚽</p>
+                    <p className="text-[10px] font-bold text-slate-400">هداف البطولة </p>
                     {topScorer ? (
                       <>
                         <p className="text-sm font-black text-white mt-1 truncate">{topScorer.name}</p>
@@ -456,7 +444,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
 
                   {/* Best Attack */}
                   <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
-                    <p className="text-[10px] font-bold text-slate-400">أقوى خط هجوم 🔥</p>
+                    <p className="text-[10px] font-bold text-slate-400">أقوى خط هجوم </p>
                     {bestAttack?.team ? (
                       <>
                         <p className="text-sm font-black text-white mt-1 truncate">{bestAttack.team.name}</p>
@@ -471,7 +459,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
 
                   {/* Best Defense */}
                   <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
-                    <p className="text-[10px] font-bold text-slate-400">أقوى خط دفاع 🛡️</p>
+                    <p className="text-[10px] font-bold text-slate-400">أقوى خط دفاع </p>
                     {bestDefense?.team ? (
                       <>
                         <p className="text-sm font-black text-white mt-1 truncate">{bestDefense.team.name}</p>
@@ -490,7 +478,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
               {standingsRows.length > 0 && (
                 <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 mb-6">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xs font-black text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <h3 className="text-xs font-black text-slate-300 flex items-center gap-1.5">
                       <Trophy className="size-4 text-amber-400" />
                       <span>{isCompleted ? 'الترتيب النهائي المعتمد' : 'صدارة الترتيب الحالي'}</span>
                     </h3>
@@ -521,7 +509,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
                               className={rank === 1 ? 'bg-amber-950/20' : rank === 2 ? 'bg-slate-800/40' : 'bg-slate-900/30'}
                             >
                               <td className="p-2 text-start font-black text-slate-400">
-                                {rank === 1 ? '🥇 1' : rank === 2 ? '🥈 2' : rank === 3 ? '🥉 3' : rank}
+                                {rank === 1 ? '1' : rank === 2 ? '2' : rank === 3 ? '3' : rank}
                               </td>
                               <td className="p-2 text-start">
                                 <div className="flex items-center gap-2">
@@ -576,7 +564,7 @@ export default function TournamentSummaryImageModal({ data, appName, onClose }) 
               type="button"
               disabled={downloading || sharing}
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold transition-all shadow-md disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-lime hover:opacity-90 active:scale-95 text-lime-ink text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-md disabled:opacity-50"
             >
               {downloading ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
               <span>حفظ الصورة (PNG)</span>

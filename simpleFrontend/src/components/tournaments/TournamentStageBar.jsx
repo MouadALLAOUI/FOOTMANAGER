@@ -41,7 +41,7 @@ export default function TournamentStageBar({ rounds = [] }) {
             <li key={stage} className="flex items-center gap-2">
               <div
                 className={cx(
-                  'stage-step inline-flex h-7 items-center gap-1.5 rounded-xl px-3.5 text-[11px] font-black shadow-sm transition-all',
+                  'stage-step inline-flex h-7 items-center gap-1.5 rounded-xl px-3.5 text-[11px] font-black shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]',
                   isDone && 'bg-gradient-to-r from-green-600 to-emerald-500 text-white shadow-[0_8px_20px_-8px_rgba(16,185,129,0.55)]',
                   isCurrent && 'bg-green-50 text-green-700 ring-2 ring-green-500',
                   !isDone && !isCurrent && 'border border-slate-200 bg-white text-slate-400',

@@ -1,11 +1,10 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Shell from '../../components/dashboard/Shell'
 import { FileCheck, Search, ShieldCheck, Swords, UserRound, Users } from 'lucide-react'
 import {
   faGaugeHigh,
   faMagnifyingGlass,
-  faFileCircleCheck,
   faFutbol,
   faUser,
 } from '@fortawesome/free-solid-svg-icons'
@@ -13,19 +12,17 @@ import {
 const Overview = lazy(() => import('./overview'))
 const Feed = lazy(() => import('./feed'))
 const MatchDetail = lazy(() => import('./match-detail'))
-const Applications = lazy(() => import('./applications'))
 const Matches = lazy(() => import('./matches'))
 const Profile = lazy(() => import('./profile'))
 const Notifications = lazy(() => import('./notifications'))
 const Settings = lazy(() => import('./settings'))
-const Requests = lazy(() => import('./requests'))
+const RequestsHub = lazy(() => import('./hub'))
 const Team = lazy(() => import('./team'))
 
 const items = [
   { to: '/player', label: 'nav.player.overview', icon: faGaugeHigh, prefetch: () => import('./overview') },
   { to: '/player/feed', label: 'nav.player.feed', icon: faMagnifyingGlass, prefetch: () => import('./feed') },
-  { to: '/player/applications', label: 'nav.player.applications', icon: faFileCircleCheck, prefetch: () => import('./applications') },
-  { to: '/player/requests', label: 'nav.player.requests', icon: Users, prefetch: () => import('./requests') },
+  { to: '/player/requests', label: 'nav.player.requests', icon: Users, prefetch: () => import('./hub') },
   { to: '/player/matches', label: 'nav.player.matches', icon: faFutbol, prefetch: () => import('./matches') },
   { to: '/player/team', label: 'nav.player.team', icon: ShieldCheck, prefetch: () => import('./team') },
   { to: '/player/profile', label: 'nav.player.profile', icon: faUser, prefetch: () => import('./profile') },
@@ -33,7 +30,7 @@ const items = [
 
 const quickActions = [
   { label: 'player.overview.quick.findMatch', to: '/player/feed', icon: Search },
-  { label: 'player.overview.quick.applications', to: '/player/applications', icon: FileCheck },
+  { label: 'player.overview.quick.applications', to: '/player/requests?tab=applications', icon: FileCheck },
   { label: 'player.overview.quick.matches', to: '/player/matches', icon: Swords },
   { label: 'player.overview.quick.profile', to: '/player/profile', icon: UserRound },
 ]
@@ -57,8 +54,8 @@ export default function PlayerDashboard() {
           <Route path="/" element={<Overview />} />
           <Route path="/feed" element={<Feed />} />
           <Route path="/matches/:matchId" element={<MatchDetail />} />
-          <Route path="/applications" element={<Applications />} />
-          <Route path="/requests" element={<Requests />} />
+          <Route path="/applications" element={<Navigate to="/player/requests?tab=applications" replace />} />
+          <Route path="/requests" element={<RequestsHub />} />
           <Route path="/matches" element={<Matches />} />
           <Route path="/team" element={<Team />} />
           <Route path="/profile" element={<Profile />} />

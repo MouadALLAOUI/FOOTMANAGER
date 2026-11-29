@@ -65,6 +65,8 @@ import { computeLeagueWeeks, getDefaultWeekId, groupFixturesByDay } from '../../
 import { ODD_KO_OPTIONS, ODD_KO_TITLE_KEYS } from '../../../domains/committee/lib/knockoutOptions'
 import DelegatedMatchLinkModal from '../../../domains/committee/components/DelegatedMatchLinkModal'
 import DelegatedSubmissionReviewModal from '../../../domains/committee/components/DelegatedSubmissionReviewModal'
+import { ConfirmDialog } from '../../../components/ui/ConfirmDialog'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 function fixtureStatus(f) {
   const m = f.match
@@ -86,7 +88,7 @@ function roundOptions(structure) {
 const ROUND_STATE_UI = {
   locked: {
     icon: Lock,
-    cls: 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]',
+    cls: 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]',
     labelKey: 'committee.detail.roundState.locked',
     descKey: 'committee.detail.roundStateDesc.locked',
   },
@@ -116,7 +118,9 @@ const fmtDateTime = (dateStr, timeStr) => {
   return `${day} · ${timeStr}`
 }
 
-export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExport }) {
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExport, focusRequest }) {
   const { t, i18n } = useTranslation()
   const { toast } = useToast()
 
@@ -146,12 +150,16 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   }
 
   const [active, setActive] = useState(null)
+  // A day to show after the section switches (set by "فتح المباريات" in the header).
+  const pendingDayRef = useRef(null)
+  const lastFocusRef = useRef(0)
   const [filters, setFilters] = useState({ status: 'all', group: 'all', stadium: 'all', date: 'all', customDate: '', q: '' })
   const [queryInput, setQueryInput] = useState('')
   const [genOpen, setGenOpen] = useState(false)
   const [genView, setGenView] = useState('form')
   const [plan, setPlan] = useState(null)
   const [conflictModal, setConflictModal] = useState(false)
+  const [pendingDelete, setPendingDelete] = useState(null) // 'all' | 'ko' | null
   const [resultFixture, setResultFixture] = useState(null)
   const [detailsFixture, setDetailsFixture] = useState(null)
   const [rescheduleFixture, setRescheduleFixture] = useState(null)
@@ -326,9 +334,56 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
 
   useEffect(() => {
     setQueryInput('')
-    setFilters((f) => ({ ...f, status: 'all', group: 'all', stadium: 'all', date: 'all', customDate: '', q: '' }))
+    const pendingDay = pendingDayRef.current
+    pendingDayRef.current = null
+    setFilters((f) => ({
+      ...f,
+      status: 'all',
+      group: 'all',
+      stadium: 'all',
+      date: pendingDay ? 'custom' : 'all',
+      customDate: pendingDay || '',
+      q: '',
+    }))
     setPrevState(null)
   }, [activeKey])
+
+  // "فتح المباريات": go to today's matches, or the nearest upcoming day when there are none today.
+  useEffect(() => {
+    if (!focusRequest || focusRequest === lastFocusRef.current) return
+    const timed = (mergedAllFixtures || []).filter((f) => f.scheduled_at)
+    if (timed.length === 0) return
+
+    const now = Date.now()
+    const byTime = [...timed].sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at))
+    const target = byTime.find((f) => new Date(f.scheduled_at).getTime() >= now) || byTime[byTime.length - 1]
+    const targetDay = dayKey(new Date(target.scheduled_at))
+    const isToday = targetDay === dayKey(new Date())
+
+    pendingDayRef.current = targetDay
+    setSubView('list')
+    setFilters((f) => ({ ...f, status: 'all', group: 'all', stadium: 'all', date: 'custom', customDate: targetDay, q: '' }))
+
+    if (isLeague) {
+      const week = leagueWeeks.find((w) => (w.fixtures || []).some((f) => f.id === target.id))
+      if (!week) return // weeks not loaded yet: try again when they are
+      setActiveWeekId(week.id)
+    } else if (target.matchday != null && structure?.group_stage?.some((s) => s.matchday === target.matchday)) {
+      setActive({ type: 'group', matchday: target.matchday })
+    } else if (target.round_id != null) {
+      setActive({ type: 'knockout', round_id: target.round_id })
+    }
+
+    lastFocusRef.current = focusRequest
+    const hasUpcoming = byTime.some((f) => new Date(f.scheduled_at).getTime() >= now)
+    if (!isToday) {
+      toast.info?.(
+        hasUpcoming
+          ? 'لا توجد مباريات اليوم، تم عرض أقرب موعد قادم'
+          : 'لا توجد مباريات قادمة، تم عرض آخر موعد مسجل',
+      )
+    }
+  }, [focusRequest, mergedAllFixtures, isLeague, leagueWeeks, structure])
 
   useEffect(() => {
     const id = setTimeout(() => setFilters((f) => ({ ...f, q: queryInput })), 300)
@@ -935,9 +990,9 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
     }
   }
 
-  const discardDraft = () => {
+  const discardDraft = async () => {
     if (!draftCount) return
-    if (!window.confirm(t('committee.detail.layoutDiscardConfirm'))) return
+    if (!(await appConfirm(t('committee.detail.layoutDiscardConfirm')))) return
     setDraft({})
     setSlotErrors({})
   }
@@ -964,22 +1019,24 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
     }
   }
 
-  const layoutToggle = () => {
-    if (draftCount > 0 && !window.confirm(t('committee.detail.layoutDiscardConfirm'))) return
+  const layoutToggle = async () => {
+    if (draftCount > 0 && !(await appConfirm(t('committee.detail.layoutDiscardConfirm')))) return
     setDraft({})
     setSlotErrors({})
     setLayoutMode((v) => !v)
   }
 
-  const changeRound = (next) => {
-    if (draftCount > 0 && !window.confirm(t('committee.detail.layoutDiscardConfirm'))) return
+  const changeRound = async (next) => {
+    if (draftCount > 0 && !(await appConfirm(t('committee.detail.layoutDiscardConfirm')))) return
     setDraft({})
     setSlotErrors({})
     setActive(next)
   }
 
-  const removeAll = async () => {
-    if (!window.confirm(t('committee.detail.deleteFixturesConfirm'))) return
+  const removeAll = () => setPendingDelete('all')
+
+  const runRemoveAll = async () => {
+    setPendingDelete(null)
     setBusy('del')
     try {
       const r = await api.delete(`/committee/tournaments/${tournament.id}/fixtures`)
@@ -997,8 +1054,10 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   const koHasFixtures = (structure?.knockout || []).some((s) => (s.total || 0) > 0)
   const koPlayed = (structure?.knockout || []).some((s) => (s.completed || 0) > 0)
 
-  const deleteKnockout = async () => {
-    if (!window.confirm(t('committee.detail.deleteBracketConfirm'))) return
+  const deleteKnockout = () => setPendingDelete('ko')
+
+  const runDeleteKnockout = async () => {
+    setPendingDelete(null)
     setBusy('del-ko')
     try {
       const r = await api.delete(`/committee/tournaments/${tournament.id}/fixtures/knockout`)
@@ -1014,7 +1073,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   }
 
   const postponeMatch = async (f) => {
-    if (!window.confirm(t('committee.detail.postponeConfirm'))) return
+    if (!(await appConfirm(t('committee.detail.postponeConfirm')))) return
     setOptimisticOverrides((prev) => ({
       ...prev,
       [f.id]: { status: 'postponed', scheduled_at: null, stadium_id: null, stadium: null },
@@ -1035,7 +1094,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   }
 
   const cancelMatch = async (f) => {
-    if (!window.confirm(t('committee.detail.cancelMatchConfirm'))) return
+    if (!(await appConfirm(t('committee.detail.cancelMatchConfirm')))) return
     setOptimisticOverrides((prev) => ({
       ...prev,
       [f.id]: { status: 'cancelled' },
@@ -1086,14 +1145,14 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   }
 
   const stageSegmented = (
-    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] p-1 border border-[#E1E5DF] dark:border-[#303832]">
+    <div className="grid grid-cols-2 gap-1 rounded-2xl bg-paper dark:bg-[#252B27] p-1 border border-line dark:border-[#303832]">
       <button
         type="button"
         onClick={() => setForm((f) => ({ ...f, stage: 'group' }))}
         className={`rounded-xl px-3 py-2 text-xs font-black transition-colors ${
           form.stage === 'group'
-            ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-            : 'text-[#65706A] dark:text-[#B2B9B3]'
+            ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+            : 'text-muted dark:text-[#B2B9B3]'
         }`}
       >
         {t('committee.detail.groupStage')}
@@ -1104,8 +1163,8 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
           onClick={() => setForm((f) => ({ ...f, stage: 'knockout' }))}
           className={`rounded-xl px-3 py-2 text-xs font-black transition-colors ${
             form.stage === 'knockout'
-              ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-              : 'text-[#65706A] dark:text-[#B2B9B3]'
+              ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+              : 'text-muted dark:text-[#B2B9B3]'
           }`}
         >
           {t('committee.detail.knockoutLabel')}
@@ -1145,26 +1204,26 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                 onClick={() => toggleStadium(s.id)}
                 className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-start transition-colors ${
                   checked
-                    ? 'border-[#B8F000] bg-[#B8F000]/15 dark:bg-[#D0FF38]/12'
+                    ? 'border-lime bg-lime/15 dark:bg-[#D0FF38]/12'
                     : available
-                      ? 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
-                      : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] opacity-60'
+                      ? 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27]'
+                      : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] opacity-60'
                 } disabled:cursor-not-allowed`}
               >
                 {s.cover_image_url ? (
                   <img src={s.cover_image_url} alt="" className="size-12 shrink-0 rounded-xl object-cover" />
                 ) : (
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A]">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-paper dark:bg-[#252B27] text-muted">
                     <Landmark className="size-5" />
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{s.name}</p>
+                  <p className="truncate text-xs font-black text-ink dark:text-on-ink">{s.name}</p>
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px]">
-                    {s.city && <span className="text-[#65706A] dark:text-[#B2B9B3]">{s.city}</span>}
-                    {s.type && <span className="text-[#65706A] dark:text-[#B2B9B3]">· {s.type}</span>}
+                    {s.city && <span className="text-muted dark:text-[#B2B9B3]">{s.city}</span>}
+                    {s.type && <span className="text-muted dark:text-[#B2B9B3]">· {s.type}</span>}
                     {s.price_per_hour != null && (
-                      <span className="font-bold text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="font-bold text-ink dark:text-on-ink">
                         {t('committee.detail.terrainPricePerHour', { price: s.price_per_hour })}
                       </span>
                     )}
@@ -1173,8 +1232,8 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                 <span
                   className={`grid size-5 shrink-0 place-items-center rounded-md border ${
                     checked
-                      ? 'border-[#1F9D55] bg-[#1F9D55] text-white'
-                      : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]'
+                      ? 'border-[#1F9D55] bg-lime text-lime-ink'
+                      : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]'
                   }`}
                 >
                   {checked && <span className="text-[11px] font-black">✓</span>}
@@ -1190,7 +1249,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   const knockoutTeamsEditor = (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{t('committee.detail.knockoutTeams')}</p>
+        <p className="text-xs font-black text-ink dark:text-on-ink">{t('committee.detail.knockoutTeams')}</p>
         <Button variant="ghost" size="sm" onClick={resetQualified}>
           <RotateCcw className="size-3.5" />
           {t('committee.detail.resetFromStandings')}
@@ -1199,11 +1258,11 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
       {!koData ? (
         <div className="grid gap-1.5">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-11 animate-pulse rounded-xl bg-[#F7F8F5] dark:bg-[#252B27]" />
+            <div key={i} className="h-11 animate-pulse rounded-xl bg-paper dark:bg-[#252B27]" />
           ))}
         </div>
       ) : koData.expected === 0 ? (
-        <div className="flex items-center gap-2 rounded-2xl border border-[#E1E5DF] bg-[#F7F8F5] px-3.5 py-3 text-[11px] font-bold text-[#65706A]">
+        <div className="flex items-center gap-2 rounded-2xl border border-line bg-paper px-3.5 py-3 text-[11px] font-bold text-muted">
           <AlertTriangle className="size-4 shrink-0" />
           {t('committee.detail.noKnockoutInFormat')}
         </div>
@@ -1238,7 +1297,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
             const usedElsewhere = new Set(qualified.map((q) => q?.team_id).filter((id, i) => id && i !== index))
             return (
               <div key={index} className="flex items-center gap-2">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#111313] dark:bg-[#252B27] text-[11px] font-black text-white">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink dark:bg-[#252B27] text-[11px] font-black text-white">
                   {index + 1}
                 </span>
                 <select className={selectClass} value={slot?.team_id ?? ''} onChange={setSlot(index)}>
@@ -1258,7 +1317,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
           })}
         </div>
       )}
-      <p className="text-[11px] leading-relaxed text-[#65706A] dark:text-[#B2B9B3]">
+      <p className="text-[11px] leading-relaxed text-muted dark:text-[#B2B9B3]">
         {t('committee.detail.knockoutTeamsDesc')}
       </p>
     </div>
@@ -1288,7 +1347,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   const planList = plan && (
     <div className="max-h-[42vh] space-y-1.5 overflow-y-auto pe-1">
       {plan.matches.length === 0 && (
-        <div className="rounded-2xl border border-[#E1E5DF] bg-[#F7F8F5] px-4 py-6 text-center text-xs font-bold text-[#65706A]">
+        <div className="rounded-2xl border border-line bg-paper px-4 py-6 text-center text-xs font-bold text-muted">
           {t('committee.detail.noMatchesForRound')}
         </div>
       )}
@@ -1300,21 +1359,21 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
             className={`rounded-2xl border px-3.5 py-2.5 ${
               conflicted
                 ? 'border-[#D97706]/40 bg-[#D97706]/10'
-                : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]'
+                : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+              <p className="truncate text-xs font-black text-ink dark:text-on-ink">
                 {m.group_name ? `${m.group_name} · ` : ''}
                 {m.round_name ? `${m.round_name} · ` : ''}
                 {t('committee.detail.round', { n: m.matchday })}
               </p>
-              <p className="shrink-0 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <p className="shrink-0 text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                 {fmtDateTime(m.date, m.time)}
               </p>
             </div>
             <div className="mt-1 flex items-center justify-between gap-2">
-              <p className="truncate text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+              <p className="truncate text-xs font-bold text-ink dark:text-on-ink">
                 {m.home_team_id != null && m.home_team_name ? (
                   <Link
                     to={`/teams/${m.home_team_id}`}
@@ -1328,8 +1387,8 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                   m.home_team_name || t('committee.detail.tbd')
                 )}
               </p>
-              <span className="shrink-0 text-[10px] font-black text-[#65706A]">VS</span>
-              <p className="truncate text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+              <span className="shrink-0 text-[10px] font-black text-muted">VS</span>
+              <p className="truncate text-xs font-bold text-ink dark:text-on-ink">
                 {m.away_team_id != null && m.away_team_name ? (
                   <Link
                     to={`/teams/${m.away_team_id}`}
@@ -1361,7 +1420,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
         <div className="space-y-5">
           {stageSegmented}
 
-          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] p-1 border border-[#E1E5DF] dark:border-[#303832]">
+          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-paper dark:bg-[#252B27] p-1 border border-line dark:border-[#303832]">
             <button
               type="button"
               onClick={() => {
@@ -1370,8 +1429,8 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
               }}
               className={`rounded-xl px-3 py-2 text-xs font-black transition-colors ${
                 !genLayout
-                  ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                  : 'text-[#65706A] dark:text-[#B2B9B3]'
+                  ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                  : 'text-muted dark:text-[#B2B9B3]'
               }`}
             >
               {t('committee.detail.autoFill')}
@@ -1384,8 +1443,8 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
               }}
               className={`rounded-xl px-3 py-2 text-xs font-black transition-colors ${
                 genLayout
-                  ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                  : 'text-[#65706A] dark:text-[#B2B9B3]'
+                  ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                  : 'text-muted dark:text-[#B2B9B3]'
               }`}
             >
               {t('committee.detail.manualFill')}
@@ -1393,7 +1452,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
           </div>
 
           {genLayout && (
-            <p className="rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] px-3.5 py-2.5 text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2]">
+            <p className="rounded-xl bg-paper dark:bg-[#252B27] px-3.5 py-2.5 text-[11px] font-bold text-ink dark:text-on-ink">
               {t('committee.detail.generateLayoutDesc')}
             </p>
           )}
@@ -1416,12 +1475,12 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                     </Field>
                   </FieldRow>
 
-                  <div className="flex items-center justify-between rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3">
+                  <div className="flex items-center justify-between rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3">
                     <div>
-                      <p className="text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+                      <p className="text-xs font-bold text-ink dark:text-on-ink">
                         {t('committee.detail.doubleRound')}
                       </p>
-                      <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                      <p className="text-[11px] text-muted dark:text-[#B2B9B3]">
                         {t('committee.detail.doubleRoundDesc')}
                       </p>
                     </div>
@@ -1453,7 +1512,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
 
               {stadiumPicker}
 
-              <div className="sticky bottom-0 -mx-6 flex gap-2 border-t border-[#E1E5DF] dark:border-[#303832] bg-white/95 dark:bg-[#1B201D]/95 px-6 py-4 backdrop-blur">
+              <div className="sticky bottom-0 -mx-6 flex gap-2 border-t border-line dark:border-[#303832] bg-white/95 dark:bg-[#1B201D]/95 px-6 py-4 backdrop-blur">
                 {genLayout ? (
                   <Button className="flex-1" loading={busy === 'layout'} onClick={confirmLayout}>
                     <LayoutTemplate className="size-4" />
@@ -1473,13 +1532,13 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
           ) : (
             <>
               <div>
-                <p className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                <p className="text-xs font-black text-ink dark:text-on-ink">
                   {t('committee.detail.reviewPlan')}
                 </p>
                 <div className="mt-2">{planSummary}</div>
               </div>
               {planList}
-              <div className="sticky bottom-0 -mx-6 flex flex-col gap-2 border-t border-[#E1E5DF] dark:border-[#303832] bg-white/95 dark:bg-[#1B201D]/95 px-6 py-4 backdrop-blur">
+              <div className="sticky bottom-0 -mx-6 flex flex-col gap-2 border-t border-line dark:border-[#303832] bg-white/95 dark:bg-[#1B201D]/95 px-6 py-4 backdrop-blur">
                 {plan && plan.conflicts > 0 ? (
                   <>
                     <div className="flex gap-2">
@@ -1526,6 +1585,18 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
           )}
         </div>
       </Drawer>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        onClose={() => setPendingDelete(null)}
+        onConfirm={() => (pendingDelete === 'ko' ? runDeleteKnockout() : runRemoveAll())}
+        loading={busy === 'del' || busy === 'del-ko'}
+        title={t('committee.detail.deleteFixtures', 'حذف المباريات')}
+        description={t(pendingDelete === 'ko' ? 'committee.detail.deleteBracketConfirm' : 'committee.detail.deleteFixturesConfirm')}
+        confirmLabel={t('common.delete', 'حذف')}
+        cancelLabel={t('common.cancel', 'إلغاء')}
+        tone="danger"
+      />
 
       <Modal
         open={conflictModal}
@@ -1679,7 +1750,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
         hint={t('committee.detail.layoutPoolHint')}
       />
     ) : (
-      <p className="flex items-center gap-2 rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] px-3.5 py-2.5 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+      <p className="flex items-center gap-2 rounded-xl bg-paper dark:bg-[#252B27] px-3.5 py-2.5 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
         <Lock className="size-4 shrink-0" />
         {t('committee.detail.layoutLaterRounds')}
       </p>
@@ -1689,14 +1760,14 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
   return (
     <div className="space-y-4 pb-8">
       {/* Sub-Navigation Segmented Bar (البرنامج | قائمة المباريات | الإعدادات) — Matches Reference Image 1 */}
-      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-2xs">
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-2xs">
         <button
           type="button"
           onClick={() => setSubView('program')}
-          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
             subView === 'program'
-              ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-              : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832]'
+              ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+              : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832]'
           }`}
         >
           <Calendar className="size-4" />
@@ -1706,10 +1777,10 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
         <button
           type="button"
           onClick={() => setSubView('list')}
-          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
             subView === 'list'
-              ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-              : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832]'
+              ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+              : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832]'
           }`}
         >
           <List className="size-4" />
@@ -1719,10 +1790,10 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
         <button
           type="button"
           onClick={() => setSubView('settings')}
-          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
             subView === 'settings'
-              ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-              : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832]'
+              ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+              : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832]'
           }`}
         >
           <Settings className="size-4" />
@@ -1731,16 +1802,16 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
       </div>
 
       {/* Compact 3-Column Match Statistics Bar (المبرمجة | المنجزة | إجمالي المباريات) — Matches Reference Image 1 */}
-      <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-2xs">
-        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#E1E5DF] dark:divide-[#303832] text-center">
+      <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-2xs">
+        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-line dark:divide-[#303832] text-center">
           {/* المبرمجة */}
           <div className="flex flex-col items-center justify-center px-2">
-            <span className="text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+            <span className="text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] mb-1">
               المبرمجة
             </span>
             <div className="flex items-center gap-1.5">
-              <Calendar className="size-4 text-[#111313] dark:text-[#D0FF38]" />
-              <span className="text-lg sm:text-xl font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+              <Calendar className="size-4 text-ink dark:text-[#D0FF38]" />
+              <span className="text-lg sm:text-xl font-black text-ink dark:text-on-ink font-mono tabular-nums">
                 {matchStats.scheduled}
               </span>
             </div>
@@ -1748,14 +1819,14 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
 
           {/* المنجزة */}
           <div className="flex flex-col items-center justify-center px-2">
-            <span className="text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+            <span className="text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] mb-1">
               المنجزة
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="flex size-4 items-center justify-center rounded-full bg-[#1F9D55] dark:bg-[#30D158] text-white">
+              <span className="flex size-4 items-center justify-center rounded-full bg-lime dark:bg-[#30D158] text-lime-ink">
                 <Check className="size-2.5 stroke-[3]" />
               </span>
-              <span className="text-lg sm:text-xl font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+              <span className="text-lg sm:text-xl font-black text-ink dark:text-on-ink font-mono tabular-nums">
                 {matchStats.completed}
               </span>
             </div>
@@ -1763,10 +1834,10 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
 
           {/* إجمالي المباريات */}
           <div className="flex flex-col items-center justify-center px-2">
-            <span className="text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+            <span className="text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] mb-1">
               إجمالي المباريات
             </span>
-            <span className="text-lg sm:text-xl font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+            <span className="text-lg sm:text-xl font-black text-ink dark:text-on-ink font-mono tabular-nums">
               {matchStats.total}
             </span>
           </div>
@@ -1794,14 +1865,14 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
         ) : (
           <div className="space-y-4">
             {/* Smart vs Manual Programming Toggle */}
-            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-2xs">
+            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-2xs">
               <button
                 type="button"
                 onClick={() => setProgMode('smart')}
                 className={`flex h-11 items-center justify-center gap-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer ${
                   progMode === 'smart'
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink'
                 }`}
               >
                 <Sparkles className="size-4" />
@@ -1813,8 +1884,8 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                 onClick={() => setProgMode('manual')}
                 className={`flex h-11 items-center justify-center gap-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer ${
                   progMode === 'manual'
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink'
                 }`}
               >
                 <Edit3 className="size-4" />
@@ -1823,11 +1894,11 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
             </div>
 
             {/* إعدادات البرنامج Summary Card */}
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-3.5 shadow-2xs">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 space-y-3.5 shadow-2xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Calendar className="size-4 text-[#111313] dark:text-[#D0FF38]" />
-                  <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+                  <Calendar className="size-4 text-ink dark:text-[#D0FF38]" />
+                  <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink">
                     إعدادات البرنامج
                   </h3>
                 </div>
@@ -1841,41 +1912,41 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#E1E5DF] dark:divide-[#303832] text-center pt-1">
+              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-line dark:divide-[#303832] text-center pt-1">
                 <div className="px-2">
-                  <span className="block text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+                  <span className="block text-[11px] font-bold text-muted dark:text-[#B2B9B3] mb-1">
                     مباراة افتتاحية
                   </span>
-                  <span className="inline-flex items-center rounded-full bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 px-2.5 py-0.5 text-xs font-black text-[#111313] dark:text-[#D0FF38]">
+                  <span className="inline-flex items-center rounded-full bg-lime/25 dark:bg-[#D0FF38]/20 px-2.5 py-0.5 text-xs font-black text-lime-ink dark:text-[#D0FF38]">
                     مفعلة
                   </span>
                 </div>
 
                 <div className="px-2">
-                  <span className="block text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+                  <span className="block text-[11px] font-bold text-muted dark:text-[#B2B9B3] mb-1">
                     عدد الجولات
                   </span>
-                  <span className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] font-mono">
+                  <span className="text-sm font-black text-ink dark:text-on-ink font-mono">
                     {(structure?.group_stage?.length || 0) + (structure?.knockout?.length || 0) || 'تلقائي'}
                   </span>
                 </div>
 
                 <div className="px-2">
-                  <span className="block text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+                  <span className="block text-[11px] font-bold text-muted dark:text-[#B2B9B3] mb-1">
                     توقيتات المباريات
                   </span>
-                  <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] font-mono">
+                  <span className="text-xs font-black text-ink dark:text-on-ink font-mono">
                     {form.default_time || '18:00'}
                   </span>
                 </div>
               </div>
 
               {/* Action Buttons inside Settings */}
-              <div className="pt-2 border-t border-[#E1E5DF] dark:border-[#303832] flex flex-wrap gap-2">
+              <div className="pt-2 border-t border-line dark:border-[#303832] flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => openDrawer('group', progMode === 'manual')}
-                  className="flex-1 flex h-11 items-center justify-center gap-2 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] text-xs sm:text-sm font-black text-[#111313] shadow-2xs transition active:scale-98 cursor-pointer"
+                  className="flex-1 flex h-11 items-center justify-center gap-2 rounded-xl bg-lime dark:bg-[#D0FF38] text-xs sm:text-sm font-black text-lime-ink shadow-2xs transition active:scale-98 cursor-pointer"
                 >
                   <Sparkles className="size-4" />
                   <span>
@@ -1887,7 +1958,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                   <button
                     type="button"
                     onClick={() => openDrawer('knockout', false)}
-                    className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] cursor-pointer"
+                    className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3.5 text-xs font-black text-ink dark:text-on-ink cursor-pointer"
                   >
                     <Trophy className="size-3.5" />
                     <span>برمجة الأدوار الإقصائية</span>
@@ -1989,7 +2060,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
               />
             ) : (
               <div className="lg:hidden">
-                <label className="mb-1.5 block text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <label className="mb-1.5 block text-xs font-bold text-muted dark:text-[#B2B9B3]">
                   {t('committee.detail.stagesTitle')}
                 </label>
                 <select
@@ -2022,19 +2093,19 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
             <div className="flex flex-wrap items-start justify-between gap-3">
               {!isLeague ? (
                 <div className="min-w-0">
-                  <h3 className="text-lg font-black tracking-tight text-[#111313] dark:text-[#F5F7F2]">
+                  <h3 className="text-lg font-black tracking-tight text-ink dark:text-on-ink">
                     {isGroup ? t('committee.detail.round', { n: active?.matchday }) : summary?.name || ''}
                   </h3>
                   <SummaryChips summary={summary} />
                 </div>
               ) : (
                 <div className="min-w-0">
-                  <h3 className="text-lg font-black tracking-tight text-[#111313] dark:text-[#F5F7F2]">
+                  <h3 className="text-lg font-black tracking-tight text-ink dark:text-on-ink">
                     {activeWeekId === 'unscheduled'
                       ? t('committee.detail.unscheduledMatches', 'مباريات بدون موعد / بانتظار البرمجة')
                       : leagueWeeks.find((w) => w.id === activeWeekId)?.fullLabel || 'مباريات الأسبوع'}
                   </h3>
-                  <p className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                  <p className="text-xs font-bold text-muted dark:text-[#B2B9B3] mt-0.5">
                     {filtered.length} {t('committee.detail.matchesCount', { count: filtered.length })}
                   </p>
                 </div>
@@ -2123,7 +2194,7 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
               </div>
             )}
             {!stateMeta && roundLocked && (
-              <div className="flex items-center gap-2 rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] px-3.5 py-2.5 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <div className="flex items-center gap-2 rounded-xl bg-paper dark:bg-[#252B27] px-3.5 py-2.5 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                 <Lock className="size-4 shrink-0" />
                 {t('committee.detail.roundLockedDesc')}
               </div>
@@ -2142,8 +2213,8 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
             {layoutMode && <div className="lg:hidden">{poolPanel}</div>}
 
             {layoutMode && draftCount > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#B8F000] bg-[#B8F000]/15 dark:bg-[#D0FF38]/10 px-4 py-3">
-                <p className="text-[11px] font-black text-[#111313] dark:text-[#F5F7F2]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-lime bg-lime/15 dark:bg-[#D0FF38]/10 px-4 py-3">
+                <p className="text-[11px] font-black text-ink dark:text-on-ink">
                   <span className="me-1">{draftCount}</span>
                   {t(draftCount === 1 ? 'committee.detail.layoutUnsaved' : 'committee.detail.layoutUnsavedPlural')}
                 </p>
@@ -2201,12 +2272,12 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
                 sections.map((section) => (
                   <div key={section.dayKey ?? section.group?.id ?? 'ko'} className="space-y-2.5">
                     {section.headerLabel && (
-                      <div className="flex items-center justify-between rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] px-4 py-2.5 text-[#111313] dark:text-[#F5F7F2] border border-[#E1E5DF] dark:border-[#303832] mb-2">
+                      <div className="flex items-center justify-between rounded-2xl bg-paper dark:bg-[#252B27] px-4 py-2.5 text-ink dark:text-on-ink border border-line dark:border-[#303832] mb-2">
                         <div className="flex items-center gap-2">
                           <CalendarDays className="size-4 text-[#1F9D55] dark:text-[#D0FF38]" />
                           <h4 className="text-xs sm:text-sm font-black">{section.headerLabel}</h4>
                         </div>
-                        <span className="rounded-full bg-white dark:bg-[#1B201D] px-2.5 py-0.5 text-[11px] font-black text-[#65706A] dark:text-[#B2B9B3] border border-[#E1E5DF] dark:border-[#303832]">
+                        <span className="rounded-full bg-white dark:bg-[#1B201D] px-2.5 py-0.5 text-[11px] font-black text-muted dark:text-[#B2B9B3] border border-line dark:border-[#303832]">
                           {section.items.length} {t('committee.detail.matchesCount', { count: section.items.length })}
                         </span>
                       </div>

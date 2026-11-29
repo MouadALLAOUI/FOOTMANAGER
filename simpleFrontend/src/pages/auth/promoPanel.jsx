@@ -8,6 +8,7 @@ import {
   faYoutube,
 } from '@fortawesome/free-brands-svg-icons'
 import { useNavigate } from 'react-router-dom'
+import { useSocialLinks } from '../../lib/socialLinks'
 
 const featureIcons = [faCalendarDay, faPeopleGroup, faTrophy]
 
@@ -21,6 +22,8 @@ const socials = [
 export default function PromoPanel() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const socialLinks = useSocialLinks()
+  const visibleSocials = socials.filter((s) => socialLinks[s.label])
   const features = t('auth.promo.features', { returnObjects: true })
 
   return (
@@ -42,7 +45,7 @@ export default function PromoPanel() {
           <img
             src="/logo.jpeg"
             alt=""
-            className="size-12 shrink-0 rounded-2xl object-cover shadow-[0_14px_34px_rgba(22,163,74,0.5)] ring-1 ring-white/20"
+            className="h-12 w-auto aspect-[3/2] shrink-0 rounded-xl bg-white object-contain shadow-[0_14px_34px_rgba(22,163,74,0.5)] ring-1 ring-white/20"
           />
           <div className="leading-tight">
             <p className="text-xl font-black text-white">{t('common.appName')}</p>
@@ -79,23 +82,27 @@ export default function PromoPanel() {
           </div>
         </div>
 
+        {visibleSocials.length > 0 && (
         <div className="mt-auto pt-10">
-          <p className="text-xs font-bold tracking-widest text-white/40 uppercase">
+          <p className="text-xs font-bold text-white/40">
             {t('auth.promo.followUs')}
           </p>
           <div className="mt-4 flex gap-3">
-            {socials.map((s) => (
-              <button
+            {visibleSocials.map((s) => (
+              <a
                 key={s.label}
-                type="button"
+                href={socialLinks[s.label]}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={s.label}
-                className="grid size-12 place-items-center rounded-full border border-white/15 bg-white/10 text-white/80 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-green-400 hover:bg-green-500 hover:text-white hover:shadow-[0_14px_32px_rgba(34,197,94,0.45)] active:translate-y-0"
+                className="grid size-12 place-items-center rounded-full border border-white/15 bg-white/10 text-white/80 backdrop-blur-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-green-400 hover:bg-green-500 hover:text-white hover:shadow-[0_14px_32px_rgba(34,197,94,0.45)] active:translate-y-0"
               >
                 <FontAwesomeIcon icon={s.icon} className="size-5" />
-              </button>
+              </a>
             ))}
           </div>
         </div>
+        )}
       </div>
 
       <FontAwesomeIcon

@@ -1,26 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
-import {
-  ArrowRight,
-  Calendar,
-  Clock,
-  Copy,
-  Check,
-  MapPin,
-  Trophy,
-  User,
-  Shield,
-  ShieldCheck,
-  AlertTriangle,
-  Loader2,
-  Share2,
-  Users,
-  ArrowDown,
-  ArrowUp,
-  Info,
-  Radio,
-  CheckCircle2,
-} from 'lucide-react'
+import { ArrowRight, Calendar, Clock, Copy, Check, MapPin, Trophy, User, Shield, ShieldCheck, AlertTriangle, Loader2, Share2, Users, ArrowDown, ArrowUp, Info, Radio, CheckCircle2, CircleDot, RefreshCw, Ban, Pin, Timer, Flame, ThumbsUp, CircleAlert, Heart } from 'lucide-react'
 import api from '../../../api/client'
 import { useToast } from '../../../components/ui/Toast'
 
@@ -40,11 +20,11 @@ function getVisitorId() {
 }
 
 const SCORE_REACTION_TYPES = [
-  { key: 'fire', emoji: '🔥', label: 'حماس' },
-  { key: 'applause', emoji: '👏', label: 'تصفيق' },
-  { key: 'football', emoji: '⚽', label: 'هدف' },
-  { key: 'wow', emoji: '😮', label: 'مفاجأة' },
-  { key: 'love', emoji: '❤️', label: 'إعجاب' },
+  { key: 'fire', emoji: Flame, label: 'حماس' },
+  { key: 'applause', emoji: ThumbsUp, label: 'تصفيق' },
+  { key: 'football', emoji: CircleDot, label: 'هدف' },
+  { key: 'wow', emoji: CircleAlert, label: 'مفاجأة' },
+  { key: 'love', emoji: Heart, label: 'إعجاب' },
 ]
 
 export default function PublicLiveMatchPage() {
@@ -418,7 +398,7 @@ export default function PublicLiveMatchPage() {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-sm hover:bg-emerald-700"
+          className="px-5 py-2.5 rounded-xl bg-lime text-lime-ink font-extrabold text-xs shadow-sm hover:opacity-90"
         >
           العودة للرئيسية
         </button>
@@ -437,7 +417,7 @@ export default function PublicLiveMatchPage() {
     (lineup?.home?.all?.length || 0) + (lineup?.away?.all?.length || 0)
 
   return (
-    <div className="min-h-screen bg-[#F7F8F5] dark:bg-[#101211] text-[#111313] dark:text-[#F5F7F2] pb-16" dir="rtl">
+    <div className="min-h-screen bg-paper dark:bg-[#101211] text-ink dark:text-on-ink pb-16" dir="rtl">
       <div className="max-w-xl mx-auto px-4 pt-3 sm:pt-6">
 
         {/* Top Header & Branding */}
@@ -452,12 +432,12 @@ export default function PublicLiveMatchPage() {
           </button>
 
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-black text-sm shadow-sm">
-              ⚽
+            <div className="w-8 h-8 rounded-full bg-lime flex items-center justify-center text-lime-ink font-black text-sm shadow-sm">
+              <CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
             </div>
             <div className="flex flex-col text-center">
-              <span className="text-base font-black text-[#111313] dark:text-[#F5F7F2] leading-none">أجي تقصرو</span>
-              <span className="text-[10px] font-bold text-emerald-600 tracking-wider">Aji Nqssro</span>
+              <span className="text-base font-black text-ink dark:text-on-ink leading-none">أجي تقصرو</span>
+              <span className="text-[10px] font-bold text-emerald-600">Aji Nqssro</span>
             </div>
           </div>
 
@@ -506,7 +486,7 @@ export default function PublicLiveMatchPage() {
         {!match.is_official && !(match.is_covered_by_delegate || match.delegate_coverage?.is_covered) && (
           <div className="flex items-center gap-2.5 rounded-2xl bg-amber-50 border border-amber-200/90 p-3 text-amber-900 text-xs font-bold shadow-xs">
             <Clock className="size-4 shrink-0 text-amber-600 animate-pulse" />
-            <span>⚠️ تنبيه: النتيجة قيد المراجعة والتدقيق من طرف اللجنة المنظمة.</span>
+            <span>تنبيه: النتيجة قيد المراجعة والتدقيق من طرف اللجنة المنظمة.</span>
           </div>
         )}
 
@@ -517,13 +497,13 @@ export default function PublicLiveMatchPage() {
             {match.validation_status === 'live' && (
               <span className="inline-flex items-center gap-1.5 bg-rose-500/25 border border-rose-400/40 text-rose-200 text-[11px] font-black px-3 py-1 rounded-full shadow-xs">
                 <span className="size-2 rounded-full bg-rose-400 animate-ping" />
-                <span>مباشر • تغطية المندوب</span>
+                <span>مباشر، تغطية المندوب</span>
               </span>
             )}
             {match.validation_status === 'under_review' && (
               <span className="inline-flex items-center gap-1.5 bg-amber-500/25 border border-amber-400/40 text-amber-200 text-[11px] font-black px-3 py-1 rounded-full shadow-xs">
                 <Clock className="size-3.5 shrink-0 text-amber-300 animate-pulse" />
-                <span>انتهت • بانتظار مراجعة وتأكيد اللجنة</span>
+                <span>انتهت، بانتظار مراجعة وتأكيد اللجنة</span>
               </span>
             )}
             {match.validation_status === 'amended' && (
@@ -565,7 +545,7 @@ export default function PublicLiveMatchPage() {
                     {homeTeam?.logo_url ? (
                       <img src={homeTeam.logo_url} alt={homeTeam.name} className="w-full h-full object-contain rounded-full" />
                     ) : (
-                      <div className="w-full h-full rounded-full bg-emerald-600 flex items-center justify-center text-white">
+                      <div className="w-full h-full rounded-full bg-lime flex items-center justify-center text-lime-ink">
                         <Shield className="size-7" />
                       </div>
                     )}
@@ -580,7 +560,7 @@ export default function PublicLiveMatchPage() {
                     {homeTeam?.logo_url ? (
                       <img src={homeTeam.logo_url} alt={homeTeam.name} className="w-full h-full object-contain rounded-full" />
                     ) : (
-                      <div className="w-full h-full rounded-full bg-emerald-600 flex items-center justify-center text-white">
+                      <div className="w-full h-full rounded-full bg-lime flex items-center justify-center text-lime-ink">
                         <Shield className="size-7" />
                       </div>
                     )}
@@ -683,7 +663,7 @@ export default function PublicLiveMatchPage() {
                 title={`${label} (${count})`}
                 aria-label={`${label} (${count})`}
                 aria-pressed={isActive}
-                className={`group relative flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs font-bold transition-all duration-200 cursor-pointer select-none active:scale-95 ${
+                className={`group relative flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200 cursor-pointer select-none active:scale-95 ${
                   isActive
                     ? 'bg-emerald-500/15 dark:bg-emerald-500/25 text-emerald-800 dark:text-[#D0FF38] border-2 border-emerald-500 shadow-xs'
                     : 'bg-white dark:bg-[#1B201D] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-[#303832] hover:border-slate-300 dark:hover:border-slate-600 shadow-2xs hover:bg-slate-50 dark:hover:bg-[#222824]'
@@ -710,34 +690,34 @@ export default function PublicLiveMatchPage() {
 
         {/* 3-Column Info Cards */}
         <div className="grid grid-cols-3 gap-2 my-3">
-          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3 border border-[#E1E5DF] dark:border-[#303832] shadow-sm flex flex-col items-center text-center">
+          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3 border border-line dark:border-[#303832] shadow-sm flex flex-col items-center text-center">
             <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-1">
               <MapPin className="size-4" />
             </div>
-            <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] line-clamp-1 leading-tight">{stadium?.name}</span>
+            <span className="text-xs font-black text-ink dark:text-on-ink line-clamp-1 leading-tight">{stadium?.name}</span>
             <span className="text-[10px] font-bold text-slate-400 mt-0.5">{stadium?.city}</span>
           </div>
 
-          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3 border border-[#E1E5DF] dark:border-[#303832] shadow-sm flex flex-col items-center text-center">
+          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3 border border-line dark:border-[#303832] shadow-sm flex flex-col items-center text-center">
             <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-1">
               <Calendar className="size-4" />
             </div>
-            <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] line-clamp-1 leading-tight">{dateFormatted}</span>
+            <span className="text-xs font-black text-ink dark:text-on-ink line-clamp-1 leading-tight">{dateFormatted}</span>
             <span className="text-[10px] font-bold text-slate-400 mt-0.5">{timeFormatted}</span>
           </div>
 
-          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3 border border-[#E1E5DF] dark:border-[#303832] shadow-sm flex flex-col items-center text-center">
+          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3 border border-line dark:border-[#303832] shadow-sm flex flex-col items-center text-center">
             <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-1">
               <Trophy className="size-4" />
             </div>
-            <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] line-clamp-1 leading-tight">{tournament?.name}</span>
+            <span className="text-xs font-black text-ink dark:text-on-ink line-clamp-1 leading-tight">{tournament?.name}</span>
             <span className="text-[10px] font-bold text-slate-400 mt-0.5">{tournament?.round}</span>
           </div>
         </div>
 
         {/* Foul Counters Panel (if enabled) */}
         {fouls && fouls.enabled && (
-          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3.5 border border-[#E1E5DF] dark:border-[#303832] shadow-sm mb-3">
+          <div className="bg-white dark:bg-[#1B201D] rounded-xl p-3.5 border border-line dark:border-[#303832] shadow-sm mb-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
               <div className="flex items-center gap-1.5">
                 <AlertTriangle className="size-4 text-amber-500" />
@@ -761,7 +741,7 @@ export default function PublicLiveMatchPage() {
                   </span>
                   <span className="text-xs text-slate-400 font-bold">أخطاء</span>
                 </div>
-                {fouls.home_penalty && <span className="text-[10px] font-black text-rose-600 block mt-1">⚠️ ركلة جزاء (تجاوز 5 أخطاء)</span>}
+                {fouls.home_penalty && <span className="text-[10px] font-black text-rose-600 block mt-1">ركلة جزاء (تجاوز 5 أخطاء)</span>}
                 {!fouls.home_penalty && fouls.home_warning && <span className="text-[10px] font-black text-amber-600 block mt-1">وصل للحد الأقصى (5 أخطاء)</span>}
               </div>
 
@@ -779,7 +759,7 @@ export default function PublicLiveMatchPage() {
                   </span>
                   <span className="text-xs text-slate-400 font-bold">أخطاء</span>
                 </div>
-                {fouls.away_penalty && <span className="text-[10px] font-black text-rose-600 block mt-1">⚠️ ركلة جزاء (تجاوز 5 أخطاء)</span>}
+                {fouls.away_penalty && <span className="text-[10px] font-black text-rose-600 block mt-1">ركلة جزاء (تجاوز 5 أخطاء)</span>}
                 {!fouls.away_penalty && fouls.away_warning && <span className="text-[10px] font-black text-amber-600 block mt-1">وصل للحد الأقصى (5 أخطاء)</span>}
               </div>
             </div>
@@ -791,7 +771,7 @@ export default function PublicLiveMatchPage() {
           <button
             type="button"
             onClick={() => setActiveTab('events')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl transition-all ${
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               activeTab === 'events'
                 ? 'bg-white text-emerald-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -811,7 +791,7 @@ export default function PublicLiveMatchPage() {
           <button
             type="button"
             onClick={() => setActiveTab('lineup')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl transition-all ${
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               activeTab === 'lineup'
                 ? 'bg-white text-emerald-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -831,7 +811,7 @@ export default function PublicLiveMatchPage() {
           <button
             type="button"
             onClick={() => setActiveTab('details')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl transition-all ${
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               activeTab === 'details'
                 ? 'bg-white text-emerald-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -879,7 +859,7 @@ export default function PublicLiveMatchPage() {
                   return (
                     <div
                       key={getEventKey(ev)}
-                      className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50/70 border border-slate-100 transition-all hover:bg-slate-50"
+                      className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50/70 border border-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-slate-50"
                     >
                       <span className="text-xs font-black text-slate-400 tabular-nums shrink-0 min-w-8 text-center">
                         {ev.minute}'
@@ -887,19 +867,19 @@ export default function PublicLiveMatchPage() {
 
                       <div className="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 bg-white shadow-2xs border border-slate-100">
                         {['goal', 'penalty_goal'].includes(ev.type) ? (
-                          <span>⚽</span>
+                          <span><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                         ) : ev.type === 'yellow_card' || (ev.type === 'foul' && ev.punishment === 'yellow') ? (
                           <span className="w-3.5 h-4.5 bg-amber-400 rounded-xs inline-block shadow-2xs" />
                         ) : ev.type === 'red_card' || (ev.type === 'foul' && ev.punishment === 'red') ? (
                           <span className="w-3.5 h-4.5 bg-rose-500 rounded-xs inline-block shadow-2xs" />
                         ) : ev.type === 'second_yellow' || (ev.type === 'foul' && ev.punishment === 'second_yellow') ? (
-                          <span className="text-[10px]">🟨🟥</span>
+                          <span className="text-[10px]"></span>
                         ) : ev.type === 'substitution' ? (
-                          <span>🔄</span>
+                          <span><RefreshCw className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                         ) : ev.type === 'foul' ? (
-                          <span>🛑</span>
+                          <span><Ban className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                         ) : (
-                          <span>📌</span>
+                          <span><Pin className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                         )}
                       </div>
 
@@ -920,7 +900,7 @@ export default function PublicLiveMatchPage() {
                           ) : (
                             teamLabel
                           )}
-                          {ev.assist_player_name && <span>• تمريرة: {ev.assist_player_name}</span>}
+                          {ev.assist_player_name && <span>، تمريرة: {ev.assist_player_name}</span>}
                         </div>
                       </div>
                     </div>
@@ -937,8 +917,8 @@ export default function PublicLiveMatchPage() {
               {match.is_finished && (
                 <div className="flex items-center gap-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200/80">
                   <span className="text-xs font-black text-emerald-700 shrink-0 min-w-8 text-center">90'</span>
-                  <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm shrink-0">
-                    ⏱️
+                  <div className="w-8 h-8 rounded-full bg-lime text-lime-ink flex items-center justify-center text-sm shrink-0">
+                    <Timer className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <span className="text-xs font-black text-emerald-950 block">نهاية المباراة</span>
@@ -1002,7 +982,7 @@ export default function PublicLiveMatchPage() {
               <button
                 type="button"
                 onClick={() => setLineupTeamFilter('all')}
-                className={`flex-1 py-1.5 rounded-lg text-center transition-all ${
+                className={`flex-1 py-1.5 rounded-lg text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   lineupTeamFilter === 'all' ? 'bg-white text-emerald-800 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -1011,7 +991,7 @@ export default function PublicLiveMatchPage() {
               <button
                 type="button"
                 onClick={() => setLineupTeamFilter('home')}
-                className={`flex-1 py-1.5 rounded-lg text-center truncate px-2 transition-all ${
+                className={`flex-1 py-1.5 rounded-lg text-center truncate px-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   lineupTeamFilter === 'home' ? 'bg-white text-emerald-800 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -1020,7 +1000,7 @@ export default function PublicLiveMatchPage() {
               <button
                 type="button"
                 onClick={() => setLineupTeamFilter('away')}
-                className={`flex-1 py-1.5 rounded-lg text-center truncate px-2 transition-all ${
+                className={`flex-1 py-1.5 rounded-lg text-center truncate px-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   lineupTeamFilter === 'away' ? 'bg-white text-emerald-800 shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -1231,7 +1211,7 @@ export default function PublicLiveMatchPage() {
             href={match.share?.whatsapp_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black text-sm py-3 px-4 rounded-2xl shadow-sm active:scale-[0.99] transition-all"
+            className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black text-sm py-3 px-4 rounded-2xl shadow-sm active:scale-[0.99] transition-[color,background-color,border-color,opacity,transform,box-shadow]"
           >
             <span>مشاركة المباراة عبر WhatsApp</span>
           </a>
@@ -1239,7 +1219,7 @@ export default function PublicLiveMatchPage() {
           <button
             type="button"
             onClick={handleCopyLink}
-            className="w-full flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-sm py-2.5 px-4 rounded-2xl border border-slate-200/90 shadow-2xs active:scale-[0.99] transition-all"
+            className="w-full flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-sm py-2.5 px-4 rounded-2xl border border-slate-200/90 shadow-2xs active:scale-[0.99] transition-[color,background-color,border-color,opacity,transform,box-shadow]"
           >
             {copied ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4 text-slate-500" />}
             <span>{copied ? 'تم نسخ الرابط بنجاح!' : 'نسخ رابط المتابعة المباشرة'}</span>
@@ -1281,7 +1261,7 @@ function PlayerLineupCard({ player }) {
           <span className="text-xs font-bold text-slate-900 truncate">{player.name}</span>
           {player.is_captain && (
             <span className="text-[9px] font-black bg-amber-100 text-amber-800 px-1 py-0.2 rounded-xs shrink-0">
-              © كابتن
+              كابتن
             </span>
           )}
         </div>

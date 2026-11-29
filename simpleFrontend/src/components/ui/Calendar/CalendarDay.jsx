@@ -17,9 +17,9 @@ export default function CalendarDay({ day, onSelect }) {
         type="button"
         onClick={() => onSelect?.(day)}
         disabled={!onSelect}
-        className={`mt-1 grid size-7 place-items-center rounded-xl text-xs font-black transition-all ${
+        className={`mt-1 grid size-7 place-items-center rounded-xl text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
           isToday
-            ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
+            ? 'bg-lime text-lime-ink shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
             : isSelected
               ? 'bg-emerald-100 text-emerald-800 ring-2 ring-emerald-400'
               : 'text-slate-700 hover:bg-slate-200/60'

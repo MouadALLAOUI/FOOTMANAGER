@@ -52,7 +52,7 @@ export default function Messages() {
   }
 
   const removeMessage = async (msg) => {
-    if (!window.confirm(t('admin.messages.deleteConfirm'))) return
+    if (!(await appConfirm(t('admin.messages.deleteConfirm')))) return
     try {
       await api.delete(`/admin/contact-messages/${msg.id}`)
       toast.success(t('admin.messages.deleted'))

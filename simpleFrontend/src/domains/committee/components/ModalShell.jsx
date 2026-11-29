@@ -32,7 +32,7 @@ export default function ModalShell({ children, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="خروج مؤقت"
-          className="sm:hidden absolute top-2 start-3 z-10 flex items-center gap-1.5 rounded-full bg-slate-900/85 hover:bg-slate-900 text-white px-3 py-1 text-xs font-black shadow-lg backdrop-blur-md active:scale-95 transition-all cursor-pointer border border-white/20"
+          className="sm:hidden absolute top-2 start-3 z-10 flex items-center gap-1.5 rounded-full bg-slate-900/85 hover:bg-slate-900 text-white px-3 py-1 text-xs font-black shadow-lg backdrop-blur-md active:scale-95 transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer border border-white/20"
         >
           <LogOut className="size-3.5 text-amber-300 rotate-180" />
           <span>خروج مؤقت</span>

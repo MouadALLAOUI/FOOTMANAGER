@@ -77,7 +77,7 @@ export default function Step2TournamentRules({ data, onChange }) {
                   key={opt.id}
                   type="button"
                   onClick={() => onChange('tournament_format', opt.id)}
-                  className={`flex flex-col justify-between rounded-2xl border p-4 text-start transition-all cursor-pointer ${
+                  className={`flex flex-col justify-between rounded-2xl border p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                     selected
                       ? 'border-[#10B981] bg-emerald-50/50 shadow-sm ring-2 ring-[#10B981]/20'
                       : 'border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50'

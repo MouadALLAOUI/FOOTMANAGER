@@ -298,7 +298,7 @@ export default function Terrains() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث عن ملعب…"
             aria-label="ابحث عن ملعب"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
           />
           <Search className="absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
         </div>
@@ -324,7 +324,7 @@ export default function Terrains() {
           <button
             type="button"
             onClick={() => setView('grid')}
-            className={`grid size-9 place-items-center rounded-lg transition-colors ${view === 'grid' ? 'bg-green-500 text-white' : 'text-slate-400 hover:bg-slate-50'}`}
+            className={`grid size-9 place-items-center rounded-lg transition-colors ${view === 'grid' ? 'bg-lime text-lime-ink' : 'text-slate-400 hover:bg-slate-50'}`}
             title="شبكة"
           >
             <LayoutGrid className="size-4" />
@@ -332,7 +332,7 @@ export default function Terrains() {
           <button
             type="button"
             onClick={() => setView('list')}
-            className={`grid size-9 place-items-center rounded-lg transition-colors ${view === 'list' ? 'bg-green-500 text-white' : 'text-slate-400 hover:bg-slate-50'}`}
+            className={`grid size-9 place-items-center rounded-lg transition-colors ${view === 'list' ? 'bg-lime text-lime-ink' : 'text-slate-400 hover:bg-slate-50'}`}
             title="قائمة"
           >
             <List className="size-4" />

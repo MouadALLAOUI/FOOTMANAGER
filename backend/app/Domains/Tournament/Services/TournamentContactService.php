@@ -77,6 +77,18 @@ class TournamentContactService
 
         $message->save();
 
+        if ($tournament->organizer_id) {
+            \App\Domains\Notification\Services\NotificationService::push(
+                (int) $tournament->organizer_id,
+                'tournament_contact_message',
+                'رسالة جديدة من نموذج التواصل',
+                "{$message->name}: {$message->subject}",
+                ['tournament_id' => $tournament->id, 'message_id' => $message->id],
+                "/committee/tournaments/{$tournament->id}?tab=communication",
+                true,
+            );
+        }
+
         return $message;
     }
 

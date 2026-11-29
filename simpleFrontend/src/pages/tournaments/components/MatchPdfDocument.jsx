@@ -4,16 +4,16 @@ import { logoThumb } from '../../../lib/thumb'
 import { formatGroupName } from '../../../lib/groupNames'
 import { sortMatchEvents, minuteText, sideOf, eventText } from '../matchEvents'
 
-import w400 from '../../../fonts/static/NotoKufiArabic-400.ttf'
-import w600 from '../../../fonts/static/NotoKufiArabic-600.ttf'
-import w700 from '../../../fonts/static/NotoKufiArabic-700.ttf'
-import w800 from '../../../fonts/static/NotoKufiArabic-800.ttf'
+// Tajawal (OFL, static files): Noto Kufi drops initial letters such as ف, خ and ت in react-pdf.
+import w400 from '../../../fonts/static/Tajawal-Regular.ttf'
+import w700 from '../../../fonts/static/Tajawal-Bold.ttf'
+import w800 from '../../../fonts/static/Tajawal-ExtraBold.ttf'
 
 Font.register({
-  family: 'NotoKufiArabic',
+  family: 'Tajawal',
   fonts: [
     { src: w400, fontWeight: 400 },
-    { src: w600, fontWeight: 600 },
+    { src: w700, fontWeight: 600 },
     { src: w700, fontWeight: 700 },
     { src: w800, fontWeight: 800 },
   ],
@@ -45,15 +45,17 @@ function parseDate(value) {
 function fmtDateTime(value) {
   const date = parseDate(value)
   if (!date) return ''
-  const datePart = new Intl.DateTimeFormat(locale(), {
-    day: 'numeric',
-    month: 'short',
+  // Numeric dd/mm/yyyy and 24h time: month names break the order inside right-to-left text.
+  const datePart = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
     year: 'numeric',
   }).format(date)
-  const timePart = date.toLocaleTimeString(locale(), {
+  const timePart = new Intl.DateTimeFormat('en-GB', {
     hour: '2-digit',
     minute: '2-digit',
-  })
+    hourCycle: 'h23',
+  }).format(date)
   return `${datePart} \u2014 ${timePart}`
 }
 
@@ -106,7 +108,7 @@ function halfLabel(period) {
 
 function eventTextPdf(e) {
   if (e.type === 'foul') {
-    const name = e.description || [e.player_name, e.team_name].filter(Boolean).join(' • ')
+    const name = e.description || [e.player_name, e.team_name].filter(Boolean).join('، ')
     const label = eventLabel(e.type, e.punishment)
     return name ? `${name} — ${label}` : label
   }
@@ -144,7 +146,7 @@ const styles = StyleSheet.create({
   page: {
     padding: 30,
     paddingTop: 26,
-    fontFamily: 'NotoKufiArabic',
+    fontFamily: 'Tajawal',
     fontSize: 9,
     color: C.text,
     textAlign: 'right',
@@ -233,8 +235,8 @@ const styles = StyleSheet.create({
   },
   eventMinute: { fontSize: 7, fontWeight: 800, color: C.green, marginLeft: 4, minWidth: 28 },
   eventHalf: { fontSize: 6, fontWeight: 700, color: C.muted, marginLeft: 2, minWidth: 18 },
-  eventType: { fontSize: 6.8, fontWeight: 700, color: C.subtle, marginLeft: 4 },
-  eventText: { fontSize: 7.8, fontWeight: 600 },
+  eventType: { fontSize: 6.8, fontWeight: 700, color: C.subtle, marginLeft: 4, marginRight: 10, width: 64 },
+  eventText: { fontSize: 7.8, fontWeight: 600, flexGrow: 1, marginRight: 6 },
 
   empty: {
     backgroundColor: C.chipBg,

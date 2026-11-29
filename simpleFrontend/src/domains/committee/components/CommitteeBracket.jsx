@@ -76,8 +76,7 @@ export default function CommitteeBracket({ rounds, onOpenRoundDraw }) {
                     onClick={() => onOpenRoundDraw(round)}
                     className="inline-flex items-center gap-1 rounded-lg border border-[#179955]/30 bg-[#179955]/10 px-2.5 py-1 text-[11px] font-bold text-[#179955] dark:text-[#42D889] hover:bg-[#179955]/20 transition cursor-pointer"
                   >
-                    برمجة وتوقيت الدور ⚙️
-                  </button>
+                    برمجة وتوقيت الدور </button>
                 )}
               </div>
             }

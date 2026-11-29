@@ -1,27 +1,22 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import {
-  CheckCircle2,
-  XCircle,
-  Swords,
-  Plus,
-  Trash2,
-  Shield,
-  Clock,
-} from 'lucide-react'
+import { CheckCircle2, XCircle, Swords, Plus, Trash2, Shield, Clock, CircleDot, Goal, RefreshCw } from 'lucide-react'
 import api from '../../../api/client'
 import { useToast } from '../../../components/ui/Toast'
 import { toastApiError } from '../../../lib/errors'
 import { Button, Modal, inputClass, selectClass } from '../../../components/dashboard/ui'
+import { YellowCardIcon, RedCardIcon } from '../../../components/ui/MatchIcons'
+import { IconSlot } from '../../../components/ui/MatchIcons'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 const EVENT_TYPES = [
-  { key: 'goal', label: 'هدف', icon: '⚽' },
-  { key: 'penalty_goal', label: 'ركلة جزاء', icon: '🥅' },
-  { key: 'own_goal', label: 'هدف عكسي', icon: '⚽❌' },
-  { key: 'yellow_card', label: 'بطاقة صفراء', icon: '🟨' },
-  { key: 'red_card', label: 'بطاقة حمراء', icon: '🟥' },
-  { key: 'substitution', label: 'تبديل', icon: '🔄' },
+  { key: 'goal', label: 'هدف', icon: CircleDot },
+  { key: 'penalty_goal', label: 'ركلة جزاء', icon: Goal },
+  { key: 'own_goal', label: 'هدف عكسي', icon: CircleDot },
+  { key: 'yellow_card', label: 'بطاقة صفراء', icon: YellowCardIcon },
+  { key: 'red_card', label: 'بطاقة حمراء', icon: RedCardIcon },
+  { key: 'substitution', label: 'تبديل', icon: RefreshCw },
 ]
 
 export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' }) {
@@ -322,13 +317,13 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
                       setAssistPlayerId('')
                       setSubInPlayerId('')
                     }}
-                    className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all ${
+                    className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       active
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm'
                         : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                     }`}
                   >
-                    <span>{tItem.icon}</span>
+                    <span><IconSlot icon={tItem.icon} /></span>
                     <span>{tItem.label}</span>
                   </button>
                 )
@@ -345,7 +340,7 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
                   setAssistPlayerId('')
                   setSubInPlayerId('')
                 }}
-                className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition-all ${
+                className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   Number(eventTeamId) === hostTeamId
                     ? 'border-emerald-500 bg-white text-emerald-700 shadow-sm ring-2 ring-emerald-500/20'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -363,7 +358,7 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
                   setAssistPlayerId('')
                   setSubInPlayerId('')
                 }}
-                className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition-all ${
+                className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   Number(eventTeamId) === oppTeamId
                     ? 'border-emerald-500 bg-white text-emerald-700 shadow-sm ring-2 ring-emerald-500/20'
                     : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
@@ -500,13 +495,13 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
                   return (
                     <div
                       key={ev.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 bg-white p-2.5 shadow-sm transition-all hover:border-slate-200"
+                      className="flex items-center justify-between rounded-xl border border-slate-100 bg-white p-2.5 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-slate-200"
                     >
                       <div className="flex items-center gap-3">
                         <span className="flex size-7 items-center justify-center rounded-lg bg-slate-100 text-xs font-black text-slate-700">
                           {ev.minute}&apos;
                         </span>
-                        <span className="text-base">{typeObj?.icon || '⚽'}</span>
+                        <span className="text-base">{typeObj?.icon || CircleDot}</span>
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-black text-slate-900">
@@ -590,7 +585,7 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
             <div className="max-h-64 space-y-3 overflow-y-auto pe-1">
               {reviewGoals.length > 0 && (
                 <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3">
-                  <p className="mb-2 text-xs font-black text-emerald-800">⚽ الأهداف المسجلة</p>
+                  <p className="mb-2 text-xs font-black text-emerald-800">الأهداف المسجلة</p>
                   <div className="space-y-1.5">
                     {reviewGoals.map((ev) => (
                       <div
@@ -619,7 +614,7 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
 
               {reviewCards.length > 0 && (
                 <div className="rounded-xl border border-amber-100 bg-amber-50/40 p-3">
-                  <p className="mb-2 text-xs font-black text-amber-800">🟨 البطاقات</p>
+                  <p className="mb-2 text-xs font-black text-amber-800">البطاقات</p>
                   <div className="space-y-1.5">
                     {reviewCards.map((ev) => (
                       <div
@@ -627,7 +622,7 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
                         className="flex items-center justify-between rounded-lg bg-white px-3 py-1.5 text-xs font-semibold shadow-xs"
                       >
                         <div className="flex items-center gap-2">
-                          <span>{ev.type === 'red_card' ? '🟥' : '🟨'}</span>
+                          <span>{ev.type === 'red_card' ? RedCardIcon : YellowCardIcon}</span>
                           <span className="font-bold text-slate-700">{ev.minute}&apos;</span>
                           <span className="font-black text-slate-800">{ev.player_name || 'لاعب'}</span>
                           {ev.description && (
@@ -647,7 +642,7 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
 
               {reviewSubs.length > 0 && (
                 <div className="rounded-xl border border-sky-100 bg-sky-50/40 p-3">
-                  <p className="mb-2 text-xs font-black text-sky-800">🔄 التبديلات</p>
+                  <p className="mb-2 text-xs font-black text-sky-800">التبديلات</p>
                   <div className="space-y-1.5">
                     {reviewSubs.map((ev) => (
                       <div
@@ -674,7 +669,7 @@ export default function ScoreModal({ match, onClose, onSaved, mode = 'submit' })
             </div>
           ) : (
             <p className="text-center text-xs font-semibold text-slate-400">
-              سجل النتيجة الفريق المنافس — يرجى التأكد من صحتها قبل التأكيد.
+              سجل النتيجة الفريق المنافس. يرجى التأكد من صحتها قبل التأكيد.
             </p>
           )}
 

@@ -2,22 +2,7 @@ import i18n from '../../../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import {
-  Check,
-  CheckCircle2,
-  Handshake,
-  Inbox,
-  MapPin,
-  Search,
-  Send,
-  SlidersHorizontal,
-  Sparkles,
-  UserPlus,
-  Users,
-  X,
-  XCircle,
-  Zap,
-} from 'lucide-react'
+import { Check, CheckCircle2, Handshake, Inbox, MapPin, Search, Send, SlidersHorizontal, Sparkles, UserPlus, Users, X, XCircle, Zap, Hand, Shield, Settings, CircleDot } from 'lucide-react'
 import api from '../../../api/client'
 import { useApi } from '../../../hooks/useApi'
 import { useMatchRequests, useCitiesSelect } from '../../../api/queries'
@@ -40,14 +25,15 @@ import { useToast } from '../../../components/ui/Toast'
 import { useAuth } from '../../../context/AuthContext'
 import { photoThumb } from '../../../lib/thumb'
 import { toastApiError } from '../../../lib/errors'
+import { IconSlot } from '../../../components/ui/MatchIcons'
 
 const positionLabels = { get goalkeeper() { return i18n.t('dash.goalkeeper') }, get defender() { return i18n.t('dash.defender') }, get midfielder() { return i18n.t('dash.midfielder') }, get forward() { return i18n.t('dash.striker') } }
 const skillLabels = { get beginner() { return i18n.t('dash.beginner') }, get amateur() { return i18n.t('dash.amateur') }, get semi_pro() { return i18n.t('dash.semiPro') }, get pro() { return i18n.t('dash.pro') } }
 const positionOptions = () => [
-  { value: 'goalkeeper', label: i18n.t('dash.goalkeeper'), icon: '🧤' },
-  { value: 'defender', label: i18n.t('dash.defender'), icon: '🛡️' },
-  { value: 'midfielder', label: i18n.t('dash.midfield'), icon: '⚙️' },
-  { value: 'forward', label: i18n.t('dash.striker'), icon: '⚽' },
+  { value: 'goalkeeper', label: i18n.t('dash.goalkeeper'), icon: Hand },
+  { value: 'defender', label: i18n.t('dash.defender'), icon: Shield },
+  { value: 'midfielder', label: i18n.t('dash.midfield'), icon: Settings },
+  { value: 'forward', label: i18n.t('dash.striker'), icon: CircleDot },
 ]
 
 function SearchBar({ meta }) {
@@ -85,7 +71,7 @@ function SearchBar({ meta }) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('dash.searchPlayerByName')}
             aria-label={t('dash.searchPlayerByName2')}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pe-4 ps-10 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pe-4 ps-10 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10"
           />
           {search && (
             <button
@@ -101,7 +87,7 @@ function SearchBar({ meta }) {
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-bold transition-all ${
+          className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
             expanded ? 'border-green-500 bg-green-50 text-green-700' : 'border-slate-200 bg-white text-slate-600'
           }`}
         >
@@ -117,7 +103,7 @@ function SearchBar({ meta }) {
               <option value="">{t('dash.allPositions')}</option>
               {positionOptions().map((p) => (
                 <option key={p.value} value={p.value}>
-                  {p.icon} {p.label}
+                  <IconSlot icon={p.icon} /> {p.label}
                 </option>
               ))}
             </select>
@@ -197,7 +183,7 @@ function InviteModal({ player, hosted, onClose, onSaved }) {
           <div className="min-w-0">
             <p className="truncate text-sm font-extrabold text-slate-900">{player.user?.name}</p>
             <p className="text-[11px] font-semibold text-slate-400">
-              {positionLabels[player.position] || player.position || t('dash.player')} • {skillLabels[player.skill_level] || player.skill_level || ''}
+              {positionLabels[player.position] || player.position || t('dash.player')}، {skillLabels[player.skill_level] || player.skill_level || ''}
             </p>
           </div>
           <span className="ms-auto inline-flex items-center gap-1 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs font-black text-amber-600 ring-1 ring-amber-200">
@@ -221,13 +207,13 @@ function InviteModal({ player, hosted, onClose, onSaved }) {
                     key={m.id}
                     type="button"
                     onClick={() => setMatchId(String(m.id))}
-                    className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-start transition-all ${
+                    className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       selected ? 'border-green-500 bg-green-50' : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
                     <span
-                      className={`grid size-6 shrink-0 place-items-center rounded-full border transition-all ${
-                        selected ? 'border-green-500 bg-green-500 text-white' : 'border-slate-300 text-transparent'
+                      className={`grid size-6 shrink-0 place-items-center rounded-full border transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
+                        selected ? 'border-green-500 bg-lime text-lime-ink' : 'border-slate-300 text-transparent'
                       }`}
                     >
                       <Check className="size-3.5" />
@@ -429,7 +415,7 @@ function Applications({ hosted }) {
                       <StatusBadge status={app.status} />
                     </div>
                     <p className="mt-0.5 text-[11px] font-semibold text-slate-400">
-                      {positionLabels[pf.position] || pf.position || t('dash.player')} • {skillLabels[pf.skill_level] || pf.skill_level || '—'} •{' '}
+                      {positionLabels[pf.position] || pf.position || t('dash.player')}، {skillLabels[pf.skill_level] || pf.skill_level || '—'}، {' '}
                       {labelFor(app.type)}
                     </p>
                   </div>

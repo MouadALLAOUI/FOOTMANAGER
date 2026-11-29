@@ -10,13 +10,13 @@ export default function TeamChip({ entry, onDragStart, locked, onClick }) {
       draggable={!locked}
       onDragStart={onDragStart}
       onClick={onClick}
-      className={`flex items-center gap-2.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] shadow-2xs transition ${
+      className={`flex items-center gap-2.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2 text-xs font-bold text-ink dark:text-on-ink shadow-2xs transition ${
         locked
           ? 'cursor-default opacity-80'
-          : 'cursor-grab hover:border-[#B8F000] dark:hover:border-[#D0FF38] active:cursor-grabbing'
+          : 'cursor-grab hover:border-lime dark:hover:border-[#D0FF38] active:cursor-grabbing'
       }`}
     >
-      {!locked && <GripVertical className="size-3.5 shrink-0 text-[#65706A] dark:text-[#B2B9B3]" />}
+      {!locked && <GripVertical className="size-3.5 shrink-0 text-muted dark:text-[#B2B9B3]" />}
       <button
         type="button"
         onClick={(e) => {

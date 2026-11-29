@@ -71,7 +71,7 @@ export default function CommitteeSponsors({ tournament, refresh }) {
   }
 
   const remove = async (item) => {
-    if (!window.confirm(t('committee.content.confirmDelete'))) return
+    if (!(await appConfirm(t('committee.content.confirmDelete')))) return
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/sponsors/${item.id}`)
       toast.success(t('committee.content.deleted'))
@@ -120,7 +120,7 @@ export default function CommitteeSponsors({ tournament, refresh }) {
                   <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-black text-slate-500">#{item.order_index ?? 0}</span>
                 </div>
                 <div className="mt-0.5 flex items-center gap-2">
-                  {item.level && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[9px] font-black uppercase text-amber-600">{item.level}</span>}
+                  {item.level && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[9px] font-black text-amber-600">{item.level}</span>}
                   {item.link && <span className="truncate text-[10px] font-semibold text-sky-600">{item.link}</span>}
                 </div>
               </div>

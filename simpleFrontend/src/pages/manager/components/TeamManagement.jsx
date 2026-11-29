@@ -35,7 +35,7 @@ function WhatsAppButton({ player }) {
       className="grid size-8 place-items-center rounded-xl bg-green-50 text-green-600 transition-colors hover:bg-green-100"
       title={t('ov.team.whatsapp')}
     >
-      <svg viewBox="0 0 24 24" className="size-3.5 fill-current">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5 fill-current">
         <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 11.6 11.6 0 0 1-4.6-4c-.5-.7-1.1-1.8-1-3 .1-.7.7-1.4 1.3-1.6h.7c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.4.5c-.2.2-.3.4-.1.7a10 10 0 0 0 2 2.4c.7.6 1.4 1 2 1.3.3.2.5.1.7-.1l.6-.7c.2-.3.4-.2.7-.1l1.8.9c.3.2.5.3.6.4.1.1.1.6 0 1Z" />
       </svg>
     </a>
@@ -146,7 +146,7 @@ export default function TeamManagement() {
                   </div>
                   <p className="text-[11px] font-semibold text-slate-400">
                     {positionLabels[p.position] && t('ov.positions.' + p.position) || positionLabels[p.position] || p.position || '—'}
-                    {p.player_profile?.age ? ` • ${t('ov.team.yearsOld', { count: p.player_profile.age })}` : ''}
+                    {p.player_profile?.age ? `، ${t('ov.team.yearsOld', { count: p.player_profile.age })}` : ''}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5" onClick={(e) => e.stopPropagation()}>

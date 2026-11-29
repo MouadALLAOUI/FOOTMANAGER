@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarDays, MapPin, Ruler, Star, Users } from 'lucide-react'
+import { CalendarDays, MapPin, Ruler, Star, Users, CircleDot } from 'lucide-react'
 import {
   usePublicManagerProfile,
   usePublicPlayerProfile,
@@ -89,7 +89,7 @@ function ManagerBody({ id, onClose }) {
                   {team.name}
                 </p>
                 <p className="mt-0.5 truncate text-[11px] font-semibold text-slate-400">
-                  {[team.city, team.category].filter(Boolean).join(' • ')}
+                  {[team.city, team.category].filter(Boolean).join('، ')}
                 </p>
               </div>
               {team.players_count != null && (
@@ -105,7 +105,7 @@ function ManagerBody({ id, onClose }) {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-extrabold text-slate-900">{team.name}</p>
                 <p className="mt-0.5 truncate text-[11px] font-semibold text-slate-400">
-                  {[team.city, team.category].filter(Boolean).join(' • ')}
+                  {[team.city, team.category].filter(Boolean).join('، ')}
                 </p>
               </div>
               {team.players_count != null && (
@@ -149,23 +149,23 @@ function PlayerBody({ id, onClose }) {
       <div className="grid grid-cols-2 gap-2.5">
         <div className="rounded-2xl bg-slate-50 p-3 text-center">
           <p className="text-base font-black tabular-nums text-slate-900">{p.age ?? '—'}</p>
-          <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">{t('profile.public.age')}</p>
+          <p className="mt-0.5 text-[10px] font-bold text-slate-400">{t('profile.public.age')}</p>
         </div>
         <div className="rounded-2xl bg-slate-50 p-3 text-center">
           <p className="text-base font-black tabular-nums text-slate-900">
             {p.height_cm != null ? `${p.height_cm} ${t('profile.public.cm')}` : '—'}
           </p>
-          <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">{t('profile.public.height')}</p>
+          <p className="mt-0.5 text-[10px] font-bold text-slate-400">{t('profile.public.height')}</p>
         </div>
         <div className="rounded-2xl bg-slate-50 p-3 text-center">
           <p className="text-base font-black tabular-nums text-slate-900">
             {p.weight_kg != null ? `${p.weight_kg} ${t('profile.public.kg')}` : '—'}
           </p>
-          <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">{t('profile.public.weight')}</p>
+          <p className="mt-0.5 text-[10px] font-bold text-slate-400">{t('profile.public.weight')}</p>
         </div>
         <div className="rounded-2xl bg-slate-50 p-3 text-center">
           <p className="text-base font-black text-slate-900">{p.preferred_foot || '—'}</p>
-          <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">{t('profile.public.foot')}</p>
+          <p className="mt-0.5 text-[10px] font-bold text-slate-400">{t('profile.public.foot')}</p>
         </div>
       </div>
 
@@ -251,7 +251,7 @@ function OwnerBody({ id }) {
         <div className="space-y-2">
           {o.terrains.map((ter) => (
             <div key={ter.id} className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-base ring-1 ring-slate-200">{ter.type || '⚽'}</span>
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-base ring-1 ring-slate-200">{ter.type || CircleDot}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-extrabold text-slate-900">{ter.name}</p>
                 {ter.city && (

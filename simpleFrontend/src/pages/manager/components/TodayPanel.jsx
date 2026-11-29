@@ -69,7 +69,7 @@ function ChallengeRow({ c }) {
           )}
         </p>
         <p className="mt-0.5 text-[11px] font-semibold text-slate-400">
-          {formatTime(c.match_datetime)} • {c.stadium?.name || c.custom_terrain_name || t('ov.common.unspecifiedStadium')}
+          {formatTime(c.match_datetime)}، {c.stadium?.name || c.custom_terrain_name || t('ov.common.unspecifiedStadium')}
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
@@ -86,7 +86,7 @@ function ChallengeRow({ c }) {
           type="button"
           disabled={busy}
           onClick={() => respond('accept')}
-          className="grid size-8 place-items-center rounded-xl bg-green-500 text-white hover:bg-green-600"
+          className="grid size-8 place-items-center rounded-xl bg-lime text-lime-ink hover:opacity-90"
           title={t('ov.common.accept')}
         >
           <Check className="size-3.5" />
@@ -124,7 +124,7 @@ function AppRow({ app }) {
         <p className="truncate text-xs font-extrabold text-slate-800">{p?.name}</p>
         <p className="mt-0.5 text-[11px] font-semibold text-slate-400">
           {positionLabels[pf.position] && t('ov.positions.' + pf.position) || positionLabels[pf.position] || pf.position || t('ov.common.player')}{' '}
-          {pf.skill_level ? `• ${pf.skill_level}` : ''}
+          {pf.skill_level ? `، ${pf.skill_level}` : ''}
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
@@ -141,7 +141,7 @@ function AppRow({ app }) {
           type="button"
           disabled={busy}
           onClick={() => respond('accept')}
-          className="grid size-8 place-items-center rounded-xl bg-green-500 text-white hover:bg-green-600"
+          className="grid size-8 place-items-center rounded-xl bg-lime text-lime-ink hover:opacity-90"
           title={t('ov.common.accept')}
         >
           <Check className="size-3.5" />

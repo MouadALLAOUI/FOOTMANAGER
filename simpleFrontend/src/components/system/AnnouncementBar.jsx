@@ -6,7 +6,7 @@ import { usePublicSettings } from '../../api/queries'
 const TONES = {
   promo: { icon: Megaphone, bar: 'bg-[#16a34a] text-white' },
   info: { icon: Info, bar: 'bg-[#16a34a] text-white' },
-  success: { icon: CircleCheck, bar: 'bg-emerald-600 text-white' },
+  success: { icon: CircleCheck, bar: 'bg-lime text-lime-ink' },
   warning: { icon: TriangleAlert, bar: 'bg-amber-500 text-white' },
   alert: { icon: TriangleAlert, bar: 'bg-amber-500 text-white' },
 }
@@ -179,7 +179,7 @@ export default function AnnouncementBar({ announcements: propAnnouncements = [],
                 type="button"
                 tabIndex={-1}
                 onClick={() => setIndex(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ${
                   i === safeIndex ? 'w-4 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'
                 }`}
               />

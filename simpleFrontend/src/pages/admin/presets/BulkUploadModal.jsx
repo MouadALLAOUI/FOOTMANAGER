@@ -227,7 +227,7 @@ export default function BulkUploadModal({
                 onClick={() => setCategory(cat)}
                 disabled={busy}
                 className={cn(
-                  'rounded-xl px-4 py-2 text-xs font-bold transition-all',
+                  'rounded-xl px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow]',
                   category === cat
                     ? 'bg-slate-900 text-white shadow-sm ring-1 ring-slate-900'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80',
@@ -246,7 +246,7 @@ export default function BulkUploadModal({
           onDrop={handleDrop}
           onClick={() => !busy && fileInputRef.current?.click()}
           className={cn(
-            'group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-all',
+            'group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow]',
             isDragging
               ? 'border-emerald-500 bg-emerald-50/60 ring-4 ring-emerald-100'
               : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-100/50',
@@ -317,7 +317,7 @@ export default function BulkUploadModal({
                       <span className="truncate max-w-[200px]" title={item.file.name}>
                         {item.file.name}
                       </span>
-                      <span>•</span>
+                      <span>،</span>
                       <span>{formatBytes(item.size)}</span>
                     </div>
                   </div>

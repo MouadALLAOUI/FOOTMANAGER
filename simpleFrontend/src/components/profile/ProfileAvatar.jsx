@@ -45,8 +45,8 @@ export default function ProfileAvatar({
 
   return (
     <span
-      className={`grid shrink-0 place-items-center font-black text-white ${rounded} ${className} ${
-        avatarColor ? '' : 'bg-gradient-to-br from-green-400 to-emerald-600'
+      className={`grid shrink-0 place-items-center font-black ${avatarColor ? 'text-white' : 'text-ink'} ${rounded} ${className} ${
+        avatarColor ? '' : 'bg-lime'
       }`}
       style={avatarColor ? { background: avatarColor } : undefined}
     >

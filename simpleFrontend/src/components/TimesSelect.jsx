@@ -112,9 +112,9 @@ export default function TimesSelect({
           type="button"
           disabled={disabled || closed}
           onClick={() => onChange?.(s.start)}
-          className={`h-14 flex flex-col items-center justify-center rounded-xl border px-1 text-center transition-all cursor-pointer ${
+          className={`h-14 flex flex-col items-center justify-center rounded-xl border px-1 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
             isSelected
-              ? 'bg-emerald-500 text-white font-black shadow-md border-emerald-600 ring-2 ring-emerald-500/20'
+              ? 'bg-lime text-lime-ink font-black shadow-md border-emerald-600 ring-2 ring-emerald-500/20'
               : 'border-slate-200 bg-white text-slate-800 hover:border-emerald-400 hover:bg-emerald-50/50'
           }`}
         >
@@ -199,9 +199,9 @@ export default function TimesSelect({
                       type="button"
                       disabled={disabled}
                       onClick={() => onDurationChange?.(m)}
-                      className={`h-10 rounded-xl px-4 text-sm font-bold transition-all cursor-pointer ${
+                      className={`h-10 rounded-xl px-4 text-sm font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                         duration === m
-                          ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
+                          ? 'bg-lime text-lime-ink shadow-md shadow-emerald-600/30'
                           : 'border border-slate-200 bg-white text-slate-700 hover:border-emerald-400 hover:bg-emerald-50'
                       }`}
                     >
@@ -211,7 +211,7 @@ export default function TimesSelect({
                 </div>
                 {endTime && (
                   <p className="text-xs font-semibold text-slate-600">
-                    {value} — {endTime}
+                    {value} إلى {endTime}
                   </p>
                 )}
               </div>

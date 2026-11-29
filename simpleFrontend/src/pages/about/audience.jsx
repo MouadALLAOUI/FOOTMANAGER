@@ -28,7 +28,7 @@ export default function AboutAudience() {
           {roles.map(({ key, icon: Icon, soft, hover, ring }, i) => (
             <Reveal key={key} delay={i * 90}>
               <article
-                className={`group h-full rounded-[26px] bg-white p-8 text-center shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] ${ring}`}
+                className={`group h-full rounded-[26px] bg-white p-8 text-center shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] ${ring}`}
               >
                 <div className={`mx-auto grid size-[70px] place-items-center rounded-[22px] ${soft} transition-colors duration-300 ${hover}`}>
                   <FontAwesomeIcon icon={Icon} className="size-8 transition-transform duration-300 ease-out group-hover:scale-110" />

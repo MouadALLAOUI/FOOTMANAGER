@@ -11,6 +11,7 @@ import {
   faArrowRight,
   faArrowLeft,
 } from '@fortawesome/free-solid-svg-icons'
+import { CircleDot } from 'lucide-react'
 
 export default function Pending() {
   const { user, logout, refresh } = useAuth()
@@ -179,7 +180,7 @@ export default function Pending() {
           <div className="mt-4 w-full rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/90 via-white to-green-50/70 p-4 text-start shadow-sm sm:p-5">
             <div className="flex items-start gap-3.5">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-xl ring-1 ring-emerald-500/20">
-                ⚽
+                <CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-black text-slate-900">
@@ -194,7 +195,7 @@ export default function Pending() {
             <button
               type="button"
               onClick={() => navigate('/onboarding')}
-              className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-green-500 font-extrabold text-white shadow-lg shadow-green-500/20 transition-all hover:bg-green-600 active:scale-[0.99]"
+              className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-lime font-extrabold text-lime-ink shadow-lg shadow-green-500/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-[0.99]"
             >
               <span>متابعة إعداد الفريق الآن</span>
               <FontAwesomeIcon icon={faArrowLeft} className="size-3.5 rtl:rotate-0 ltr:rotate-180" />
@@ -221,7 +222,7 @@ export default function Pending() {
 
       {/* Footer */}
       <footer className="relative z-10 text-center text-xs font-medium text-slate-400">
-        أجي نقصرو © {new Date().getFullYear()} — منصة تنظيم مباريات كرة القدم
+        أجي نقصرو {new Date().getFullYear()}، منصة تنظيم مباريات كرة القدم
       </footer>
     </div>
   )

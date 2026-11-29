@@ -187,7 +187,7 @@
   padding: 40px 44px;
   border-radius: 0 0 22px 22px;
   color: #111827;
-  font-family: -apple-system, 'Segoe UI', Tahoma, 'Noto Kufi Arabic', Arial, sans-serif;
+  font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
   font-size: 12px;
   line-height: 1.6;
   direction: rtl;

@@ -371,7 +371,7 @@ export default function TournamentWizard() {
               type="button"
               onClick={handlePrev}
               disabled={currentStep === 1}
-              className="flex h-12 sm:h-13 min-w-[90px] sm:min-w-[120px] items-center justify-center gap-2 rounded-2xl border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-black text-xs sm:text-sm transition-all active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+              className="flex h-12 sm:h-13 min-w-[90px] sm:min-w-[120px] items-center justify-center gap-2 rounded-2xl border-2 border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-black text-xs sm:text-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
             >
               <ArrowRight className="size-4.5 rtl:rotate-0" />
               <span>السابق</span>
@@ -392,7 +392,7 @@ export default function TournamentWizard() {
               type="button"
               disabled={saving}
               onClick={() => saveTournamentDraft()}
-              className="hidden sm:flex h-12 sm:h-13 items-center justify-center gap-1.5 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm px-4 transition-all active:scale-95 cursor-pointer"
+              className="hidden sm:flex h-12 sm:h-13 items-center justify-center gap-1.5 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm px-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 cursor-pointer"
             >
               <Save className="size-4 text-slate-500" />
               <span>حفظ كمسودة</span>
@@ -403,7 +403,7 @@ export default function TournamentWizard() {
                 type="button"
                 disabled={saving}
                 onClick={handleNext}
-                className="flex h-12 sm:h-13 min-w-[140px] sm:min-w-[200px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-xs sm:text-base shadow-lg shadow-[#10B981]/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+                className="flex h-12 sm:h-13 min-w-[140px] sm:min-w-[200px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-xs sm:text-base shadow-lg shadow-[#10B981]/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-[1.02] active:scale-95 cursor-pointer"
               >
                 <span>المتابعة للخطوة التالية</span>
                 <ArrowLeft className="size-4.5 rtl:rotate-0" />
@@ -412,7 +412,7 @@ export default function TournamentWizard() {
               <button
                 type="button"
                 onClick={() => navigate(`/committee/tournaments/${tour?.id || ''}`)}
-                className="flex h-12 sm:h-13 min-w-[150px] sm:min-w-[220px] items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs sm:text-sm shadow-xl transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+                className="flex h-12 sm:h-13 min-w-[150px] sm:min-w-[220px] items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs sm:text-sm shadow-xl transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-[1.02] active:scale-95 cursor-pointer"
               >
                 <Trophy className="size-4 text-amber-400" />
                 <span>مركز إدارة البطولة</span>

@@ -51,7 +51,7 @@ export function OwnerBookingCard({ booking, onDecide, onView, whatsappUrl, terra
           onView()
         }
       } : undefined}
-      className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
+      className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
     >
       <div className="flex items-start justify-between gap-3 p-5 pb-3">
         <div className="min-w-0">
@@ -65,7 +65,7 @@ export function OwnerBookingCard({ booking, onDecide, onView, whatsappUrl, terra
             <StatusBadge status={booking.status} />
           </div>
           <p className="mt-1.5 text-[11px] font-semibold text-slate-400">
-            {typeof terrainName === 'string' ? terrainName : typeof booking.terrain?.name === 'string' ? booking.terrain.name : t('dash.field3')} • {reservationTypeLabels[booking.reservation_type] || '—'}
+            {typeof terrainName === 'string' ? terrainName : typeof booking.terrain?.name === 'string' ? booking.terrain.name : t('dash.field3')}، {reservationTypeLabels[booking.reservation_type] || '—'}
           </p>
         </div>
         <div className="shrink-0 rounded-2xl bg-green-50 px-3 py-2 text-center">
@@ -96,7 +96,7 @@ export function OwnerBookingCard({ booking, onDecide, onView, whatsappUrl, terra
           {isGuest ? (
             <p className="flex items-center gap-1 truncate text-[10px] text-slate-400">
               <Users className="size-3" />
-              زبون • {booking.guest_phone || booking.guest_email || t('dash.noContactInfo')}
+              زبون، {booking.guest_phone || booking.guest_email || t('dash.noContactInfo')}
             </p>
           ) : (
             <p className="flex items-center gap-1 truncate text-[10px] text-slate-400">

@@ -29,14 +29,14 @@ export default function Step7ReviewPublish({
     {
       id: 1,
       title: 'المعلومات الأساسية والموقع',
-      desc: hasBasicInfo ? `${tournament.name} • ${tournament.start_date}` : 'اسم البطولة أو تاريخ البداية مفقود',
+      desc: hasBasicInfo ? `${tournament.name}، ${tournament.start_date}` : 'اسم البطولة أو تاريخ البداية مفقود',
       isComplete: hasBasicInfo,
       stepId: 1,
     },
     {
       id: 2,
       title: 'الصيغة الرياضية والقواعد',
-      desc: hasFormat ? `الصيغة: ${tournament.tournament_format} • ${tournament.teams_count} فرق` : 'لم يتم تحديد صيغة صالحة',
+      desc: hasFormat ? `الصيغة: ${tournament.tournament_format}، ${tournament.teams_count} فرق` : 'لم يتم تحديد صيغة صالحة',
       isComplete: hasFormat,
       stepId: 2,
     },
@@ -106,7 +106,7 @@ export default function Step7ReviewPublish({
             {checklist.map((item) => (
               <div
                 key={item.id}
-                className={`flex items-center justify-between gap-3 p-4 rounded-2xl border transition-all ${
+                className={`flex items-center justify-between gap-3 p-4 rounded-2xl border transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   item.isComplete
                     ? 'border-emerald-200/80 bg-emerald-50/40'
                     : 'border-amber-200/80 bg-amber-50/40'

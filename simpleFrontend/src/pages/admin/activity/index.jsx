@@ -94,7 +94,7 @@ export default function ActivityLog() {
           <select
             value={type}
             onChange={(e) => { setType(e.target.value); setPage(1) }}
-            className="h-11 cursor-pointer rounded-2xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 outline-none transition-all focus:border-green-500/60 focus:ring-4 focus:ring-green-500/10"
+            className="h-11 cursor-pointer rounded-2xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] focus:border-green-500/60 focus:ring-4 focus:ring-green-500/10"
           >
             <option value="all">{t('admin.activity.allTypes')}</option>
             {typeOptions.map(([val, meta]) => (

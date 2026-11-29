@@ -1,22 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import {
-  CalendarDays,
-  CheckCircle2,
-  Clock,
-  Flag,
-  MapPin,
-  Pause,
-  Play,
-  RotateCcw,
-  Shield,
-  SkipForward,
-  Trash2,
-  Trophy,
-  Undo2,
-  Users,
-} from 'lucide-react'
+import { CalendarDays, CheckCircle2, Clock, Flag, MapPin, Pause, Play, RotateCcw, Shield, SkipForward, Trash2, Trophy, Undo2, Users, RefreshCw, Flame, Goal, CircleDot, Pin } from 'lucide-react'
 import api from '../../../api/client'
 import { useApi } from '../../../hooks/useApi'
 import { SectionError } from '../../../components/errors'
@@ -34,6 +19,7 @@ import SubstitutionModal from './components/SubstitutionModal'
 import EndMatchModal from './components/EndMatchModal'
 import RosterSelectionModal from './components/RosterSelectionModal'
 import Jersey from './components/Jersey'
+import { YellowCardIcon, RedCardIcon } from '../../../components/ui/MatchIcons'
 
 const HALF_MINUTES = 45
 const pad2 = (n) => String(n).padStart(2, '0')
@@ -56,19 +42,19 @@ const mapEventIcon = (type) => {
   switch (type) {
     case 'yellow_card':
     case 'second_yellow':
-      return '🟨'
+      return YellowCardIcon
     case 'red_card':
-      return '🟥'
+      return RedCardIcon
     case 'substitution':
-      return '🔄'
+      return RefreshCw
     case 'own_goal':
-      return '🔥'
+      return Flame
     case 'penalty_goal':
-      return '🥅'
+      return Goal
     case 'goal':
-      return '⚽'
+      return CircleDot
     default:
-      return '📌'
+      return Pin
   }
 }
 
@@ -377,7 +363,7 @@ export default function LiveMatch() {
   }
 
   const deleteEvent = async (ev) => {
-    if (!window.confirm(t('live.deleteConfirm'))) return
+    if (!(await appConfirm(t('live.deleteConfirm')))) return
     try {
       await api.delete(`/v1/live/events/${ev.id}`)
       toast.success(t('live.toast.eventDeleted'))
@@ -477,7 +463,7 @@ export default function LiveMatch() {
                 {isLive ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3 py-0.5 text-[11px] font-black text-white shadow-sm animate-pulse">
                     <span className="size-1.5 rounded-full bg-white" />
-                    مباشر •
+                    مباشر، 
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-0.5 text-[11px] font-black text-slate-600">
@@ -558,9 +544,9 @@ export default function LiveMatch() {
             <button
               type="button"
               onClick={() => setActiveTab('players')}
-              className={`flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-black transition-all ${
+              className={`flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 activeTab === 'players'
-                  ? 'bg-emerald-600 text-white shadow-md'
+                  ? 'bg-lime text-lime-ink shadow-md'
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300'
               }`}
             >
@@ -571,9 +557,9 @@ export default function LiveMatch() {
             <button
               type="button"
               onClick={() => setActiveTab('events')}
-              className={`flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-black transition-all ${
+              className={`flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 activeTab === 'events'
-                  ? 'bg-emerald-600 text-white shadow-md'
+                  ? 'bg-lime text-lime-ink shadow-md'
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300'
               }`}
             >
@@ -588,9 +574,9 @@ export default function LiveMatch() {
             <button
               type="button"
               onClick={() => setActiveTab('summary')}
-              className={`flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-black transition-all ${
+              className={`flex items-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 activeTab === 'summary'
-                  ? 'bg-emerald-600 text-white shadow-md'
+                  ? 'bg-lime text-lime-ink shadow-md'
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300'
               }`}
             >
@@ -607,7 +593,7 @@ export default function LiveMatch() {
                 <button
                   type="button"
                   onClick={() => setActiveMobileTeam('home')}
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border p-2.5 text-xs font-black transition-all ${
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border p-2.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     activeMobileTeam === 'home'
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-800 shadow-sm'
                       : 'border-slate-200 bg-white text-slate-600'
@@ -619,7 +605,7 @@ export default function LiveMatch() {
                 <button
                   type="button"
                   onClick={() => setActiveMobileTeam('away')}
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border p-2.5 text-xs font-black transition-all ${
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-2xl border p-2.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     activeMobileTeam === 'away'
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-800 shadow-sm'
                       : 'border-slate-200 bg-white text-slate-600'
@@ -1117,7 +1103,7 @@ export default function LiveMatch() {
             <button
               type="button"
               onClick={() => setEndModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-2xl bg-rose-600 px-4 py-2 text-xs font-black text-white shadow-sm transition-all hover:bg-rose-700 active:scale-95"
+              className="flex items-center gap-1.5 rounded-2xl bg-rose-600 px-4 py-2 text-xs font-black text-white shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-rose-700 active:scale-95"
             >
               <Flag className="size-3.5" />
               <span>إنهاء المباراة</span>

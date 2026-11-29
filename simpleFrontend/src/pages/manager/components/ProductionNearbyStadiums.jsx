@@ -105,7 +105,7 @@ export default function ProductionNearbyStadiums() {
             return (
               <div
                 key={stadium.id || idx}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-sm transition-all"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:border-emerald-300 hover:shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]"
               >
                 <div>
                   {/* Photo */}

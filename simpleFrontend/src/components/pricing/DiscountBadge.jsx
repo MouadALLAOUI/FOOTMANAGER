@@ -11,7 +11,7 @@ export default function DiscountBadge({ discount, currency }) {
       : `-${format(discount.value)} ${currency ?? ''}`
 
   return (
-    <span className="inline-flex items-center whitespace-nowrap rounded-full bg-green-500 px-2.5 py-1 text-[11px] font-bold text-white">
+    <span className="inline-flex items-center whitespace-nowrap rounded-full bg-lime px-2.5 py-1 text-[11px] font-bold text-lime-ink">
       {label}
     </span>
   )

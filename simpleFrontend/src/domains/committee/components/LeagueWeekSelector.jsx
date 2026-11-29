@@ -48,7 +48,7 @@ export default function LeagueWeekSelector({
           onClick={handlePrev}
           disabled={!canGoPrev && !isAll}
           aria-label={t('committee.detail.prevWeek', 'الأسبوع السابق')}
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-all active:scale-95 ${
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 ${
             canGoPrev || isAll
               ? 'border-[#D7E0EA] bg-[#F3F6FA] text-[#102A43] hover:bg-slate-200 hover:border-slate-300'
               : 'border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed opacity-50'
@@ -121,7 +121,7 @@ export default function LeagueWeekSelector({
           onClick={handleNext}
           disabled={!canGoNext && !isAll}
           aria-label={t('committee.detail.nextWeek', 'الأسبوع التالي')}
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-all active:scale-95 ${
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 ${
             canGoNext || isAll
               ? 'border-[#D7E0EA] bg-[#F3F6FA] text-[#102A43] hover:bg-slate-200 hover:border-slate-300'
               : 'border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed opacity-50'

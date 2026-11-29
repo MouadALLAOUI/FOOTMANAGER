@@ -4,16 +4,11 @@ import { useTranslation } from 'react-i18next'
 import {
   ArrowRight,
   BarChart3,
-  Calendar,
   CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  Edit3,
   Eye,
   FileDown,
   Info,
   LayoutGrid,
-  ListOrdered,
   Lock,
   MessageSquareText,
   MoreVertical,
@@ -21,7 +16,6 @@ import {
   Settings2,
   Share2,
   ShieldAlert,
-  Swords,
   Trophy,
   Users,
 } from 'lucide-react'
@@ -86,8 +80,8 @@ export default function TournamentDetail() {
   const [reviewSubmissionFixture, setReviewSubmissionFixture] = useState(null)
   const [pendingPickerOpen, setPendingPickerOpen] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
+  const [fixtureFocus, setFixtureFocus] = useState(0)
   const [heroMenuOpen, setHeroMenuOpen] = useState(false)
-  const tabsRef = useRef(null)
 
   const { data: tour, loading } = useApi(
     () => api.get(`/committee/tournaments/${id}`).then((r) => {
@@ -120,6 +114,16 @@ export default function TournamentDetail() {
     }
   }
 
+  // Hooks must run before any early return below.
+  const [scrollTick, setScrollTick] = useState(0)
+  const scrollTickSeen = useRef(0)
+  useEffect(() => {
+    if (scrollTick === scrollTickSeen.current) return
+    scrollTickSeen.current = scrollTick
+    // Instant: the page's global smooth scrolling would otherwise animate (and stall in some panes).
+    document.getElementById('tournament-section')?.scrollIntoView({ behavior: 'instant', block: 'start' })
+  }, [scrollTick, active])
+
   const bump = () => setRefresh((v) => v + 1)
   syncTournamentGroupNames(tour)
   const tabProps = {
@@ -128,6 +132,7 @@ export default function TournamentDetail() {
     refreshKey: refresh,
     setActive,
     onOpenExport: () => setExportOpen(true),
+    focusRequest: fixtureFocus,
   }
 
   if (loading && !tour) {
@@ -148,7 +153,7 @@ export default function TournamentDetail() {
         action={
           <Link
             to="/committee/tournaments"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-5 text-sm font-bold text-[#111313] dark:text-[#F5F7F2]"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-5 text-sm font-bold text-ink dark:text-on-ink"
           >
             <ArrowRight className="size-4 rtl:rotate-180" />
             {t('committee.detail.back')}
@@ -167,20 +172,94 @@ export default function TournamentDetail() {
   const canProceed = ['in_progress', 'completed'].includes(tour.status) || teamsComplete
   const isLeague = tour.tournament_format === 'league'
 
-  const primaryTabs = [
-    { key: 'overview', icon: Info, label: 'معلومات' },
-    isLeague
-      ? { key: 'teams', icon: Users, label: 'الفرق' }
-      : { key: 'draw', icon: Users, label: 'المجموعات' },
-    { key: 'fixtures', icon: CalendarDays, label: 'المباريات', alert: pendingCount > 0 },
-    { key: 'standings', icon: BarChart3, label: 'الترتيب' },
+  // Open a section; the effect above it scrolls to the content after it renders.
+  const openSection = (key) => {
+    setActive(key)
+    setScrollTick((v) => v + 1)
+  }
+
+  // Completion per section, 0 to 1. Sections with no measurable progress get no fill.
+  const fixtureTotal = tour.stats?.fixtures ?? 0
+  const finishedTotal = tour.stats?.finished_matches ?? 0
+  const matchRatio = fixtureTotal > 0 ? finishedTotal / fixtureTotal : 0
+  const teamTotal = tour.teams_count ?? 0
+  const teamRatio = teamTotal > 0 ? Math.min(1, (tour.stats?.registered_teams ?? 0) / teamTotal) : 0
+  const overviewRatio =
+    [
+      teamRatio >= 1,
+      fixtureTotal > 0,
+      ['in_progress', 'completed'].includes(tour.status),
+      finishedTotal > 0,
+      tour.status !== 'draft',
+    ].filter(Boolean).length / 5
+  const sectionProgress = {
+    overview: overviewRatio,
+    teams: teamRatio,
+    draw: tour.draw_confirmed ? 1 : 0,
+    fixtures: matchRatio,
+    standings: matchRatio,
+    bracket: matchRatio,
+    statistics: matchRatio,
+    analytics: matchRatio,
+  }
+
+  const navGroups = [
+    {
+      key: 'setup',
+      title: 'الإعداد',
+      hint: 'الفرق والقرعة وإعدادات البطولة',
+      items: [
+        { key: 'overview', icon: Info, label: 'معلومات البطولة' },
+        { key: 'teams', icon: Users, label: 'الفرق', badge: (tour.stats?.registered_teams ?? 0) > 0 ? tour.stats.registered_teams : null },
+        ...(isLeague ? [] : [{ key: 'draw', icon: LayoutGrid, label: 'المجموعات' }]),
+        { key: 'settings', icon: Settings2, label: 'الإعدادات' },
+      ],
+    },
+    {
+      key: 'competition',
+      title: 'المسابقة',
+      hint: 'المباريات والنتائج والترتيب',
+      items: [
+        { key: 'fixtures', icon: CalendarDays, label: 'المباريات', alert: pendingCount > 0 },
+        { key: 'standings', icon: BarChart3, label: 'الترتيب' },
+        ...(isLeague ? [] : [{ key: 'bracket', icon: Network, label: 'الأدوار الإقصائية' }]),
+        { key: 'statistics', icon: Trophy, label: 'الإحصائيات' },
+        { key: 'analytics', icon: BarChart3, label: 'التحليلات' },
+      ],
+    },
+    {
+      key: 'public',
+      title: 'الجمهور',
+      hint: 'الأخبار والتواصل مع الفرق والجمهور',
+      items: [
+        { key: 'content', icon: LayoutGrid, label: 'الأخبار' },
+        { key: 'communication', icon: MessageSquareText, label: 'التواصل' },
+      ],
+    },
   ]
 
-  const secondaryTabs = tabs.filter((tb) => {
-    if (isLeague && (tb.key === 'draw' || tb.key === 'bracket')) return false
-    if (primaryTabs.some((p) => p.key === tb.key)) return false
-    return true
-  })
+  // One clear next step, chosen from the state the page already knows.
+  const nextStep = !canProceed
+    ? {
+        key: 'teams',
+        title: 'أضف الفرق المشاركة',
+        hint: `${tour.stats?.registered_teams ?? 0} من ${tour.teams_count ?? 0} فريقاً مسجلاً`,
+        action: 'إدارة الفرق',
+      }
+    : pendingCount > 0
+      ? {
+          key: 'fixtures',
+          title: `راجع ${pendingCount} نتيجة أرسلها المندوبون`,
+          hint: 'لا تظهر النتيجة للجمهور قبل اعتمادها',
+          action: 'مراجعة الآن',
+          review: true,
+        }
+      : {
+          key: 'fixtures',
+          title: 'تابع المباريات وسجّل النتائج',
+          hint: 'ستتحدث الترتيبات تلقائياً بعد كل نتيجة معتمدة',
+          action: 'فتح المباريات',
+        }
 
   const renderStep = (key, Component) => {
     if (active !== key) return null
@@ -208,42 +287,30 @@ export default function TournamentDetail() {
 
   return (
     <div className="pb-24 sm:pb-10 space-y-4">
-      {/* Tournament Hero Banner + Anchored Primary 4-Tab Bar */}
-      <div className="overflow-hidden rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-xs">
-        {/* Dark Sport-Premium Hero Section */}
+      {/* ===== Tournament header: identity, one next step, grouped sections ===== */}
+      <section
+        aria-label="بطاقة البطولة"
+        className="overflow-hidden rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-xs"
+      >
+        {/* Identity */}
         <div className="relative overflow-hidden bg-[#101211] p-4 sm:p-6 text-white">
-          {/* Subtle Stadium / Trophy Visual Backdrop */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-t from-[#101211] via-[#101211]/80 to-[#18221B]/60" />
-            <div className="absolute -bottom-8 left-0 right-0 h-20 bg-gradient-to-t from-[#1F9D55]/25 to-transparent" />
-            <div className="absolute start-3 bottom-2 sm:start-6 sm:bottom-3 opacity-90">
-              <img
-                src="/icon_trophy.png"
-                alt=""
-                className="size-20 sm:size-28 object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.6)]"
-              />
-            </div>
-          </div>
-
-          {/* Top Bar: Back Button + Edit / Actions */}
-          <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
             <Link
               to="/committee/tournaments"
-              className="inline-flex size-9 sm:h-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition active:scale-95"
-              title={t('committee.detail.back') || 'عودة للقائمة'}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:bg-white/20"
             >
-              <ArrowRight className="size-4 rtl:rotate-0" />
-              <span className="hidden sm:inline">{t('committee.detail.back') || 'عودة للقائمة'}</span>
+              <ArrowRight className="size-4 rtl:rotate-180" />
+              <span>كل البطولات</span>
             </Link>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
               {pendingCount > 0 && (
                 <button
                   type="button"
                   onClick={handleReviewClick}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#B8F000] px-3 text-xs font-black text-[#111313] shadow-xs transition active:scale-95 cursor-pointer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-lime px-3 text-xs font-black text-lime-ink transition-colors hover:brightness-105 cursor-pointer"
                 >
-                  <ShieldAlert className="size-3.5 shrink-0" />
+                  <ShieldAlert className="size-4 shrink-0" />
                   <span>مراجعة النتائج ({pendingCount})</span>
                 </button>
               )}
@@ -251,73 +318,42 @@ export default function TournamentDetail() {
               <button
                 type="button"
                 onClick={() => setShareOpen(true)}
-                className="inline-flex size-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition active:scale-95 cursor-pointer"
-                title="روابط المشاركة السريعة"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:bg-white/20 cursor-pointer"
               >
-                <Share2 className="size-4 text-[#B8F000]" />
-                <span className="hidden md:inline">مشاركة</span>
+                <Share2 className="size-4 text-lime" />
+                <span>مشاركة</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setExportOpen(true)}
-                className="inline-flex size-9 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition active:scale-95 cursor-pointer"
-                title={t('committee.export.openButton') || 'تصدير / طباعة'}
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:bg-white/20 cursor-pointer"
               >
-                <FileDown className="size-4 text-[#B8F000]" />
-                <span className="hidden md:inline">تصدير</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActive('settings')}
-                className="inline-flex size-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition active:scale-95 cursor-pointer"
-                title="إعدادات البطولة"
-              >
-                <Edit3 className="size-4" />
+                <FileDown className="size-4 text-lime" />
+                <span>تصدير وطباعة</span>
               </button>
 
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setHeroMenuOpen((v) => !v)}
-                  className="inline-flex size-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition active:scale-95 cursor-pointer"
-                  aria-label="المزيد من الخيارات"
+                  aria-expanded={heroMenuOpen}
+                  className="inline-flex size-11 items-center justify-center rounded-xl bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer"
+                  aria-label="خيارات أخرى"
                 >
                   <MoreVertical className="size-4" />
                 </button>
                 {heroMenuOpen && (
                   <>
                     <div className="fixed inset-0 z-30" onClick={() => setHeroMenuOpen(false)} />
-                    <div className="absolute end-0 top-11 z-40 w-48 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-xl text-[#111313] dark:text-[#F5F7F2]">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setHeroMenuOpen(false)
-                          setShareOpen(true)
-                        }}
-                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] text-start"
-                      >
-                        <Share2 className="size-3.5 text-[#1F9D55] dark:text-[#D0FF38]" />
-                        <span>روابط المشاركة</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setHeroMenuOpen(false)
-                          setExportOpen(true)
-                        }}
-                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] text-start"
-                      >
-                        <FileDown className="size-3.5 text-[#1F9D55] dark:text-[#D0FF38]" />
-                        <span>تصدير / طباعة</span>
-                      </button>
+                    <div className="absolute end-0 top-12 z-40 w-56 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-xl text-ink dark:text-on-ink">
                       <Link
                         to={`/tournaments/${tour.id}`}
-                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] text-start"
+                        onClick={() => setHeroMenuOpen(false)}
+                        className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-xs font-bold text-start hover:bg-paper dark:hover:bg-[#252B27]"
                       >
-                        <Eye className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
-                        <span>عرض صفحة الجمهور</span>
+                        <Eye className="size-4 text-muted dark:text-[#B2B9B3]" />
+                        <span>عرض الصفحة العامة للجمهور</span>
                       </Link>
                     </div>
                   </>
@@ -326,136 +362,149 @@ export default function TournamentDetail() {
             </div>
           </div>
 
-          {/* Hero Content Aligned to Start (Right in RTL) with Trophy on End (Left in RTL) */}
-          <div className="relative z-10 flex flex-col items-start pe-24 sm:pe-32">
-            <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="inline-flex items-center rounded-full bg-[#B8F000] px-3 py-0.5 text-[11px] font-black text-[#111313]">
+          <div className="relative z-10 mt-6 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center rounded-full bg-lime px-3 py-1 text-xs font-black text-lime-ink">
                 {statusText}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-white/85">
+              <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white/90">
                 {t(`committee.tournaments.formats.${tour.tournament_format}`) || 'دوري مجموعات'}
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight">
+            <h1 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight [overflow-wrap:break-word] min-w-0">
               {tour.name}
             </h1>
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-white/80">
-              <span className="inline-flex items-center gap-1">
-                <Users className="size-3.5 text-[#B8F000]" />
-                <span>{tour.stats?.registered_teams ?? 0} فريقاً</span>
-              </span>
-              <span>•</span>
-              <span className="inline-flex items-center gap-1">
-                <span>إدارة البطولة</span>
-              </span>
+            <dl className="mt-3 grid gap-2 text-xs font-bold text-white/85 sm:grid-cols-2">
+              <div className="flex items-center gap-2">
+                <dt className="sr-only">الفرق المسجلة</dt>
+                <dd className="inline-flex items-center gap-2">
+                  <Users className="size-4 text-lime" />
+                  <span>{tour.stats?.registered_teams ?? 0} فريقاً مسجلاً</span>
+                </dd>
+              </div>
               {tour.start_date && (
-                <>
-                  <span>•</span>
-                  <span className="inline-flex items-center gap-1 text-white/75">
-                    <Calendar className="size-3.5 text-[#B8F000]" />
+                <div className="flex items-center gap-2">
+                  <dt className="sr-only">الفترة</dt>
+                  <dd className="inline-flex items-center gap-2">
+                    <CalendarDays className="size-4 text-lime" />
                     <span>
-                      {tour.start_date} {tour.end_date ? `– ${tour.end_date}` : ''}
+                      من {tour.start_date}
+                      {tour.end_date ? ` إلى ${tour.end_date}` : ''}
                     </span>
-                  </span>
-                </>
+                  </dd>
+                </div>
               )}
-            </div>
+            </dl>
           </div>
 
-          {/* Draft Notice Banner */}
+          {/* Draft notice */}
           {tour.status === 'draft' && (
-            <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 px-3.5 py-2.5 text-xs text-white">
-              <div className="flex items-center gap-2">
-                <span className="grid size-5 place-items-center rounded-full bg-[#B8F000] text-[#111313] font-black shrink-0 text-[11px]">
-                  !
-                </span>
-                <span className="font-semibold">البطولة في وضع المسودة — افتح باب التسجيل أو تابع الإعدادات.</span>
-              </div>
+            <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-xs text-white">
+              <span className="font-semibold">البطولة ما زالت مسودة. أكمل معالج الإعداد لفتح التسجيل.</span>
               <Link
                 to={`/committee/tournaments/wizard?id=${tour.id}`}
-                className="inline-flex h-8 items-center gap-1 rounded-xl bg-[#B8F000] hover:bg-[#a6d900] text-[#111313] px-3 font-black text-xs transition"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-lime px-4 font-black text-lime-ink transition-colors hover:brightness-105"
               >
                 <span>معالج الإعداد</span>
-                <ArrowRight className="size-3.5 rtl:rotate-180" />
+                <ArrowRight className="size-4 rtl:rotate-180" />
               </Link>
             </div>
           )}
         </div>
 
-        {/* Primary 4-Segment Navigation Bar (Matches Reference Images 1 & 2) */}
-        <div className="p-2 sm:p-2.5 bg-white dark:bg-[#1B201D]">
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-            {primaryTabs.map(({ key, icon: Icon, label, alert }) => {
-              const locked = gatedTabs.includes(key) && !canProceed
-              const isCurrent = active === key
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  disabled={locked}
-                  onClick={() => setActive(key)}
-                  className={`relative flex flex-col items-center justify-center gap-1 rounded-2xl py-2.5 px-2 transition-all active:scale-95 cursor-pointer ${
-                    isCurrent
-                      ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] font-black shadow-xs'
-                      : locked
-                        ? 'bg-[#F7F8F5] dark:bg-[#252B27]/50 text-[#65706A]/50 dark:text-[#B2B9B3]/40 cursor-not-allowed'
-                        : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832] font-bold'
-                  }`}
-                >
-                  <div className="relative flex items-center justify-center">
-                    <Icon className="size-5 stroke-[2.2]" />
-                    {locked && <Lock className="size-3 ms-1 opacity-60" />}
-                    {alert && (
-                      <span className="absolute -top-1 -end-2 flex size-3.5 items-center justify-center rounded-full bg-[#D92D20] text-[9px] font-black text-white">
-                        !
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-xs sm:text-sm leading-tight truncate max-w-full">{label}</span>
-                </button>
-              )
-            })}
+        {/* The one next step */}
+        <div className="flex flex-col gap-3 border-b border-line dark:border-[#303832] bg-paper/70 dark:bg-[#101211]/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-xs font-bold text-muted dark:text-[#B2B9B3]">الخطوة التالية</p>
+            <p className="mt-0.5 text-sm font-black text-ink dark:text-on-ink">{nextStep.title}</p>
+            <p className="text-xs font-semibold text-muted dark:text-[#B2B9B3]">{nextStep.hint}</p>
           </div>
-
-          {/* Secondary Operational Tools Bar (Teams, Knockout, Stats, Content, Settings...) */}
-          <div
-            ref={tabsRef}
-            className="mt-2 pt-2 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+          <button
+            type="button"
+            onClick={
+              nextStep.review
+                ? handleReviewClick
+                : nextStep.key === 'fixtures'
+                  ? () => {
+                      setFixtureFocus((v) => v + 1)
+                      openSection('fixtures')
+                    }
+                  : () => openSection(nextStep.key)
+            }
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-5 text-sm font-black text-lime-ink transition-colors hover:brightness-105 cursor-pointer"
           >
-            {secondaryTabs.map(({ key, icon: Icon, shortLabel }) => {
-              const locked = gatedTabs.includes(key) && !canProceed
-              const isCurrent = active === key
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  disabled={locked}
-                  onClick={() => setActive(key)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs transition-all active:scale-95 cursor-pointer ${
-                    isCurrent
-                      ? 'bg-[#111313] dark:bg-[#D0FF38] text-white dark:text-[#111313] font-black'
-                      : locked
-                        ? 'opacity-45 cursor-not-allowed text-[#65706A] dark:text-[#B2B9B3]'
-                        : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2] font-bold'
-                  }`}
-                >
-                  <Icon className="size-3.5" />
-                  <span>{shortLabel}</span>
-                  {key === 'teams' && (tour.stats?.registered_teams ?? 0) > 0 && (
-                    <span className="rounded-md bg-black/10 dark:bg-white/10 px-1.5 py-0.2 text-[10px] font-mono">
-                      {tour.stats.registered_teams}
-                    </span>
-                  )}
-                  {locked && <Lock className="size-3 opacity-60" />}
-                </button>
-              )
-            })}
-          </div>
+            <span>{nextStep.action}</span>
+            <ArrowRight className="size-4 rtl:rotate-180" />
+          </button>
         </div>
-      </div>
 
+        {/* Grouped sections: each group says what it is for */}
+        <nav aria-label="أقسام البطولة" className="grid gap-5 p-4 sm:p-5 md:grid-cols-3">
+          {navGroups.map((group) => (
+            <div key={group.key} className="min-w-0 space-y-2.5">
+              <div>
+                <p className="text-sm font-black text-ink dark:text-on-ink">{group.title}</p>
+                <p className="text-xs font-semibold text-muted dark:text-[#B2B9B3]">{group.hint}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {group.items.map(({ key, icon: Icon, label, alert, badge }) => {
+                  const locked = gatedTabs.includes(key) && !canProceed
+                  const isCurrent = active === key
+                  const progress = sectionProgress[key]
+                  const pct = progress == null ? null : Math.round(progress * 100)
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      disabled={locked}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      onClick={() => openSection(key)}
+                      className={`relative flex min-h-20 flex-col items-start justify-between gap-2 overflow-hidden rounded-2xl border p-3 text-start transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                        isCurrent
+                          ? 'border-lime bg-lime text-lime-ink'
+                          : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]'
+                      }`}
+                    >
+                      {/* Completion fill: grows from the start edge with the section's progress */}
+                      {pct != null && !isCurrent && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 start-0 transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                          style={{ width: `${pct}%`, backgroundColor: `hsl(${Math.round(progress * 130)} 70% 45% / 0.35)` }}
+                        />
+                      )}
+                      <span className="relative flex size-9 items-center justify-center rounded-xl bg-black/5 dark:bg-white/10">
+                        <Icon className="size-4.5" />
+                      </span>
+                      <span className="relative text-sm font-black leading-tight">{label}</span>
+                      {pct != null && (
+                        <span className="relative text-[11px] font-bold opacity-80 tabular-nums">{pct}%</span>
+                      )}
+
+                      {locked && <Lock className="absolute end-2.5 top-2.5 size-3.5 opacity-70" />}
+                      {badge != null && (
+                        <span className="absolute end-2.5 top-2.5 min-w-6 rounded-lg bg-black/10 dark:bg-white/10 px-1.5 text-center text-[11px] font-black leading-5">
+                          {badge}
+                        </span>
+                      )}
+                      {alert && (
+                        <span
+                          aria-label="بانتظار المراجعة"
+                          className="absolute end-2.5 top-2.5 size-2.5 rounded-full bg-[#D92D20]"
+                        />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+      </section>
+
+      <div id="tournament-section" className="scroll-mt-20" />
       {active === 'overview' && <OverviewTab {...tabProps} editable={settingsEditable} setActive={setActive} />}
       {active === 'settings' && <SettingsTab {...tabProps} />}
       {active === 'teams' && <TeamsTab {...tabProps} />}
@@ -478,7 +527,7 @@ export default function TournamentDetail() {
           size="md"
         >
           <div className="space-y-3 py-1" dir="rtl">
-            <p className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <p className="text-xs font-bold text-muted dark:text-[#B2B9B3]">
               اختر المباراة التي ترغب في مراجعة نتيجتها واعتمادها:
             </p>
             <div className="space-y-2 max-h-72 overflow-y-auto pe-1">
@@ -500,10 +549,10 @@ export default function TournamentDetail() {
                         setReviewSubmissionFixture(fix)
                       }
                     }}
-                    className="w-full flex items-center justify-between p-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] transition-all text-start group shadow-2xs cursor-pointer"
+                    className="w-full flex items-center justify-between p-3 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27] transition-[color,background-color,border-color,opacity,transform,box-shadow] text-start group shadow-2xs cursor-pointer"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 font-black text-xs text-[#111313] dark:text-[#F5F7F2]">
+                      <div className="flex items-center gap-2 font-black text-xs text-ink dark:text-on-ink">
                         {fix.home_team?.id != null ? (
                           <Link
                             to={`/teams/${fix.home_team.id}`}
@@ -518,7 +567,7 @@ export default function TournamentDetail() {
                         ) : (
                           <span>{fix.home_team?.name || 'المضيف'}</span>
                         )}
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[#111313] dark:bg-[#252B27] text-white px-2 py-0.5 text-xs font-mono tabular-nums">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-ink dark:bg-[#252B27] text-white px-2 py-0.5 text-xs font-mono tabular-nums">
                           <span>{sub?.home_score ?? 0}</span>
                           <span className="font-sans opacity-70">-</span>
                           <span>{sub?.away_score ?? 0}</span>
@@ -538,17 +587,17 @@ export default function TournamentDetail() {
                           <span>{fix.away_team?.name || 'الضيف'}</span>
                         )}
                       </div>
-                      <p className="text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3] mt-1">
-                        مسجلة بواسطة: <span className="text-[#111313] dark:text-[#F5F7F2] font-bold">{sub?.recorder_name || 'مندوب المباراة'}</span>
+                      <p className="text-[11px] font-semibold text-muted dark:text-[#B2B9B3] mt-1">
+                        مسجلة بواسطة: <span className="text-ink dark:text-on-ink font-bold">{sub?.recorder_name || 'مندوب المباراة'}</span>
                         {sub?.anomalies?.length > 0 && (
-                          <span className="ms-2 text-[#D92D20] font-bold">⚠️ تنبيهات</span>
+                          <span className="ms-2 text-[#D92D20] font-bold">تنبيهات</span>
                         )}
                         {sub?.is_disputed && (
-                          <span className="ms-2 text-[#D97706] font-bold">🛡️ متنازع عليها</span>
+                          <span className="ms-2 text-[#D97706] font-bold">متنازع عليها</span>
                         )}
                       </p>
                     </div>
-                    <ArrowRight className="size-4 text-[#65706A] group-hover:text-[#1F9D55] dark:group-hover:text-[#D0FF38] rtl:rotate-180 transition-colors" />
+                    <ArrowRight className="size-4 text-muted group-hover:text-[#1F9D55] dark:group-hover:text-[#D0FF38] rtl:rotate-180 transition-colors" />
                   </div>
                 )
               })}

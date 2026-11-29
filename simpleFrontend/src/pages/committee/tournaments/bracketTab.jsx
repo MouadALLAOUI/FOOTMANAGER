@@ -426,11 +426,11 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
   return (
     <div className="space-y-6">
       {/* 1. Bidirectional Guided Workflow Progress Bar */}
-      <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-sm">
+      <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Trophy className="size-4 text-[#179955] dark:text-[#42D889]" />
-            <h3 className="text-xs font-black uppercase tracking-wider text-[#111313] dark:text-[#F5F7F2]">
+            <h3 className="text-xs font-black text-ink dark:text-on-ink">
               مسار إدارة السلم الإقصائي والقرعة
             </h3>
           </div>
@@ -441,7 +441,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
               type="button"
               disabled={displayStep <= 1}
               onClick={() => goToStep(Math.max(1, displayStep - 1))}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] transition disabled:opacity-40 hover:border-[#179955] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs font-bold text-ink dark:text-on-ink transition disabled:opacity-40 hover:border-[#179955] cursor-pointer"
             >
               <ChevronRight className="size-3.5" />
               المرحلة السابقة
@@ -451,7 +451,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
               type="button"
               disabled={displayStep >= 6}
               onClick={() => goToStep(Math.min(6, displayStep + 1))}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] transition disabled:opacity-40 hover:border-[#179955] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs font-bold text-ink dark:text-on-ink transition disabled:opacity-40 hover:border-[#179955] cursor-pointer"
             >
               المرحلة التالية
               <ChevronLeft className="size-3.5" />
@@ -479,19 +479,19 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   isSelected
                     ? 'border-[#179955] bg-[#179955]/15 text-[#179955] dark:border-[#42D889] dark:bg-[#42D889]/15 dark:text-[#42D889] ring-2 ring-[#179955]/30'
                     : isDone
-                    ? 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:border-[#179955]'
+                    ? 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:border-[#179955]'
                     : isCurrentActive
                     ? 'border-blue-500 bg-blue-50/60 dark:bg-blue-950/20 text-blue-800 dark:text-blue-300'
-                    : 'border-[#E1E5DF]/60 dark:border-[#303832]/60 bg-transparent text-[#65706A]/70 dark:text-[#B2B9B3]/50 hover:border-[#179955]'
+                    : 'border-line/60 dark:border-[#303832]/60 bg-transparent text-muted/70 dark:text-[#B2B9B3]/50 hover:border-[#179955]'
                 }`}
               >
                 <div
                   className={`grid size-6 shrink-0 place-items-center rounded-lg text-xs font-black ${
                     isSelected
-                      ? 'bg-[#179955] text-white dark:bg-[#42D889] dark:text-black'
+                      ? 'bg-lime text-lime-ink dark:bg-[#42D889] dark:text-black'
                       : isDone
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-[#E1E5DF] dark:bg-[#303832] text-[#65706A]'
+                      ? 'bg-lime text-lime-ink'
+                      : 'bg-line dark:bg-[#303832] text-muted'
                   }`}
                 >
                   {isDone ? <Check className="size-3.5" /> : step.id}
@@ -531,14 +531,14 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
       {/* ----------------- STAGE 1: المتأهلون من دور المجموعات ----------------- */}
       {displayStep === 1 && (
-        <div className="space-y-4 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] pb-4">
+        <div className="space-y-4 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line dark:border-[#303832] pb-4">
             <div>
-              <h3 className="text-base font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+              <h3 className="text-base font-black text-ink dark:text-on-ink flex items-center gap-2">
                 <Users className="size-5 text-[#179955]" />
-                المرحلة 1 — الفرق المتأهلة من دور المجموعات
+                المرحلة 1: الفرق المتأهلة من دور المجموعات
               </h3>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-1">
+              <p className="text-xs text-muted dark:text-[#B2B9B3] mt-1">
                 تأهل أول وثاني كل مجموعة (4 مجموعات × 2 = 8 فرق متأهلة إلى ربع النهائي).
               </p>
             </div>
@@ -572,7 +572,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                     key={grp.group_id}
                     className="flex items-center justify-between rounded-lg bg-white dark:bg-[#252B27] p-2.5 ring-1 ring-amber-200 dark:ring-amber-900/40"
                   >
-                    <span className="font-bold text-[#111313] dark:text-[#F5F7F2]">{formatGroupName(grp.group_name, { groupId: grp.group_id, tournamentId: tournament?.id })}</span>
+                    <span className="font-bold text-ink dark:text-on-ink">{formatGroupName(grp.group_name, { groupId: grp.group_id, tournamentId: tournament?.id })}</span>
                     <span className="text-[11px] text-amber-700 dark:text-amber-300 font-bold">
                       متبقي {grp.remaining_matches} من أصل {grp.total_matches} مباريات
                     </span>
@@ -591,7 +591,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           {/* Available Groups for this tournament */}
           {activeAvailableGroups?.length > 0 && (
             <div className="space-y-2 pt-1">
-              <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+              <h4 className="text-xs font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                 <Layers className="size-4 text-[#179955]" />
                 المجموعات المتوفرة في هذه البطولة ({activeAvailableGroups.length} مجموعات):
               </h4>
@@ -599,13 +599,13 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                 {activeAvailableGroups.map((grp) => (
                   <div
                     key={grp.group_id}
-                    className="flex items-center justify-between rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 shadow-2xs"
+                    className="flex items-center justify-between rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 shadow-2xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <p className="truncate text-xs font-black text-ink dark:text-on-ink">
                         {formatGroupName(grp.group_name, { groupId: grp.group_id, tournamentId: tournament?.id })}
                       </p>
-                      <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                      <p className="text-[11px] text-muted dark:text-[#B2B9B3]">
                         {grp.total_matches > 0 ? `${grp.total_matches} مباريات مسجلة` : 'لم تُجدول المباريات'}
                       </p>
                     </div>
@@ -626,12 +626,12 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
           {/* Qualified Teams Cards */}
           <div className="space-y-4 pt-2">
-            <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+            <h4 className="text-xs font-black text-ink dark:text-on-ink">
               الفرق المؤهلة رسمياً ({qualifiedTeams.length} فرق):
             </h4>
 
             {qualifiedTeams.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#E1E5DF] dark:border-[#303832] py-8 text-center text-xs text-[#65706A]">
+              <div className="rounded-xl border border-dashed border-line dark:border-[#303832] py-8 text-center text-xs text-muted">
                 بانتظار ختام مباريات المجموعات لاستخراج المتأهلين.
               </div>
             ) : (
@@ -639,11 +639,11 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                 {qualifiedTeams.map((team) => (
                   <div
                     key={team.team_id}
-                    className="flex items-center gap-3 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 transition hover:border-[#179955]"
+                    className="flex items-center gap-3 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 transition hover:border-[#179955]"
                   >
                     <TeamAvatar team={team} className="size-8 shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <p className="truncate text-xs font-black text-ink dark:text-on-ink">
                         {team.name}
                       </p>
                       <div className="mt-0.5 flex items-center gap-1.5 text-[10px]">
@@ -656,7 +656,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                         >
                           {team.rank === 1 ? 'بطل المجموعة' : 'وصيف المجموعة'}
                         </span>
-                        <span className="text-[#65706A] dark:text-[#B2B9B3]">
+                        <span className="text-muted dark:text-[#B2B9B3]">
                           {formatGroupName(team.group_name, { groupId: team.group_id, tournamentId: tournament?.id })}
                         </span>
                       </div>
@@ -668,8 +668,8 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           </div>
 
           {/* Stage 1 Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-4 mt-6">
-            <span className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+          <div className="flex items-center justify-between border-t border-line dark:border-[#303832] pt-4 mt-6">
+            <span className="text-xs text-muted dark:text-[#B2B9B3]">
               المرحلة 1 من 6
             </span>
             <Button
@@ -686,14 +686,14 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
       {/* ----------------- STAGE 2: إعداد السلم وخانات الباي ----------------- */}
       {displayStep === 2 && (
-        <div className="space-y-4 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] pb-4">
+        <div className="space-y-4 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line dark:border-[#303832] pb-4">
             <div>
-              <h3 className="text-base font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+              <h3 className="text-base font-black text-ink dark:text-on-ink flex items-center gap-2">
                 <Network className="size-5 text-[#179955]" />
                 المرحلة 2 — إعداد السلم الإقصائي (خروج المغلوب)
               </h3>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-1">
+              <p className="text-xs text-muted dark:text-[#B2B9B3] mt-1">
                 توليد هيكل الأدوار الثلاثة تلقائياً بناءً على الـ 8 متأهلين: ربع النهائي ← نصف النهائي ← النهائي.
               </p>
             </div>
@@ -720,25 +720,25 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
           {/* Knockout Architecture Diagram */}
           <div className="grid gap-3 sm:grid-cols-3 pt-2">
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-4 text-center space-y-1">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-4 text-center space-y-1">
               <span className="rounded-full bg-[#179955]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#179955] dark:text-[#42D889]">
                 الدور 1
               </span>
-              <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">ربع النهائي</h4>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">8 فرق • 4 مباريات</p>
-              <div className="pt-2 text-[10px] text-[#65706A] font-mono">
-                QF1 • QF2 • QF3 • QF4
+              <h4 className="text-sm font-black text-ink dark:text-on-ink">ربع النهائي</h4>
+              <p className="text-xs text-muted dark:text-[#B2B9B3]">8 فرق، 4 مباريات</p>
+              <div className="pt-2 text-[10px] text-muted font-mono">
+                QF1، QF2، QF3، QF4
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-4 text-center space-y-1">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-4 text-center space-y-1">
               <span className="rounded-full bg-blue-500/15 px-2.5 py-0.5 text-[11px] font-bold text-blue-600 dark:text-blue-400">
                 الدور 2
               </span>
-              <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">نصف النهائي</h4>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">4 فرق متأهلة • مباراتان</p>
-              <div className="pt-2 text-[10px] text-[#65706A] font-mono">
-                SF1 (فائز QF1 ضد QF2) • SF2
+              <h4 className="text-sm font-black text-ink dark:text-on-ink">نصف النهائي</h4>
+              <p className="text-xs text-muted dark:text-[#B2B9B3]">4 فرق متأهلة، مباراتان</p>
+              <div className="pt-2 text-[10px] text-muted font-mono">
+                SF1 (فائز QF1 ضد QF2)، SF2
               </div>
             </div>
 
@@ -746,8 +746,8 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
               <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-400">
                 النهائي
               </span>
-              <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">المباراة النهائية</h4>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">فريقان • مباراة التتويج</p>
+              <h4 className="text-sm font-black text-ink dark:text-on-ink">المباراة النهائية</h4>
+              <p className="text-xs text-muted dark:text-[#B2B9B3]">فريقان، مباراة التتويج</p>
               <div className="pt-2 text-[10px] text-amber-600 dark:text-amber-400 font-bold">
                 تحديد بطل البطولة الرسمي
               </div>
@@ -756,8 +756,8 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
           {/* Action options */}
           {rounds.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] p-3 text-xs">
-              <span className="text-[#65706A] dark:text-[#B2B9B3]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper dark:bg-[#252B27] p-3 text-xs">
+              <span className="text-muted dark:text-[#B2B9B3]">
                 تم ربط مصادر التأهل التلقائي: فائز QF1 و QF2 إلى SF1، وفائز QF3 و QF4 إلى SF2، وفائزا نصف النهائي إلى النهائي.
               </span>
               <Button size="xs" variant="outline" onClick={createBracket}>
@@ -768,7 +768,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           )}
 
           {/* Stage 2 Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-4 mt-6">
+          <div className="flex items-center justify-between border-t border-line dark:border-[#303832] pt-4 mt-6">
             <Button
               variant="ghost"
               size="sm"
@@ -791,14 +791,14 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
       {/* ----------------- STAGE 3: القرعة اليدوية وتسكين ربع النهائي ----------------- */}
       {displayStep === 3 && (
-        <div className="space-y-4 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] pb-4">
+        <div className="space-y-4 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line dark:border-[#303832] pb-4">
             <div>
-              <h3 className="text-base font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+              <h3 className="text-base font-black text-ink dark:text-on-ink flex items-center gap-2">
                 <Shuffle className="size-5 text-[#179955]" />
                 المرحلة 3 — منظومة القرعة اليدوية الموجهة
               </h3>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-1">
+              <p className="text-xs text-muted dark:text-[#B2B9B3] mt-1">
                 تسكين الفرق يدوياً في خانات ربع النهائي مع الالتزام التام بالقاعدتين 1 و 2 ومنع الانغلاق الرياضي.
               </p>
             </div>
@@ -812,8 +812,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   className="border-blue-400 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-50 dark:hover:bg-blue-950/20"
                 >
                   <Swords className="size-4" />
-                  برمجة نصف النهائي ⚙️
-                </Button>
+                  برمجة نصف النهائي </Button>
               )}
               {effectiveThirdPlaceRound && (
                 <Button
@@ -823,8 +822,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   className="border-amber-600/40 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-50 dark:hover:bg-amber-950/20"
                 >
                   <Award className="size-4" />
-                  برمجة مباراة الترتيب (المركز 3) 🥉
-                </Button>
+                  برمجة مباراة الترتيب (المركز 3) </Button>
               )}
               {finalRound && (
                 <Button
@@ -834,8 +832,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   className="border-amber-400 text-amber-700 dark:text-amber-300 font-bold hover:bg-amber-50 dark:hover:bg-amber-950/20"
                 >
                   <Crown className="size-4" />
-                  برمجة النهائي 🏆
-                </Button>
+                  برمجة النهائي </Button>
               )}
               <Button
                 variant="primary"
@@ -853,17 +850,17 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             <ShieldCheck className="size-4 shrink-0 text-blue-600" />
             <span className="text-[11px]">
               <strong>قواعد التسكين: </strong>
-              (1) يمنع تواجه فريقين من نفس المجموعة • (2) يواجه متصدر المجموعة وصيف مجموعة أخرى • (3) التحقق من عدم الانغلاق الرياضي التلقائي.
+              (1) يمنع تواجه فريقين من نفس المجموعة، (2) يواجه متصدر المجموعة وصيف مجموعة أخرى، (3) التحقق من عدم الانغلاق الرياضي التلقائي.
             </span>
           </div>
 
           {/* Current Matchups Grid Preview */}
           <div className="space-y-2 pt-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+              <h4 className="text-xs font-black text-ink dark:text-on-ink">
                 مباريات ربع النهائي الأربع (QF1 إلى QF4):
               </h4>
-              <span className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="text-xs text-muted dark:text-[#B2B9B3]">
                 الحالة: <strong>{isDrawConfirmed ? 'معتمدة رسمياً' : 'مسودة'}</strong>
               </span>
             </div>
@@ -872,37 +869,37 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
               {drawFixtures.map((f, idx) => (
                 <div
                   key={f.id}
-                  className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5 space-y-2"
+                  className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5 space-y-2"
                 >
-                  <div className="flex items-center justify-between text-xs text-[#65706A]">
-                    <span className="font-mono font-black text-[#111313] dark:text-[#F5F7F2]">
+                  <div className="flex items-center justify-between text-xs text-muted">
+                    <span className="font-mono font-black text-ink dark:text-on-ink">
                       QF{idx + 1}
                     </span>
                     <span>المباراة {idx + 1}</span>
                   </div>
 
                   <div className="space-y-1.5 text-xs">
-                    <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B201D] p-2 border border-[#E1E5DF] dark:border-[#303832]">
+                    <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B201D] p-2 border border-line dark:border-[#303832]">
                       {f.home_team ? (
                         <>
                           <TeamAvatar team={f.home_team} className="size-5 shrink-0" />
                           <span className="font-bold truncate">{f.home_team.name}</span>
                         </>
                       ) : (
-                        <span className="text-[#65706A] text-dashed">خانة المستضيف (شاغرة)</span>
+                        <span className="text-muted text-dashed">خانة المستضيف (شاغرة)</span>
                       )}
                     </div>
 
-                    <div className="text-center text-[10px] text-[#65706A] font-bold">ضد</div>
+                    <div className="text-center text-[10px] text-muted font-bold">ضد</div>
 
-                    <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B201D] p-2 border border-[#E1E5DF] dark:border-[#303832]">
+                    <div className="flex items-center gap-2 rounded-xl bg-white dark:bg-[#1B201D] p-2 border border-line dark:border-[#303832]">
                       {f.away_team ? (
                         <>
                           <TeamAvatar team={f.away_team} className="size-5 shrink-0" />
                           <span className="font-bold truncate">{f.away_team.name}</span>
                         </>
                       ) : (
-                        <span className="text-[#65706A] text-dashed">خانة الضيف (شاغرة)</span>
+                        <span className="text-muted text-dashed">خانة الضيف (شاغرة)</span>
                       )}
                     </div>
                   </div>
@@ -912,7 +909,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           </div>
 
           {/* Stage 3 Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-4 mt-6">
+          <div className="flex items-center justify-between border-t border-line dark:border-[#303832] pt-4 mt-6">
             <Button
               variant="ghost"
               size="sm"
@@ -935,14 +932,14 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
       {/* ----------------- STAGE 4: الاعتماد والتثبيت الرسمي ----------------- */}
       {displayStep === 4 && (
-        <div className="space-y-4 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] pb-4">
+        <div className="space-y-4 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line dark:border-[#303832] pb-4">
             <div>
-              <h3 className="text-base font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+              <h3 className="text-base font-black text-ink dark:text-on-ink flex items-center gap-2">
                 <UserCheck className="size-5 text-[#179955]" />
                 المرحلة 4 — مراجعة واعتماد القرعة الرسمية
               </h3>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-1">
+              <p className="text-xs text-muted dark:text-[#B2B9B3] mt-1">
                 تثبيت مواجهات ربع النهائي رسمياً، وتجميد القرعة، وتفعيل السلم الإقصائي.
               </p>
             </div>
@@ -994,17 +991,17 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             {drawFixtures.map((f, idx) => (
               <div
                 key={f.id}
-                className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 shadow-xs space-y-2"
+                className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 shadow-xs space-y-2"
               >
-                <div className="flex items-center justify-between text-[11px] text-[#65706A]">
-                  <span className="font-mono font-black text-[#111313] dark:text-[#F5F7F2]">
+                <div className="flex items-center justify-between text-[11px] text-muted">
+                  <span className="font-mono font-black text-ink dark:text-on-ink">
                     QF{idx + 1}
                   </span>
                   <span>المباراة {idx + 1}</span>
                 </div>
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] p-2 text-xs font-bold">
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-paper dark:bg-[#252B27] p-2 text-xs font-bold">
                   <span>{f.home_team?.name || 'شاغر'}</span>
-                  <span className="text-[#65706A] text-[10px]">ضد</span>
+                  <span className="text-muted text-[10px]">ضد</span>
                   <span>{f.away_team?.name || 'شاغر'}</span>
                 </div>
               </div>
@@ -1012,7 +1009,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           </div>
 
           {/* Stage 4 Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-4 mt-6">
+          <div className="flex items-center justify-between border-t border-line dark:border-[#303832] pt-4 mt-6">
             <Button
               variant="ghost"
               size="sm"
@@ -1037,7 +1034,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
       {displayStep === 5 && (
         <div className="space-y-4">
           {/* Main Action Header for Stage 5 */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-sm">
             <div className="flex items-center gap-2">
               <Button
                 size="sm"
@@ -1064,17 +1061,17 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           </div>
 
           {/* =========================================================================
-              DEDICATED SCHEDULING COMMAND CENTER: النصف ⬅ مباراة الترتيب ⬅ النهائي
+              DEDICATED SCHEDULING COMMAND CENTER: النصف مباراة الترتيب النهائي
               ========================================================================= */}
           {rounds.length > 1 && (
             <div className="rounded-2xl border-2 border-[#179955]/30 bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line dark:border-[#303832] pb-3">
                 <div>
-                  <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+                  <h4 className="text-sm font-black text-ink dark:text-on-ink flex items-center gap-2">
                     <Calendar className="size-4.5 text-[#179955]" />
-                    لوحة برمجة وتوقيت وملاعب الأدوار الحاسمة (النصف ⬅ الترتيب ⬅ النهائي)
+                    لوحة برمجة وتوقيت وملاعب الأدوار الحاسمة (النصف الترتيب النهائي)
                   </h4>
-                  <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                  <p className="text-xs text-muted dark:text-[#B2B9B3] mt-0.5">
                     برمجة وتعيين الملاعب والتوقيت الزمني الدقيق لمباريات ختام البطولة بالترتيب الرسمي: نصف النهائي، ثم مباراة الترتيب (المركز 3 و 4)، ثم المباراة النهائية.
                   </p>
                 </div>
@@ -1092,15 +1089,15 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       <span className="rounded-md bg-blue-500/20 px-2 py-0.5 text-[10px] font-black text-blue-700 dark:text-blue-300">
                         1️⃣ المحطة الأولى
                       </span>
-                      <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                      <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                         {semifinalRound?.fixtures?.length || 2} مباريات
                       </span>
                     </div>
-                    <h5 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                    <h5 className="text-sm font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                       <Swords className="size-4 text-blue-600 dark:text-blue-400" />
                       نصف النهائي (SF)
                     </h5>
-                    <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="text-[11px] text-muted dark:text-[#B2B9B3]">
                       مواجهتا المربع الذهبي بين فائزين ربع النهائي لتحديد طرفي النهائي وطرفي مباراة الترتيب.
                     </p>
                   </div>
@@ -1110,7 +1107,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       {(semifinalRound?.fixtures || []).slice(0, 2).map((sf, idx) => (
                         <div key={sf.id || idx} className="flex items-center justify-between rounded-lg bg-white/80 dark:bg-[#1B201D]/80 p-1.5 text-[10px] font-bold">
                           <span className="truncate max-w-[100px]">{sf.home_team?.name || `فائز QF${idx * 2 + 1}`}</span>
-                          <span className="text-[#65706A]">vs</span>
+                          <span className="text-muted">vs</span>
                           <span className="truncate max-w-[100px]">{sf.away_team?.name || `فائز QF${idx * 2 + 2}`}</span>
                         </div>
                       ))}
@@ -1124,8 +1121,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       className="w-full border-blue-400 text-blue-700 dark:text-blue-300 font-bold hover:bg-blue-100 dark:hover:bg-blue-950/40"
                     >
                       <Calendar className="size-3.5" />
-                      برمجة وتوقيت نصف النهائي ⚙️
-                    </Button>
+                      برمجة وتوقيت نصف النهائي </Button>
                   </div>
                 </div>
 
@@ -1140,11 +1136,11 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                         مباراة واحدة
                       </span>
                     </div>
-                    <h5 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                    <h5 className="text-sm font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                       <Award className="size-4 text-amber-600 dark:text-amber-400" />
                       مباراة الترتيب (المركز 3 و 4)
                     </h5>
-                    <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="text-[11px] text-muted dark:text-[#B2B9B3]">
                       مباراة تحديد صاحب الميدالية البرونزية والمركز الرابع، تُلعب مباشرة قبل النهائي الكبير بين خاسري نصف النهائي.
                     </p>
                   </div>
@@ -1163,7 +1159,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                             </span>
                           </div>
                           {effectiveThirdPlaceRound?.fixtures?.[0]?.scheduled_at && (
-                            <div className="text-[10px] text-[#65706A] flex items-center gap-1">
+                            <div className="text-[10px] text-muted flex items-center gap-1">
                               <Clock className="size-2.5 text-amber-600" />
                               {new Date(effectiveThirdPlaceRound.fixtures[0].scheduled_at).toLocaleDateString('ar-EG', {
                                 month: 'short',
@@ -1175,7 +1171,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                           )}
                         </div>
                       ) : (
-                        <span className="text-[#65706A]">بانتظار خاسري مواجهتي نصف النهائي</span>
+                        <span className="text-muted">بانتظار خاسري مواجهتي نصف النهائي</span>
                       )}
                     </div>
 
@@ -1186,7 +1182,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       className="w-full border-amber-600/40 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-100 dark:hover:bg-amber-950/40 cursor-pointer"
                     >
                       <Clock className="size-3.5" />
-                      برمجة وتوقيت مباراة الترتيب 🥉 ⚙️
+                      برمجة وتوقيت مباراة الترتيب
                     </Button>
                   </div>
                 </div>
@@ -1202,11 +1198,11 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                         مباراة التتويج
                       </span>
                     </div>
-                    <h5 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                    <h5 className="text-sm font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                       <Crown className="size-4 text-amber-500" />
                       المباراة النهائية (حسم اللقب)
                     </h5>
-                    <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="text-[11px] text-muted dark:text-[#B2B9B3]">
                       مباراة القمة لحسم بطل البطولة الرسمي ووصيف البطل، وتتويج الفائز بالكأس والميدالية الذهبية.
                     </p>
                   </div>
@@ -1221,7 +1217,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                             <span className="truncate max-w-[100px]">{finalRound.fixtures[0].away_team?.name || 'فائز نصف النهائي 2'}</span>
                           </div>
                           {finalRound.fixtures[0].scheduled_at && (
-                            <div className="text-[10px] text-[#65706A] flex items-center gap-1">
+                            <div className="text-[10px] text-muted flex items-center gap-1">
                               <Clock className="size-2.5 text-amber-500" />
                               {new Date(finalRound.fixtures[0].scheduled_at).toLocaleDateString('ar-EG', {
                                 month: 'short',
@@ -1233,7 +1229,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                           )}
                         </div>
                       ) : (
-                        <span className="text-[#65706A]">قيد التوليد مع السلم الإقصائي</span>
+                        <span className="text-muted">قيد التوليد مع السلم الإقصائي</span>
                       )}
                     </div>
 
@@ -1245,7 +1241,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       className="w-full bg-amber-500 hover:bg-amber-600 text-black font-black"
                     >
                       <Trophy className="size-3.5" />
-                      برمجة وتوقيت النهائي الكبير 🏆 ⚙️
+                      برمجة وتوقيت النهائي الكبير
                     </Button>
                   </div>
                 </div>
@@ -1255,14 +1251,14 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
           {/* Knockout Rounds Independent Management Section (A1, A2, A3) */}
           {rounds.length > 0 && (
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] pb-3">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line dark:border-[#303832] pb-3">
                 <div>
-                  <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+                  <h4 className="text-sm font-black text-ink dark:text-on-ink flex items-center gap-2">
                     <Swords className="size-4 text-[#179955]" />
                     برنامج وإدارة كل دور إقصائي على حدة
                   </h4>
-                  <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                  <p className="text-xs text-muted dark:text-[#B2B9B3] mt-0.5">
                     إمكانية إجراء قرعة مستقلة وتعديل أطراف المواجهات والملاعب وتوقيت المباريات لكل دور إقصائي على حدة.
                   </p>
                 </div>
@@ -1272,7 +1268,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                     size="sm"
                     variant="primary"
                     onClick={() => handleOpenRoundModal(selectedKnockoutRound)}
-                    className="bg-[#179955] hover:bg-[#138047] text-white font-bold"
+                    className="bg-lime hover:bg-[#138047] text-lime-ink font-bold"
                   >
                     <Shuffle className="size-3.5" />
                     تعديل وقرعة ({selectedKnockoutRound.name})
@@ -1296,8 +1292,8 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       onClick={() => setActiveKnockoutRoundId(rId)}
                       className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer border ${
                         isSelected
-                          ? 'border-[#179955] bg-[#179955] text-white shadow-sm'
-                          : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:border-[#179955]'
+                          ? 'border-[#179955] bg-lime text-lime-ink shadow-sm'
+                          : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:border-[#179955]'
                       }`}
                     >
                       <span>{r.name}</span>
@@ -1309,7 +1305,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
                             : isInProgress
                             ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'
-                            : 'bg-gray-200 dark:bg-gray-800 text-[#65706A]'
+                            : 'bg-gray-200 dark:bg-gray-800 text-muted'
                         }`}
                       >
                         {fixturesCount} {fixturesCount === 1 ? 'مباراة' : 'مباريات'}
@@ -1321,13 +1317,13 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
               {/* Selected Round Overview & Fixtures Card */}
               {selectedKnockoutRound && (
-                <div className="rounded-xl border border-[#E1E5DF]/70 dark:border-[#303832]/70 bg-[#F7F8F5]/60 dark:bg-[#252B27]/40 p-4 space-y-3">
+                <div className="rounded-xl border border-line/70 dark:border-[#303832]/70 bg-paper/60 dark:bg-[#252B27]/40 p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="font-black text-ink dark:text-on-ink">
                         مباريات ومواعيد {selectedKnockoutRound.name}:
                       </span>
-                      <span className="text-[#65706A] dark:text-[#B2B9B3]">
+                      <span className="text-muted dark:text-[#B2B9B3]">
                         ({selectedKnockoutRound.fixtures?.length || 0} مواجهات)
                       </span>
                     </div>
@@ -1352,9 +1348,9 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       return (
                         <div
                           key={f.id}
-                          className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 shadow-2xs space-y-2"
+                          className="rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 shadow-2xs space-y-2"
                         >
-                          <div className="flex items-center justify-between text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                          <div className="flex items-center justify-between text-[11px] text-muted dark:text-[#B2B9B3]">
                             <span className="font-bold">المباراة {idx + 1}</span>
                             {f.scheduled_at && (
                               <span className="flex items-center gap-1 text-[10px]">
@@ -1371,7 +1367,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
                           {/* Teams display */}
                           <div className="space-y-1.5 text-xs">
-                            <div className="flex items-center justify-between gap-2 rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] p-2 font-bold">
+                            <div className="flex items-center justify-between gap-2 rounded-lg bg-paper dark:bg-[#252B27] p-2 font-bold">
                               <div className="flex items-center gap-2 min-w-0">
                                 {hasHome ? (
                                   <>
@@ -1379,7 +1375,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                                     <span className="truncate">{f.home_team.name}</span>
                                   </>
                                 ) : (
-                                  <span className="text-[#65706A] text-[11px]">بانتظار تحديد المتأهل</span>
+                                  <span className="text-muted text-[11px]">بانتظار تحديد المتأهل</span>
                                 )}
                               </div>
                               {isPlayed && (
@@ -1387,7 +1383,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                               )}
                             </div>
 
-                            <div className="flex items-center justify-between gap-2 rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] p-2 font-bold">
+                            <div className="flex items-center justify-between gap-2 rounded-lg bg-paper dark:bg-[#252B27] p-2 font-bold">
                               <div className="flex items-center gap-2 min-w-0">
                                 {hasAway ? (
                                   <>
@@ -1395,7 +1391,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                                     <span className="truncate">{f.away_team.name}</span>
                                   </>
                                 ) : (
-                                  <span className="text-[#65706A] text-[11px]">بانتظار تحديد المتأهل</span>
+                                  <span className="text-muted text-[11px]">بانتظار تحديد المتأهل</span>
                                 )}
                               </div>
                               {isPlayed && (
@@ -1427,7 +1423,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           )}
 
           {/* Stage 5 Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-4 mt-6">
+          <div className="flex items-center justify-between border-t border-line dark:border-[#303832] pt-4 mt-6">
             <Button
               variant="ghost"
               size="sm"
@@ -1454,7 +1450,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
           {championTeam ? (
             <div className="relative overflow-hidden rounded-3xl border border-amber-300 dark:border-amber-700/60 bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-amber-500/15 p-8 text-center shadow-lg">
               <Crown className="mx-auto size-16 text-amber-500 animate-bounce" />
-              <h2 className="mt-3 text-2xl font-black text-[#111313] dark:text-[#F5F7F2]">
+              <h2 className="mt-3 text-2xl font-black text-ink dark:text-on-ink">
                 بطل دوري خروج المغلوب الرسمي
               </h2>
               <div className="mt-4 inline-flex items-center gap-4 rounded-2xl bg-white/95 dark:bg-[#1B201D]/95 px-6 py-3.5 shadow-md ring-2 ring-amber-400 dark:ring-amber-600">
@@ -1465,30 +1461,30 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                   {championTeam.name}
                 </span>
               </div>
-              <p className="mt-3 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <p className="mt-3 text-xs font-bold text-muted dark:text-[#B2B9B3]">
                 توج باللقب بعد فوزه في كافة الأدوار الإقصائية وحسم المباراة النهائية!
               </p>
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-8 text-center space-y-2">
-              <Trophy className="mx-auto size-12 text-[#65706A]/40" />
-              <h4 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+            <div className="rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-8 text-center space-y-2">
+              <Trophy className="mx-auto size-12 text-muted/40" />
+              <h4 className="text-sm font-black text-ink dark:text-on-ink">
                 المباراة النهائية لم تحسم بعد
               </h4>
-              <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+              <p className="text-xs text-muted dark:text-[#B2B9B3]">
                 سيتم إعلان وتكريم البطل تلقائياً في هذه الصفحة فور انتهاء واعتماد نتيجة المباراة النهائية.
               </p>
             </div>
           )}
 
           {/* Full 4-Team Official Podium Section */}
-          <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E1E5DF] dark:border-[#303832] pb-3">
-              <h3 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+          <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-line dark:border-[#303832] pb-3">
+              <h3 className="text-sm font-black text-ink dark:text-on-ink flex items-center gap-2">
                 <Trophy className="size-4 text-amber-500" />
                 منصة التتويج والترتيب النهائي للبطولة
               </h3>
-              <span className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="text-xs font-bold text-muted dark:text-[#B2B9B3]">
                 المراكز الأربعة الأولى
               </span>
             </div>
@@ -1507,14 +1503,13 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       <Crown className="size-7 text-amber-500" />
                     )}
                   </div>
-                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">🥇 المركز الأول (البطل)</span>
-                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">المركز الأول (البطل)</span>
+                  <h4 className="mt-1 text-sm font-black text-ink dark:text-on-ink truncate">
                     {championTeam?.name || 'قيد الحسم'}
                   </h4>
                 </div>
                 <div className="mt-3 text-[10px] font-bold text-amber-800 dark:text-amber-400 bg-amber-100/80 dark:bg-amber-900/30 rounded-xl py-1">
-                  الميدالية الذهبية 🏆
-                </div>
+                  الميدالية الذهبية </div>
               </div>
 
               {/* 2nd Place: Runner-up */}
@@ -1530,14 +1525,13 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       <Award className="size-7 text-slate-500" />
                     )}
                   </div>
-                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">🥈 المركز الثاني (الوصيف)</span>
-                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">المركز الثاني (الوصيف)</span>
+                  <h4 className="mt-1 text-sm font-black text-ink dark:text-on-ink truncate">
                     {runnerUpTeam?.name || 'قيد الحسم'}
                   </h4>
                 </div>
                 <div className="mt-3 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-slate-200/80 dark:bg-slate-800 rounded-xl py-1">
-                  الميدالية الفضية 🥈
-                </div>
+                  الميدالية الفضية </div>
               </div>
 
               {/* 3rd Place: Winner of Third-Place Match */}
@@ -1553,18 +1547,17 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       <Award className="size-7 text-amber-700 dark:text-amber-400" />
                     )}
                   </div>
-                  <span className="text-[11px] font-bold text-amber-800 dark:text-amber-400">🥉 المركز الثالث</span>
-                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                  <span className="text-[11px] font-bold text-amber-800 dark:text-amber-400">المركز الثالث</span>
+                  <h4 className="mt-1 text-sm font-black text-ink dark:text-on-ink truncate">
                     {thirdPlaceTeam?.name || 'قيد الحسم'}
                   </h4>
                 </div>
                 <div className="mt-3 text-[10px] font-bold text-amber-900 dark:text-amber-300 bg-amber-200/70 dark:bg-amber-900/40 rounded-xl py-1">
-                  الميدالية البرونزية 🥉
-                </div>
+                  الميدالية البرونزية </div>
               </div>
 
               {/* 4th Place: Loser of Third-Place Match */}
-              <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-4 text-center relative overflow-hidden flex flex-col justify-between">
+              <div className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-4 text-center relative overflow-hidden flex flex-col justify-between">
                 <div className="absolute top-2 start-2 font-mono text-[10px] font-black bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">
                   4th
                 </div>
@@ -1576,14 +1569,13 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                       <Shield className="size-7 text-slate-400" />
                     )}
                   </div>
-                  <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">4️⃣ المركز الرابع</span>
-                  <h4 className="mt-1 text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                  <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">4️⃣ المركز الرابع</span>
+                  <h4 className="mt-1 text-sm font-black text-ink dark:text-on-ink truncate">
                     {fourthPlaceTeam?.name || 'قيد الحسم'}
                   </h4>
                 </div>
                 <div className="mt-3 text-[10px] font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-xl py-1">
-                  المركز الرابع الشرفي 🎖️
-                </div>
+                  المركز الرابع الشرفي </div>
               </div>
             </div>
           </div>
@@ -1594,7 +1586,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             {finalRound && finalRound.fixtures?.length > 0 && (
               <div className="rounded-2xl border border-amber-300 dark:border-amber-800/50 bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                  <h4 className="text-xs font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                     <Crown className="size-4 text-amber-500" />
                     المباراة النهائية (حسم اللقب):
                   </h4>
@@ -1626,8 +1618,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                     className="border-amber-400 text-amber-800 dark:text-amber-300 font-bold hover:bg-amber-100 dark:hover:bg-amber-950/40"
                   >
                     <Clock className="size-3.5" />
-                    تعديل موعد وملعب النهائي ⚙️
-                  </Button>
+                    تعديل موعد وملعب النهائي </Button>
                 </div>
               </div>
             )}
@@ -1636,7 +1627,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             {effectiveThirdPlaceRound && effectiveThirdPlaceRound.fixtures?.length > 0 && (
               <div className="rounded-2xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#1B201D] p-5 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+                  <h4 className="text-xs font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                     <Award className="size-4 text-amber-600" />
                     مباراة الترتيب (المركز الثالث والرابع):
                   </h4>
@@ -1672,15 +1663,14 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
                     className="border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <Clock className="size-3.5" />
-                    تعديل موعد وملعب مباراة الترتيب ⚙️
-                  </Button>
+                    تعديل موعد وملعب مباراة الترتيب </Button>
                 </div>
               </div>
             )}
           </div>
 
           {/* Stage 6 Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-[#E1E5DF] dark:border-[#303832] pt-4 mt-6">
+          <div className="flex items-center justify-between border-t border-line dark:border-[#303832] pt-4 mt-6">
             <Button
               variant="ghost"
               size="sm"
@@ -1689,7 +1679,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
               <ChevronRight className="size-4" />
               العودة إلى مباريات السلم (المرحلة 5)
             </Button>
-            <span className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+            <span className="text-xs text-muted dark:text-[#B2B9B3]">
               المرحلة الختامية 6 من 6
             </span>
           </div>
@@ -1761,7 +1751,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
             <AlertTriangle className="size-5 shrink-0" />
             <p>{destructivePrompt?.desc}</p>
           </div>
-          <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+          <p className="text-xs text-muted dark:text-[#B2B9B3]">
             هل أنت متأكد من رغبتك في المتابعة وتطبيق هذه التغييرات على السلم؟
           </p>
           <div className="flex justify-end gap-2 pt-2">

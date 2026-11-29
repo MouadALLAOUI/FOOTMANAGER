@@ -150,21 +150,21 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
         aria-hidden="true"
       />
 
-      <div className="relative z-[var(--z-modal)] my-auto flex flex-col items-center max-w-sm sm:max-w-md w-full max-h-[calc(100dvh-20px)] rounded-3xl border border-[#303832] bg-[#1B201D] p-3 sm:p-5 shadow-2xl text-[#F5F7F2]">
+      <div className="relative z-[var(--z-modal)] my-auto flex flex-col items-center max-w-sm sm:max-w-md w-full max-h-[calc(100dvh-20px)] rounded-3xl border border-[#303832] bg-[#1B201D] p-3 sm:p-5 shadow-2xl text-on-ink">
         {/* Header & 44px Close Button */}
         <div className="shrink-0 w-full flex items-center justify-between pb-2.5 border-b border-[#303832] mb-2">
           <div className="flex items-center gap-2">
             <span className="grid size-7 place-items-center rounded-xl bg-[#D0FF38]/15 text-[#D0FF38]">
               <Share2 className="size-4" />
             </span>
-            <h3 id="team-share-modal-title" className="text-xs sm:text-sm font-black text-[#F5F7F2]">
+            <h3 id="team-share-modal-title" className="text-xs sm:text-sm font-black text-on-ink">
               بطاقة الفريق (9:16)
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="grid size-11 min-w-[44px] min-h-[44px] place-items-center rounded-xl text-[#B2B9B3] hover:text-[#F5F7F2] hover:bg-[#252B27] transition-colors cursor-pointer"
+            className="grid size-11 min-w-[44px] min-h-[44px] place-items-center rounded-xl text-[#B2B9B3] hover:text-on-ink hover:bg-[#252B27] transition-colors cursor-pointer"
             aria-label="إغلاق"
           >
             <X className="size-5" />
@@ -181,7 +181,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
               width: 'auto',
               maxWidth: '320px',
             }}
-            className="relative flex flex-col justify-between overflow-hidden rounded-2xl shadow-2xl ring-1 ring-[#303832] bg-gradient-to-b from-[#173A26] via-[#1B201D] to-[#101211] p-3.5 sm:p-4 text-[#F5F7F2] select-none w-full"
+            className="relative flex flex-col justify-between overflow-hidden rounded-2xl shadow-2xl ring-1 ring-[#303832] bg-gradient-to-b from-[#173A26] via-[#1B201D] to-[#101211] p-3.5 sm:p-4 text-on-ink select-none w-full"
           >
             {/* Atmospheric Stadium Accents */}
             <div className="pointer-events-none absolute -top-16 -start-16 size-48 rounded-full bg-[#D0FF38]/15 blur-3xl" />
@@ -192,12 +192,12 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
             {/* 1. Card Top Branding */}
             <div className="relative z-10 flex items-center justify-between border-b border-[#303832] pb-2">
               <div className="flex items-center gap-2">
-                <span className="grid size-6 place-items-center rounded-lg bg-[#D0FF38] text-[#111313] font-black text-[10px] shadow-md">
+                <span className="grid size-6 place-items-center rounded-lg bg-[#D0FF38] text-ink font-black text-[10px] shadow-md">
                   AN
                 </span>
                 <div className="text-start leading-tight">
-                  <span className="block text-[11px] font-black text-[#F5F7F2]">أجي نقصرو</span>
-                  <span className="block text-[7px] font-bold text-[#42D889] tracking-widest uppercase">
+                  <span className="block text-[11px] font-black text-on-ink">أجي نقصرو</span>
+                  <span className="block text-[7px] font-bold text-[#42D889]">
                     AJI NQSSRO
                   </span>
                 </div>
@@ -220,7 +220,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
                 />
               </div>
 
-              <h4 className="mt-2 text-sm sm:text-base font-black text-[#F5F7F2] tracking-tight leading-snug" dir="auto">
+              <h4 className="mt-2 text-sm sm:text-base font-black text-on-ink tracking-tight leading-snug" dir="auto">
                 {team.name}
               </h4>
 
@@ -238,7 +238,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
                   </span>
                 )}
                 {levelLabel && (
-                  <span className="inline-flex items-center rounded-full border border-[#303832] bg-[#252B27] px-2 py-0.5 text-[9px] font-bold text-[#F5F7F2]">
+                  <span className="inline-flex items-center rounded-full border border-[#303832] bg-[#252B27] px-2 py-0.5 text-[9px] font-bold text-on-ink">
                     {levelLabel}
                   </span>
                 )}
@@ -252,7 +252,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
                   <Swords className="size-2.5 text-[#D0FF38]" />
                   <span className="text-[8px] font-bold text-[#B2B9B3]">المباريات</span>
                 </div>
-                <span className="text-sm font-black text-[#F5F7F2] tabular-nums">
+                <span className="text-sm font-black text-on-ink tabular-nums">
                   {stats?.matchesPlayed ?? '—'}
                 </span>
               </div>
@@ -282,7 +282,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
                   <Flame className="size-2.5 text-[#42D889]" />
                   <span className="text-[8px] font-bold text-[#B2B9B3]">الأهداف</span>
                 </div>
-                <span className="text-sm font-black text-[#F5F7F2] tabular-nums">
+                <span className="text-sm font-black text-on-ink tabular-nums">
                   {stats?.goalsFor ?? '—'}
                 </span>
               </div>
@@ -292,7 +292,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
                   <Trophy className="size-2.5 text-sky-400" />
                   <span className="text-[8px] font-bold text-[#B2B9B3]">البطولات</span>
                 </div>
-                <span className="text-sm font-black text-[#F5F7F2] tabular-nums">
+                <span className="text-sm font-black text-on-ink tabular-nums">
                   {stats?.tournamentsCount ?? 0}
                 </span>
               </div>
@@ -311,7 +311,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
             {/* 4. Bottom Branding */}
             <div className="relative z-10 border-t border-[#303832] pt-2 flex items-center justify-between text-[8px] text-[#B2B9B3] font-bold">
               <span>منصة كرة القدم الأولى بالمغرب</span>
-              <span className="text-[#D0FF38] font-extrabold tracking-wider">ajin9essro.com</span>
+              <span className="text-[#D0FF38] font-extrabold">ajin9essro.com</span>
             </div>
           </div>
         </div>
@@ -322,7 +322,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
             type="button"
             onClick={handleShare}
             disabled={generating}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D0FF38] hover:brightness-95 py-2.5 px-4 text-xs sm:text-sm font-black text-[#111313] shadow-lg transition-all cursor-pointer disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D0FF38] hover:brightness-95 py-2.5 px-4 text-xs sm:text-sm font-black text-ink shadow-lg transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer disabled:opacity-60"
           >
             {generating ? (
               <>
@@ -342,7 +342,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
               type="button"
               onClick={handleDownload}
               disabled={generating}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#303832] bg-[#252B27] hover:bg-[#303832] py-2 px-3 text-xs font-bold text-[#F5F7F2] transition-colors cursor-pointer disabled:opacity-50"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#303832] bg-[#252B27] hover:bg-[#303832] py-2 px-3 text-xs font-bold text-on-ink transition-colors cursor-pointer disabled:opacity-50"
             >
               <Download className="size-3.5 text-[#D0FF38]" />
               <span>تنزيل (PNG)</span>
@@ -351,7 +351,7 @@ export default function TeamShareModal({ isOpen, onClose, team, stats }) {
             <button
               type="button"
               onClick={handleCopyLink}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#303832] bg-[#252B27] hover:bg-[#303832] py-2 px-3 text-xs font-bold text-[#F5F7F2] transition-colors cursor-pointer"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#303832] bg-[#252B27] hover:bg-[#303832] py-2 px-3 text-xs font-bold text-on-ink transition-colors cursor-pointer"
             >
               {copied ? (
                 <>

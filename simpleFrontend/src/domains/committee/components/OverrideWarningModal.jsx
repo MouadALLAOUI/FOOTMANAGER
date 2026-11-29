@@ -90,7 +90,7 @@ export default function OverrideWarningModal({
             disabled={busy}
             loading={busy}
             onClick={onConfirm}
-            className="flex-1 h-11 text-xs font-black bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-600/20 active:scale-95 transition-all"
+            className="flex-1 h-11 text-xs font-black bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-600/20 active:scale-95 transition-[color,background-color,border-color,opacity,transform,box-shadow]"
           >
             <CheckCircle2 className="size-4 me-1.5" />
             <span>تجاوز التحذير وفرض الموعد الآن</span>

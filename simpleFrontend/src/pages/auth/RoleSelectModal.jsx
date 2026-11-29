@@ -16,7 +16,7 @@ const roles = [
     badge: 'شائع',
     desc: 'إنشاء وإدارة فريقك، تنظيم وتحدي الفرق في مباريات ودية ورسمية.',
     bg: 'bg-emerald-50 hover:bg-emerald-100/70 border-emerald-200 text-emerald-800',
-    iconBg: 'bg-emerald-500 text-white',
+    iconBg: 'bg-lime text-lime-ink',
     ring: 'focus:ring-emerald-500',
   },
   {
@@ -56,7 +56,7 @@ export default function RoleSelectModal({ isOpen, onClose, onSelectRole, provide
   return (
     <div className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-slate-100 transition-all sm:p-8"
+        className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] sm:p-8"
         onClick={(e) => e.stopPropagation()}
         dir="rtl"
       >
@@ -90,7 +90,7 @@ export default function RoleSelectModal({ isOpen, onClose, onSelectRole, provide
               key={r.id}
               type="button"
               onClick={() => onSelectRole(r.id)}
-              className={`group flex w-full items-center justify-between gap-3.5 rounded-2xl border p-4 text-start transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 ${r.bg}`}
+              className={`group flex w-full items-center justify-between gap-3.5 rounded-2xl border p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 ${r.bg}`}
             >
               <div className="flex items-center gap-3.5">
                 <div className={`grid size-12 shrink-0 place-items-center rounded-2xl shadow-sm ${r.iconBg}`}>
@@ -102,7 +102,7 @@ export default function RoleSelectModal({ isOpen, onClose, onSelectRole, provide
                       {r.title}
                     </span>
                     {r.badge && (
-                      <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
+                      <span className="rounded-full bg-lime px-2 py-0.5 text-[10px] font-black text-lime-ink">
                         {r.badge}
                       </span>
                     )}

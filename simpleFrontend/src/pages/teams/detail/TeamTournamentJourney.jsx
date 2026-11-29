@@ -10,9 +10,11 @@ import {
   Crown,
   Flame,
   Layers,
+  Medal,
   Network,
   Radio,
   Share2,
+  Shield,
   Sparkles,
   Swords,
   Trophy,
@@ -158,7 +160,7 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
     })
   }
 
-  // Knockout Stages Nodes (Quarter-finals, Semi-finals, Final)
+  // Knockout Stages Nodes (Quarter-finals, Semi-finals, Third Place, Final)
   // Only display rounds that actually exist in the selected tournament
   let foundElimination = false
   for (const stg of knockout) {
@@ -168,17 +170,26 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
     const isEliminated = stg.status === 'eliminated'
     const isCurrent = stg.status === 'current'
     const isUpcoming = stg.status === 'upcoming'
+    const isThirdPlace = stg.stage === 'third_place'
+    const isSemifinal = stg.stage === 'semifinal'
+    const isFinal = stg.stage === 'final'
+    const advancedToThirdPlace = Boolean(stg.advanced_to_third_place)
 
     stagesChain.push({
-      key: `round_${stg.round_id}`,
+      key: `round_${stg.round_id || stg.stage}`,
       type: 'knockout',
       title: stg.round_name,
       stage: stg.stage,
       status: stg.status,
       won: stg.won,
+      podiumRank: stg.podium_rank,
+      advancedToThirdPlace,
       isEliminated,
       isCurrent,
       isUpcoming,
+      isThirdPlace,
+      isSemifinal,
+      isFinal,
       opponent: stg.opponent,
       matches: stg.matches || [],
       aggregate: stg.aggregate,
@@ -190,18 +201,87 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
     }
   }
 
-  // Final Endpoint: Trophy / Championship Node
+  // Final Endpoint: Trophy / Championship / Podium Node
   const finalStage = knockout.find((k) => k.stage === 'final')
-  const isChampion = Boolean(summary?.is_champion || (finalStage && finalStage.status === 'completed' && finalStage.won))
-  const isFinalistEliminated = Boolean(finalStage && finalStage.status === 'eliminated')
+  const thirdPlaceStage = knockout.find((k) => k.stage === 'third_place')
 
-  if (!isFinalistEliminated) {
+  const isChampion = Boolean(summary?.is_champion || (finalStage && finalStage.status === 'completed' && finalStage.won))
+  const isRunnerUp = Boolean(summary?.is_runner_up || (finalStage && finalStage.status === 'completed' && finalStage.won === false))
+  const isThirdPlace = Boolean(summary?.is_third_place || (thirdPlaceStage && thirdPlaceStage.status === 'completed' && thirdPlaceStage.won))
+  const isFourthPlace = Boolean(summary?.is_fourth_place || (thirdPlaceStage && thirdPlaceStage.status === 'completed' && thirdPlaceStage.won === false))
+
+  const isCompetingForThird = Boolean(
+    thirdPlaceStage &&
+    (thirdPlaceStage.status === 'current' || thirdPlaceStage.status === 'upcoming')
+  )
+  const isCompetingForFinal = Boolean(
+    finalStage &&
+    (finalStage.status === 'current' || finalStage.status === 'upcoming')
+  )
+
+  if (isChampion) {
     stagesChain.push({
-      key: 'trophy_endpoint',
+      key: 'podium_endpoint',
       type: 'trophy',
-      title: isChampion ? 'البطل المتوج 🏆' : 'كأس البطولة',
-      status: isChampion ? 'champion' : foundElimination ? 'locked' : 'upcoming',
-      isChampion,
+      podium: 'gold',
+      title: 'البطل المتوج 🏆',
+      subtitle: 'الميدالية الذهبية',
+      status: 'champion',
+      isChampion: true,
+    })
+  } else if (isRunnerUp) {
+    stagesChain.push({
+      key: 'podium_endpoint',
+      type: 'trophy',
+      podium: 'silver',
+      title: 'الوصيف 🥈',
+      subtitle: 'الميدالية الفضية',
+      status: 'completed',
+    })
+  } else if (isThirdPlace) {
+    stagesChain.push({
+      key: 'podium_endpoint',
+      type: 'trophy',
+      podium: 'bronze',
+      title: 'المركز الثالث 🥉',
+      subtitle: 'الميدالية البرونزية',
+      status: 'completed',
+    })
+  } else if (isFourthPlace) {
+    stagesChain.push({
+      key: 'podium_endpoint',
+      type: 'trophy',
+      podium: 'fourth',
+      title: 'المركز الرابع 🎖️',
+      subtitle: 'الترتيب الشرفي',
+      status: 'completed',
+    })
+  } else if (isCompetingForThird) {
+    stagesChain.push({
+      key: 'podium_endpoint',
+      type: 'trophy',
+      podium: 'bronze',
+      title: 'منصة التتويج 🥉',
+      subtitle: 'المنافسة على المركز الثالث',
+      status: 'current',
+    })
+  } else if (isCompetingForFinal) {
+    stagesChain.push({
+      key: 'podium_endpoint',
+      type: 'trophy',
+      podium: 'gold',
+      title: 'كأس البطولة 🏆',
+      subtitle: 'المباراة النهائية',
+      status: 'current',
+    })
+  } else if (!foundElimination) {
+    stagesChain.push({
+      key: 'podium_endpoint',
+      type: 'trophy',
+      podium: 'gold',
+      title: 'كأس البطولة',
+      subtitle: 'المحطة الختامية للبطولة',
+      status: 'upcoming',
     })
   }
 
@@ -334,6 +414,101 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
         </div>
       )}
 
+      {/* Runner-up Banner */}
+      {summary?.is_runner_up && !summary?.is_champion && (
+        <div className="relative overflow-hidden rounded-3xl border border-slate-300/80 dark:border-slate-700 bg-gradient-to-r from-slate-100 via-white to-slate-200/50 dark:from-slate-900 dark:via-[#1B201D] dark:to-slate-900/60 p-6 shadow-sm">
+          <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-4 text-center sm:text-start">
+              <div className="relative grid size-16 shrink-0 place-items-center rounded-3xl bg-slate-300/40 text-slate-700 dark:text-slate-300 ring-2 ring-slate-400/30">
+                <Medal className="size-8" />
+              </div>
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-200 dark:bg-slate-800 px-3 py-0.5 text-xs font-black text-slate-800 dark:text-slate-200">
+                  🥈 وصيف بطولة {selectedTour?.name}
+                </span>
+                <h3 className="mt-1 text-xl font-black text-[#111313] dark:text-[#F5F7F2]">
+                  الميدالية الفضية والمركز الثاني 🥈
+                </h3>
+                <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+                  أداء بطولي حتى اللحظات الأخيرة في المباراة النهائية للبطولة
+                </p>
+              </div>
+            </div>
+
+            <Button variant="secondary" size="sm" onClick={() => setShareOpen(true)}>
+              <Share2 className="size-4" />
+              مشاركة الإنجاز
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Third Place Banner */}
+      {summary?.is_third_place && !summary?.is_champion && (
+        <div className="relative overflow-hidden rounded-3xl border border-amber-600/40 dark:border-amber-700/50 bg-gradient-to-r from-amber-100/50 via-white to-amber-200/40 dark:from-amber-950/40 dark:via-[#1B201D] dark:to-amber-950/20 p-6 shadow-sm">
+          <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-4 text-center sm:text-start">
+              <div className="relative grid size-16 shrink-0 place-items-center rounded-3xl bg-amber-600/20 text-amber-800 dark:text-amber-400 ring-2 ring-amber-600/30">
+                <Award className="size-8 text-amber-700 dark:text-amber-400" />
+              </div>
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600/20 px-3 py-0.5 text-xs font-black text-amber-900 dark:text-amber-300">
+                  🥉 المركز الثالث في بطولة {selectedTour?.name}
+                </span>
+                <h3 className="mt-1 text-xl font-black text-[#111313] dark:text-[#F5F7F2]">
+                  الميدالية البرونزية ومنصة التتويج 🥉
+                </h3>
+                <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+                  حسم مباراة الترتيب بنجاح واعتلاء منصة التتويج الرسمية بالمركز الثالث
+                </p>
+              </div>
+            </div>
+
+            <Button variant="secondary" size="sm" onClick={() => setShareOpen(true)}>
+              <Share2 className="size-4" />
+              مشاركة الإنجاز
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Currently In 3rd Place Playoff Spotlight */}
+      {isCompetingForThird && !summary?.is_third_place && !summary?.is_fourth_place && (
+        <div className="relative overflow-hidden rounded-3xl border border-amber-500/50 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-5 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-amber-500/20 text-amber-700 dark:text-amber-300 ring-2 ring-amber-500/30">
+                <Award className="size-6 text-amber-700 dark:text-amber-400" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-black text-amber-800 dark:text-amber-300 animate-pulse">
+                    مباراة حاسمة قادمة
+                  </span>
+                  <span className="text-xs font-black text-amber-900 dark:text-amber-200">
+                    مباراة الترتيب (المركز 3 و 4) 🥉
+                  </span>
+                </div>
+                <p className="text-xs text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                  الفريق ينافس على منصة التتويج والميدالية البرونزية
+                  {thirdPlaceStage?.opponent ? ` ضد ${thirdPlaceStage.opponent.name}` : ''}.
+                </p>
+              </div>
+            </div>
+
+            {selectedTour?.slug && (
+              <Link
+                to={`/tournaments/${selectedTour.slug}?tab=bracket`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 text-xs font-bold transition shadow-xs"
+              >
+                <span>متابعة تفاصيل المواجهة</span>
+                <ChevronLeft className="size-3.5" />
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* 2. CENTRAL VISUAL FEATURE: Horizontal Connected Road to Title */}
       <div className="space-y-3 rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-6 shadow-2xs">
         {/* Section Top Header with Scroll Controls */}
@@ -385,7 +560,9 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
                   {/* Stage Visual Card */}
                   <div
                     className={`w-[240px] sm:w-[270px] flex flex-col justify-between rounded-2xl border p-4 transition shadow-2xs snap-start ${
-                      isCurrent
+                      node.isThirdPlace && node.won === true
+                        ? 'border-amber-600/50 bg-amber-500/10 dark:border-amber-500/40 dark:bg-amber-950/20 ring-1 ring-amber-500/30'
+                        : isCurrent
                         ? 'border-[#179955] dark:border-[#42D889] bg-[#179955]/5 dark:bg-[#42D889]/10 ring-2 ring-[#179955]/30'
                         : isCompleted
                         ? 'border-emerald-300 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20'
@@ -403,7 +580,17 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
                       {/* Status indicator pill */}
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          isCompleted
+                          node.isThirdPlace && node.won === true
+                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+                            : node.isThirdPlace && node.won === false && isCompleted
+                            ? 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                            : node.isFinal && node.won === true
+                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+                            : node.isFinal && node.won === false && isCompleted
+                            ? 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                            : node.advancedToThirdPlace
+                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+                            : isCompleted
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
                             : isEliminated
                             ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300'
@@ -412,7 +599,28 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
                             : 'bg-gray-100 dark:bg-gray-800 text-[#65706A] dark:text-[#B2B9B3]'
                         }`}
                       >
-                        {isCompleted ? (
+                        {node.isThirdPlace && node.won === true ? (
+                          <>
+                            <span>🥉 المركز الثالث</span>
+                          </>
+                        ) : node.isThirdPlace && node.won === false && isCompleted ? (
+                          <>
+                            <span>4️⃣ المركز الرابع</span>
+                          </>
+                        ) : node.isFinal && node.won === true ? (
+                          <>
+                            <Crown className="size-3" />
+                            <span>🏆 البطل</span>
+                          </>
+                        ) : node.isFinal && node.won === false && isCompleted ? (
+                          <>
+                            <span>🥈 وصيف البطل</span>
+                          </>
+                        ) : node.advancedToThirdPlace ? (
+                          <>
+                            <span>إلى مباراة الترتيب 🥉</span>
+                          </>
+                        ) : isCompleted ? (
                           <>
                             <CheckCircle2 className="size-3" />
                             <span>تأهل الفريق ✓</span>
@@ -574,23 +782,37 @@ export default function TeamTournamentJourney({ team, onOpenMatch }) {
                       </div>
                     )}
 
-                    {/* NODE TYPE 3: TROPHY / CHAMPION ENDPOINT */}
+                    {/* NODE TYPE 3: TROPHY / CHAMPION / PODIUM ENDPOINT */}
                     {node.type === 'trophy' && (
                       <div className="flex flex-col items-center justify-center py-4 text-center">
                         <div
                           className={`grid size-16 place-items-center rounded-3xl border transition ${
-                            isChampion
+                            node.podium === 'gold' || node.isChampion
                               ? 'border-amber-400 bg-amber-400/20 text-amber-500 shadow-lg ring-4 ring-amber-400/20'
+                              : node.podium === 'silver'
+                              ? 'border-slate-300 dark:border-slate-600 bg-slate-200/50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shadow-md ring-4 ring-slate-300/30'
+                              : node.podium === 'bronze'
+                              ? 'border-amber-700/40 bg-amber-700/15 text-amber-800 dark:text-amber-400 shadow-md ring-4 ring-amber-600/20'
+                              : node.podium === 'fourth'
+                              ? 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-slate-500'
                               : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A]'
                           }`}
                         >
-                          <Trophy className="size-8" />
+                          {node.podium === 'gold' || node.isChampion ? (
+                            <Trophy className="size-8" />
+                          ) : node.podium === 'silver' ? (
+                            <Medal className="size-8 text-slate-500" />
+                          ) : node.podium === 'bronze' ? (
+                            <Award className="size-8 text-amber-700 dark:text-amber-400" />
+                          ) : (
+                            <Shield className="size-8 text-slate-400" />
+                          )}
                         </div>
                         <h4 className="mt-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
-                          {isChampion ? 'حامل اللقب الرسمي' : 'الكأس المنشودة'}
+                          {node.title}
                         </h4>
-                        <p className="mt-0.5 text-[10px] text-[#65706A]">
-                          {isChampion ? 'انتزع الكأس بجدارة' : 'المحطة النهائية للبطولة'}
+                        <p className="mt-0.5 text-[10px] text-[#65706A] dark:text-[#B2B9B3]">
+                          {node.subtitle || (node.isChampion ? 'انتزع الكأس بجدارة' : 'المحطة النهائية للبطولة')}
                         </p>
                       </div>
                     )}

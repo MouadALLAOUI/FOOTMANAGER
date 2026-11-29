@@ -92,8 +92,10 @@ export default function KnockoutBracketSection({
                 isChampion = true
               }
             } else if (f.winner_team_id) {
-              isEliminated = true
-              eliminatedRoundName = stageLabel(t, round.stage, round.name)
+              if (round.stage !== 'semifinal' && round.stage !== 'third_place' && round.stage !== 'final') {
+                isEliminated = true
+                eliminatedRoundName = stageLabel(t, round.stage, round.name)
+              }
             }
           } else {
             // Next scheduled / upcoming match

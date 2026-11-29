@@ -159,6 +159,19 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                             <span>الوصيف</span>
                           </span>
                         )}
+
+                        {t.isThirdPlace && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-700/15 border border-amber-600/35 px-2.5 py-0.5 text-[10px] font-black text-amber-800 dark:text-amber-300">
+                            <Award className="size-3 text-amber-600" />
+                            <span>المركز الثالث 🥉</span>
+                          </span>
+                        )}
+
+                        {t.isFourthPlace && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 border border-slate-300 dark:border-slate-700 px-2.5 py-0.5 text-[10px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+                            <span>المركز الرابع 4️⃣</span>
+                          </span>
+                        )}
                       </div>
 
                       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">

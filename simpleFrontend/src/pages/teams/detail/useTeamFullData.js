@@ -572,6 +572,23 @@ export function useTeamFullData(id) {
         const isChampion = Boolean(championTeamId && Number(championTeamId) === teamId)
         const isRunnerUp = !isChampion && Boolean(runnerUpTeamId && Number(runnerUpTeamId) === teamId)
 
+        const thirdPlaceRound = (bracket || []).find(
+          (r) =>
+            r.stage === 'third_place' ||
+            r.round_type === 'third_place' ||
+            (r.name && r.name.includes('الترتيب')),
+        )
+        const tpFix = thirdPlaceRound?.fixtures?.find((bf) => bf.status === 'finished' && bf.winner_team_id != null) || null
+        const thirdPlaceWinnerId = tpFix ? Number(tpFix.winner_team_id) : null
+        const thirdPlaceLoserId = tpFix
+          ? Number(tpFix.home_team_id ?? tpFix.home_team?.id) === thirdPlaceWinnerId
+            ? Number(tpFix.away_team_id ?? tpFix.away_team?.id)
+            : Number(tpFix.home_team_id ?? tpFix.home_team?.id)
+          : null
+
+        const isThirdPlace = !isChampion && !isRunnerUp && Boolean(thirdPlaceWinnerId && Number(thirdPlaceWinnerId) === teamId)
+        const isFourthPlace = !isChampion && !isRunnerUp && !isThirdPlace && Boolean(thirdPlaceLoserId && Number(thirdPlaceLoserId) === teamId)
+
         const tourFinishedCount = teamFixtures.filter(
           (f) => classifyMatchStatus(f.match?.status || f.status) === 'finished',
         ).length
@@ -614,6 +631,8 @@ export function useTeamFullData(id) {
           highestKnockout,
           isChampion,
           isRunnerUp,
+          isThirdPlace,
+          isFourthPlace,
           matchesCount: teamFixtures.length,
           finishedMatchesCount: tourFinishedCount,
         })

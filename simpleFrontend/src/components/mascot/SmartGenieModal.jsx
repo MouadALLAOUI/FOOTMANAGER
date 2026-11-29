@@ -111,7 +111,7 @@ export default function SmartGenieModal() {
   if (settings.mascot_enabled === false) return null
 
   const role = !user ? 'visitor' : user.role === 'admin' ? 'committee' : user.role
-  const firstName = user?.name?.trim().split(/\s+/)[0] || ''
+  const fullName = user?.name?.trim() || ''
   const view = buildGenieView(pathname, contextData?.suggestions || [], role)
   const actions = view.actions.slice(0, MAX_ACTIONS)
   const above = pos.ratio > 0.5
@@ -207,7 +207,7 @@ export default function SmartGenieModal() {
       <div className="flex-1 space-y-3 overflow-y-auto px-4 pb-4">
         <div className="rounded-2xl bg-paper px-4 py-3 dark:bg-[#252B27]">
           <p className="text-sm font-black text-ink dark:text-on-ink">
-            {firstName ? `أهلاً ${firstName}!` : 'أهلاً بك!'}
+            {fullName ? `أهلاً ${fullName}!` : 'أهلاً بك!'}
           </p>
           <p className="mt-1 text-xs font-semibold leading-relaxed text-muted dark:text-[#B2B9B3]">{view.intro}</p>
         </div>

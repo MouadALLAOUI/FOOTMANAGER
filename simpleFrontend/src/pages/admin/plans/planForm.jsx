@@ -8,7 +8,7 @@ function SectionTitle({ children }) {
   return (
     <div className="flex items-center gap-3 pt-5 first:pt-0">
       <span className="h-1.5 w-6 rounded-full bg-green-500" />
-      <h4 className="text-xs font-black uppercase tracking-wider text-slate-500">{children}</h4>
+      <h4 className="text-xs font-black text-slate-500">{children}</h4>
       <span className="h-px flex-1 bg-slate-100" />
     </div>
   )
@@ -43,7 +43,7 @@ export default function PlanForm({ form, onChange, onFeatureChange }) {
               value={form.description}
               onChange={(e) => onChange({ description: e.target.value })}
               placeholder={t('admin.plans.descriptionPh')}
-              className="h-auto w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="h-auto w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
             />
           </Field>
         </div>

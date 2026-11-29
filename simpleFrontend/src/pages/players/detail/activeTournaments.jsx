@@ -53,7 +53,7 @@ export default function PlayerActiveTournaments({ tournaments = [] }) {
             return (
               <div
                 key={t.id}
-                className="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 transition-all hover:border-slate-700 hover:bg-slate-900"
+                className="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-slate-700 hover:bg-slate-900"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   {/* Tournament Logo or Icon */}
@@ -116,7 +116,7 @@ export default function PlayerActiveTournaments({ tournaments = [] }) {
                 <div className="w-full sm:w-auto flex justify-end shrink-0">
                   <Link
                     to={`/tournaments/${t.slug || t.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-emerald-600 hover:border-emerald-500 hover:text-white px-3.5 py-2 text-xs font-bold text-slate-200 transition-all shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-emerald-600 hover:border-emerald-500 hover:text-white px-3.5 py-2 text-xs font-bold text-slate-200 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-xs"
                   >
                     <span>تفاصيل البطولة</span>
                     <ChevronLeft className="size-3.5 rtl:rotate-0 ltr:rotate-180" />

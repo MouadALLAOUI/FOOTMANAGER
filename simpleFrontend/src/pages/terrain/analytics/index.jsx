@@ -7,6 +7,7 @@ import { SectionError } from '../../../components/errors'
 import { Card, SectionTitle, Skeleton, Stat } from '../../../components/dashboard/ui'
 import { AreaTrend, Bars, Donut } from '../../../components/dashboard/charts'
 import RangeFilter, { rangeForPreset } from '../../../components/analytics/RangeFilter'
+import TabbedGrid from '../../../components/analytics/TabbedGrid'
 
 const TYPE_COLORS = ['#22c55e', '#8b5cf6']
 const PAYMENT_COLORS = ['#22c55e', '#f59e0b', '#0ea5e9', '#f43f5e']
@@ -110,11 +111,11 @@ export default function TerrainAnalytics() {
       {errorState && <SectionError state={errorState} onRetry={refetch} />}
 
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-[26px]" />)}
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {statCards.map((s) => (
             <Stat key={s.label} icon={s.icon} label={s.label} value={s.value} accent={s.accent} />
           ))}
@@ -122,8 +123,7 @@ export default function TerrainAnalytics() {
       )}
 
       {!loading && !errorState && (
-        <div className="mt-6 grid gap-5 lg:grid-cols-2">
-          <Card
+<TabbedGrid className="mt-6">          <Card
             title={isHourly ? t('terrain.analytics.trend.titleHourly') : t('terrain.analytics.trend.title')}
             subtitle={t('terrain.analytics.trend.subtitle')}
             className="lg:col-span-2"
@@ -185,7 +185,7 @@ export default function TerrainAnalytics() {
               />
             </Card>
           )}
-        </div>
+        </TabbedGrid>
       )}
     </div>
   )

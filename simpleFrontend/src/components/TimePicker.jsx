@@ -276,7 +276,7 @@ export default function TimePicker({
                 <button
                   type="button"
                   onClick={commit}
-                  className="h-10 flex-1 rounded-xl bg-green-500 text-sm font-bold text-white shadow-[0_10px_25px_rgba(22,163,74,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-600 active:translate-y-0"
+                  className="h-10 flex-1 rounded-xl bg-lime text-sm font-bold text-lime-ink shadow-[0_10px_25px_rgba(22,163,74,0.35)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0"
                 >
                   {labels.ok}
                 </button>

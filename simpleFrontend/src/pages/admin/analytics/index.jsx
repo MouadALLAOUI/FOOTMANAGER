@@ -35,6 +35,40 @@ function buildHourlyLabel(key) {
   return formatHourLabel(Number(key))
 }
 
+function TabbedSections({ sections }) {
+  const [active, setActive] = useState(sections[0]?.key)
+  const current = sections.find((x) => x.key === active) ?? sections[0]
+  return (
+    <>
+      {sections.length > 1 && (
+        <div role="tablist" className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 lg:hidden">
+          {sections.map((x) => (
+            <button
+              key={x.key}
+              type="button"
+              role="tab"
+              aria-selected={current?.key === x.key}
+              onClick={() => setActive(x.key)}
+              className={`min-h-11 shrink-0 rounded-2xl px-4 text-sm font-bold transition-colors ${
+                current?.key === x.key ? 'bg-lime text-lime-ink' : 'bg-white text-slate-600 ring-1 ring-slate-200'
+              }`}
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        {sections.map((x) => (
+          <div key={x.key} className={x.key === current?.key ? 'contents' : 'hidden lg:contents'}>
+            {x.nodes}
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
 export default function Analytics() {
   const { t, i18n } = useTranslation()
   const locale = i18n.language?.startsWith('en') ? 'en-GB' : 'ar-MA'
@@ -143,11 +177,11 @@ export default function Analytics() {
       {errorState && <SectionError state={errorState} onRetry={refetch} />}
 
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-32 rounded-3xl" />)}
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {statConfig.map((s) => (
             <StatWidget key={s.key} icon={s.icon} label={s.label} value={summaryValue(s.key)} tone={s.tone} />
           ))}
@@ -155,7 +189,13 @@ export default function Analytics() {
       )}
 
       {!loading && !errorState && (
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <TabbedSections
+          sections={[
+            {
+              key: 'trends',
+              label: t('admin.analytics.tabTrends', 'الاتجاهات'),
+              nodes: (
+                <>
           <Card title={isHourly ? t('admin.analytics.trendsUsersHourly') : t('admin.analytics.trendsUsers')}>
             {usersTeamsTrend.length === 0 ? (
               <p className="py-10 text-center text-sm text-slate-400">
@@ -191,6 +231,14 @@ export default function Analytics() {
             )}
           </Card>
 
+                </>
+              ),
+            },
+            {
+              key: 'breakdown',
+              label: t('admin.analytics.tabBreakdown', 'التوزيع'),
+              nodes: (
+                <>
           <Card title={t('admin.analytics.usersRole')}>
             {roleData.length === 0 ? (
               <p className="py-10 text-center text-sm text-slate-400">{t('admin.analytics.empty')}</p>
@@ -210,11 +258,16 @@ export default function Analytics() {
               />
             )}
           </Card>
-        </div>
-      )}
-
-      {!loading && !errorState && tournamentStatusData.length > 0 && (
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+                </>
+              ),
+            },
+            ...(tournamentStatusData.length > 0
+              ? [
+                  {
+                    key: 'tournaments',
+                    label: t('admin.analytics.tabTournaments', 'البطولات'),
+                    nodes: (
+                      <>
           <Card title={t('admin.analytics.tournamentsStatus')}>
             <Bars
               data={tournamentStatusData}
@@ -222,7 +275,13 @@ export default function Analytics() {
               bars={[{ dataKey: 'value', name: t('admin.analytics.stat.tournaments'), color: '#0ea5e9' }]}
             />
           </Card>
-        </div>
+                      </>
+                    ),
+                  },
+                ]
+              : []),
+          ]}
+        />
       )}
     </div>
   )

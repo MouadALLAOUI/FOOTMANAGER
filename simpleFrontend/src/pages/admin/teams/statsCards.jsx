@@ -48,7 +48,7 @@ export default function StatsCards({ stats = {}, activeTab, onSelectTab }) {
             key={c.id}
             type="button"
             onClick={() => onSelectTab(c.id)}
-            className={`flex flex-col text-start rounded-3xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+            className={`flex flex-col text-start rounded-3xl border p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md ${
               active
                 ? 'border-green-500 bg-white ring-2 ring-green-500/20 shadow-sm'
                 : 'border-slate-200/70 bg-white/80 hover:border-slate-300'

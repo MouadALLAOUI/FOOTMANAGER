@@ -236,7 +236,7 @@ export default function ReassignFreedSlotModal({
                   {/* Direct One-Click Button */}
                   <Button
                     size="sm"
-                    className="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-3.5 py-1.5 rounded-xl shadow-2xs flex items-center gap-1.5"
+                    className="shrink-0 bg-lime hover:opacity-90 text-lime-ink font-black text-xs px-3.5 py-1.5 rounded-xl shadow-2xs flex items-center gap-1.5"
                     disabled={isSubmitting || (submittingId !== null && submittingId !== target.id)}
                     onClick={() => handleReassign(target)}
                   >

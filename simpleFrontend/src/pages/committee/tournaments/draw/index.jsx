@@ -32,6 +32,7 @@ import { commitMove, deriveDisplayGroups, isNewGroup, membersOf, nextGroupLabel 
 import GroupColumn from './GroupColumn'
 import TeamPool from './TeamPool'
 import RenameGroupModal from './RenameGroupModal'
+import { appConfirm } from '../../../../components/ui/AppConfirm'
 
 export default function DrawBoard({ tournament, refresh, refreshKey, setActive }) {
   const { t } = useTranslation()
@@ -323,11 +324,11 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
     setDirty(true)
   }
 
-  const emptyOrDeleteGroup = (groupObj) => {
+  const emptyOrDeleteGroup = async (groupObj) => {
     if (!canEdit || busy) return
     const members = membersOf(teams, groupObj.id)
     const gTitle = formatGroupName(groupObj.name, { groupId: groupObj.id, tournamentId: tournament.id })
-    if (members.length > 0 && !window.confirm(`هل تريد تفريغ الفرق من ${gTitle}؟`)) return
+    if (members.length > 0 && !(await appConfirm(`هل تريد تفريغ الفرق من ${gTitle}؟`))) return
     const nextTeams = teams.map((p) =>
       p.group?.id === groupObj.id ? { ...p, group: null, group_position: null } : p,
     )
@@ -454,7 +455,7 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
   }
 
   const unlockDraw = async () => {
-    if (hasFixtures && !window.confirm(t('committee.detail.unlockDrawDeleteFixturesConfirm'))) return
+    if (hasFixtures && !(await appConfirm(t('committee.detail.unlockDrawDeleteFixturesConfirm')))) return
     setBusy('unlock')
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/draw/confirm`)
@@ -498,34 +499,34 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
   return (
     <div className="space-y-4 pb-8">
       {/* Compact 3-Column Summary Card */}
-      <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-2xs">
-        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#E1E5DF] dark:divide-[#303832] text-center">
+      <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-2xs">
+        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-line dark:divide-[#303832] text-center">
           <div className="flex flex-col items-center justify-center px-2">
-            <span className="text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+            <span className="text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] mb-1">
               عدد المجموعات
             </span>
             <div className="flex items-center gap-1.5">
-              <Layers className="size-4 text-[#111313] dark:text-[#D0FF38]" />
-              <span className="text-lg sm:text-xl font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+              <Layers className="size-4 text-ink dark:text-[#D0FF38]" />
+              <span className="text-lg sm:text-xl font-black text-ink dark:text-on-ink font-mono tabular-nums">
                 {visibleGroups.length}
               </span>
             </div>
           </div>
 
           <div className="flex flex-col items-center justify-center px-2">
-            <span className="text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+            <span className="text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] mb-1">
               عدد الفرق
             </span>
             <div className="flex items-center gap-1.5">
-              <Users className="size-4 text-[#111313] dark:text-[#D0FF38]" />
-              <span className="text-lg sm:text-xl font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+              <Users className="size-4 text-ink dark:text-[#D0FF38]" />
+              <span className="text-lg sm:text-xl font-black text-ink dark:text-on-ink font-mono tabular-nums">
                 {total}
               </span>
             </div>
           </div>
 
           <div className="flex flex-col items-center justify-center px-2">
-            <span className="text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mb-1">
+            <span className="text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] mb-1">
               حالة المجموعات
             </span>
             {allDrawn && total > 0 ? (
@@ -545,7 +546,7 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
       {/* Organization Mode Selector & Quick Actions */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h2 className="text-base sm:text-lg font-black text-ink dark:text-on-ink">
             إدارة المجموعات
           </h2>
           {canUnlock && (
@@ -553,7 +554,7 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
               type="button"
               onClick={unlockDraw}
               disabled={busy !== null}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1.5 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1.5 text-xs font-bold text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27] transition cursor-pointer"
             >
               <Unlock className="size-3.5 text-[#D97706]" />
               <span>{t('committee.detail.unlockDraw') || 'تعديل التوزيع'}</span>
@@ -566,20 +567,20 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
           <button
             type="button"
             onClick={() => setOrgMode('smart')}
-            className={`relative flex flex-col items-center justify-center rounded-2xl border p-3.5 sm:p-4 text-center transition-all cursor-pointer ${
+            className={`relative flex flex-col items-center justify-center rounded-2xl border p-3.5 sm:p-4 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
               orgMode === 'smart'
-                ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/20 dark:bg-[#D0FF38]/12 shadow-2xs'
-                : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+                ? 'border-lime dark:border-[#D0FF38] bg-lime/20 dark:bg-[#D0FF38]/12 shadow-2xs'
+                : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27]'
             }`}
           >
             {orgMode === 'smart' && (
-              <span className="absolute top-2.5 start-2.5 flex size-5 items-center justify-center rounded-full bg-[#1F9D55] dark:bg-[#30D158] text-white">
+              <span className="absolute top-2.5 start-2.5 flex size-5 items-center justify-center rounded-full bg-lime dark:bg-[#30D158] text-lime-ink">
                 <Check className="size-3 stroke-[3]" />
               </span>
             )}
-            <Sparkles className="size-5 sm:size-6 text-[#111313] dark:text-[#D0FF38] mb-1.5" />
-            <span className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">تنظيم ذكي</span>
-            <span className="mt-0.5 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3] leading-snug">
+            <Sparkles className="size-5 sm:size-6 text-ink dark:text-[#D0FF38] mb-1.5" />
+            <span className="text-sm font-black text-ink dark:text-on-ink">تنظيم ذكي</span>
+            <span className="mt-0.5 text-[11px] font-semibold text-muted dark:text-[#B2B9B3] leading-snug">
               توزيع الفرق تلقائياً على المجموعات
             </span>
           </button>
@@ -587,20 +588,20 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
           <button
             type="button"
             onClick={() => setOrgMode('manual')}
-            className={`relative flex flex-col items-center justify-center rounded-2xl border p-3.5 sm:p-4 text-center transition-all cursor-pointer ${
+            className={`relative flex flex-col items-center justify-center rounded-2xl border p-3.5 sm:p-4 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
               orgMode === 'manual'
-                ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/20 dark:bg-[#D0FF38]/12 shadow-2xs'
-                : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+                ? 'border-lime dark:border-[#D0FF38] bg-lime/20 dark:bg-[#D0FF38]/12 shadow-2xs'
+                : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27]'
             }`}
           >
             {orgMode === 'manual' && (
-              <span className="absolute top-2.5 start-2.5 flex size-5 items-center justify-center rounded-full bg-[#1F9D55] dark:bg-[#30D158] text-white">
+              <span className="absolute top-2.5 start-2.5 flex size-5 items-center justify-center rounded-full bg-lime dark:bg-[#30D158] text-lime-ink">
                 <Check className="size-3 stroke-[3]" />
               </span>
             )}
-            <Edit3 className="size-5 sm:size-6 text-[#111313] dark:text-[#D0FF38] mb-1.5" />
-            <span className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">تنظيم يدوي</span>
-            <span className="mt-0.5 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3] leading-snug">
+            <Edit3 className="size-5 sm:size-6 text-ink dark:text-[#D0FF38] mb-1.5" />
+            <span className="text-sm font-black text-ink dark:text-on-ink">تنظيم يدوي</span>
+            <span className="mt-0.5 text-[11px] font-semibold text-muted dark:text-[#B2B9B3] leading-snug">
               إنشاء المجموعات وتوزيع الفرق بنفسك
             </span>
           </button>
@@ -614,9 +615,9 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
                 type="button"
                 onClick={addGroup}
                 disabled={busy !== null}
-                className="flex flex-1 min-w-[110px] h-10 items-center justify-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] px-3 text-xs font-black text-[#111313] dark:text-[#F5F7F2] shadow-2xs transition active:scale-95 cursor-pointer"
+                className="flex flex-1 min-w-[110px] h-10 items-center justify-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27] px-3 text-xs font-black text-ink dark:text-on-ink shadow-2xs transition active:scale-95 cursor-pointer"
               >
-                <Plus className="size-4 text-[#111313] dark:text-[#D0FF38]" />
+                <Plus className="size-4 text-ink dark:text-[#D0FF38]" />
                 <span>إضافة مجموعة</span>
               </button>
             )}
@@ -625,9 +626,9 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
               type="button"
               onClick={autoDraw}
               disabled={busy !== null}
-              className="flex flex-1 min-w-[110px] h-10 items-center justify-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] px-3 text-xs font-black text-[#111313] dark:text-[#F5F7F2] shadow-2xs transition active:scale-95 cursor-pointer"
+              className="flex flex-1 min-w-[110px] h-10 items-center justify-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27] px-3 text-xs font-black text-ink dark:text-on-ink shadow-2xs transition active:scale-95 cursor-pointer"
             >
-              <Dices className="size-4 text-[#111313] dark:text-[#D0FF38]" />
+              <Dices className="size-4 text-ink dark:text-[#D0FF38]" />
               <span>{busy === 'draw' ? 'جاري التوزيع...' : 'توزيع عشوائي'}</span>
             </button>
 
@@ -635,9 +636,9 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
               type="button"
               onClick={unassignAll}
               disabled={busy !== null || assigned === 0}
-              className="flex flex-1 min-w-[110px] h-10 items-center justify-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] disabled:opacity-45 px-3 text-xs font-black text-[#111313] dark:text-[#F5F7F2] shadow-2xs transition active:scale-95 cursor-pointer"
+              className="flex flex-1 min-w-[110px] h-10 items-center justify-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27] disabled:opacity-45 px-3 text-xs font-black text-ink dark:text-on-ink shadow-2xs transition active:scale-95 cursor-pointer"
             >
-              <Shuffle className="size-4 text-[#65706A] dark:text-[#B2B9B3]" />
+              <Shuffle className="size-4 text-muted dark:text-[#B2B9B3]" />
               <span>إعادة التوزيع</span>
             </button>
 
@@ -646,7 +647,7 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
                 type="button"
                 onClick={save}
                 disabled={busy !== null}
-                className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#111313] dark:bg-[#D0FF38] px-4 text-xs font-black text-white dark:text-[#111313] shadow-xs transition active:scale-95 cursor-pointer"
+                className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-ink dark:bg-[#D0FF38] px-4 text-xs font-black text-white dark:text-ink shadow-xs transition active:scale-95 cursor-pointer"
               >
                 <Save className="size-3.5" />
                 <span>{busy === 'save' ? 'جاري الحفظ...' : 'حفظ التعديلات'}</span>
@@ -685,11 +686,11 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
       {/* Expandable Group Cards List (Empty DB groups hidden) */}
       <div className="space-y-2.5">
         {visibleGroups.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-8 text-center">
-            <p className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+          <div className="rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-8 text-center">
+            <p className="text-xs sm:text-sm font-black text-ink dark:text-on-ink">
               لا توجد مجموعات مفعّلة بعد
             </p>
-            <p className="mt-1 text-xs font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+            <p className="mt-1 text-xs font-semibold text-muted dark:text-[#B2B9B3]">
               {canEdit
                 ? 'اضغط على «توزيع عشوائي» لتوزيع الفرق تلقائياً، أو اضغط على أي فريق أعلاه لبدء التكوين.'
                 : 'لم يتم توزيع الفرق على المجموعات بعد.'}
@@ -728,7 +729,7 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
           type="button"
           disabled={busy !== null || (!confirmed && !allDrawn && !dirty)}
           onClick={confirmAndProceed}
-          className="w-full flex h-12 sm:h-13 items-center justify-center gap-2 rounded-2xl bg-[#B8F000] dark:bg-[#D0FF38] hover:opacity-95 disabled:opacity-45 text-sm sm:text-base font-black text-[#111313] shadow-sm transition active:scale-[0.99] cursor-pointer"
+          className="w-full flex h-12 sm:h-13 items-center justify-center gap-2 rounded-2xl bg-lime dark:bg-[#D0FF38] hover:opacity-95 disabled:opacity-45 text-sm sm:text-base font-black text-lime-ink shadow-sm transition active:scale-[0.99] cursor-pointer"
         >
           <Check className="size-5 stroke-[2.8]" />
           <span>
@@ -750,11 +751,11 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
           size="md"
         >
           <div className="space-y-4" dir="rtl">
-            <div className="flex items-center justify-between rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] px-3.5 py-2.5 text-xs">
-              <span className="font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <div className="flex items-center justify-between rounded-xl bg-paper dark:bg-[#252B27] px-3.5 py-2.5 text-xs">
+              <span className="font-bold text-muted dark:text-[#B2B9B3]">
                 اضغط على الفريق لإضافته أو إزالته من {editingGroupTitle}
               </span>
-              <span className="rounded-full bg-[#B8F000] dark:bg-[#D0FF38] px-2.5 py-0.5 font-black text-[#111313]">
+              <span className="rounded-full bg-lime dark:bg-[#D0FF38] px-2.5 py-0.5 font-black text-lime-ink">
                 {editingGroupMembers.length} {cap ? `/ ${cap}` : ''} فرق
               </span>
             </div>
@@ -780,8 +781,8 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
                     onClick={() => toggleTeamInGroupModal(pivot, editingGroup)}
                     className={`w-full flex items-center justify-between gap-3 rounded-xl border p-3 text-start transition cursor-pointer ${
                       inThisGroup
-                        ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/15 dark:bg-[#D0FF38]/12'
-                        : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+                        ? 'border-lime dark:border-[#D0FF38] bg-lime/15 dark:bg-[#D0FF38]/12'
+                        : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -797,11 +798,11 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
                         <TeamAvatar team={pivot.team} className="size-8 shrink-0 pointer-events-none" />
                       </button>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                        <p className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                           {pivot.team?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); setEditingGroup(null); openTeam(pivot.team) }} className="max-w-full truncate text-start hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{pivot.team.name}</button> : pivot.team?.name}
                         </p>
                         {inOtherGroup && (
-                          <p className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                          <p className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                             حالياً في {otherGroupTitle}
                           </p>
                         )}
@@ -810,12 +811,12 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
 
                     <div className="shrink-0">
                       {inThisGroup ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#1F9D55] dark:bg-[#30D158] px-2.5 py-1 text-[11px] font-black text-white">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-lime dark:bg-[#30D158] px-2.5 py-1 text-[11px] font-black text-lime-ink">
                           <Check className="size-3 stroke-[3]" />
                           <span>مضاف</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2]">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-1 text-[11px] font-bold text-ink dark:text-on-ink">
                           <Plus className="size-3" />
                           <span>{inOtherGroup ? 'نقل لهنا' : 'إضافة'}</span>
                         </span>
@@ -826,21 +827,21 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
               })}
             </div>
 
-            <div className="flex items-center gap-2 pt-2 border-t border-[#E1E5DF] dark:border-[#303832]">
+            <div className="flex items-center gap-2 pt-2 border-t border-line dark:border-[#303832]">
               <button
                 type="button"
                 onClick={async () => {
                   setEditingGroup(null)
                   if (dirty) await save()
                 }}
-                className="flex-1 h-11 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] text-xs sm:text-sm font-black text-[#111313] cursor-pointer"
+                className="flex-1 h-11 rounded-xl bg-lime dark:bg-[#D0FF38] text-xs sm:text-sm font-black text-lime-ink cursor-pointer"
               >
                 حفظ وإغلاق
               </button>
               <button
                 type="button"
                 onClick={() => setEditingGroup(null)}
-                className="h-11 px-4 rounded-xl border border-[#E1E5DF] dark:border-[#303832] text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] cursor-pointer"
+                className="h-11 px-4 rounded-xl border border-line dark:border-[#303832] text-xs font-bold text-muted dark:text-[#B2B9B3] cursor-pointer"
               >
                 إغلاق
               </button>
@@ -866,13 +867,13 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
               return (
                 <div
                   key={g.id}
-                  className="rounded-2xl border border-s-4 border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4"
+                  className="rounded-2xl border border-s-4 border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4"
                   style={{ borderInlineStartColor: gColor.hex }}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: gColor.hex }} />
-                      <h4 className="text-sm font-extrabold text-[#111313] dark:text-[#F5F7F2] truncate">{gTitle}</h4>
+                      <h4 className="text-sm font-extrabold text-ink dark:text-on-ink truncate">{gTitle}</h4>
                     </div>
                     <Badge variant={cap && members.length >= cap ? 'success' : 'neutral'}>
                       {freeMode ? members.length : `${members.length}/${cap}`}
@@ -884,10 +885,10 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
                         key={p.id}
                         type="button"
                         onClick={() => { if (p.team) { setPreviewOpen(false); openTeam(p.team) } }}
-                        className="flex w-full items-center gap-2.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-2 text-start cursor-pointer hover:border-[#B8F000]"
+                        className="flex w-full items-center gap-2.5 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-2 text-start cursor-pointer hover:border-lime"
                       >
                         <TeamAvatar team={p.team} className="size-7" />
-                        <span className="truncate text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+                        <span className="truncate text-xs font-bold text-ink dark:text-on-ink">
                           {p.team?.name || '-'}
                         </span>
                       </button>
@@ -897,7 +898,7 @@ export default function DrawBoard({ tournament, refresh, refreshKey, setActive }
               )
             })}
           </div>
-          <div className="flex items-center justify-end gap-2 border-t border-[#E1E5DF] dark:border-[#303832] pt-4">
+          <div className="flex items-center justify-end gap-2 border-t border-line dark:border-[#303832] pt-4">
             <Button size="sm" variant="outline" onClick={() => setPreviewOpen(false)}>
               {t('common.cancel')}
             </Button>

@@ -61,7 +61,7 @@ export default function QuickActionsMenu({
       key: 'auto',
       show: !isLeague,
       icon: Sparkles,
-      iconCls: 'bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]',
+      iconCls: 'bg-lime/30 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]',
       label: 'برمجة ذكية (توليد تلقائي)',
       desc: 'معاينة وتوليد جدول المباريات وتفادي التداخل',
       onClick: () => {
@@ -148,7 +148,7 @@ export default function QuickActionsMenu({
       key: 'export',
       show: Boolean(onExport),
       icon: FileDown,
-      iconCls: 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]',
+      iconCls: 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink',
       label: 'تصدير / طباعة البرنامج',
       desc: 'حفظ أو طباعة جدول المباريات والنتائج',
       onClick: () => {
@@ -179,7 +179,7 @@ export default function QuickActionsMenu({
         onClick={onToggle}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] hover:opacity-95 px-3.5 text-xs sm:text-sm font-black text-[#111313] shadow-2xs transition active:scale-95 cursor-pointer"
+        className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-lime dark:bg-[#D0FF38] hover:opacity-95 px-3.5 text-xs sm:text-sm font-black text-lime-ink shadow-2xs transition active:scale-95 cursor-pointer"
       >
         <Zap className="size-4 shrink-0" />
         <span>إجراءات سريعة</span>
@@ -190,7 +190,7 @@ export default function QuickActionsMenu({
       {open && (
         <div
           role="menu"
-          className="hidden sm:block absolute end-0 top-12 z-40 w-80 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-2 shadow-2xl space-y-1"
+          className="hidden sm:block absolute end-0 top-12 z-40 w-80 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-2 shadow-2xl space-y-1"
         >
           {actions.map((act) => {
             const Icon = act.icon
@@ -204,7 +204,7 @@ export default function QuickActionsMenu({
                 className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-start transition cursor-pointer disabled:opacity-50 ${
                   act.danger
                     ? 'hover:bg-[#D92D20]/10 text-[#D92D20] dark:text-[#FF6868]'
-                    : 'hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]'
+                    : 'hover:bg-paper dark:hover:bg-[#252B27] text-ink dark:text-on-ink'
                 }`}
               >
                 <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl ${act.iconCls}`}>
@@ -212,7 +212,7 @@ export default function QuickActionsMenu({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-black leading-tight">{act.label}</span>
-                  <span className="mt-0.5 block text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3] leading-snug">
+                  <span className="mt-0.5 block text-[11px] font-semibold text-muted dark:text-[#B2B9B3] leading-snug">
                     {act.desc}
                   </span>
                 </span>
@@ -227,21 +227,21 @@ export default function QuickActionsMenu({
         <div className="fixed inset-0 z-50 flex items-end sm:hidden" role="dialog" aria-modal="true" aria-label="إجراءات سريعة">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-xs" onClick={onClose} />
           <div
-            className="relative z-10 w-full rounded-t-3xl border-t border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 pb-6 shadow-2xl max-h-[82vh] overflow-y-auto space-y-3"
+            className="relative z-10 w-full rounded-t-3xl border-t border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 pb-6 shadow-2xl max-h-[82vh] overflow-y-auto space-y-3"
             dir="rtl"
           >
-            <div className="mx-auto h-1 w-10 rounded-full bg-[#E1E5DF] dark:bg-[#303832]" />
+            <div className="mx-auto h-1 w-10 rounded-full bg-line dark:bg-[#303832]" />
             <div className="flex items-center justify-between gap-2 pb-1">
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]">
+                <span className="grid size-8 place-items-center rounded-xl bg-lime/30 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]">
                   <Zap className="size-4" />
                 </span>
-                <h3 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">إجراءات سريعة</h3>
+                <h3 className="text-sm font-black text-ink dark:text-on-ink">إجراءات سريعة</h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="grid size-9 place-items-center rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]"
+                className="grid size-9 place-items-center rounded-xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]"
                 aria-label="إغلاق"
               >
                 <X className="size-4" />
@@ -257,10 +257,10 @@ export default function QuickActionsMenu({
                     type="button"
                     disabled={act.disabled}
                     onClick={act.onClick}
-                    className={`flex w-full min-h-[52px] items-center gap-3 rounded-2xl border border-[#E1E5DF]/70 dark:border-[#303832]/80 px-3.5 py-2.5 text-start transition cursor-pointer disabled:opacity-50 ${
+                    className={`flex w-full min-h-[52px] items-center gap-3 rounded-2xl border border-line/70 dark:border-[#303832]/80 px-3.5 py-2.5 text-start transition cursor-pointer disabled:opacity-50 ${
                       act.danger
                         ? 'bg-[#D92D20]/6 text-[#D92D20] dark:text-[#FF6868]'
-                        : 'bg-[#F7F8F5]/70 dark:bg-[#252B27]/60 text-[#111313] dark:text-[#F5F7F2]'
+                        : 'bg-paper/70 dark:bg-[#252B27]/60 text-ink dark:text-on-ink'
                     }`}
                   >
                     <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${act.iconCls}`}>
@@ -268,7 +268,7 @@ export default function QuickActionsMenu({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs font-black">{act.label}</span>
-                      <span className="mt-0.5 block text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3] leading-snug">
+                      <span className="mt-0.5 block text-[11px] font-semibold text-muted dark:text-[#B2B9B3] leading-snug">
                         {act.desc}
                       </span>
                     </span>

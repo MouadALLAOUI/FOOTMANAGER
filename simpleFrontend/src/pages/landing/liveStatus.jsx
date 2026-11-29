@@ -84,7 +84,7 @@ export default function LiveStatus() {
           <div className="flex items-center justify-center lg:border-s lg:border-white/10 lg:ps-8 lg:pe-6">
             <Link
               to="/matches"
-              className="group flex items-center gap-2.5 rounded-full bg-red-500/10 py-2.5 ps-4 pe-5 ring-1 ring-red-500/35 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-500/20 hover:ring-red-500/60 active:translate-y-0"
+              className="group flex items-center gap-2.5 rounded-full bg-red-500/10 py-2.5 ps-4 pe-5 ring-1 ring-red-500/35 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-500/20 hover:ring-red-500/60 active:translate-y-0"
             >
               <LivePulseDot />
               <span className="text-xl font-extrabold leading-none tabular-nums text-white">

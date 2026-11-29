@@ -16,6 +16,7 @@ export default function usePricingData() {
 
   return {
     plans: plans.data?.plans ?? [],
+    subscriptionsEnabled: Boolean(plans.data?.subscriptions_enabled),
     plansLoading: plans.loading,
     plansError: plans.error,
     plansRefetch: plans.refetch,

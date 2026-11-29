@@ -99,7 +99,7 @@ export default function Shell({ groups, brand = 'admin.brand', homeUrl = '/', ch
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-4" aria-label={t('shell.mainNav')}>
         {groups.map((group) => (
           <div key={group.label}>
-            <p className="px-3 pb-1.5 text-[10px] font-black uppercase tracking-widest text-slate-500">
+            <p className="px-3 pb-1.5 text-[10px] font-black text-slate-500">
               {t(group.label)}
             </p>
             <div className="space-y-0.5">
@@ -112,7 +112,7 @@ export default function Shell({ groups, brand = 'admin.brand', homeUrl = '/', ch
                   onMouseEnter={() => item.prefetch?.()}
                   className={({ isActive }) =>
                     cn(
-                      'group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold transition-all duration-200',
+                      'group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200',
                       isActive
                         ? 'bg-white/[0.07] text-white'
                         : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100',
@@ -223,7 +223,7 @@ export default function Shell({ groups, brand = 'admin.brand', homeUrl = '/', ch
               }}
               actions={quickActions}
               label="shell.quickAction"
-              triggerClassName="hidden h-10 items-center rounded-2xl bg-green-500 px-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(22,163,74,0.28)] transition-all hover:bg-green-600 sm:inline-flex"
+              triggerClassName="hidden h-10 items-center rounded-2xl bg-lime px-4 text-sm font-bold text-lime-ink shadow-[0_8px_20px_rgba(22,163,74,0.28)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 sm:inline-flex"
             />
 
             <div className="relative">

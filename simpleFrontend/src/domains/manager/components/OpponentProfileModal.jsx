@@ -93,7 +93,7 @@ export default function OpponentProfileModal({ teamId, open, onClose }) {
                 <span>{team.category === 'adult' ? 'كبار' : team.category === 'teenager' ? 'شباب' : 'براعم'}</span>
                 {team.city && (
                   <>
-                    <span>•</span>
+                    <span>،</span>
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="size-3 text-slate-400" />
                       {team.city}

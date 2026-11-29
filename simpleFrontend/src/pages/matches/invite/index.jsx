@@ -169,7 +169,7 @@ export default function MatchInvitePage() {
           minute: '2-digit',
         })
       : ''
-    const msg = `⚽ *تحدي مباراة ودية!*\nفريقنا [${match?.host_team?.name || 'فريقنا'}] يبحث عن منافس لمباراة كرة قدم!\n📍 *الملعب:* ${fieldName}\n📅 *الموعد:* ${matchDate}\n⚔️ *هل تقبل التحدي؟ أرسل طلب التحدي هنا:*\n${inviteUrl}`
+    const msg = `*تحدي مباراة ودية!*\nفريقنا [${match?.host_team?.name || 'فريقنا'}] يبحث عن منافس لمباراة كرة قدم!\n *الملعب:* ${fieldName}\n *الموعد:* ${matchDate}\n *هل تقبل التحدي؟ أرسل طلب التحدي هنا:*\n${inviteUrl}`
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank')
   }
 
@@ -201,7 +201,7 @@ export default function MatchInvitePage() {
           <div className="mt-6 flex flex-col gap-2">
             <Link
               to="/matches"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-500"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-lime px-6 py-3.5 text-sm font-black text-lime-ink shadow-lg shadow-emerald-950/40 transition hover:opacity-90"
             >
               <Swords className="size-4" />
               تصفح المباريات المفتوحة
@@ -341,7 +341,7 @@ export default function MatchInvitePage() {
                 <div className="relative grid size-12 sm:size-14 place-items-center rounded-2xl border border-white/15 bg-gradient-to-br from-emerald-500/20 via-slate-800 to-cyan-500/20 text-emerald-400 shadow-xl shadow-black/40">
                   <Swords className="size-6 sm:size-7" />
                 </div>
-                <span className="text-[11px] font-black text-slate-400 tracking-wider">ضد</span>
+                <span className="text-[11px] font-black text-slate-400">ضد</span>
               </div>
 
               {/* Opponent Slot */}
@@ -388,7 +388,7 @@ export default function MatchInvitePage() {
                   )
                 ) : (
                   <>
-                    <div className="group relative grid size-20 sm:size-24 place-items-center rounded-3xl border-2 border-dashed border-emerald-400/50 bg-emerald-500/5 text-emerald-400 shadow-inner transition-all duration-300 hover:border-emerald-400 hover:bg-emerald-500/10">
+                    <div className="group relative grid size-20 sm:size-24 place-items-center rounded-3xl border-2 border-dashed border-emerald-400/50 bg-emerald-500/5 text-emerald-400 shadow-inner transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-emerald-400 hover:bg-emerald-500/10">
                       <UserPlus className="size-9 transition-transform group-hover:scale-110" />
                       <span className="absolute -top-1.5 -end-1.5 flex size-3">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -414,7 +414,7 @@ export default function MatchInvitePage() {
                 <CalendarDays className="size-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold text-slate-400 uppercase">التاريخ</p>
+                <p className="text-[10px] font-bold text-slate-400">التاريخ</p>
                 <p className="text-xs font-black text-white truncate sm:text-sm">
                   {datetime
                     ? datetime.toLocaleDateString('ar-MA', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -429,7 +429,7 @@ export default function MatchInvitePage() {
                 <Clock className="size-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold text-slate-400 uppercase">وقت الانطلاق</p>
+                <p className="text-[10px] font-bold text-slate-400">وقت الانطلاق</p>
                 <p className="text-xs font-black text-white truncate sm:text-sm">
                   {datetime
                     ? datetime.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' })
@@ -444,7 +444,7 @@ export default function MatchInvitePage() {
                 <MapPin className="size-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold text-slate-400 uppercase">الملعب</p>
+                <p className="text-[10px] font-bold text-slate-400">الملعب</p>
                 <p className="text-xs font-black text-white truncate sm:text-sm">
                   {match.stadium?.name || match.custom_terrain_name || 'ملعب محدد'}
                 </p>
@@ -509,7 +509,7 @@ export default function MatchInvitePage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/matches"
-                className="rounded-2xl bg-emerald-600 px-6 py-3 text-xs font-black text-white shadow-lg shadow-emerald-950/50 hover:bg-emerald-500"
+                className="rounded-2xl bg-lime px-6 py-3 text-xs font-black text-lime-ink shadow-lg shadow-emerald-950/50 hover:opacity-90"
               >
                 تصفح باقي المباريات المفتوحة
               </Link>
@@ -527,14 +527,14 @@ export default function MatchInvitePage() {
             <div className="mx-auto grid size-20 place-items-center rounded-3xl bg-emerald-500/20 text-emerald-400 ring-2 ring-emerald-500/40">
               <CheckCircle2 className="size-10" />
             </div>
-            <h3 className="mt-5 text-2xl font-black text-white">تم إرسال طلب التحدي بنجاح! 🎉</h3>
+            <h3 className="mt-5 text-2xl font-black text-white">تم إرسال طلب التحدي بنجاح! </h3>
             <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
               {appliedMessage || 'سيتوصل كابتن الفريق المنظم بإشعار فوري يتضمن بيانات فريقك. في حال قبول التحدي، سيتم التواصل معك مباشرة لتأكيد التفاصيل.'}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/matches"
-                className="rounded-2xl bg-emerald-600 px-6 py-3 text-xs font-black text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/40"
+                className="rounded-2xl bg-lime px-6 py-3 text-xs font-black text-lime-ink hover:opacity-90 shadow-lg shadow-emerald-950/40"
               >
                 تصفح مباريات وتحديات أخرى
               </Link>
@@ -559,7 +559,7 @@ export default function MatchInvitePage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/matches"
-                className="rounded-2xl bg-emerald-600 px-6 py-3 text-xs font-black text-white shadow-lg shadow-emerald-950/50 hover:bg-emerald-500"
+                className="rounded-2xl bg-lime px-6 py-3 text-xs font-black text-lime-ink shadow-lg shadow-emerald-950/50 hover:opacity-90"
               >
                 تصفح مباريات أخرى
               </Link>
@@ -579,7 +579,7 @@ export default function MatchInvitePage() {
                 <Sparkles className="size-6" />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase text-emerald-400">لوحة المنظم</span>
+                <span className="text-[10px] font-black text-emerald-400">لوحة المنظم</span>
                 <h3 className="text-lg font-black text-white">أنت منظم هذا التحدي</h3>
               </div>
             </div>
@@ -609,7 +609,7 @@ export default function MatchInvitePage() {
               <button
                 type="button"
                 onClick={handleWhatsAppShare}
-                className="flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 px-4 text-xs font-black text-white shadow-lg shadow-emerald-950/50 hover:bg-emerald-500 transition"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-lime py-3.5 px-4 text-xs font-black text-lime-ink shadow-lg shadow-emerald-950/50 hover:opacity-90 transition"
               >
                 <MessageCircle className="size-4" />
                 مشاركة التحدي على واتساب
@@ -700,7 +700,7 @@ export default function MatchInvitePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('guest')}
-                className={`flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black transition-all ${
+                className={`flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   activeTab === 'guest'
                     ? 'bg-gradient-to-r from-emerald-500 to-green-600 text-slate-950 shadow-lg'
                     : 'text-slate-400 hover:text-white'
@@ -713,7 +713,7 @@ export default function MatchInvitePage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('login')}
-                className={`flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black transition-all ${
+                className={`flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   activeTab === 'login'
                     ? 'bg-gradient-to-r from-emerald-500 to-green-600 text-slate-950 shadow-lg'
                     : 'text-slate-400 hover:text-white'
@@ -813,7 +813,7 @@ export default function MatchInvitePage() {
                   className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 py-3.5 px-4 text-sm font-black text-slate-950 shadow-xl shadow-emerald-950/60 transition hover:from-emerald-400 hover:to-green-500 disabled:opacity-50 active:scale-[0.99]"
                 >
                   <Send className="size-4" />
-                  {submitting ? 'جاري إرسال الطلب...' : 'إرسال طلب التحدي كضيف ⚽'}
+                  {submitting ? 'جاري إرسال الطلب...' : 'إرسال طلب التحدي كضيف '}
                 </button>
               </form>
             ) : (
@@ -830,7 +830,7 @@ export default function MatchInvitePage() {
                   <button
                     type="button"
                     onClick={handleLoginRedirect}
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-xs font-black text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950/50 transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-lime px-6 py-3.5 text-xs font-black text-lime-ink hover:opacity-90 shadow-lg shadow-emerald-950/50 transition"
                   >
                     <LogIn className="size-4" />
                     تسجيل الدخول والعودة للتحدي

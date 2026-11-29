@@ -41,7 +41,7 @@ export default function MatchDetail({ match, onClose, onActions, onLineup, onTea
           </div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
             <div
-              className={`h-full rounded-full transition-all ${full ? 'bg-rose-400' : 'bg-emerald-400'}`}
+              className={`h-full rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] ${full ? 'bg-rose-400' : 'bg-emerald-400'}`}
               style={{ width: `${pct}%` }}
             />
           </div>

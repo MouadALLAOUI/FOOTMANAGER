@@ -28,7 +28,7 @@ class StorePlanRequest extends FormRequest
             'description' => 'nullable|string',
             'price' => 'required|numeric|min:0',
             'currency' => 'sometimes|string|size:3',
-            'billing_interval' => 'sometimes|in:monthly,yearly',
+            'billing_interval' => 'sometimes|in:monthly,yearly,per_tournament',
             'is_free' => 'sometimes|boolean',
             'is_active' => 'sometimes|boolean',
             'display_order' => 'sometimes|integer|min:0',

@@ -152,7 +152,7 @@ export default function Step5FinalizeAndLaunch({
                     type="button"
                     disabled={busy || registeredCount === 0}
                     onClick={handleCloseRegistration}
-                    className="flex h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-sm px-8 shadow-xl shadow-[#10B981]/25 transition-all hover:scale-105 active:scale-95 cursor-pointer disabled:opacity-50 mx-auto"
+                    className="flex h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-sm px-8 shadow-xl shadow-[#10B981]/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-105 active:scale-95 cursor-pointer disabled:opacity-50 mx-auto"
                   >
                     <Lock className="size-4" />
                     <span>إغلاق باب التسجيل وبدء مرحلة المنافسة</span>
@@ -175,7 +175,7 @@ export default function Step5FinalizeAndLaunch({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Direction Card 1: Draw & Groups */}
-          <div className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#10B981] hover:shadow-md transition-all flex flex-col justify-between">
+          <div className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#10B981] hover:shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] flex flex-col justify-between">
             <div>
               <div className="grid size-12 place-items-center rounded-2xl bg-amber-50 text-amber-600 mb-3 group-hover:scale-110 transition-transform">
                 <Dices className="size-6" />
@@ -191,7 +191,7 @@ export default function Step5FinalizeAndLaunch({
             <button
               type="button"
               onClick={() => navigate(`/committee/tournaments/${tournament.id}?tab=draw`)}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs shadow-sm transition-all cursor-pointer"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
             >
               <span>بدء مراسم القرعة</span>
               <ChevronLeft className="size-4 rtl:rotate-180" />
@@ -199,7 +199,7 @@ export default function Step5FinalizeAndLaunch({
           </div>
 
           {/* Direction Card 2: Schedule & Fixtures */}
-          <div className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#10B981] hover:shadow-md transition-all flex flex-col justify-between">
+          <div className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#10B981] hover:shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] flex flex-col justify-between">
             <div>
               <div className="grid size-12 place-items-center rounded-2xl bg-sky-50 text-sky-600 mb-3 group-hover:scale-110 transition-transform">
                 <Calendar className="size-6" />
@@ -215,7 +215,7 @@ export default function Step5FinalizeAndLaunch({
             <button
               type="button"
               onClick={() => navigate(`/committee/tournaments/${tournament.id}?tab=fixtures`)}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs shadow-sm transition-all cursor-pointer"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
             >
               <span>برمجة جدول المباريات</span>
               <ChevronLeft className="size-4 rtl:rotate-180" />
@@ -223,7 +223,7 @@ export default function Step5FinalizeAndLaunch({
           </div>
 
           {/* Direction Card 3: Match Control Room & Live Operations */}
-          <div className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#10B981] hover:shadow-md transition-all flex flex-col justify-between">
+          <div className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#10B981] hover:shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] flex flex-col justify-between">
             <div>
               <div className="grid size-12 place-items-center rounded-2xl bg-emerald-50 text-[#10B981] mb-3 group-hover:scale-110 transition-transform">
                 <Activity className="size-6" />
@@ -239,7 +239,7 @@ export default function Step5FinalizeAndLaunch({
             <button
               type="button"
               onClick={() => navigate(`/committee/tournaments/${tournament.id}`)}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-xs shadow-md shadow-[#10B981]/25 transition-all cursor-pointer"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-xs shadow-md shadow-[#10B981]/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
             >
               <Trophy className="size-4" />
               <span>دخول مركز التحكم المباشر</span>

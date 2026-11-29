@@ -52,7 +52,7 @@ function ShareButton({ cardRef, title, text, t }) {
       type="button"
       onClick={handleShare}
       disabled={sharing}
-      className="no-share-capture mx-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-5 py-2 text-xs font-black uppercase tracking-wider text-[#111313] hover:brightness-105 shadow-sm transition-all active:scale-95 disabled:opacity-75 cursor-pointer"
+      className="no-share-capture mx-auto inline-flex items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-5 py-2 text-xs font-black text-lime-ink hover:brightness-105 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 disabled:opacity-75 cursor-pointer"
     >
       <FontAwesomeIcon
         icon={sharing ? faSpinner : faShareNodes}
@@ -73,15 +73,15 @@ function TournamentMatchCard({ fixture }) {
   return (
     <article
       ref={cardRef}
-      className="group relative flex w-[88%] max-w-[360px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-[#303832] bg-[#101211] p-5 text-white shadow-xl transition-all"
+      className="group relative flex w-[88%] max-w-[360px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-[#303832] bg-[#101211] p-5 text-white shadow-xl transition-[color,background-color,border-color,opacity,transform,box-shadow]"
     >
       <div>
         {/* Top Header */}
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/10 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-amber-400 ring-1 ring-amber-400/25">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/10 px-3.5 py-1 text-[11px] font-black text-amber-400 ring-1 ring-amber-400/25">
             <span>{t('landing.liveNext.upNext')}</span>
           </span>
-          <div className="flex min-w-0 items-center gap-1.5 text-end text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
+          <div className="flex min-w-0 items-center gap-1.5 text-end text-[11px] font-extrabold text-slate-300">
             <FontAwesomeIcon icon={faTrophy} className="size-3 shrink-0 text-amber-400" />
             <span className="truncate bidi-plaintext">
               {t('landing.liveNext.tournament')}: {tournament?.name || '—'}
@@ -97,7 +97,7 @@ function TournamentMatchCard({ fixture }) {
           {/* Vertical Divider with VS Badge in Middle */}
           <div className="pointer-events-none absolute inset-y-0 start-1/2 -translate-x-1/2 flex flex-col items-center justify-center">
             <div className="h-full w-px bg-white/10" />
-            <span className="absolute z-10 rounded-xl bg-[#142320] px-3 py-1.5 text-xs font-black uppercase tracking-wider text-amber-400 shadow-xl ring-1 ring-white/15">
+            <span className="absolute z-10 rounded-xl bg-[#142320] px-3 py-1.5 text-xs font-black text-amber-400 shadow-xl ring-1 ring-white/15">
               VS
             </span>
           </div>
@@ -111,7 +111,7 @@ function TournamentMatchCard({ fixture }) {
               <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
                 <TeamLogo team={home} name={home?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
               </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold uppercase tracking-wide text-white">
+              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
                 {home?.name || '—'}
               </span>
             </Link>
@@ -120,7 +120,7 @@ function TournamentMatchCard({ fixture }) {
               <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
                 <TeamLogo team={home} name={home?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
               </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold uppercase tracking-wide text-white">
+              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
                 {home?.name || '—'}
               </span>
             </div>
@@ -135,7 +135,7 @@ function TournamentMatchCard({ fixture }) {
               <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
                 <TeamLogo team={away} name={away?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
               </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold uppercase tracking-wide text-white">
+              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
                 {away?.name || '—'}
               </span>
             </Link>
@@ -144,7 +144,7 @@ function TournamentMatchCard({ fixture }) {
               <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
                 <TeamLogo team={away} name={away?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
               </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold uppercase tracking-wide text-white">
+              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
                 {away?.name || '—'}
               </span>
             </div>
@@ -165,7 +165,7 @@ function TournamentMatchCard({ fixture }) {
       {/* Match Details Box */}
       <div className="mt-5">
         <div className="rounded-xl border border-white/10 bg-black/50 p-3">
-          <p className="mb-2 text-center text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+          <p className="mb-2 text-center text-[10px] font-extrabold text-slate-400">
             {t('landing.liveNext.matchDetails')}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-300">
@@ -173,7 +173,7 @@ function TournamentMatchCard({ fixture }) {
               <>
                 <span className="flex items-center gap-1.5">
                   <FontAwesomeIcon icon={faCalendarDays} className="size-3.5 text-slate-400" />
-                  <span className="uppercase">{matchDay(fixture.scheduled_at, i18n.language)}</span>
+                  <span className="">{matchDay(fixture.scheduled_at, i18n.language)}</span>
                 </span>
                 <span className="flex items-center gap-1.5 tabular-nums">
                   <FontAwesomeIcon icon={faClock} className="size-3.5 text-slate-400" />
@@ -184,7 +184,7 @@ function TournamentMatchCard({ fixture }) {
             {fixture.stadium && (
               <span className="flex min-w-0 items-center gap-1.5">
                 <FontAwesomeIcon icon={faMapPin} className="size-3.5 shrink-0 text-slate-400" />
-                <span className="bidi-plaintext truncate uppercase">
+                <span className="bidi-plaintext truncate">
                   {t('landing.liveNext.venue')}: {fixture.stadium.name}
                 </span>
               </span>
@@ -227,7 +227,7 @@ export default function TournamentMatches() {
               <FontAwesomeIcon icon={faTrophy} className="size-3.5 text-amber-400" />
               {t('matchesPage.tournamentMatches.badge')}
             </span>
-            <h2 className="mt-5 text-3xl font-black text-[#111313] dark:text-[#F5F7F2] lg:text-4xl">
+            <h2 className="mt-5 text-3xl font-black text-ink dark:text-on-ink lg:text-4xl">
               {t('matchesPage.tournamentMatches.title')}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-400 lg:text-base">

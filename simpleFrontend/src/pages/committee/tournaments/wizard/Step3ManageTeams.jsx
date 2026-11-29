@@ -111,7 +111,7 @@ export default function Step3ManageTeams({
 
   // Method 3: Share WhatsApp Invitation with Bylaws Acknowledgement and PIN Note
   const generateWhatsAppMessage = () => {
-    return `🏆 *دعوة تسجيل فريق في بطولة ${tournament.name}*\n\nتتشرف اللجنة المنظمة بدعوة فريقكم للمشاركة الرسمية في البطولة.\n\n🔗 *رابط التسجيل وتأكيد المشاركة:*\n${publicUrl}\n\n⚠️ *تنبيه هام للمسيرين:*\nيتطلب التسجيل:\n1. الإقرار بالقانون الداخلي للبطولة ولوائح الانضباط.\n2. إنشاء كلمة مرور خاصة لمسير الفريق لمتابعة المباريات، والاطلاع على النتائج، وتعديل قائمة اللاعبين لاحقاً.`
+    return `*دعوة تسجيل فريق في بطولة ${tournament.name}*\n\nتتشرف اللجنة المنظمة بدعوة فريقكم للمشاركة الرسمية في البطولة.\n\n *رابط التسجيل وتأكيد المشاركة:*\n${publicUrl}\n\n *تنبيه هام للمسيرين:*\nيتطلب التسجيل:\n1. الإقرار بالقانون الداخلي للبطولة ولوائح الانضباط.\n2. إنشاء كلمة مرور خاصة لمسير الفريق لمتابعة المباريات، والاطلاع على النتائج، وتعديل قائمة اللاعبين لاحقاً.`
   }
 
   const handleShareWhatsApp = () => {
@@ -128,7 +128,7 @@ export default function Step3ManageTeams({
 
   // Remove a team
   const handleRemoveTeam = async (teamId) => {
-    if (!window.confirm('هل أنت متأكد من رغبتك في إزالة هذا الفريق من البطولة؟')) return
+    if (!(await appConfirm('هل أنت متأكد من رغبتك في إزالة هذا الفريق من البطولة؟'))) return
     setBusy(`remove-${teamId}`)
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/teams/${teamId}`)
@@ -166,7 +166,7 @@ export default function Step3ManageTeams({
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
           >
             <Plus className="size-4" />
             <span>إضافة فرق المنصة</span>
@@ -187,7 +187,7 @@ export default function Step3ManageTeams({
           <button
             type="button"
             onClick={() => setFreeModalOpen(true)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-lime hover:opacity-90 text-lime-ink font-bold text-xs shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
           >
             <Plus className="size-4" />
             <span>إضافة فريق حر</span>
@@ -208,7 +208,7 @@ export default function Step3ManageTeams({
           <button
             type="button"
             onClick={() => setWaModalOpen(true)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#1F7A4D] hover:bg-[#1A6841] text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#1F7A4D] hover:bg-[#1A6841] text-white font-bold text-xs shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
           >
             <Share2 className="size-4" />
             <span>مشاركة دعوة الواتساب</span>
@@ -233,7 +233,7 @@ export default function Step3ManageTeams({
           </div>
           <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
             <div
-              className={`h-full transition-all duration-500 ${
+              className={`h-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 ${
                 isTargetReached ? 'bg-emerald-500' : 'bg-slate-800'
               }`}
               style={{ width: `${Math.min(100, Math.round((count / Math.max(1, targetCount)) * 100))}%` }}
@@ -324,7 +324,7 @@ export default function Step3ManageTeams({
                     key={t.id}
                     type="button"
                     onClick={() => toggleSelectTeam(t.id)}
-                    className={`flex items-center gap-2.5 rounded-2xl p-2.5 text-start border transition-all cursor-pointer ${
+                    className={`flex items-center gap-2.5 rounded-2xl p-2.5 text-start border transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                       isSelected
                         ? 'border-emerald-500 bg-emerald-50/70 shadow-xs'
                         : 'border-slate-200 bg-white hover:bg-slate-50'
@@ -333,7 +333,7 @@ export default function Step3ManageTeams({
                     <span
                       className={`grid size-5 place-items-center rounded-md border text-xs ${
                         isSelected
-                          ? 'border-emerald-500 bg-emerald-500 text-white'
+                          ? 'border-emerald-500 bg-lime text-lime-ink'
                           : 'border-slate-300'
                       }`}
                     >
@@ -426,7 +426,7 @@ export default function Step3ManageTeams({
           <button
             type="button"
             onClick={handleShareWhatsApp}
-            className="flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-xs font-black text-white transition-all cursor-pointer shadow-sm"
+            className="flex items-center gap-1.5 rounded-xl bg-lime hover:opacity-90 px-4 py-2 text-xs font-black text-lime-ink transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer shadow-sm"
           >
             <Share2 className="size-4" />
             <span>فتح واتساب الآن</span>

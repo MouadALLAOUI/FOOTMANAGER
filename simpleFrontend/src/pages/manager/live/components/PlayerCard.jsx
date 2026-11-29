@@ -1,5 +1,6 @@
 import React from 'react'
 import Jersey from './Jersey'
+import { CircleDot, RectangleVertical } from 'lucide-react'
 
 export default function PlayerCard({
   player,
@@ -20,7 +21,7 @@ export default function PlayerCard({
       onClick={onClick}
       disabled={disabled || isRed}
       aria-pressed={selected}
-      className={`group relative flex flex-col items-center justify-between rounded-2xl border p-2.5 transition-all text-center select-none w-full min-h-[118px] sm:min-h-[126px] ${
+      className={`group relative flex flex-col items-center justify-between rounded-2xl border p-2.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] text-center select-none w-full min-h-[118px] sm:min-h-[126px] ${
         selected
           ? 'border-2 border-emerald-500 bg-emerald-50/60 ring-2 ring-emerald-500/20 shadow-md scale-[1.02]'
           : isRed
@@ -32,7 +33,7 @@ export default function PlayerCard({
       <div className="absolute top-1.5 start-1.5 flex items-center gap-1">
         {goals > 0 && (
           <span className="flex items-center gap-0.5 rounded-full bg-slate-900/90 px-1.5 py-0.5 text-[10px] font-black text-white shadow-sm">
-            <span>⚽</span>
+            <span><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
             {goals > 1 && <span className="tabular-nums">{goals}</span>}
           </span>
         )}
@@ -44,7 +45,7 @@ export default function PlayerCard({
             className="flex items-center justify-center rounded-sm bg-amber-400 px-1 py-0.5 text-[9px] font-black text-slate-900 shadow-sm"
             title="بطاقة صفراء"
           >
-            🟨
+            <RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-amber-400 text-amber-500" aria-hidden="true" />
           </span>
         )}
         {redCards > 0 && (
@@ -52,7 +53,7 @@ export default function PlayerCard({
             className="flex items-center justify-center rounded-sm bg-rose-600 px-1 py-0.5 text-[9px] font-black text-white shadow-sm"
             title="بطاقة حمراء - طرد"
           >
-            🟥
+            <RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-red-500 text-red-500" aria-hidden="true" />
           </span>
         )}
       </div>

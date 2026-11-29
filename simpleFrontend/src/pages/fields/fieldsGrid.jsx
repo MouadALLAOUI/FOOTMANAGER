@@ -18,7 +18,7 @@ function FieldCard({ card, liked, onToggleLike, onBook, variant }) {
 
   return (
     <article
-      className={`group overflow-hidden rounded-xl bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2] shadow-sm transition-all ${
+      className={`group overflow-hidden rounded-xl bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-ink dark:text-on-ink shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
         horizontal ? 'flex flex-col sm:flex-row' : 'flex flex-col'
       }`}
     >
@@ -32,14 +32,14 @@ function FieldCard({ card, liked, onToggleLike, onBook, variant }) {
           onError={hideBrokenImage}
           className="relative size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
         />
-        <span className="absolute top-3 end-3 rounded-md bg-[#16834A] px-2.5 py-0.5 text-xs font-black text-white">
+        <span className="absolute top-3 end-3 rounded-md bg-lime px-2.5 py-0.5 text-xs font-black text-lime-ink">
           {t('fieldsPage.card.available')}
         </span>
         <button
           type="button"
           aria-label="favorite"
           onClick={() => onToggleLike(card)}
-          className="absolute top-3 start-3 grid size-9 place-items-center rounded-full bg-white/20 text-white shadow-sm ring-1 ring-white/30 backdrop-blur-md transition-all duration-300 ease-out hover:scale-110 active:scale-90"
+          className="absolute top-3 start-3 grid size-9 place-items-center rounded-full bg-white/20 text-white shadow-sm ring-1 ring-white/30 backdrop-blur-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:scale-110 active:scale-90"
         >
           <FontAwesomeIcon
             icon={liked ? faHeart : faHeartRegular}
@@ -58,7 +58,7 @@ function FieldCard({ card, liked, onToggleLike, onBook, variant }) {
             <span className="flex items-center gap-1.5">
               <FontAwesomeIcon icon={faStar} className="size-4 text-amber-400" />
               <span className="text-sm font-bold text-amber-500 dark:text-amber-400">{card.rating}</span>
-              <span className="text-xs text-[#65706A] dark:text-[#B2B9B3]">({formatCount(card.reviews, i18n.language)})</span>
+              <span className="text-xs text-muted dark:text-[#B2B9B3]">({formatCount(card.reviews, i18n.language)})</span>
             </span>
           )}
           <span className="rounded-full bg-slate-100 dark:bg-[#252B27] px-3 py-1 text-[11px] font-bold text-slate-600 dark:text-[#B2B9B3]">
@@ -66,27 +66,27 @@ function FieldCard({ card, liked, onToggleLike, onBook, variant }) {
           </span>
         </div>
 
-        <h3 className="mt-2 truncate text-base font-black text-[#111313] dark:text-[#F5F7F2]">{card.name}</h3>
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-[#65706A] dark:text-[#B2B9B3]">
-          <FontAwesomeIcon icon={faMapPin} className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+        <h3 className="mt-2 truncate text-base font-black text-ink dark:text-on-ink">{card.name}</h3>
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted dark:text-[#B2B9B3]">
+          <FontAwesomeIcon icon={faMapPin} className="size-3.5 text-muted dark:text-[#B2B9B3]" />
           {card.city}
         </p>
-        <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#65706A] dark:text-[#B2B9B3]">
-          <FontAwesomeIcon icon={faClock} className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+        <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-muted dark:text-[#B2B9B3]">
+          <FontAwesomeIcon icon={faClock} className="size-3.5 text-muted dark:text-[#B2B9B3]" />
           {card.isOpen ? t('fieldsPage.card.openNow') : t('fieldsPage.card.closed')}
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#E1E5DF] dark:border-[#303832] pt-4 sm:mt-5">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-line dark:border-[#303832] pt-4 sm:mt-5">
           <div>
             <p className="text-lg font-black text-[#16834A] dark:text-[#D0FF38]">
               {formatCount(card.price, i18n.language)} <span className="text-sm font-semibold">{t('fieldsPage.card.currency')}</span>
             </p>
-            <p className="mt-0.5 text-xs text-[#65706A] dark:text-[#B2B9B3]">{t('fieldsPage.card.perHour')}</p>
+            <p className="mt-0.5 text-xs text-muted dark:text-[#B2B9B3]">{t('fieldsPage.card.perHour')}</p>
           </div>
           <button
             type="button"
             onClick={() => onBook(card)}
-            className="flex h-12 items-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-5 text-sm font-black text-[#111313] hover:brightness-105 shadow-xs transition-all active:scale-[0.97]"
+            className="flex h-12 items-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-5 text-sm font-black text-lime-ink hover:brightness-105 shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.97]"
           >
             <FontAwesomeIcon icon={faCalendarCheck} className="size-4" />
             {t('fieldsPage.card.book')}

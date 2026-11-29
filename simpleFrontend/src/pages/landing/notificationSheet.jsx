@@ -354,10 +354,10 @@ export default function NotificationSheet({
       <div
         role="dialog"
         aria-label="قائمة التنبيهات والإشعارات"
-        className={`fixed inset-x-0 bottom-0 z-[var(--z-modal)] flex max-h-[85vh] w-full flex-col overflow-hidden rounded-t-[28px] border-t shadow-2xl transition-all sm:absolute sm:inset-auto sm:end-0 sm:top-14 sm:max-h-[520px] sm:w-[380px] sm:rounded-3xl sm:border sm:shadow-2xl ${
+        className={`fixed inset-x-0 bottom-0 z-[var(--z-modal)] flex max-h-[85vh] w-full flex-col overflow-hidden rounded-t-[28px] border-t shadow-2xl transition-[color,background-color,border-color,opacity,transform,box-shadow] sm:absolute sm:inset-auto sm:end-0 sm:top-14 sm:max-h-[520px] sm:w-[380px] sm:rounded-3xl sm:border sm:shadow-2xl ${
           isDark
-            ? 'border-[#303832] bg-[#1B201D] text-[#F5F7F2] shadow-black/80'
-            : 'border-[#E1E5DF] bg-white text-[#111313] shadow-xl'
+            ? 'border-[#303832] bg-[#1B201D] text-on-ink shadow-black/80'
+            : 'border-line bg-white text-ink shadow-xl'
         }`}
       >
         {/* مقبض السحب للجوال */}
@@ -368,7 +368,7 @@ export default function NotificationSheet({
         {/* ترويسة القائمة */}
         <div
           className={`flex items-center justify-between border-b px-4 py-3 sm:px-5 ${
-            isDark ? 'border-[#303832] bg-[#252B27]' : 'border-[#E1E5DF] bg-[#E9ECE7]/80'
+            isDark ? 'border-[#303832] bg-[#252B27]' : 'border-line bg-paper-2/80'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -390,7 +390,7 @@ export default function NotificationSheet({
                 onClick={handleMarkAllRead}
                 disabled={markingAll}
                 className={`flex items-center gap-1.5 rounded-xl px-2 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
-                  isDark ? 'text-[#D0FF38] hover:bg-[#D0FF38]/10' : 'text-[#16834A] hover:bg-[#B8F000]/20'
+                  isDark ? 'text-[#D0FF38] hover:bg-[#D0FF38]/10' : 'text-[#16834A] hover:bg-lime/20'
                 }`}
               >
                 <CheckCheck className="size-3.5" />
@@ -402,7 +402,7 @@ export default function NotificationSheet({
               onClick={onClose}
               aria-label="إغلاق الإشعارات"
               className={`grid size-7 place-items-center rounded-xl transition-colors sm:hidden ${
-                isDark ? 'text-[#B2B9B3] hover:bg-[#252B27] hover:text-white' : 'text-[#65706A] hover:bg-[#E9ECE7]'
+                isDark ? 'text-[#B2B9B3] hover:bg-[#252B27] hover:text-white' : 'text-muted hover:bg-paper-2'
               }`}
             >
               <X className="size-4" />
@@ -411,7 +411,7 @@ export default function NotificationSheet({
         </div>
 
         {/* جسم الإشعارات */}
-        <div className="flex-1 overflow-y-auto divide-y divide-[#E1E5DF] dark:divide-[#303832] overscroll-contain">
+        <div className="flex-1 overflow-y-auto divide-y divide-line dark:divide-[#303832] overscroll-contain">
           {isInitialLoading ? (
             <div className="flex flex-col items-center justify-center gap-2 py-12 text-center text-slate-400">
               <Loader2 className="size-6 animate-spin text-emerald-500" />
@@ -422,16 +422,16 @@ export default function NotificationSheet({
             <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
               <div
                 className={`grid size-14 place-items-center rounded-2xl ${
-                  isDark ? 'bg-[#252B27] text-[#D0FF38] border border-[#303832]' : 'bg-[#E9ECE7] text-[#65706A]'
+                  isDark ? 'bg-[#252B27] text-[#D0FF38] border border-[#303832]' : 'bg-paper-2 text-muted'
                 }`}
               >
                 <BellOff className="size-7" />
               </div>
               <div className="space-y-1">
-                <p className={`text-sm font-black ${isDark ? 'text-[#F5F7F2]' : 'text-[#111313]'}`}>
+                <p className={`text-sm font-black ${isDark ? 'text-on-ink' : 'text-ink'}`}>
                   ما عندك حتى إشعار دابا.
                 </p>
-                <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3] max-w-[240px] leading-relaxed">
+                <p className="text-[11px] text-muted dark:text-[#B2B9B3] max-w-[240px] leading-relaxed">
                   أي جديد على مبارياتك وتحدياتك وحجوزات الملاعب غادي يوصلك هنا مباشرة.
                 </p>
               </div>
@@ -443,11 +443,11 @@ export default function NotificationSheet({
                 <div className="pt-2">
                   <div className="flex items-center justify-between px-4 py-1.5 text-[11px] font-black text-[#16834A] dark:text-[#D0FF38]">
                     <span>اليوم</span>
-                    <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                    <span className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                       {today.length} إشعار
                     </span>
                   </div>
-                  <div className="divide-y divide-[#E1E5DF] dark:divide-[#303832]">
+                  <div className="divide-y divide-line dark:divide-[#303832]">
                     {today.map((n) => (
                       <NotificationRow
                         key={n.id}
@@ -465,15 +465,15 @@ export default function NotificationSheet({
                 <div className="pt-2">
                   <div
                     className={`flex items-center justify-between px-4 py-1.5 text-[11px] font-black ${
-                      isDark ? 'text-[#B2B9B3]' : 'text-[#65706A]'
+                      isDark ? 'text-[#B2B9B3]' : 'text-muted'
                     }`}
                   >
                     <span>سابقًا</span>
-                    <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                    <span className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                       {earlier.length} إشعار
                     </span>
                   </div>
-                  <div className="divide-y divide-[#E1E5DF] dark:divide-[#303832]">
+                  <div className="divide-y divide-line dark:divide-[#303832]">
                     {earlier.map((n) => (
                       <NotificationRow
                         key={n.id}
@@ -493,10 +493,10 @@ export default function NotificationSheet({
                     type="button"
                     onClick={handleLoadMore}
                     disabled={isFetching}
-                    className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                       isDark
-                        ? 'bg-[#252B27] text-[#F5F7F2] hover:bg-[#303832] border border-[#303832]'
-                        : 'bg-[#E9ECE7] text-[#111313] hover:bg-[#E1E5DF]'
+                        ? 'bg-[#252B27] text-on-ink hover:bg-[#303832] border border-[#303832]'
+                        : 'bg-paper-2 text-ink hover:bg-line'
                     }`}
                   >
                     {isFetching ? (
@@ -540,10 +540,10 @@ function NotificationRow({ notification, isDark, onClick }) {
         n.is_read
           ? isDark
             ? 'hover:bg-[#252B27]'
-            : 'hover:bg-[#F7F8F5]'
+            : 'hover:bg-paper'
           : isDark
           ? 'bg-[#252B27]/70 hover:bg-[#252B27]'
-          : 'bg-[#B8F000]/15 hover:bg-[#B8F000]/25'
+          : 'bg-lime/15 hover:bg-lime/25'
       }`}
     >
       {/* الأيقونة المعبرة */}
@@ -556,7 +556,7 @@ function NotificationRow({ notification, isDark, onClick }) {
         <div className="flex items-center justify-between gap-2">
           <p
             className={`truncate text-xs font-extrabold ${
-              isDark ? 'text-[#F5F7F2]' : 'text-[#111313]'
+              isDark ? 'text-on-ink' : 'text-ink'
             }`}
           >
             {n.title}
@@ -575,7 +575,7 @@ function NotificationRow({ notification, isDark, onClick }) {
         {n.body && (
           <p
             className={`mt-0.5 text-[11px] leading-relaxed line-clamp-2 ${
-              isDark ? 'text-[#B2B9B3]' : 'text-[#65706A]'
+              isDark ? 'text-[#B2B9B3]' : 'text-muted'
             }`}
           >
             {n.body}
@@ -583,7 +583,7 @@ function NotificationRow({ notification, isDark, onClick }) {
         )}
 
         <div className="mt-1.5 flex items-center justify-between">
-          <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+          <span className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
             {formattedTime}
           </span>
           <ChevronLeft

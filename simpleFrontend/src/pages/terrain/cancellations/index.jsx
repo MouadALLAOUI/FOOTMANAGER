@@ -115,7 +115,7 @@ export default function Cancellations() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('terrain.cancellations.searchPlaceholder')}
             aria-label={t('terrain.cancellations.searchLabel')}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
           />
           <Search className="absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
         </div>
@@ -135,7 +135,7 @@ export default function Cancellations() {
               key={t.key}
               type="button"
               onClick={() => setStatusFilter(t.key)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${statusFilter === t.key ? 'bg-green-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${statusFilter === t.key ? 'bg-lime text-lime-ink shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
             >
               {t.label}
               <span className="ms-1 text-[10px] opacity-70">{counts[t.key] || 0}</span>
@@ -172,7 +172,7 @@ export default function Cancellations() {
                     <span className="ms-1.5 text-slate-400">#{r.booking_id || r.id}</span>
                   </p>
                   <p className="mt-0.5 text-[11px] font-semibold text-slate-400">
-                    {typeof r.booking?.terrain?.name === 'string' ? r.booking.terrain.name : t('terrain.cancellations.fieldFallback')} • {r.reason || t('terrain.cancellations.noReason')} {r.created_at ? `• ${r.created_at.slice(0, 10)}` : ''}
+                    {typeof r.booking?.terrain?.name === 'string' ? r.booking.terrain.name : t('terrain.cancellations.fieldFallback')}، {r.reason || t('terrain.cancellations.noReason')} {r.created_at ? `، ${r.created_at.slice(0, 10)}` : ''}
                   </p>
                 </div>
               </div>
@@ -213,7 +213,7 @@ export default function Cancellations() {
                       tObj?.name || '—'
                     )
                   })()}
-                  {selected.user?.name ? ` • ${selected.user.name}` : ''}
+                  {selected.user?.name ? `، ${selected.user.name}` : ''}
                 </p>
               </div>
               <StatusBadge status={selected.status || 'pending'} />

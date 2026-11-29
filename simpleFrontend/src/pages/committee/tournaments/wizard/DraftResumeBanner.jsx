@@ -45,7 +45,7 @@ export default function DraftResumeBanner({
           return (
             <div
               key={draft.id}
-              className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 transition-all hover:border-sky-300 hover:shadow-sm"
+              className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-sky-300 hover:shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -64,7 +64,7 @@ export default function DraftResumeBanner({
 
                 <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
                   <span>الخطوة {step} من 7</span>
-                  <span>•</span>
+                  <span>،</span>
                   <span>{draft.tournament_format === 'league' ? 'دوري' : 'مجموعات وإقصائيات'}</span>
                 </div>
               </div>

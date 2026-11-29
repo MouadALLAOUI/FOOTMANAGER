@@ -2,6 +2,7 @@
 
 namespace App\Domains\Tournament\Services;
 
+use App\Domains\Notification\Services\NotificationService;
 use App\Domains\Shared\Exceptions\DomainException;
 use App\Domains\Team\Models\Team;
 use App\Domains\Tournament\Models\Tournament;
@@ -22,7 +23,7 @@ class TournamentRegistrationService
      */
     public function register(Tournament $tournament, Team $team): TournamentTeam
     {
-        return DB::transaction(function () use ($tournament, $team) {
+        $registration = DB::transaction(function () use ($tournament, $team) {
             $tournament = Tournament::query()->lockForUpdate()->findOrFail($tournament->id);
 
             if (! $tournament->canRegister()) {
@@ -64,6 +65,21 @@ class TournamentRegistrationService
                 'payment_status' => $this->initialPaymentStatus($tournament),
             ]);
         });
+
+        // Tell the organizer only once the request is committed.
+        if ($registration->status === TournamentTeam::STATUS_PENDING && $tournament->organizer_id) {
+            NotificationService::push(
+                (int) $tournament->organizer_id,
+                'tournament_team_request',
+                'طلب انضمام فريق جديد',
+                "طلب فريق {$team->name} الانضمام إلى {$tournament->name} وينتظر قرارك.",
+                ['tournament_id' => $tournament->id, 'team_id' => $team->id],
+                "/committee/tournaments/{$tournament->id}?tab=teams",
+                true,
+            );
+        }
+
+        return $registration;
     }
 
     /**

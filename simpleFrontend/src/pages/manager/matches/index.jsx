@@ -135,7 +135,7 @@ export default function Matches() {
     (myTeamIds.has(m.host_team_id) || myTeamIds.has(m.opponent_team_id))
 
   const startOpen = async (m) => {
-    if (!window.confirm(t('dash.startTheMatchNow'))) return
+    if (!(await appConfirm(t('dash.startTheMatchNow')))) return
     setBusy(true)
     try {
       const res = await api.post(`/manager/match-requests/${m.id}/start`)
@@ -149,7 +149,7 @@ export default function Matches() {
   }
 
   const cancelOpen = async (m) => {
-    if (!window.confirm(t('dash.cancelThisMatchRequest'))) return
+    if (!(await appConfirm(t('dash.cancelThisMatchRequest')))) return
     setBusy(true)
     try {
       await api.delete(`/manager/match-requests/${m.id}`)
@@ -185,7 +185,7 @@ export default function Matches() {
         <>
           <Button
             size="sm"
-            className="bg-emerald-600 text-white hover:bg-emerald-700"
+            className="bg-lime text-lime-ink hover:opacity-90"
             onClick={() => setProposalsMatchId(m.id)}
           >
             <Users className="size-3.5" />
@@ -271,7 +271,7 @@ export default function Matches() {
       {m.status === 'live' && (m.score_status === 'none' || m.score_status === 'disputed') && (
         <Button
           size="sm"
-          className="bg-emerald-600 text-white hover:bg-emerald-700"
+          className="bg-lime text-lime-ink hover:opacity-90"
           onClick={() => setScoreMatchId(m.id)}
         >
           <Trophy className="size-3.5" />
@@ -304,7 +304,7 @@ export default function Matches() {
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${tab === t.key
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${tab === t.key
                 ? 'bg-slate-900 text-white shadow'
                 : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300'
               }`}

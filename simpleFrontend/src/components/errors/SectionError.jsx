@@ -43,7 +43,7 @@ export default function SectionError({ state, onRetry, message }) {
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-green-500 px-5 text-sm font-bold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-lime px-5 text-sm font-bold text-lime-ink transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500"
         >
           <RotateCw className="size-4" />
           {t('errorPage.retry')}

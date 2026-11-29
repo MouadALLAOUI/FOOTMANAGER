@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  Banknote,
-  Images,
-  MapPin,
-  MoreHorizontal,
-  Pause,
-  Pencil,
-  Play,
-  Trash2,
-} from 'lucide-react'
+import { Banknote, Images, MapPin, MoreHorizontal, Pause, Pencil, Play, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button, StatusBadge } from '../../../components/dashboard/ui'
 import { coverThumb } from '../../../lib/thumb'
@@ -45,7 +36,7 @@ export function TerrainCard({ terrain, onEdit, onImages, onDelete, onToggle, occ
   }, [menuOpen])
 
   return (
-    <div className="group relative rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]">
+    <div className="group relative rounded-3xl border border-slate-200/70 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]">
       <div className="relative aspect-[16/9] overflow-hidden rounded-t-3xl">
         {img ? (
           <img
@@ -57,13 +48,13 @@ export function TerrainCard({ terrain, onEdit, onImages, onDelete, onToggle, occ
           />
         ) : (
           <div className="flex size-full items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100">
-            <span className="text-5xl">🏟️</span>
+            <span className="text-5xl"><MapPin className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
         <div className="absolute start-4 top-4 flex gap-2">
           {open ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-black text-white shadow">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-[11px] font-black text-lime-ink shadow">
               <span className="size-1.5 rounded-full bg-white" />
               مفتوح
             </span>
@@ -83,7 +74,7 @@ export function TerrainCard({ terrain, onEdit, onImages, onDelete, onToggle, occ
           <p className="truncate text-lg font-black text-white">{typeof terrain.name === 'string' ? terrain.name : 'ملعب'}</p>
           <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-white/70">
             <MapPin className="size-3" />
-            {typeof terrain.city === 'string' ? terrain.city : 'بدون مدينة'} • {typeLabels[terrain.type] || terrain.type}
+            {typeof terrain.city === 'string' ? terrain.city : 'بدون مدينة'}، {typeLabels[terrain.type] || terrain.type}
           </p>
         </div>
       </div>
@@ -100,7 +91,7 @@ export function TerrainCard({ terrain, onEdit, onImages, onDelete, onToggle, occ
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {terrain.facilities.slice(0, 4).map((f) => (
               <span key={f.id} className="inline-flex items-center gap-1 rounded-lg bg-slate-50 px-2 py-1 text-[10px] font-bold text-slate-500 ring-1 ring-slate-100">
-                {f.icon || '🏟️'} {f.name}
+                {f.icon || MapPin} {f.name}
               </span>
             ))}
             {terrain.facilities.length > 4 && (
@@ -181,7 +172,7 @@ export function TerrainListItem({ terrain, onEdit, onToggle, onDelete }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-extrabold text-slate-900">{typeof terrain.name === 'string' ? terrain.name : 'ملعب'}</p>
         <p className="truncate text-[11px] text-slate-400">
-          {typeof terrain.city === 'string' ? terrain.city : '—'} • {typeLabels[terrain.type] || terrain.type} • {terrain.player_format || '—'} •{' '}
+          {typeof terrain.city === 'string' ? terrain.city : '—'}، {typeLabels[terrain.type] || terrain.type}، {terrain.player_format || '—'}، {' '}
           {Number(terrain.price_per_team || 0).toLocaleString('ar-MA')} د.م
         </p>
       </div>

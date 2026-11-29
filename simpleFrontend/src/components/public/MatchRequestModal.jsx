@@ -77,7 +77,7 @@ export default function MatchRequestModal({ open, onClose, team }) {
             <option value="">{t('publicActions.noStadium')}</option>
             {stadiums.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name} — {s.city}
+                {s.name}، {s.city}
               </option>
             ))}
           </select>

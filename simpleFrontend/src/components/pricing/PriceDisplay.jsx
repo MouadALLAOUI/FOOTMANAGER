@@ -9,7 +9,10 @@ function formatPrice(value, locale) {
 export default function PriceDisplay({ plan, compact = false }) {
   const { t, i18n } = useTranslation()
   const locale = i18n.language === 'ar' ? 'ar-MA' : 'en-US'
-  const period = t(plan.billing_interval === 'yearly' ? 'pricing.page.perYear' : 'pricing.page.perMonth')
+  const period =
+    plan.billing_interval === 'per_tournament'
+      ? t('pricing.page.perTournament', 'للبطولة')
+      : t(plan.billing_interval === 'yearly' ? 'pricing.page.perYear' : 'pricing.page.perMonth')
   const isFree = plan.is_free || Number(plan.price) === 0
   const size = compact ? 'text-lg' : 'text-4xl'
   const currencySize = compact ? 'text-sm' : 'text-xl'

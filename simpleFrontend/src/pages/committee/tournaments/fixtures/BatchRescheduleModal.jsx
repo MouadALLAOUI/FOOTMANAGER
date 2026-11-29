@@ -209,8 +209,8 @@ export default function BatchRescheduleModal({
         </div>
 
         {/* Time Strategy */}
-        <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+        <div className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-black text-ink dark:text-on-ink">
             <Clock className="size-4 text-[#1F9D55] dark:text-[#D0FF38]" />
             <span>نظام التوقيت</span>
           </div>
@@ -226,8 +226,8 @@ export default function BatchRescheduleModal({
                 onClick={() => setTimeMode(opt.key)}
                 className={`rounded-xl px-2 py-2 text-[11px] font-black transition cursor-pointer ${
                   timeMode === opt.key
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'bg-white dark:bg-[#1B201D] text-[#65706A] dark:text-[#B2B9B3] border border-[#E1E5DF] dark:border-[#303832]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'bg-white dark:bg-[#1B201D] text-muted dark:text-[#B2B9B3] border border-line dark:border-[#303832]'
                 }`}
               >
                 {opt.label}
@@ -291,7 +291,7 @@ export default function BatchRescheduleModal({
         {/* Selectable Matches List */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+            <span className="text-xs font-black text-ink dark:text-on-ink">
               المباريات القابلة للتعديل ({selectedIds.length}/{candidateFixtures.length})
             </span>
             {candidateFixtures.length > 0 && (
@@ -306,7 +306,7 @@ export default function BatchRescheduleModal({
           </div>
 
           {candidateFixtures.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] p-5 text-center text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <p className="rounded-2xl border border-dashed border-line dark:border-[#303832] p-5 text-center text-xs font-bold text-muted dark:text-[#B2B9B3]">
               لا توجد مباريات غير منجزة قابلة لإعادة البرمجة.
             </p>
           ) : (
@@ -333,8 +333,8 @@ export default function BatchRescheduleModal({
                     }}
                     className={`flex w-full items-center justify-between gap-2.5 rounded-xl border border-s-4 px-3 py-2 text-start transition cursor-pointer ${
                       checked
-                        ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/14 dark:bg-[#D0FF38]/12'
-                        : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+                        ? 'border-lime dark:border-[#D0FF38] bg-lime/14 dark:bg-[#D0FF38]/12'
+                        : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper dark:hover:bg-[#252B27]'
                     }`}
                     style={gColor ? { borderInlineStartColor: gColor.hex } : undefined}
                   >
@@ -342,23 +342,23 @@ export default function BatchRescheduleModal({
                       <span
                         className={`grid size-5 shrink-0 place-items-center rounded-md border ${
                           checked
-                            ? 'border-[#111313] bg-[#111313] dark:border-[#D0FF38] dark:bg-[#D0FF38] text-white dark:text-[#111313]'
-                            : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27]'
+                            ? 'border-ink bg-ink dark:border-[#D0FF38] dark:bg-[#D0FF38] text-white dark:text-ink'
+                            : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27]'
                         }`}
                       >
                         {checked && <Check className="size-3.5 stroke-[3]" />}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                        <p className="truncate text-xs font-black text-ink dark:text-on-ink">
                           {f.home_team?.id != null ? <Link to={`/teams/${f.home_team.id}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors">{f.home_team.name}</Link> : (f.home_team?.name || 'مقعد مفتوح')} VS {f.away_team?.id != null ? <Link to={`/teams/${f.away_team.id}`} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors">{f.away_team.name}</Link> : (f.away_team?.name || 'مقعد مفتوح')}
                         </p>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                           <span className={gColor ? gColor.textCls : ''}>{gLabel}</span>
-                          <span>•</span>
+                          <span>،</span>
                           <span>{curDate}</span>
                           {f.stadium?.name && (
                             <>
-                              <span>•</span>
+                              <span>،</span>
                               <span className="inline-flex items-center gap-0.5">
                                 <Landmark className="size-2.5" />
                                 {f.stadium.name}
@@ -376,8 +376,8 @@ export default function BatchRescheduleModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E1E5DF] dark:border-[#303832] pt-3">
-          <div className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line dark:border-[#303832] pt-3">
+          <div className="text-xs font-bold text-muted dark:text-[#B2B9B3]">
             {submitting && (
               <span className="inline-flex items-center gap-1.5 text-[#1F9D55] dark:text-[#D0FF38]">
                 <Loader2 className="size-3.5 animate-spin" />

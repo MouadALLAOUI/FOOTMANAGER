@@ -65,7 +65,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
           : `sticky top-0 z-[var(--z-header)] h-14 min-h-[56px] max-h-[56px] ${
               isDark
                 ? 'bg-[#1B201D] border-b border-[#303832] shadow-sm'
-                : 'bg-white border-b border-[#E1E5DF] shadow-sm'
+                : 'bg-white border-b border-line shadow-sm'
             }`
       }`}
     >
@@ -79,19 +79,19 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
           <img
             src="/logo.jpeg"
             alt="شعار منصة أجي نقصرو"
-            className="size-9 sm:size-10 shrink-0 rounded-xl object-cover shadow-emerald-600/30 ring-2 ring-emerald-500/30 transition-transform group-hover:scale-105"
+            className="h-9 sm:h-10 w-auto aspect-[3/2] shrink-0 rounded-lg bg-white object-contain shadow-emerald-600/30 ring-2 ring-emerald-500/30 transition-transform group-hover:scale-105"
           />
           <div className="flex flex-col">
             <span
               className={`text-base sm:text-lg font-black tracking-tight ${
-                transparent || isDark ? 'text-white' : 'text-[#111313]'
+                transparent || isDark ? 'text-white' : 'text-ink'
               }`}
             >
               أجي نقصرو
             </span>
             <span
               className={`hidden text-[10px] font-bold sm:block ${
-                transparent || isDark ? 'text-[#D0FF38]' : 'text-[#65706A]'
+                transparent || isDark ? 'text-[#D0FF38]' : 'text-muted'
               }`}
             >
               منصة دوريات كرة القدم وملاعب القرب
@@ -115,12 +115,12 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                 setSidebarOpen(false)
               }}
               aria-label="الإشعارات والتنبيهات"
-              className={`relative grid size-10 place-items-center rounded-lg border transition-all cursor-pointer ${
+              className={`relative grid size-10 place-items-center rounded-lg border transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                 transparent
                   ? 'border-white/20 bg-white/10 text-white hover:bg-white/20 backdrop-blur-xs'
                   : isDark
-                  ? 'border-[#303832] bg-[#252B27] text-[#B2B9B3] hover:text-[#F5F7F2]'
-                  : 'border-[#E1E5DF] bg-[#E9ECE7] text-[#111313] hover:text-black'
+                  ? 'border-[#303832] bg-[#252B27] text-[#B2B9B3] hover:text-on-ink'
+                  : 'border-line bg-paper-2 text-ink hover:text-black'
               }`}
             >
               <Bell className="size-4.5" />
@@ -154,7 +154,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
               }}
               aria-label="قائمة الحساب والإعدادات"
               title={user ? user.name : 'قائمة الحساب'}
-              className="relative grid size-10 place-items-center rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] p-0.5 transition-all hover:brightness-105 active:scale-95 cursor-pointer"
+              className="relative grid size-10 place-items-center rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink p-0.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:brightness-105 active:scale-95 cursor-pointer"
             >
               {user ? (
                 user.avatar_url ? (
@@ -179,17 +179,17 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                   role="menu"
                   className={`fade-in absolute end-0 top-12 z-[var(--z-drawer)] w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border p-2 shadow-xl ${
                     isDark
-                      ? 'border-[#303832] bg-[#1B201D] text-[#F5F7F2] shadow-black/90'
-                      : 'border-[#E1E5DF] bg-white text-[#111313] shadow-xl'
+                      ? 'border-[#303832] bg-[#1B201D] text-on-ink shadow-black/90'
+                      : 'border-line bg-white text-ink shadow-xl'
                   }`}
                 >
                   {/* User Profile Header */}
-                  <div className="p-3 border-b border-[#E1E5DF] dark:border-[#303832] mb-2">
+                  <div className="p-3 border-b border-line dark:border-[#303832] mb-2">
                     {user ? (
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm font-black truncate">{user.name}</p>
-                          <span className="rounded-full bg-[#B8F000]/20 dark:bg-[#D0FF38]/20 border border-[#B8F000]/40 dark:border-[#D0FF38]/40 px-2 py-0.5 text-[10px] font-black text-[#111313] dark:text-[#D0FF38]">
+                          <span className="rounded-full bg-lime/20 dark:bg-[#D0FF38]/20 border border-lime/40 dark:border-[#D0FF38]/40 px-2 py-0.5 text-[10px] font-black text-lime-ink dark:text-[#D0FF38]">
                             {user.role === 'admin'
                               ? 'مدير المنصة'
                               : user.role === 'manager'
@@ -199,7 +199,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                               : 'لاعب'}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3] mt-0.5 truncate">
+                        <p className="text-[11px] text-muted dark:text-[#B2B9B3] mt-0.5 truncate">
                           {user.email || user.phone}
                         </p>
                       </div>
@@ -207,7 +207,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                       <div className="flex items-center justify-between gap-2">
                         <div>
                           <p className="text-xs font-black">مرحباً بك في أجي نقصرو!</p>
-                          <p className="text-[10px] text-[#65706A] dark:text-[#B2B9B3]">سجّل دخولك للوصول إلى فريقك</p>
+                          <p className="text-[10px] text-muted dark:text-[#B2B9B3]">سجّل دخولك للوصول إلى فريقك</p>
                         </div>
                       </div>
                     )}
@@ -222,8 +222,8 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                         onClick={() => setAccountMenuOpen(false)}
                         className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 transition-colors ${
                           isDark
-                            ? 'bg-[#B8F000]/20 text-[#D0FF38] hover:bg-[#B8F000]/30'
-                            : 'bg-[#B8F000]/25 text-[#111313] hover:bg-[#B8F000]/35'
+                            ? 'bg-lime/20 text-[#D0FF38] hover:bg-lime/30'
+                            : 'bg-lime/25 text-lime-ink hover:bg-lime/35'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
@@ -241,7 +241,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                         if (handleToggle) handleToggle()
                       }}
                       className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 transition-colors cursor-pointer ${
-                        isDark ? 'hover:bg-[#252B27] text-[#B2B9B3]' : 'hover:bg-[#E9ECE7] text-[#65706A]'
+                        isDark ? 'hover:bg-[#252B27] text-[#B2B9B3]' : 'hover:bg-paper-2 text-muted'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -252,7 +252,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                         )}
                         <span>{isDark ? 'الوضع النهاري' : 'الوضع الداكن'}</span>
                       </div>
-                      <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                      <span className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                         {isDark ? 'مُفعّل' : 'مُعطّل'}
                       </span>
                     </button>
@@ -265,37 +265,37 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                         triggerPwaInstall()
                       }}
                       className={`w-full flex items-center justify-between gap-2 rounded-lg px-3 py-2 transition-colors cursor-pointer ${
-                        isDark ? 'hover:bg-[#252B27] text-[#B2B9B3]' : 'hover:bg-[#E9ECE7] text-[#65706A]'
+                        isDark ? 'hover:bg-[#252B27] text-[#B2B9B3]' : 'hover:bg-paper-2 text-muted'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <Smartphone className="size-4 text-[#16834A] dark:text-[#D0FF38]" />
                         <span>{isStandalone() ? 'التطبيق مُثبّت بنجاح' : 'ثبّت التطبيق'}</span>
                       </div>
-                      <span className="text-[10px] bg-[#B8F000]/20 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] px-1.5 py-0.5 rounded-md font-bold">
+                      <span className="text-[10px] bg-lime/20 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38] px-1.5 py-0.5 rounded-md font-bold">
                         {isStandalone() ? 'جاهز' : 'PWA'}
                       </span>
                     </button>
 
                     {/* Guest Options */}
                     {!user && (
-                      <div className="pt-2 border-t border-[#E1E5DF] dark:border-[#303832] space-y-1.5">
+                      <div className="pt-2 border-t border-line dark:border-[#303832] space-y-1.5">
                         <Link
                           to="/register-player"
                           onClick={() => setAccountMenuOpen(false)}
-                          className="flex items-center justify-between gap-2 rounded-2xl bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] hover:brightness-105 px-3 py-2 font-black transition-all"
+                          className="flex items-center justify-between gap-2 rounded-2xl bg-lime dark:bg-[#D0FF38] text-lime-ink hover:brightness-105 px-3 py-2 font-black transition-[color,background-color,border-color,opacity,transform,box-shadow]"
                         >
                           <div className="flex items-center gap-2.5">
                             <Zap className="size-4" />
                             <span>سجّل كلاعب (فوري)</span>
                           </div>
-                          <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-lg">مجاناً</span>
+                          <ChevronLeft className="size-4 opacity-70" aria-hidden="true" />
                         </Link>
 
                         <Link
                           to="/login"
                           onClick={() => setAccountMenuOpen(false)}
-                          className="flex items-center gap-2.5 rounded-2xl bg-[#111313] dark:bg-[#252B27] hover:brightness-110 text-white px-3 py-2 font-bold transition-colors border border-transparent"
+                          className="flex items-center gap-2.5 rounded-2xl bg-ink dark:bg-[#252B27] hover:brightness-110 text-white px-3 py-2 font-bold transition-colors border border-transparent"
                         >
                           <LogIn className="size-4" />
                           <span>تسجيل الدخول</span>
@@ -304,7 +304,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
                           to="/register"
                           onClick={() => setAccountMenuOpen(false)}
                           className={`flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors ${
-                            isDark ? 'hover:bg-[#252B27] text-[#B2B9B3]' : 'hover:bg-[#E9ECE7] text-[#65706A]'
+                            isDark ? 'hover:bg-[#252B27] text-[#B2B9B3]' : 'hover:bg-paper-2 text-muted'
                           }`}
                         >
                           <UserPlus className="size-4" />
@@ -315,7 +315,7 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
 
                     {/* Logout Option */}
                     {user && (
-                      <div className="pt-2 border-t border-[#E1E5DF] dark:border-[#303832]">
+                      <div className="pt-2 border-t border-line dark:border-[#303832]">
                         <button
                           type="button"
                           onClick={handleLogout}
@@ -343,12 +343,12 @@ export default function MainHeader({ theme = 'dark', onToggleTheme, transparent 
               }}
               aria-label={sidebarOpen ? 'إغلاق القائمة الجانبية' : 'فتح القائمة الجانبية'}
               aria-expanded={sidebarOpen}
-              className={`relative grid size-10 place-items-center rounded-lg border transition-all cursor-pointer ${
+              className={`relative grid size-10 place-items-center rounded-lg border transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                 transparent
                   ? 'border-white/20 bg-white/10 text-white hover:bg-white/20 backdrop-blur-xs'
                   : isDark
-                  ? 'border-[#303832] bg-[#252B27] text-[#B2B9B3] hover:text-[#F5F7F2]'
-                  : 'border-[#E1E5DF] bg-[#E9ECE7] text-[#111313] hover:text-black'
+                  ? 'border-[#303832] bg-[#252B27] text-[#B2B9B3] hover:text-on-ink'
+                  : 'border-line bg-paper-2 text-ink hover:text-black'
               }`}
             >
               {sidebarOpen ? <X className="size-5" /> : <Menu className="size-5" />}

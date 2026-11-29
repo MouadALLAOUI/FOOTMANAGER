@@ -49,7 +49,7 @@ export default function Owners() {
         }
         return (
           <div className="space-y-3">
-            <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+            <p className="text-[11px] font-black text-slate-400">
               الملاعب المسجلة ({terrains.length})
             </p>
             {terrains.map((t) => (

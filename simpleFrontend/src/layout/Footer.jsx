@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
+import { useSocialLinks } from '../lib/socialLinks'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faFacebook,
@@ -28,6 +29,8 @@ export default function Footer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
+  const socialLinks = useSocialLinks()
+  const visibleSocials = socials.filter((key) => socialLinks[key])
 
   const quickLinks = ['home', 'fields', 'matches', 'about', 'pricing', 'addField']
   const supportLinks = ['help', 'faq', 'contact', 'privacy', 'terms']
@@ -52,7 +55,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-[#101211] border-t border-[#303832] text-[#F5F7F2]">
+    <footer className="relative overflow-hidden bg-[#101211] border-t border-[#303832] text-on-ink">
 
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 pt-12 lg:pt-16">
@@ -64,7 +67,7 @@ export default function Footer() {
                 <img
                   src="/logo.jpeg"
                   alt="أجي نقصرو"
-                  className="size-12 shrink-0 rounded-lg object-cover border border-[#303832]"
+                  className="h-12 w-auto aspect-[3/2] shrink-0 rounded-lg bg-white object-contain border border-[#303832]"
                 />
                 <span className="text-xl font-black text-white">أجي نقصرو</span>
               </div>
@@ -110,21 +113,25 @@ export default function Footer() {
             </nav>
 
             {/* Social Media Column */}
+            {visibleSocials.length > 0 && (
             <div className="text-center sm:text-start">
               <h3 className="text-sm font-extrabold text-white">{t('landing.footer.social.title')}</h3>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
-                {socials.map((key) => (
-                  <button
+                {visibleSocials.map((key) => (
+                  <a
                     key={key}
-                    type="button"
+                    href={socialLinks[key]}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={t(`landing.footer.social.labels.${key}`)}
                     className="grid size-11 place-items-center rounded-lg bg-[#1B201D] text-[#B2B9B3] border border-[#303832] transition-colors hover:text-[#D0FF38] hover:border-[#D0FF38] active:scale-95 cursor-pointer"
                   >
                     <SocialIcon name={key} />
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
+            )}
           </div>
 
           {/* Newsletter Form with Clear Visible Border and High Contrast */}
@@ -147,11 +154,11 @@ export default function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t('landing.footer.newsletter.placeholder')}
                 dir="rtl"
-                className="h-12 w-full rounded-lg border border-[#303832] bg-[#101211] px-4 text-xs sm:text-sm text-[#F5F7F2] placeholder-[#B2B9B3]/50 outline-none transition-all focus:border-[#D0FF38] focus:ring-2 focus:ring-[#D0FF38]/20"
+                className="h-12 w-full rounded-lg border border-[#303832] bg-[#101211] px-4 text-xs sm:text-sm text-on-ink placeholder-[#B2B9B3]/50 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] focus:border-[#D0FF38] focus:ring-2 focus:ring-[#D0FF38]/20"
               />
               <button
                 type="submit"
-                className="h-12 shrink-0 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] dark:text-[#101211] font-black px-6 sm:px-7 text-xs sm:text-sm transition-all hover:opacity-90 active:scale-98 cursor-pointer"
+                className="h-12 shrink-0 rounded-lg bg-lime dark:bg-[#D0FF38] text-lime-ink dark:text-[#101211] font-black px-6 sm:px-7 text-xs sm:text-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-98 cursor-pointer"
               >
                 {t('landing.footer.newsletter.button')}
               </button>

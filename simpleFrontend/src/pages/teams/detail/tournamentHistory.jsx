@@ -25,7 +25,7 @@ const TOURNAMENT_STATUS_META = {
   },
   open_for_registration: {
     label: 'التسجيل مفتوح',
-    cls: 'bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38] border-[#B8F000]/50 dark:border-[#D0FF38]/35',
+    cls: 'bg-lime/25 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38] border-lime/50 dark:border-[#D0FF38]/35',
   },
   registration_closed: {
     label: 'مغلقة للتسجيل',
@@ -37,11 +37,11 @@ const TOURNAMENT_STATUS_META = {
   },
   completed: {
     label: 'مكتملة',
-    cls: 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] border-[#E1E5DF] dark:border-[#303832]',
+    cls: 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] border-line dark:border-[#303832]',
   },
   finished: {
     label: 'مكتملة',
-    cls: 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] border-[#E1E5DF] dark:border-[#303832]',
+    cls: 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] border-line dark:border-[#303832]',
   },
   cancelled: {
     label: 'ملغاة',
@@ -75,17 +75,17 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
   const list = Array.isArray(tournaments) ? tournaments : []
 
   return (
-    <section className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-6 shadow-2xs space-y-4">
+    <section className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-6 shadow-2xs space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
+          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
             <Trophy className="size-4" />
           </span>
-          <h2 className="text-base sm:text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h2 className="text-base sm:text-lg font-black text-ink dark:text-on-ink">
             سجل المشاركات في البطولات
           </h2>
           {list.length > 0 && (
-            <span className="rounded-full bg-[#F7F8F5] dark:bg-[#252B27] border border-[#E1E5DF] dark:border-[#303832] px-2.5 py-0.5 text-[11px] font-black text-[#111313] dark:text-[#D0FF38] tabular-nums">
+            <span className="rounded-full bg-paper dark:bg-[#252B27] border border-line dark:border-[#303832] px-2.5 py-0.5 text-[11px] font-black text-ink dark:text-[#D0FF38] tabular-nums">
               {list.length} بطولة
             </span>
           )}
@@ -93,12 +93,12 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
       </div>
 
       {list.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] py-10 px-4 text-center">
-          <Trophy className="size-7 text-[#65706A] dark:text-[#B2B9B3] mb-2" />
-          <p className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] py-10 px-4 text-center">
+          <Trophy className="size-7 text-muted dark:text-[#B2B9B3] mb-2" />
+          <p className="text-sm font-black text-ink dark:text-on-ink">
             لم يشارك الفريق في أي بطولة عامة بعد
           </p>
-          <p className="mt-1 text-xs text-[#65706A] dark:text-[#B2B9B3] max-w-sm">
+          <p className="mt-1 text-xs text-muted dark:text-[#B2B9B3] max-w-sm">
             ستظهر هنا جميع البطولات التي سجل بها الفريق مع الترتيب والمجموعة والمراحل الإقصائية.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
           {list.map((t) => {
             const statusMeta = TOURNAMENT_STATUS_META[t.status] || {
               label: t.status || 'بطولة',
-              cls: 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] border-[#E1E5DF] dark:border-[#303832]',
+              cls: 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] border-line dark:border-[#303832]',
             }
             const partMeta = PARTICIPANT_STATUS_META[t.participantStatus] || PARTICIPANT_STATUS_META.registered
             const formatLabel = FORMAT_LABELS[t.format] || t.format
@@ -119,7 +119,7 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
               <Link
                 key={t.id}
                 to={`/tournaments/${encodeURIComponent(t.slug)}`}
-                className={`group block rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-4 transition-all hover:border-[#B8F000] dark:hover:border-[#D0FF38] hover:bg-white dark:hover:bg-[#1B201D] ${
+                className={`group block rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-lime dark:hover:border-[#D0FF38] hover:bg-white dark:hover:bg-[#1B201D] ${
                   t.groupColor ? 'border-s-4' : ''
                 }`}
                 style={t.groupColor ? { borderInlineStartColor: t.groupColor.hex } : undefined}
@@ -131,18 +131,18 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                       <img
                         src={t.logoUrl}
                         alt={t.name}
-                        className="size-12 shrink-0 rounded-xl object-cover border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]"
+                        className="size-12 shrink-0 rounded-xl object-cover border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]"
                         loading="lazy"
                       />
                     ) : (
-                      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#179955]/15 to-[#B8F000]/25 dark:from-[#42D889]/20 dark:to-[#D0FF38]/20 text-[#179955] dark:text-[#D0FF38] border border-[#E1E5DF] dark:border-[#303832]">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#179955]/15 to-lime/25 dark:from-[#42D889]/20 dark:to-[#D0FF38]/20 text-[#179955] dark:text-[#D0FF38] border border-line dark:border-[#303832]">
                         <Trophy className="size-6" />
                       </span>
                     )}
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2] group-hover:text-[#179955] dark:group-hover:text-[#D0FF38] transition-colors truncate" dir="auto">
+                        <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink group-hover:text-[#179955] dark:group-hover:text-[#D0FF38] transition-colors truncate" dir="auto">
                           {t.name}
                         </h3>
 
@@ -154,7 +154,7 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                         )}
 
                         {t.isRunnerUp && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/15 border border-slate-400/30 px-2.5 py-0.5 text-[10px] font-black text-[#111313] dark:text-[#F5F7F2]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/15 border border-slate-400/30 px-2.5 py-0.5 text-[10px] font-black text-ink dark:text-on-ink">
                             <Medal className="size-3 text-slate-400" />
                             <span>الوصيف</span>
                           </span>
@@ -163,18 +163,18 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                         {t.isThirdPlace && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-amber-700/15 border border-amber-600/35 px-2.5 py-0.5 text-[10px] font-black text-amber-800 dark:text-amber-300">
                             <Award className="size-3 text-amber-600" />
-                            <span>المركز الثالث 🥉</span>
+                            <span>المركز الثالث </span>
                           </span>
                         )}
 
                         {t.isFourthPlace && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 border border-slate-300 dark:border-slate-700 px-2.5 py-0.5 text-[10px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-slate-500/10 border border-slate-300 dark:border-slate-700 px-2.5 py-0.5 text-[10px] font-black text-muted dark:text-[#B2B9B3]">
                             <span>المركز الرابع 4️⃣</span>
                           </span>
                         )}
                       </div>
 
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
                         {formatLabel && <span>{formatLabel}</span>}
                         {t.startDate && (
                           <span className="inline-flex items-center gap-1 tabular-nums">
@@ -210,7 +210,7 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black ${
                           t.groupColor
                             ? t.groupColor.badgeCls
-                            : 'bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2]'
+                            : 'bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-ink dark:text-on-ink'
                         }`}
                       >
                         {t.groupColor && (
@@ -229,18 +229,18 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
 
                 {/* Mini Standings & Knockout Summary */}
                 {(standing || t.highestKnockout?.roundName) && (
-                  <div className="mt-3 pt-3 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="mt-3 pt-3 border-t border-line/70 dark:border-[#303832]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     {standing ? (
                       <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
                         {standing.rank != null && (
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-2.5 py-1 text-[11px] font-black text-[#111313] tabular-nums">
+                          <span className="inline-flex items-center gap-1 rounded-lg bg-lime dark:bg-[#D0FF38] px-2.5 py-1 text-[11px] font-black text-lime-ink tabular-nums">
                             المركز #{standing.rank}
                           </span>
                         )}
 
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] tabular-nums">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-muted dark:text-[#B2B9B3] tabular-nums">
                           <span>
-                            لعب: <strong className="text-[#111313] dark:text-[#F5F7F2]">{standing.played}</strong>
+                            لعب: <strong className="text-ink dark:text-on-ink">{standing.played}</strong>
                           </span>
                           <span>
                             ف: <strong className="text-[#179955] dark:text-[#42D889]">{standing.wins}</strong>
@@ -252,10 +252,10 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                             خ: <strong className="text-[#D93636] dark:text-[#FF6868]">{standing.losses}</strong>
                           </span>
                           <span>
-                            له: <strong className="text-[#111313] dark:text-[#F5F7F2]">{standing.goalsFor}</strong>
+                            له: <strong className="text-ink dark:text-on-ink">{standing.goalsFor}</strong>
                           </span>
                           <span>
-                            عليه: <strong className="text-[#111313] dark:text-[#F5F7F2]">{standing.goalsAgainst}</strong>
+                            عليه: <strong className="text-ink dark:text-on-ink">{standing.goalsAgainst}</strong>
                           </span>
                           <span>
                             +/-:{' '}
@@ -266,7 +266,7 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                                   ? 'text-[#179955] dark:text-[#42D889]'
                                   : gd < 0
                                     ? 'text-[#D93636] dark:text-[#FF6868]'
-                                    : 'text-[#111313] dark:text-[#F5F7F2]'
+                                    : 'text-ink dark:text-on-ink'
                               }
                             >
                               {gd > 0 ? `+${gd}` : gd}
@@ -282,7 +282,7 @@ export default function TeamTournamentHistory({ tournaments = [] }) {
                     )}
 
                     {t.highestKnockout?.roundName && (
-                      <span className="inline-flex items-center gap-1 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-2.5 py-1 text-[11px] font-black text-[#111313] dark:text-[#F5F7F2] shrink-0">
+                      <span className="inline-flex items-center gap-1 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-2.5 py-1 text-[11px] font-black text-ink dark:text-on-ink shrink-0">
                         <Award className="size-3.5 text-amber-500" />
                         <span>الإقصاء المباشر: {t.highestKnockout.roundName}</span>
                       </span>

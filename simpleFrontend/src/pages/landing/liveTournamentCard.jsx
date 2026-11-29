@@ -438,7 +438,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
     const awayName = getTeamName(currentMatch?.away_team, 'فريق الضيف')
     const matchTitle = `${homeName} ضد ${awayName}`
     const tournamentName = getTournamentName(currentMatch)
-    const shareText = `⚽ مباراة مرتقبة في بطولة ${tournamentName}:\n${matchTitle}`
+    const shareText = `مباراة مرتقبة في بطولة ${tournamentName}:\n${matchTitle}`
     const filename = `match-${upcomingIndex + 1}.png`
 
     try {
@@ -535,7 +535,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
           <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
             <Link
               to="/tournaments"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-4 py-2 text-xs font-black text-[#111313] hover:brightness-105 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-4 py-2 text-xs font-black text-lime-ink hover:brightness-105 transition-colors"
             >
               <span>تصفح البطولات المتاحة</span>
               <ArrowLeft className="size-3.5 rtl:rotate-0" />
@@ -560,7 +560,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-2 rounded-full bg-rose-500/20 px-3 py-1 text-xs font-black text-rose-400 border border-rose-500/40 animate-pulse">
                 <span className="size-2 rounded-full bg-rose-500" />
-                <span>مباشر الآن ⚽</span>
+                <span>مباشر الآن </span>
               </span>
               <span className="text-xs font-bold text-slate-300">
                 {getTournamentName(liveMatch)}
@@ -632,7 +632,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
             {totalUpcoming > 1 && (
               <div
                 onClick={() => setUpcomingIndex((p) => (p > 0 ? p - 1 : totalUpcoming - 1))}
-                className={`hidden md:block absolute -start-14 lg:-start-10 w-[22%] lg:w-[20%] h-[82%] rounded-[32px] border ${prevTheme.border} opacity-40 blur-[0.5px] hover:opacity-65 transition-all duration-500 cursor-pointer overflow-hidden z-0 shadow-2xl pointer-events-auto`}
+                className={`hidden md:block absolute -start-14 lg:-start-10 w-[22%] lg:w-[20%] h-[82%] rounded-[32px] border ${prevTheme.border} opacity-40 blur-[0.5px] hover:opacity-65 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 cursor-pointer overflow-hidden z-0 shadow-2xl pointer-events-auto`}
                 aria-hidden="true"
                 title="المباراة السابقة"
               >
@@ -651,10 +651,10 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
 
             <article
               ref={cardRef}
-              className={`relative z-10 w-full max-w-3xl overflow-hidden rounded-xl border border-[#303832] p-4 sm:p-6 text-white shadow-xl transition-all duration-300`}
+              className={`relative z-10 w-full max-w-3xl overflow-hidden rounded-xl border border-[#303832] p-4 sm:p-6 text-white shadow-xl transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300`}
             >
               <div
-                className="absolute inset-0 bg-cover bg-no-repeat transition-all duration-700 pointer-events-none"
+                className="absolute inset-0 bg-cover bg-no-repeat transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-700 pointer-events-none"
                 style={{
                   backgroundImage: 'url(/stadium-cinematic.png)',
                   backgroundPosition: 'center 38%',
@@ -663,7 +663,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
               />
 
               <div
-                className="absolute inset-0 pointer-events-none transition-all duration-700"
+                className="absolute inset-0 pointer-events-none transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-700"
                 style={{
                   background: `radial-gradient(circle at 18% 30%, ${colorTheme.radialGlow1} 0%, transparent 60%), radial-gradient(circle at 82% 30%, ${colorTheme.radialGlow2} 0%, transparent 60%)`,
                 }}
@@ -678,7 +678,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5 mb-5 sm:mb-6">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-black uppercase tracking-wider border backdrop-blur-md transition-all duration-500 shadow-md ${colorTheme.badge}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-black border backdrop-blur-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 shadow-md ${colorTheme.badge}`}
                   >
                     <Flame className="size-3.5 text-amber-400 fill-amber-400/20" />
                     <span>المباراة القادمة</span>
@@ -712,7 +712,6 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
                       aria-label="المباراة التالية"
                       className="size-5 grid place-items-center text-slate-300 hover:text-white transition-transform hover:scale-125 cursor-pointer"
                     >
-                      ›
                     </button>
                   </div>
                 </div>
@@ -760,10 +759,10 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
 
                     {/* Middle VS */}
                     <div className="flex flex-col items-center justify-center">
-                      <span className={`text-2xl sm:text-4xl font-black font-sans tracking-widest transition-all duration-500 ${colorTheme.vsGlow}`}>
+                      <span className={`text-2xl sm:text-4xl font-black font-sans tracking-widest transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 ${colorTheme.vsGlow}`}>
                         VS
                       </span>
-                      <span className={`mt-2 rounded-full px-3.5 py-0.5 text-[10px] sm:text-[11px] font-black backdrop-blur-md border shadow-md transition-all duration-500 ${colorTheme.contextBadge}`}>
+                      <span className={`mt-2 rounded-full px-3.5 py-0.5 text-[10px] sm:text-[11px] font-black backdrop-blur-md border shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 ${colorTheme.contextBadge}`}>
                         مواجهة قوية
                       </span>
                     </div>
@@ -849,17 +848,17 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
                     type="button"
                     onClick={handleShare}
                     disabled={sharing}
-                    className="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 py-2.5 sm:py-3 px-3 sm:px-6 text-xs sm:text-sm font-black text-[#111313] shadow-md transition-all active:scale-98 disabled:opacity-75 cursor-pointer"
+                    className="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 py-2.5 sm:py-3 px-3 sm:px-6 text-xs sm:text-sm font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98 disabled:opacity-75 cursor-pointer"
                   >
                     <span className="truncate">{sharing ? 'جاري التجهيز...' : 'مشاركة بطاقة المباراة'}</span>
-                    <Share2 className="size-3.5 sm:size-4 shrink-0 text-[#111313]" />
+                    <Share2 className="size-3.5 sm:size-4 shrink-0 text-ink" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleToggleReminder(currentMatch.id)}
                     disabled={remindLoadingId === currentMatch.id}
-                    className={`shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border py-2.5 sm:py-3 px-3.5 sm:px-5 text-xs sm:text-sm font-bold backdrop-blur-md shadow-md transition-all active:scale-98 cursor-pointer disabled:opacity-75 ${
+                    className={`shrink-0 flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border py-2.5 sm:py-3 px-3.5 sm:px-5 text-xs sm:text-sm font-bold backdrop-blur-md shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98 cursor-pointer disabled:opacity-75 ${
                       activeReminders.has(currentMatch.id)
                         ? 'border-emerald-500/80 bg-emerald-950/80 text-emerald-300 hover:bg-rose-950/70 hover:border-rose-500/80 hover:text-rose-300 group'
                         : `bg-slate-950/75 hover:bg-slate-900/90 ${colorTheme.remindBtn}`
@@ -895,7 +894,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
             {totalUpcoming > 1 && (
               <div
                 onClick={() => setUpcomingIndex((p) => (p < totalUpcoming - 1 ? p + 1 : 0))}
-                className={`hidden md:block absolute -end-14 lg:-end-10 w-[22%] lg:w-[20%] h-[82%] rounded-[32px] border ${nextTheme.border} opacity-40 blur-[0.5px] hover:opacity-65 transition-all duration-500 cursor-pointer overflow-hidden z-0 shadow-2xl pointer-events-auto`}
+                className={`hidden md:block absolute -end-14 lg:-end-10 w-[22%] lg:w-[20%] h-[82%] rounded-[32px] border ${nextTheme.border} opacity-40 blur-[0.5px] hover:opacity-65 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 cursor-pointer overflow-hidden z-0 shadow-2xl pointer-events-auto`}
                 aria-hidden="true"
                 title="المباراة التالية"
               >
@@ -924,7 +923,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
                     type="button"
                     onClick={() => setUpcomingIndex(i)}
                     aria-label={`المباراة رقم ${i + 1}`}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`h-2 rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 cursor-pointer ${
                       isActive
                         ? `w-7 ${dotTheme.dot}`
                         : 'w-2 bg-slate-500/40 hover:bg-slate-400'
@@ -941,7 +940,7 @@ export default function LiveTournamentCard({ theme = 'dark' }) {
       {/* 3. Recent Match Results Ticker */}
       {displayRecent.length > 0 && (
         <div
-          className="ticker-container mt-2.5 flex items-center gap-2 overflow-hidden rounded-2xl border px-3 py-1.5 transition-colors relative bg-white dark:bg-[#1B201D] border-[#E1E5DF] dark:border-[#303832] text-[#65706A] dark:text-[#B2B9B3] shadow-xs"
+          className="ticker-container mt-2.5 flex items-center gap-2 overflow-hidden rounded-2xl border px-3 py-1.5 transition-colors relative bg-white dark:bg-[#1B201D] border-line dark:border-[#303832] text-muted dark:text-[#B2B9B3] shadow-xs"
           title="مرر الفأرة فوق الشريط للتوقف وقراءة النتائج"
         >
           <div className="relative z-10 flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-[#10B981] px-2.5 py-1 text-[11px] font-black text-white shadow-sm select-none">

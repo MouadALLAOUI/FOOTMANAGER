@@ -168,7 +168,7 @@ export default function ProfileImageUploader({
         <ProfileAvatar
           user={user}
           src={src}
-          className={`${size} ${rounded} ring-2 ring-white/20 transition-all group-hover:ring-green-400`}
+          className={`${size} ${rounded} ring-2 ring-white/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] group-hover:ring-green-400`}
           rounded={rounded}
           fontSize={fontSize}
         />
@@ -182,7 +182,7 @@ export default function ProfileImageUploader({
           disabled={Boolean(busy)}
           title={t('profile.avatar.upload', 'تغيير الصورة الشخصية')}
           aria-label={t('profile.avatar.upload', 'تغيير الصورة الشخصية')}
-          className="absolute -bottom-2 -end-2 grid size-9 place-items-center rounded-xl bg-green-500 text-white shadow-[0_8px_20px_rgba(22,163,74,0.35)] transition-all hover:scale-105 hover:bg-green-600 active:scale-95 disabled:opacity-60"
+          className="absolute -bottom-2 -end-2 grid size-9 place-items-center rounded-xl bg-lime text-lime-ink shadow-[0_8px_20px_rgba(22,163,74,0.35)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-105 hover:opacity-90 active:scale-95 disabled:opacity-60"
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Camera className="size-4" />}
         </button>
@@ -202,7 +202,7 @@ export default function ProfileImageUploader({
               <button
                 type="button"
                 onClick={() => setTab('presets')}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-all ${
+                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   tab === 'presets'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
@@ -214,7 +214,7 @@ export default function ProfileImageUploader({
               <button
                 type="button"
                 onClick={() => setTab('upload')}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-all ${
+                className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   tab === 'upload'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-500 hover:text-slate-800'
@@ -272,7 +272,7 @@ export default function ProfileImageUploader({
                             disabled={Boolean(busy)}
                             onClick={() => applyPreset(p)}
                             title={p.name}
-                            className="group relative flex flex-col items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 transition-all hover:border-violet-400 hover:shadow-md hover:ring-2 hover:ring-violet-400/20 active:scale-95 disabled:opacity-60"
+                            className="group relative flex flex-col items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-violet-400 hover:shadow-md hover:ring-2 hover:ring-violet-400/20 active:scale-95 disabled:opacity-60"
                           >
                             <img
                               src={p.image_thumbnail_url || p.image_url}

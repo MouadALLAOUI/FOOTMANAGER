@@ -57,9 +57,9 @@ export default function SocialLogin({ role = null, mode = 'login' }) {
           <button
             type="button"
             onClick={() => handleOAuthClick('google')}
-            className="flex h-12 items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md active:translate-y-0"
+            className="flex h-12 items-center justify-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md active:translate-y-0"
           >
-            <svg className="size-4 shrink-0" viewBox="0 0 24 24">
+            <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24">
               <path
                 fill="#4285F4"
                 d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
@@ -84,7 +84,7 @@ export default function SocialLogin({ role = null, mode = 'login' }) {
           <button
             type="button"
             onClick={() => handleOAuthClick('facebook')}
-            className="flex h-12 items-center justify-center gap-2.5 rounded-2xl border border-[#1877F2]/20 bg-[#1877F2]/5 px-3 text-sm font-bold text-[#1877F2] shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10 hover:shadow-md active:translate-y-0"
+            className="flex h-12 items-center justify-center gap-2.5 rounded-2xl border border-[#1877F2]/20 bg-[#1877F2]/5 px-3 text-sm font-bold text-[#1877F2] shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#1877F2]/40 hover:bg-[#1877F2]/10 hover:shadow-md active:translate-y-0"
           >
             <FontAwesomeIcon icon={faFacebook} className="size-4 shrink-0 text-[#1877F2]" />
             <span className="truncate">{t('auth.facebook', 'Facebook')}</span>

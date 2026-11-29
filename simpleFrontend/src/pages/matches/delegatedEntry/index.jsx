@@ -1,28 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import {
-  User,
-  Phone,
-  ShieldCheck,
-  Plus,
-  Minus,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  ArrowRight,
-  Send,
-  Loader2,
-  X,
-  Info,
-  Calendar,
-  MapPin,
-  Trophy,
-  Users,
-  ClipboardList,
-  Check,
-  Sparkles,
-} from 'lucide-react'
+import { User, Phone, ShieldCheck, Plus, Minus, CheckCircle2, AlertTriangle, Clock, ArrowRight, Send, Loader2, X, Info, Calendar, MapPin, Trophy, Users, ClipboardList, Check, Sparkles, Zap, CircleDot, TriangleAlert, Timer, ChartColumn, FileText, CircleCheck } from 'lucide-react'
 import api from '../../../api/client'
 import { Button } from '../../../components/dashboard/ui'
 import TeamLogo from '../../../components/profile/TeamLogo'
@@ -41,6 +20,7 @@ import FoulPanel from '../../../domains/committee/components/FoulPanel'
 import MiniStat from '../../../domains/committee/components/MiniStat'
 import { QUICK_ACTIONS } from '../../../data/matchConstants'
 import CumulativePenaltyModal from '../../../domains/committee/components/CumulativePenaltyModal'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 const uid = () => Math.random().toString(36).slice(2, 10)
 
@@ -272,9 +252,9 @@ export default function DelegatedMatchEntryPage() {
 
       const resData = res.data
       if (resData.duplicate && !force) {
-        const confirmAdd = window.confirm(
-          `⚠️ تنبيه تكرار الاسم:\nيوجد لاعب بنفس الاسم "${playerName}" مسجل بالفعل في هذا الفريق.\n\nاضغط "موافق" لتأكيد إضافة لاعب جديد بهذا الاسم، أو "إلغاء" للتراجع.`
-        )
+        const confirmAdd = (await appConfirm(
+          `تنبيه تكرار الاسم:\nيوجد لاعب بنفس الاسم "${playerName}" مسجل بالفعل في هذا الفريق.\n\nاضغط "موافق" لتأكيد إضافة لاعب جديد بهذا الاسم، أو "إلغاء" للتراجع.`
+        ))
         if (confirmAdd) {
           return await handleAddPlayer(teamId, playerName, shirtNumber, true)
         }
@@ -310,7 +290,7 @@ export default function DelegatedMatchEntryPage() {
       return false
     } catch (err) {
       const msg = err.response?.data?.message || err.message || 'حدث خطأ أثناء إضافة اللاعب'
-      alert(`⚠️ ${msg}`)
+      alert(`${msg}`)
       return false
     }
   }
@@ -855,7 +835,7 @@ export default function DelegatedMatchEntryPage() {
   }
 
   // Minimal undo last event action for simple mode (and full mode) before submission
-  const handleUndoLastEvent = () => {
+  const handleUndoLastEvent = async () => {
     if (events.length === 0) return
     const label = lastEvent.type === 'goal'
       ? (lastEvent.goalType === 'penalty' ? 'هدف (ركلة جزاء)' : 'هدف')
@@ -864,7 +844,7 @@ export default function DelegatedMatchEntryPage() {
         : lastEvent.type === 'foul'
           ? 'خطأ'
           : lastEvent.type
-    if (!window.confirm(`هل أنت متأكد من حذف آخر حدث مسجل (${label} دقيقة ${lastEvent.minute})؟`)) return
+    if (!(await appConfirm(`هل أنت متأكد من حذف آخر حدث مسجل (${label} دقيقة ${lastEvent.minute})؟`))) return
 
     const nextEvents = events.slice(0, -1)
     setEvents(nextEvents)
@@ -900,7 +880,7 @@ export default function DelegatedMatchEntryPage() {
       minute: minute,
       added_time: 0,
       half: curHalf,
-      description: `خروج: ${playerOut.name} • دخول: ${playerIn.name}`,
+      description: `خروج: ${playerOut.name}، دخول: ${playerIn.name}`,
       metadata: { out: playerOut.name, in: playerIn.name },
     }
 
@@ -1107,7 +1087,7 @@ export default function DelegatedMatchEntryPage() {
 
   const handleSubmit = async () => {
     const finalScore = displayScore
-    if (!window.confirm(`هل أنت متأكد من إرسال نتيجة (${finalScore.home} - ${finalScore.away}) للاعتماد الرسمي من قبل اللجنة؟`)) return
+    if (!(await appConfirm(`هل أنت متأكد من إرسال نتيجة (${finalScore.home} - ${finalScore.away}) للاعتماد الرسمي من قبل اللجنة؟`))) return
     setSubmitting(true)
     try {
       await api.post(`/v1/match-entry/${token}/submit`, {
@@ -1241,7 +1221,7 @@ export default function DelegatedMatchEntryPage() {
 
             <Button
               type="submit"
-              className="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl shadow-md text-sm"
+              className="w-full mt-2 bg-lime hover:opacity-90 text-lime-ink font-black py-3 rounded-xl shadow-md text-sm"
             >
               متابعة لتسجيل النتيجة
               <ArrowRight className="size-4 ms-2 rotate-180" />
@@ -1336,7 +1316,7 @@ export default function DelegatedMatchEntryPage() {
             {/* Header info badge */}
             <div className="flex items-center justify-between rounded-2xl bg-amber-50 border border-amber-200/80 px-4 py-3 text-amber-900 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-base">⚡</span>
+                <span className="text-base"><Zap className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                 <span className="font-black">الوضع البسيط (تسجيل مباشر للفرق بدون اختيار لاعبين)</span>
               </div>
               {events.length > 0 && (
@@ -1345,7 +1325,7 @@ export default function DelegatedMatchEntryPage() {
                   onClick={handleUndoLastEvent}
                   className="rounded-xl border border-amber-300 bg-white px-3 py-1 font-black text-rose-700 hover:bg-rose-50 shadow-2xs transition"
                 >
-                  ↩️ تراجع عن آخر حدث
+                  تراجع عن آخر حدث
                 </button>
               )}
             </div>
@@ -1366,7 +1346,7 @@ export default function DelegatedMatchEntryPage() {
                 <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-50 p-3 text-center border border-slate-100">
                   <div>
                     <span className="text-2xl font-black text-emerald-600 tabular-nums">{displayScore.home}</span>
-                    <p className="text-[11px] font-bold text-slate-500 mt-0.5">⚽ أهداف</p>
+                    <p className="text-[11px] font-bold text-slate-500 mt-0.5">أهداف</p>
                   </div>
                   <div
                     onClick={() => {
@@ -1385,12 +1365,11 @@ export default function DelegatedMatchEntryPage() {
                       {getTeamFoulsInWindow(homeId, activeHalf || 'first')}
                     </span>
                     <p className="text-[11px] font-bold text-slate-500 mt-0.5">
-                      ⚠️ أخطاء الشوط ({teamFoulThreshold ? `${getTeamFoulsInWindow(homeId, activeHalf || 'first')}/${teamFoulThreshold}` : '—'})
+                      أخطاء الشوط ({teamFoulThreshold ? `${getTeamFoulsInWindow(homeId, activeHalf || 'first')}/${teamFoulThreshold}` : '—'})
                     </p>
                     {getTeamFoulsInWindow(homeId, activeHalf || 'first') >= teamFoulThreshold && (
                       <span className="inline-block mt-0.5 text-[10px] font-black text-rose-700 bg-white/90 px-2 py-0.5 rounded-full border border-rose-300 shadow-2xs">
-                        ركلة جزاء مستحقة ⚡
-                      </span>
+                        ركلة جزاء مستحقة </span>
                     )}
                   </div>
                 </div>
@@ -1401,9 +1380,9 @@ export default function DelegatedMatchEntryPage() {
                     type="button"
                     disabled={matchNotStarted || isPaused}
                     onClick={() => handleSimpleRecordEvent('goal', homeId)}
-                    className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black py-4 shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-lime hover:opacity-90 active:scale-95 text-lime-ink font-black py-4 shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <span className="text-3xl">⚽</span>
+                    <span className="text-3xl"><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                     <span className="text-sm">تسجيل هدف</span>
                   </button>
                   <button
@@ -1412,7 +1391,7 @@ export default function DelegatedMatchEntryPage() {
                     onClick={() => handleSimpleRecordEvent('foul', homeId)}
                     className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-black py-4 shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <span className="text-3xl">⚠️</span>
+                    <span className="text-3xl"><TriangleAlert className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                     <span className="text-sm">تسجيل خطأ</span>
                   </button>
                 </div>
@@ -1432,7 +1411,7 @@ export default function DelegatedMatchEntryPage() {
                 <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-50 p-3 text-center border border-slate-100">
                   <div>
                     <span className="text-2xl font-black text-emerald-600 tabular-nums">{displayScore.away}</span>
-                    <p className="text-[11px] font-bold text-slate-500 mt-0.5">⚽ أهداف</p>
+                    <p className="text-[11px] font-bold text-slate-500 mt-0.5">أهداف</p>
                   </div>
                   <div
                     onClick={() => {
@@ -1451,12 +1430,11 @@ export default function DelegatedMatchEntryPage() {
                       {getTeamFoulsInWindow(awayId, activeHalf || 'first')}
                     </span>
                     <p className="text-[11px] font-bold text-slate-500 mt-0.5">
-                      ⚠️ أخطاء الشوط ({teamFoulThreshold ? `${getTeamFoulsInWindow(awayId, activeHalf || 'first')}/${teamFoulThreshold}` : '—'})
+                      أخطاء الشوط ({teamFoulThreshold ? `${getTeamFoulsInWindow(awayId, activeHalf || 'first')}/${teamFoulThreshold}` : '—'})
                     </p>
                     {getTeamFoulsInWindow(awayId, activeHalf || 'first') >= teamFoulThreshold && (
                       <span className="inline-block mt-0.5 text-[10px] font-black text-rose-700 bg-white/90 px-2 py-0.5 rounded-full border border-rose-300 shadow-2xs">
-                        ركلة جزاء مستحقة ⚡
-                      </span>
+                        ركلة جزاء مستحقة </span>
                     )}
                   </div>
                 </div>
@@ -1467,9 +1445,9 @@ export default function DelegatedMatchEntryPage() {
                     type="button"
                     disabled={matchNotStarted || isPaused}
                     onClick={() => handleSimpleRecordEvent('goal', awayId)}
-                    className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black py-4 shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-lime hover:opacity-90 active:scale-95 text-lime-ink font-black py-4 shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <span className="text-3xl">⚽</span>
+                    <span className="text-3xl"><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                     <span className="text-sm">تسجيل هدف</span>
                   </button>
                   <button
@@ -1478,7 +1456,7 @@ export default function DelegatedMatchEntryPage() {
                     onClick={() => handleSimpleRecordEvent('foul', awayId)}
                     className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-black py-4 shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <span className="text-3xl">⚠️</span>
+                    <span className="text-3xl"><TriangleAlert className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                     <span className="text-sm">تسجيل خطأ</span>
                   </button>
                 </div>
@@ -1514,7 +1492,7 @@ export default function DelegatedMatchEntryPage() {
                       >
                         <div className="flex items-center gap-2">
                           <span className="font-black text-slate-500 tabular-nums">د {ev.minute}'</span>
-                          <span className="text-base">{ev.type === 'goal' ? '⚽' : ev.type === 'foul_penalty_missed' ? '❌' : '⚠️'}</span>
+                          <span className="text-base">{ev.type === 'goal' ? CircleDot : ev.type === 'foul_penalty_missed' ? X : TriangleAlert}</span>
                           <span className="font-extrabold text-slate-800">{teamName}</span>
                           <span className="text-slate-500 font-medium">
                             ({ev.type === 'goal' ? (ev.goalType === 'penalty' ? 'هدف (ضربة جزاء)' : 'هدف') : ev.type === 'foul_penalty_missed' ? 'ركلة جزاء ضائعة' : 'خطأ'})
@@ -1560,11 +1538,11 @@ export default function DelegatedMatchEntryPage() {
           }}
           t={t}
           tabs={[
-            { id: 'players', icon: '👥', labelKey: 'committee.result.players' },
-            { id: 'timeline', icon: '⏱', labelKey: 'committee.result.events' },
-            { id: 'stats', icon: '📊', labelKey: 'committee.result.summary', badge: foulNotifCount },
-            { id: 'notes', icon: '📝', labelKey: 'committee.result.matchNotes' },
-            { id: 'presence', icon: '✅', labelKey: 'committee.presence.tab' },
+            { id: 'players', icon: Users, labelKey: 'committee.result.players' },
+            { id: 'timeline', icon: Timer, labelKey: 'committee.result.events' },
+            { id: 'stats', icon: ChartColumn, labelKey: 'committee.result.summary', badge: foulNotifCount },
+            { id: 'notes', icon: FileText, labelKey: 'committee.result.matchNotes' },
+            { id: 'presence', icon: CircleCheck, labelKey: 'committee.presence.tab' },
           ]}
         />
 
@@ -1573,15 +1551,15 @@ export default function DelegatedMatchEntryPage() {
           <SectionCard
             title={
               selectedType === 'goal'
-                ? '⚽ تسجيل هدف'
+                ? 'تسجيل هدف'
                 : selectedType === 'foul'
-                  ? '🚦 مخالفة أو بطاقة'
+                  ? 'مخالفة أو بطاقة'
                   : selectedType === 'second_yellow'
-                    ? '🟨🟥 بطاقة صفراء ثانية (طرد)'
+                    ? ' بطاقة صفراء ثانية (طرد)'
                     : selectedType === 'red_card'
-                      ? '🟥 بطاقة حمراء مباشرة'
+                      ? 'بطاقة حمراء مباشرة'
                       : selectedType === 'substitution'
-                        ? '🔄 تبديل لاعب'
+                        ? 'تبديل لاعب'
                         : 'حدث مباراة'
             }
           >
@@ -1604,7 +1582,7 @@ export default function DelegatedMatchEntryPage() {
               <Button size="sm" variant="outline" onClick={cancelForm}>
                 إلغاء
               </Button>
-              <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold" onClick={handleSaveEvent}>
+              <Button size="sm" className="bg-lime hover:opacity-90 text-lime-ink font-bold" onClick={handleSaveEvent}>
                 حفظ الحدث
               </Button>
             </div>
@@ -1731,7 +1709,7 @@ export default function DelegatedMatchEntryPage() {
                   extraTime ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-600'
                 }`}
               >
-                ⏱ أشواط إضافية {extraTime ? '✓' : ''}
+                أشواط إضافية {extraTime ? '✓' : ''}
               </button>
               <button
                 type="button"
@@ -1740,7 +1718,7 @@ export default function DelegatedMatchEntryPage() {
                   penalties ? 'bg-purple-50 border-purple-300 text-purple-800' : 'bg-slate-50 border-slate-200 text-slate-600'
                 }`}
               >
-                🥅 ركلات ترجيح {penalties ? '✓' : ''}
+                ركلات ترجيح {penalties ? '✓' : ''}
               </button>
             </div>
 

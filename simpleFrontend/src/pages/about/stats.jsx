@@ -75,7 +75,7 @@ export default function AboutStats() {
                   <span className="text-3xl font-black text-white lg:text-4xl">
                     {values[key] == null ? '…' : formatCount(values[key], i18n.language)}
                   </span>
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{label}</span>
+                  <span className="text-[11px] font-bold text-slate-400">{label}</span>
                 </div>
               ))}
             </div>

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import PlanCard from '../../components/pricing/PlanCard'
+import CommitteeTierCard from '../../components/pricing/CommitteeTierCard'
 import SubscriptionStatus from '../../components/pricing/SubscriptionStatus'
 import PlanSkeleton from './planSkeleton'
 import PlansErrorState from './errorState'
+import { COMMITTEE_TIERS, COMMITTEE_PLANS_TITLE, COMMITTEE_PLANS_SUBTITLE } from './committeeTiers'
 
 export default function PricingPlans({
   plans,
@@ -13,6 +14,7 @@ export default function PricingPlans({
   subscription,
   subscriptionLoading,
   isAuthenticated,
+  subscriptionsEnabled,
 }) {
   const { t } = useTranslation()
   const [subscribeIntent, setSubscribeIntent] = useState(null)
@@ -20,6 +22,8 @@ export default function PricingPlans({
   const currentPlanSlug = subscription?.plan?.slug ?? null
   const currentPlanPrice =
     subscription?.plan == null ? null : Number(subscription.plan.final_price ?? subscription.plan.price)
+
+  const plansBySlug = Object.fromEntries(plans.map((plan) => [plan.slug, plan]))
 
   const handleSubscribe = (plan) => {
     setSubscribeIntent((current) => (current === plan.slug ? null : plan.slug))
@@ -29,9 +33,9 @@ export default function PricingPlans({
     <section className="bg-[#f6f7fb] px-6 pb-16 pt-16 lg:pb-24 lg:pt-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-black text-slate-900 lg:text-3xl">{t('pricing.page.plansTitle')}</h2>
+          <h2 className="text-2xl font-black text-slate-900 lg:text-3xl">{COMMITTEE_PLANS_TITLE}</h2>
           <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
-            {t('pricing.page.plansSubtitle')}
+            {COMMITTEE_PLANS_SUBTITLE}
           </p>
         </div>
 
@@ -44,19 +48,21 @@ export default function PricingPlans({
         ) : null}
 
         <div className="mt-12">
+          {!plansLoading && !plansError && !subscriptionsEnabled ? (
+            <p className="mx-auto mb-8 max-w-xl rounded-2xl bg-white px-5 py-4 text-center text-sm font-bold leading-relaxed text-slate-700 ring-1 ring-slate-200">
+              كل المميزات متاحة مجاناً حالياً. ستُفعّل الباقات قريباً.
+            </p>
+          ) : null}
           {plansLoading ? (
             <PlanSkeleton />
           ) : plansError ? (
             <PlansErrorState message={plansError} onRetry={plansRefetch} />
-          ) : plans.length === 0 ? (
-            <div className="mx-auto max-w-md rounded-[26px] bg-white p-10 text-center shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100">
-              <p className="text-sm font-semibold text-slate-500">{t('pricing.page.plansError')}</p>
-            </div>
           ) : (
-            <div className="flex flex-wrap justify-center gap-8">
-              {plans.map((plan) => {
-                const isCurrentPlan = plan.slug === currentPlanSlug
-                const planPrice = Number(plan.final_price ?? plan.price)
+            <div className="grid gap-6 sm:mx-auto sm:max-w-md lg:max-w-none lg:grid-cols-3">
+              {COMMITTEE_TIERS.map((tier) => {
+                const plan = plansBySlug[tier.slug] ?? null
+                const isCurrentPlan = plan !== null && plan.slug === currentPlanSlug
+                const planPrice = plan ? Number(plan.final_price ?? plan.price) : null
                 const actionLabel =
                   currentPlanPrice === null || planPrice === currentPlanPrice
                     ? t('pricing.page.subscribe')
@@ -65,16 +71,21 @@ export default function PricingPlans({
                       : t('pricing.page.downgrade')
 
                 return (
-                  <div key={plan.slug} className="w-full max-w-lg">
-                    <PlanCard
-                      plan={plan}
-                      isCurrentPlan={isCurrentPlan}
-                      isAuthenticated={isAuthenticated}
-                      actionLabel={actionLabel}
-                      comingSoon={subscribeIntent === plan.slug}
-                      onSubscribe={handleSubscribe}
-                    />
-                  </div>
+                  <CommitteeTierCard
+                    key={tier.slug}
+                    tier={tier}
+                    plan={plan}
+                    isCurrentPlan={isCurrentPlan}
+                    isAuthenticated={isAuthenticated}
+                    actionLabel={actionLabel}
+                    subscriptionsEnabled={subscriptionsEnabled}
+                    comingSoon={
+                      plan && subscribeIntent === plan.slug
+                        ? `${t('pricing.page.comingSoon')} ${t('pricing.page.comingSoonHint')}`
+                        : null
+                    }
+                    onSubscribe={handleSubscribe}
+                  />
                 )
               })}
             </div>

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, Loader2, UserCheck } from 'lucide-react'
+import { CheckCircle2, Loader2, UserCheck, Shield } from 'lucide-react'
 import { TeamAvatar } from '../../../pages/tournaments/shared'
 import api from '../../../api/client'
 
@@ -38,7 +38,7 @@ function PlayerPresenceRow({ player, teamId, fixtureId, tournamentId, confirmed:
 
   return (
     <div
-      className={`group flex min-h-[48px] items-center gap-3 rounded-xl border px-3 py-2 transition-all ${
+      className={`group flex min-h-[48px] items-center gap-3 rounded-xl border px-3 py-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
         confirmed
           ? 'border-emerald-200 bg-emerald-50'
           : 'border-slate-200/70 bg-white hover:border-emerald-200 hover:bg-emerald-50/40'
@@ -68,9 +68,9 @@ function PlayerPresenceRow({ player, teamId, fixtureId, tournamentId, confirmed:
         onClick={toggle}
         disabled={busy}
         aria-label={confirmed ? t('committee.presence.unconfirm') : t('committee.presence.confirm')}
-        className={`ms-auto flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-black transition-all disabled:opacity-60 ${
+        className={`ms-auto flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] disabled:opacity-60 ${
           confirmed
-            ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+            ? 'bg-lime text-lime-ink hover:opacity-90'
             : 'border border-dashed border-slate-300 bg-white text-slate-500 hover:border-emerald-400 hover:text-emerald-600'
         }`}
       >
@@ -198,7 +198,7 @@ export default function PresenceTab({
     <div className="space-y-3">
       {/* Info banner */}
       <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-2.5">
-        <span className="mt-0.5 text-base leading-none">🛡️</span>
+        <span className="mt-0.5 text-base leading-none"><Shield className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
         <p className="text-[11px] font-semibold text-blue-700">
           {t('committee.presence.infoBanner', 'تأكيد حضور اللاعبين المؤهلين للمباراة قبل أو أثناء التسجيل')}
         </p>

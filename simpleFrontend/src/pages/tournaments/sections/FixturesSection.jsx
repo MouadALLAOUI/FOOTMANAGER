@@ -50,7 +50,7 @@ function FilterSelect({ label, value, onChange, options }) {
   const { t } = useTranslation()
   return (
     <label className="flex items-center gap-2">
-      <span className="shrink-0 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">{label}</span>
+      <span className="shrink-0 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">{label}</span>
       <select
         className={`${selectClass} h-9 rounded-xl px-3 text-xs`}
         value={value}
@@ -150,11 +150,11 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
 
   if (validFixtures.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
-        <span className="grid size-14 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
+        <span className="grid size-14 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]">
           <Swords className="size-6" />
         </span>
-        <p className="text-sm font-bold text-[#65706A] dark:text-[#B2B9B3]">
+        <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">
           {t('public.tournamentPage.noMatches')}
         </p>
       </div>
@@ -165,7 +165,7 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
     <div className="space-y-4">
       {/* Sub-filter bar: الكل | القادمة | النتائج + Optional Group/Round filter */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="grid grid-cols-3 gap-1 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1 shadow-2xs w-full sm:w-auto sm:min-w-[280px]">
+        <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1 shadow-2xs w-full sm:w-auto sm:min-w-[280px]">
           {[
             { key: 'all', label: 'الكل' },
             { key: 'upcoming', label: 'القادمة' },
@@ -177,10 +177,10 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                 key={tab.key}
                 type="button"
                 onClick={() => setStatusTab(tab.key)}
-                className={`flex h-9 items-center justify-center rounded-xl px-3 text-xs font-black transition-all cursor-pointer ${
+                className={`flex h-9 items-center justify-center rounded-xl px-3 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                   isActive
-                    ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                    : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832]'
+                    ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                    : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832]'
                 }`}
               >
                 {tab.label}
@@ -212,11 +212,11 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-14 text-center">
-          <span className="grid size-12 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-14 text-center">
+          <span className="grid size-12 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]">
             <Users className="size-5" />
           </span>
-          <p className="text-sm font-bold text-[#65706A] dark:text-[#B2B9B3]">
+          <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">
             {statusTab === 'finished' ? t('public.tournamentPage.noResults') : t('public.tournamentPage.noMatches')}
           </p>
         </div>
@@ -227,7 +227,7 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
             return (
               <div
                 key={daySec.dateKey}
-                className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs"
+                className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs"
               >
                 {/* Collapsible Day Header (Matches Master Reference Screen 4) */}
                 <button
@@ -235,20 +235,20 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                   onClick={() =>
                     setCollapsedDays((prev) => ({ ...prev, [daySec.dateKey]: !prev[daySec.dateKey] }))
                   }
-                  className="flex w-full items-center justify-between gap-2 px-4 py-3 text-start transition-colors hover:bg-[#F7F8F5]/70 dark:hover:bg-[#252B27]/50 cursor-pointer"
+                  className="flex w-full items-center justify-between gap-2 px-4 py-3 text-start transition-colors hover:bg-paper/70 dark:hover:bg-[#252B27]/50 cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Calendar className="size-4 shrink-0 text-[#111313] dark:text-[#D0FF38]" />
-                    <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                    <Calendar className="size-4 shrink-0 text-ink dark:text-[#D0FF38]" />
+                    <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                       {daySec.label}
                     </span>
-                    <span className="rounded-full bg-[#F7F8F5] dark:bg-[#252B27] px-2 py-0.5 text-[10px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+                    <span className="rounded-full bg-paper dark:bg-[#252B27] px-2 py-0.5 text-[10px] font-black text-muted dark:text-[#B2B9B3]">
                       {daySec.items.length}
                     </span>
                   </div>
 
                   <ChevronDown
-                    className={`size-4 shrink-0 text-[#65706A] dark:text-[#B2B9B3] transition-transform ${
+                    className={`size-4 shrink-0 text-muted dark:text-[#B2B9B3] transition-transform ${
                       isCollapsed ? '' : 'rotate-180'
                     }`}
                   />
@@ -256,7 +256,7 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
 
                 {/* Compact Match Rows */}
                 {!isCollapsed && (
-                  <div className="border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 p-2.5 sm:p-3 space-y-2">
+                  <div className="border-t border-line/70 dark:border-[#303832]/70 p-2.5 sm:p-3 space-y-2">
                     {daySec.items.map((f) => {
                       const st = matchStatus(f)
                       const played = st === 'finished'
@@ -282,12 +282,12 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                             }
                           }}
                           onClick={() => clickable && onOpen(f)}
-                          className={`w-full rounded-2xl border p-3 text-start transition-all ${
+                          className={`w-full rounded-2xl border p-3 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                             gColor ? 'border-s-4' : ''
                           } ${
                             isOpening
-                              ? 'border-[#B8F000] dark:border-[#D0FF38]/60 bg-[#B8F000]/20 dark:bg-[#D0FF38]/12'
-                              : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5]/60 dark:bg-[#252B27]/50 hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+                              ? 'border-lime dark:border-[#D0FF38]/60 bg-lime/20 dark:bg-[#D0FF38]/12'
+                              : 'border-line dark:border-[#303832] bg-paper/60 dark:bg-[#252B27]/50 hover:bg-paper dark:hover:bg-[#252B27]'
                           } ${clickable ? 'cursor-pointer active:scale-[0.99]' : 'cursor-default'}`}
                           style={gColor ? { borderInlineStartColor: gColor.hex } : undefined}
                         >
@@ -295,24 +295,24 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
                               {isOpening && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-[#B8F000] dark:bg-[#D0FF38] px-2.5 py-0.5 text-[11px] font-black text-[#111313]">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-lime dark:bg-[#D0FF38] px-2.5 py-0.5 text-[11px] font-black text-lime-ink">
                                   <Trophy className="size-3" />
                                   <span>المباراة الافتتاحية</span>
                                 </span>
                               )}
                               {f.group?.name ? (
-                                <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black ${gColor ? gColor.badgeCls : 'bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#65706A] dark:text-[#B2B9B3]'}`}>
+                                <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black ${gColor ? gColor.badgeCls : 'bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-muted dark:text-[#B2B9B3]'}`}>
                                   {gColor && <span className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: gColor.hex }} />}
                                   <span>{formatGroupName(f.group.name, { groupId: f.group.id })}</span>
                                 </span>
                               ) : !isOpening && f.round?.name ? (
-                                <span className="inline-flex items-center rounded-md bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-2 py-0.5 text-[10px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+                                <span className="inline-flex items-center rounded-md bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-2 py-0.5 text-[10px] font-black text-muted dark:text-[#B2B9B3]">
                                   {f.round.name}
                                 </span>
                               ) : null}
 
                               {f.stadium?.name && (
-                                <span className="truncate text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] inline-flex items-center gap-0.5">
+                                <span className="truncate text-[10px] font-bold text-muted dark:text-[#B2B9B3] inline-flex items-center gap-0.5">
                                   <MapPin className="size-2.5 shrink-0" />
                                   <span className="truncate">{f.stadium.name}</span>
                                 </span>
@@ -322,12 +322,11 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                             <div className="flex items-center gap-2 shrink-0">
                               {live && (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-[#D93636] px-2 py-0.5 text-[9px] font-black text-white animate-pulse">
-                                  LIVE 🔴
-                                </span>
+                                  LIVE </span>
                               )}
-                              <span className="inline-flex items-center gap-1 text-xs font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+                              <span className="inline-flex items-center gap-1 text-xs font-black text-ink dark:text-on-ink font-mono tabular-nums">
                                 <span>{timeStr}</span>
-                                <Clock className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+                                <Clock className="size-3.5 text-muted dark:text-[#B2B9B3]" />
                               </span>
                             </div>
                           </div>
@@ -342,14 +341,14 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                                 className="group/team flex items-center gap-2 min-w-0 hover:opacity-85 transition-opacity"
                               >
                                 <TeamAvatar team={f.home_team} className="size-7 sm:size-8 shrink-0" />
-                                <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] group-hover/team:underline">
+                                <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink group-hover/team:underline">
                                   {f.home_team?.name || '—'}
                                 </span>
                               </Link>
                             ) : (
                               <div className="flex items-center gap-2 min-w-0">
                                 <TeamAvatar team={f.home_team} className="size-7 sm:size-8 shrink-0" />
-                                <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                                <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                                   {f.home_team?.name || '—'}
                                 </span>
                               </div>
@@ -359,15 +358,15 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                             <div className="shrink-0 px-2 text-center">
                               {played || live ? (
                                 <div className="flex flex-col items-center">
-                                  <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-2.5 py-0.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums shadow-2xs">
+                                  <span className="inline-flex items-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-2.5 py-0.5 text-xs font-black text-ink dark:text-on-ink font-mono tabular-nums shadow-2xs">
                                     <span>{f.match?.home_score ?? 0}</span>
-                                    <span className="text-[#65706A] font-sans">-</span>
+                                    <span className="text-muted font-sans">-</span>
                                     <span>{f.match?.away_score ?? 0}</span>
                                   </span>
-                                  {pens && <span className="text-[9px] font-bold text-[#65706A] mt-0.5">{pens}</span>}
+                                  {pens && <span className="text-[9px] font-bold text-muted mt-0.5">{pens}</span>}
                                 </div>
                               ) : (
-                                <span className="text-xs font-black text-[#65706A] dark:text-[#B2B9B3]">VS</span>
+                                <span className="text-xs font-black text-muted dark:text-[#B2B9B3]">VS</span>
                               )}
                             </div>
 
@@ -378,14 +377,14 @@ export default function FixturesSection({ fixtures, mode = 'all', onOpen }) {
                                 onClick={(e) => e.stopPropagation()}
                                 className="group/team flex items-center justify-end gap-2 min-w-0 hover:opacity-85 transition-opacity"
                               >
-                                <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] group-hover/team:underline">
+                                <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink group-hover/team:underline">
                                   {f.away_team?.name || '—'}
                                 </span>
                                 <TeamAvatar team={f.away_team} className="size-7 sm:size-8 shrink-0" />
                               </Link>
                             ) : (
                               <div className="flex items-center justify-end gap-2 min-w-0">
-                                <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                                <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                                   {f.away_team?.name || '—'}
                                 </span>
                                 <TeamAvatar team={f.away_team} className="size-7 sm:size-8 shrink-0" />

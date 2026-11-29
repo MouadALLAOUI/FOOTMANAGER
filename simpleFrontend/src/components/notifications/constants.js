@@ -58,6 +58,8 @@ const typeIcons = {
   player_invite_accepted: CheckCircle2,
   team_formation_request: Users,
   announcement: Megaphone,
+  tournament_team_request: UserPlus,
+  tournament_contact_message: MessageCircle,
   new_follower: UserPlus,
   new_comment: MessageCircle,
   comment_reply: Reply,

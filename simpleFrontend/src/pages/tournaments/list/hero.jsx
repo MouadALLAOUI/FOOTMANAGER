@@ -36,7 +36,7 @@ export default function TournamentsHero({ stats }) {
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-4 py-14 text-center sm:px-6 sm:py-20 md:py-24">
         <span
           className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-extrabold text-green-300 backdrop-blur-md ${
-            isAr ? 'tracking-normal' : 'tracking-[0.22em] uppercase'
+            isAr ? '' : ''
           }`}
         >
           <span className="relative flex size-1.5">
@@ -65,7 +65,7 @@ export default function TournamentsHero({ stats }) {
           <button
             type="button"
             onClick={() => scrollTo('tournaments-directory')}
-            className="btn-ripple flex h-12 items-center justify-center gap-2 rounded-xl bg-[#B8F000] px-7 text-sm font-black text-[#111313] shadow-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0 cursor-pointer"
+            className="btn-ripple flex h-12 items-center justify-center gap-2 rounded-xl bg-lime px-7 text-sm font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0 cursor-pointer"
           >
             <ArrowDown className="size-4" />
             {t('public.tournaments.hero.explore', 'استكشف البطولات')}
@@ -73,7 +73,7 @@ export default function TournamentsHero({ stats }) {
           <button
             type="button"
             onClick={() => scrollTo('organizer-section')}
-            className="flex h-12 items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 px-7 text-sm font-black text-white backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#111313] active:translate-y-0 cursor-pointer"
+            className="flex h-12 items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 px-7 text-sm font-black text-white backdrop-blur-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-ink active:translate-y-0 cursor-pointer"
           >
             <Trophy className="size-4" />
             {t('public.tournaments.hero.organize', 'نظّم بطولتك معنا')}

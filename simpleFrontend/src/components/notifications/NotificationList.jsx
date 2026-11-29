@@ -88,7 +88,7 @@ export default function NotificationList({ containerClassName = 'mx-auto max-w-3
             key={f}
             type="button"
             onClick={() => setFilter(f)}
-            className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               filter === f
                 ? 'bg-slate-900 text-white shadow'
                 : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300'
@@ -104,9 +104,9 @@ export default function NotificationList({ containerClassName = 'mx-auto max-w-3
           <button
             type="button"
             onClick={() => setCategory('')}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all ${
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               category === ''
-                ? 'bg-green-500 text-white shadow'
+                ? 'bg-lime text-lime-ink shadow'
                 : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300'
             }`}
           >
@@ -117,9 +117,9 @@ export default function NotificationList({ containerClassName = 'mx-auto max-w-3
               key={c}
               type="button"
               onClick={() => setCategory(c)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all ${
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 category === c
-                  ? 'bg-green-500 text-white shadow'
+                  ? 'bg-lime text-lime-ink shadow'
                   : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300'
               }`}
             >

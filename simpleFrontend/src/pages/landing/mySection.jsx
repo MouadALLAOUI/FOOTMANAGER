@@ -36,7 +36,7 @@ function ManagerCard({ card }) {
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-white/90">
           <span className="flex items-center gap-1.5">
             <FontAwesomeIcon icon={faCalendarDays} className="size-4 text-white/60" />
-            {[matchDay(card.day, i18n.language), card.time].filter(Boolean).join(' • ')}
+            {[matchDay(card.day, i18n.language), card.time].filter(Boolean).join('، ')}
           </span>
           <span className="flex items-center gap-1.5">
             <FontAwesomeIcon icon={faMapPin} className="size-4 shrink-0 text-white/60" />

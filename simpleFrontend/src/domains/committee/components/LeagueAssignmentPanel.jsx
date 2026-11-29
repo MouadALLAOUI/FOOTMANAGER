@@ -568,7 +568,7 @@ export default function LeagueAssignmentPanel({
       toast.success(res.data?.message || 'تم تعيين الموعد للمواجهة بنجاح', {
         duration: 9000,
         action: {
-          label: 'تراجع ↩',
+          label: 'تراجع ',
           onClick: async () => {
             try {
               const undoRes = await api.post(`/committee/tournaments/${tournament.id}/league/fixtures/${updatedFixture.id}/undo-change`)
@@ -609,7 +609,7 @@ export default function LeagueAssignmentPanel({
       toast.success(res.data?.message || 'تم تعيين الموعد بنجاح', {
         duration: 9000,
         action: {
-          label: 'تراجع ↩',
+          label: 'تراجع ',
           onClick: async () => {
             try {
               const undoRes = await api.post(`/committee/tournaments/${tournament.id}/league/fixtures/${updatedFixture.id}/undo-change`)
@@ -859,7 +859,7 @@ export default function LeagueAssignmentPanel({
             <div className="mt-1 flex items-center gap-1.5 flex-wrap">
               {actionRequiredCount === 0 ? (
                 <span className="text-xs font-semibold text-[#52657A]">
-                  {totalFixtures} مباراة · لا شيء يحتاج إجراء ✓
+                  {totalFixtures} مباراة، لا شيء يحتاج إجراء ✓
                 </span>
               ) : (
                 <button
@@ -869,8 +869,8 @@ export default function LeagueAssignmentPanel({
                   title="عرض المباريات التي تحتاج إجراء"
                 >
                   <span>{totalFixtures} مباراة</span>
-                  <span>·</span>
-                  <span className="font-black text-rose-600">{actionRequiredCount} تحتاج إجراء ⚠️</span>
+                  <span>،</span>
+                  <span className="font-black text-rose-600">{actionRequiredCount} تحتاج إجراء </span>
                 </button>
               )}
             </div>
@@ -938,7 +938,7 @@ export default function LeagueAssignmentPanel({
       {/* Initial Setup if zero fixtures created yet */}
       {totalFixtures === 0 && !fixturesLoading && (
         <div className="rounded-3xl border border-green-200 bg-gradient-to-br from-green-50/90 via-white to-emerald-50/50 p-6 text-center shadow-sm">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-green-600 text-white shadow-md">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-lime text-lime-ink shadow-md">
             <Sparkles className="size-7" />
           </div>
           <h3 className="mt-4 text-lg font-black text-slate-900">إنشاء جدول مباريات الدوري</h3>
@@ -947,7 +947,7 @@ export default function LeagueAssignmentPanel({
           </p>
           <div className="mt-5 flex justify-center">
             <Button
-              className="bg-green-600 px-6 py-2.5 text-sm font-bold text-white shadow hover:bg-green-700"
+              className="bg-lime px-6 py-2.5 text-sm font-bold text-lime-ink shadow hover:opacity-90"
               onClick={() => handleGenerate(false)}
               disabled={genBusy}
             >
@@ -967,7 +967,7 @@ export default function LeagueAssignmentPanel({
               <button
                 type="button"
                 onClick={() => setMatchdayFilter('all')}
-                className={`h-11 rounded-full px-4 text-xs font-black transition-all ${
+                className={`h-11 rounded-full px-4 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   matchdayFilter === 'all'
                     ? 'bg-[#102A43] text-white shadow-xs'
                     : 'bg-[#F3F6FA] text-[#52657A] border border-[#D7E0EA] hover:bg-slate-200'
@@ -980,7 +980,7 @@ export default function LeagueAssignmentPanel({
                   key={m}
                   type="button"
                   onClick={() => setMatchdayFilter(String(m))}
-                  className={`h-11 rounded-full px-4 text-xs font-black transition-all ${
+                  className={`h-11 rounded-full px-4 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     String(matchdayFilter) === String(m)
                       ? 'bg-[#1769FF] text-white shadow-xs'
                       : 'bg-[#F3F6FA] text-[#52657A] border border-[#D7E0EA] hover:bg-slate-200'
@@ -1018,7 +1018,7 @@ export default function LeagueAssignmentPanel({
                   key={chip.id}
                   type="button"
                   onClick={() => setStatusFilter(chip.id)}
-                  className={`flex h-11 shrink-0 items-center justify-center rounded-full px-5 text-xs font-black transition-all active:scale-95 ${
+                  className={`flex h-11 shrink-0 items-center justify-center rounded-full px-5 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 ${
                     active
                       ? 'bg-[#00C853] text-white shadow-xs'
                       : 'bg-[#F3F6FA] text-[#52657A] border border-[#D7E0EA] hover:bg-slate-200 hover:text-[#102A43]'
@@ -1156,7 +1156,7 @@ export default function LeagueAssignmentPanel({
                 return (
                   <div
                     key={sug.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-all hover:shadow-md"
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:shadow-md"
                   >
                     <div>
                       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1231,7 +1231,7 @@ export default function LeagueAssignmentPanel({
 
                     <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
                       <Button
-                        className="bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700"
+                        className="bg-lime px-4 py-2 text-xs font-bold text-lime-ink shadow-sm hover:opacity-90"
                         onClick={() => handleAssign(sug)}
                         disabled={!sug.can_assign || Boolean(assignBusyId)}
                       >
@@ -1306,12 +1306,12 @@ export default function LeagueAssignmentPanel({
                 {defaultPool.map((slot) => (
                   <div
                     key={slot.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-300 transition-all space-y-3"
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-emerald-300 transition-[color,background-color,border-color,opacity,transform,box-shadow] space-y-3"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <span className="rounded-lg bg-emerald-50 px-2.5 py-0.5 text-xs font-black text-emerald-800">
-                          {slot.day_name} • {slot.date}
+                          {slot.day_name}، {slot.date}
                         </span>
                         <div className="flex items-center gap-2">
                           <span className="flex items-center gap-1 text-xs font-bold text-slate-600">
@@ -1362,7 +1362,7 @@ export default function LeagueAssignmentPanel({
                               <CheckCircle2 className="size-3.5 text-emerald-600" />
                               <span>المواجهات المتاحة ({slot.eligible_fixtures.length}):</span>
                             </div>
-                            <span className="text-[10px] text-emerald-700 font-bold">جاهزة للبرمجة المباشرة ✅</span>
+                            <span className="text-[10px] text-emerald-700 font-bold">جاهزة للبرمجة المباشرة </span>
                           </div>
 
                           <div className="space-y-1.5 max-h-48 overflow-y-auto pe-0.5">
@@ -1379,7 +1379,7 @@ export default function LeagueAssignmentPanel({
                                     <span className="truncate">{ef.home_team?.id != null ? <Link to={`/teams/${ef.home_team.id}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{ef.home_team.name}</Link> : ef.home_team?.name} ضد {ef.away_team?.id != null ? <Link to={`/teams/${ef.away_team.id}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{ef.away_team.name}</Link> : ef.away_team?.name}</span>
                                     {ef.has_rest_warning && (
                                       <span className="rounded bg-amber-100 px-1 py-0.2 text-[9px] font-black text-amber-800 shrink-0" title="تعارض مع فترة الراحة ولكن يمكن فرضه">
-                                        ⚠️ راحة
+                                        راحة
                                       </span>
                                     )}
                                   </div>
@@ -1387,7 +1387,7 @@ export default function LeagueAssignmentPanel({
 
                                 <Button
                                   size="sm"
-                                  className="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold h-7 px-2.5 shadow-2xs"
+                                  className="shrink-0 bg-lime hover:opacity-90 text-lime-ink text-[11px] font-bold h-7 px-2.5 shadow-2xs"
                                   onClick={() => handleDirectAssignSlotToFixture(ef, slot)}
                                 >
                                   <Zap className="size-3 me-1" />
@@ -1411,7 +1411,7 @@ export default function LeagueAssignmentPanel({
                               <Sparkles className="size-3.5 text-sky-600" />
                               <span>مباريات مؤهلة للتقديم ({slot.advancement_candidates.length}):</span>
                             </div>
-                            <span className="text-[10px] text-sky-700 font-bold">تسريع البطولة ⚡</span>
+                            <span className="text-[10px] text-sky-700 font-bold">تسريع البطولة </span>
                           </div>
 
                           <div className="space-y-1.5 max-h-48 overflow-y-auto pe-0.5">
@@ -1433,12 +1433,12 @@ export default function LeagueAssignmentPanel({
                                     )}
                                     {cand.has_rest_warning && (
                                       <span className="rounded bg-amber-100 px-1 py-0.2 text-[9px] font-black text-amber-800 shrink-0" title={cand.rest_warning_message}>
-                                        ⚠️ راحة
+                                        راحة
                                       </span>
                                     )}
                                   </div>
                                   <div className="text-[10px] text-slate-400 mt-0.5">
-                                    الموعد الحالي: {cand.current_date} • {cand.current_time}
+                                    الموعد الحالي: {cand.current_date}، {cand.current_time}
                                   </div>
                                 </div>
 
@@ -1689,7 +1689,7 @@ export default function LeagueAssignmentPanel({
               <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-3.5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-lime text-lime-ink">
                       <Zap className="size-5" />
                     </div>
                     <div>
@@ -1714,7 +1714,7 @@ export default function LeagueAssignmentPanel({
                     type="button"
                     onClick={openAutoScheduleConfirm}
                     disabled={autoScheduleBusy || waitingFixtures.length === 0}
-                    className="flex h-10 items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 text-xs font-bold text-white shadow-2xs transition active:scale-95 disabled:opacity-50"
+                    className="flex h-10 items-center justify-center rounded-xl bg-lime hover:opacity-90 px-3.5 text-xs font-bold text-lime-ink shadow-2xs transition active:scale-95 disabled:opacity-50"
                   >
                     {autoScheduleBusy ? (
                       <Loader2 className="size-3.5 animate-spin" />
@@ -1906,7 +1906,7 @@ export default function LeagueAssignmentPanel({
                 إلغاء
               </Button>
               <Button
-                className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4"
+                className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold px-4"
                 disabled={autoScheduleBusy || Boolean(firstDayError)}
                 onClick={() => executeAutoSchedule(false)}
               >
@@ -2047,7 +2047,7 @@ export default function LeagueAssignmentPanel({
                   إلغاء
                 </Button>
                 <Button
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4"
+                  className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold px-4"
                   disabled={!selectedNewOpponentId || swapBusy || loadingEligibles}
                   onClick={handleSwapOpponentSubmit}
                 >
@@ -2221,7 +2221,7 @@ export default function LeagueAssignmentPanel({
                     >
                       <div>
                         <p className="text-xs font-black text-slate-900">
-                          {slot.date} • {slot.time}
+                          {slot.date}، {slot.time}
                         </p>
                         <p className="text-[11px] text-slate-500">{slot.stadium_name} (حجز {slot.team_name})</p>
                       </div>
@@ -2288,7 +2288,7 @@ export default function LeagueAssignmentPanel({
                 <div className="rounded-xl bg-emerald-50/70 p-2.5 border border-emerald-100">
                   <span className="block text-[10px] text-emerald-700 font-bold mb-1">الموعد الجديد المتقدم:</span>
                   <p className="font-extrabold text-emerald-900">{advanceCandidateModal.slot.date}</p>
-                  <p className="text-[11px] font-bold text-emerald-700">{advanceCandidateModal.slot.time} • {advanceCandidateModal.slot.stadium?.name}</p>
+                  <p className="text-[11px] font-bold text-emerald-700">{advanceCandidateModal.slot.time}، {advanceCandidateModal.slot.stadium?.name}</p>
                 </div>
               </div>
 
@@ -2316,7 +2316,7 @@ export default function LeagueAssignmentPanel({
               )}
 
               <p className="text-[11px] text-slate-500 leading-relaxed bg-slate-50 p-2 rounded-xl">
-                ℹ️ عند تأكيد التقديم، سيتم حجز الموعد المتقدم للمباراة تلقائياً، وتحرير الموعد السابق للمباراة ليعود إلى مجموعة المواعيد الشاغرة للبطولة ليتاح لتقديم مباريات أخرى!
+                عند تأكيد التقديم، سيتم حجز الموعد المتقدم للمباراة تلقائياً، وتحرير الموعد السابق للمباراة ليعود إلى مجموعة المواعيد الشاغرة للبطولة ليتاح لتقديم مباريات أخرى!
               </p>
             </div>
 
@@ -2388,18 +2388,18 @@ export default function LeagueAssignmentPanel({
                     >
                       <div>
                         <p className="text-xs font-black text-slate-900">
-                          {sug.date} • {sug.time}
+                          {sug.date}، {sug.time}
                         </p>
                         <p className="text-[11px] text-slate-500">{sug.stadium_name || sug.stadium?.name || 'الملعب المعتمد'}</p>
                         {sug.has_rest_warning && (
                           <span className="inline-block mt-1 rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-bold">
-                            ⚠️ {sug.warning_message || 'تنبيه: تعارض مع فترة الراحة المحددة'}
+                            {sug.warning_message || 'تنبيه: تعارض مع فترة الراحة المحددة'}
                           </span>
                         )}
                       </div>
                       <Button
                         size="sm"
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                        className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold"
                         onClick={() => handleApplySuggestion(sug)}
                         disabled={Boolean(applyingSuggestionId)}
                       >
@@ -2480,7 +2480,7 @@ export default function LeagueAssignmentPanel({
               </Button>
               <Button
                 size="sm"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4"
+                className="bg-lime hover:opacity-90 text-lime-ink text-xs font-bold px-4"
                 disabled={quickAssignBusy}
                 onClick={handleConfirmQuickAssign}
               >
@@ -2544,7 +2544,7 @@ export default function LeagueAssignmentPanel({
         onConfirm={handleDismissSlot}
         loading={dismissBusy}
         title="تأكيد إخفاء وتجاهل الموعد"
-        description={`هل أنت متأكد من رغبتك في إخفاء هذا الموعد (${dismissConfirmSlot?.stadium?.name || dismissConfirmSlot?.stadium_name || 'الملعب'} • ${dismissConfirmSlot?.day_name || ''} ${dismissConfirmSlot?.date || ''}) نهائياً من قائمة المواعيد المتاحة للبطولة؟`}
+        description={`هل أنت متأكد من رغبتك في إخفاء هذا الموعد (${dismissConfirmSlot?.stadium?.name || dismissConfirmSlot?.stadium_name || 'الملعب'}، ${dismissConfirmSlot?.day_name || ''} ${dismissConfirmSlot?.date || ''}) نهائياً من قائمة المواعيد المتاحة للبطولة؟`}
         confirmLabel="إخفاء الموعد"
         cancelLabel="إلغاء"
         tone="danger"

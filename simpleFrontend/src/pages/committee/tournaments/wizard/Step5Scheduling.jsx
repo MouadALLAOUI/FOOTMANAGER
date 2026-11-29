@@ -233,7 +233,7 @@ export default function Step5Scheduling({
         <Card title="نظام حجز الملاعب" subtitle="طريقة تأكيد الحجوزات مع ملاك الملاعب">
           <div className="grid gap-3 sm:grid-cols-2">
             <label
-              className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
+              className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 tournament.terrain_reservation_mode === 'independent' || !tournament.terrain_reservation_mode
                   ? 'border-emerald-500 bg-emerald-50/40'
                   : 'border-slate-200 hover:bg-slate-50'
@@ -255,7 +255,7 @@ export default function Step5Scheduling({
             </label>
 
             <label
-              className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
+              className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 tournament.terrain_reservation_mode === 'integrated'
                   ? 'border-emerald-500 bg-emerald-50/40'
                   : 'border-slate-200 hover:bg-slate-50'

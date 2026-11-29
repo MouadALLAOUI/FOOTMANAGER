@@ -82,7 +82,7 @@ export default function Step3Registration({
   }
 
   const handleRemoveTeam = async (teamId) => {
-    if (!window.confirm('هل أنت متأكد من رغبتك في إزالة هذا الفريق من البطولة؟')) return
+    if (!(await appConfirm('هل أنت متأكد من رغبتك في إزالة هذا الفريق من البطولة؟'))) return
     setBusy(`remove-${teamId}`)
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/teams/${teamId}`)
@@ -161,7 +161,7 @@ export default function Step3Registration({
                           {team.name}
                         </p>
                         <p className="truncate text-[11px] text-slate-400">
-                          {team.city || 'بدون مدينة'} {team.manager?.name ? `• إدارة ${team.manager.name}` : ''}
+                          {team.city || 'بدون مدينة'} {team.manager?.name ? `، إدارة ${team.manager.name}` : ''}
                         </p>
                       </div>
                     </div>
@@ -186,7 +186,7 @@ export default function Step3Registration({
         <Card title="حالة بوابة التسجيل العامة" subtitle="التحكم في إمكانية تقديم الفرق لطلبات الانضمام عبر الموقع">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl border border-slate-100 bg-slate-50/70">
             <div className="flex items-center gap-3">
-              <div className={`grid size-10 place-items-center rounded-2xl ${tournament.status === 'open_for_registration' ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-600'}`}>
+              <div className={`grid size-10 place-items-center rounded-2xl ${tournament.status === 'open_for_registration' ? 'bg-lime text-lime-ink' : 'bg-slate-200 text-slate-600'}`}>
                 {tournament.status === 'open_for_registration' ? <Globe className="size-5" /> : <Lock className="size-5" />}
               </div>
               <div>
@@ -240,7 +240,7 @@ export default function Step3Registration({
           </div>
           <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100 ring-1 ring-slate-200/60">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${isTargetReached ? 'bg-emerald-500' : 'bg-sky-500'}`}
+              className={`h-full rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 ${isTargetReached ? 'bg-emerald-500' : 'bg-sky-500'}`}
               style={{ width: `${Math.min(100, Math.round((count / targetCount) * 100))}%` }}
             />
           </div>
@@ -281,7 +281,7 @@ export default function Step3Registration({
                   return (
                     <label
                       key={t.id}
-                      className={`flex items-center justify-between gap-3 p-3 rounded-2xl border cursor-pointer transition-all ${
+                      className={`flex items-center justify-between gap-3 p-3 rounded-2xl border cursor-pointer transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                         isChecked
                           ? 'border-emerald-500 bg-emerald-50/50'
                           : 'border-slate-200 hover:bg-slate-50'

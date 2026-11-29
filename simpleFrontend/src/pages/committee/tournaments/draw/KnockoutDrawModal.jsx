@@ -586,7 +586,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
       title="منظومة قرعة الأدوار الإقصائية (خروج المغلوب)"
     >
       {loading ? (
-        <div className="flex flex-col items-center justify-center py-20 text-[#65706A]">
+        <div className="flex flex-col items-center justify-center py-20 text-muted">
           <RefreshCw className="size-8 animate-spin text-[#179955]" />
           <p className="mt-3 text-sm font-bold">جاري تحميل بيانات السلم والفرق المتأهلة...</p>
         </div>
@@ -594,7 +594,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
         /* Version History View */
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-2">
+            <h4 className="text-xs font-black text-ink dark:text-on-ink flex items-center gap-2">
               <History className="size-4 text-[#179955]" />
               سجل نسخ واعتمادات القرعة
             </h4>
@@ -604,12 +604,12 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
           </div>
 
           {loadingVersions ? (
-            <div className="flex items-center justify-center py-10 text-xs text-[#65706A]">
+            <div className="flex items-center justify-center py-10 text-xs text-muted">
               <RefreshCw className="size-4 animate-spin me-2 text-[#179955]" />
               جاري تحميل سجل النسخ...
             </div>
           ) : versions.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] py-10 text-center text-xs text-[#65706A]">
+            <div className="rounded-2xl border border-dashed border-line dark:border-[#303832] py-10 text-center text-xs text-muted">
               لا توجد نسخ معتمدة سابقة مسجلة لهذه البطولة حتى الآن.
             </div>
           ) : (
@@ -617,18 +617,18 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
               {versions.map((ver, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 text-xs space-y-1.5"
+                  className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 text-xs space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-black text-[#111313] dark:text-[#F5F7F2]">
+                    <span className="font-black text-ink dark:text-on-ink">
                       النسخة #{ver.version} {ver.action === 'rollback' ? '(إلغاء وتراجع)' : '(اعتماد رسمي)'}
                     </span>
-                    <span className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <span className="text-[11px] text-muted dark:text-[#B2B9B3]">
                       {ver.timestamp ? new Date(ver.timestamp).toLocaleString('ar-MA') : ''}
                     </span>
                   </div>
                   {ver.reason && (
-                    <p className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="text-[11px] text-muted dark:text-[#B2B9B3]">
                       <span className="font-bold">السبب المدوّن: </span>
                       {ver.reason}
                     </p>
@@ -646,7 +646,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
       ) : (
         <div className="space-y-5">
           {/* Header Info Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5 sm:p-4">
             <div className="flex items-center gap-3">
               <div
                 className={`grid size-11 place-items-center rounded-xl font-bold ${
@@ -659,7 +659,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                  <h3 className="text-sm font-black text-ink dark:text-on-ink">
                     ربع النهائي (Quarter-Finals)
                   </h3>
                   <span
@@ -672,7 +672,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                     {isConfirmed ? 'معتمدة ومجمدة' : 'مسودة قيد التوزيع'}
                   </span>
                 </div>
-                <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+                <p className="text-xs text-muted dark:text-[#B2B9B3]">
                   {isConfirmed
                     ? `تم اعتماد هذه القرعة رسمياً في ${new Date(data?.draw_confirmed_at).toLocaleDateString('ar-MA')}`
                     : 'حدد وضع القرعة المناسب (يدوية أو تلقائية) لتوزيع الفرق في خانات ربع النهائي.'}
@@ -742,7 +742,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
 
           {/* TWO DRAW MODES: Top Segmented Selector */}
           {!isConfirmed && (
-            <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 shadow-2xs">
+            <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 shadow-2xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {/* Mode A: Manual Draw */}
                 <button
@@ -751,30 +751,30 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                   className={`flex items-start gap-3 rounded-xl p-3 text-start transition ${
                     drawMode === 'manual'
                       ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-[#179955] ring-2 ring-[#179955]/20'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] border border-transparent hover:border-[#E1E5DF] dark:hover:border-[#303832]'
+                      : 'bg-paper dark:bg-[#252B27] border border-transparent hover:border-line dark:hover:border-[#303832]'
                   }`}
                 >
                   <div
                     className={`grid size-9 shrink-0 place-items-center rounded-lg ${
                       drawMode === 'manual'
-                        ? 'bg-[#179955] text-white'
-                        : 'bg-white dark:bg-[#1B201D] text-[#65706A]'
+                        ? 'bg-lime text-lime-ink'
+                        : 'bg-white dark:bg-[#1B201D] text-muted'
                     }`}
                   >
                     <Shuffle className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="text-xs font-black text-ink dark:text-on-ink">
                         القرعة اليدوية
                       </span>
                       {drawMode === 'manual' && (
-                        <span className="rounded-full bg-[#179955] px-1.5 py-0.2 text-[9px] font-bold text-white">
+                        <span className="rounded-full bg-lime px-1.5 py-0.2 text-[9px] font-bold text-lime-ink">
                           مفعلة
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="mt-0.5 text-[11px] text-muted dark:text-[#B2B9B3]">
                       اختر الفرق بنفسك وحدد المواجهات داخل الشجرة يدوياً.
                     </p>
                   </div>
@@ -787,30 +787,30 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                   className={`flex items-start gap-3 rounded-xl p-3 text-start transition ${
                     drawMode === 'automatic'
                       ? 'bg-emerald-50 dark:bg-emerald-950/30 border border-[#179955] ring-2 ring-[#179955]/20'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] border border-transparent hover:border-[#E1E5DF] dark:hover:border-[#303832]'
+                      : 'bg-paper dark:bg-[#252B27] border border-transparent hover:border-line dark:hover:border-[#303832]'
                   }`}
                 >
                   <div
                     className={`grid size-9 shrink-0 place-items-center rounded-lg ${
                       drawMode === 'automatic'
-                        ? 'bg-[#179955] text-white'
-                        : 'bg-white dark:bg-[#1B201D] text-[#65706A]'
+                        ? 'bg-lime text-lime-ink'
+                        : 'bg-white dark:bg-[#1B201D] text-muted'
                     }`}
                   >
                     <Wand2 className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="text-xs font-black text-ink dark:text-on-ink">
                         القرعة التلقائية حسب المجموعات
                       </span>
                       {drawMode === 'automatic' && (
-                        <span className="rounded-full bg-[#179955] px-1.5 py-0.2 text-[9px] font-bold text-white">
+                        <span className="rounded-full bg-lime px-1.5 py-0.2 text-[9px] font-bold text-lime-ink">
                           مفعلة
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="mt-0.5 text-[11px] text-muted dark:text-[#B2B9B3]">
                       يقوم النظام بتوزيع المتصدرين لمواجهة أوصيف المجموعات المجاورة تلقائياً.
                     </p>
                   </div>
@@ -819,8 +819,8 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
 
               {/* Automatic Mode Action Bar */}
               {drawMode === 'automatic' && (
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] p-2.5">
-                  <div className="flex items-center gap-2 text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper dark:bg-[#252B27] p-2.5">
+                  <div className="flex items-center gap-2 text-[11px] text-muted dark:text-[#B2B9B3]">
                     <Sparkles className="size-4 text-[#179955] shrink-0" />
                     <span>
                       التوزيع التلقائي يتبع القواعد الرسمية: متصدر ضد وصيف وتفادي فريقي نفس المجموعة.
@@ -841,8 +841,8 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
           )}
 
           {/* Section C: PROGRESS & STATUS INDICATOR */}
-          <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 shadow-2xs space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+          <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 shadow-2xs space-y-2">
+            <div className="flex items-center justify-between text-xs font-bold text-ink dark:text-on-ink">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="size-4 text-[#179955]" />
                 حالة توزيع الفرق: تم توزيع {filledSlots} من {totalSlots} فرق
@@ -852,13 +852,13 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
               </span>
             </div>
             {/* Progress Bar */}
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[#E1E5DF] dark:bg-[#303832]">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-line dark:bg-[#303832]">
               <div
-                className="h-full bg-[#179955] transition-all duration-300"
+                className="h-full bg-[#179955] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300"
                 style={{ width: `${Math.min(100, Math.round((filledSlots / Math.max(1, totalSlots)) * 100))}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px] text-[#65706A] dark:text-[#B2B9B3] pt-0.5">
+            <div className="flex items-center justify-between text-[11px] text-muted dark:text-[#B2B9B3] pt-0.5">
               <span>الفرق المتبقية في الأوعية: <b className="text-amber-600 dark:text-amber-400">{remainingCount}</b></span>
               <span>المواجهات المكتملة: <b className="text-[#179955] dark:text-[#42D889]">{completedMatchups} من {effectiveFixtures.length}</b></span>
             </div>
@@ -869,7 +869,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
             <ShieldCheck className="size-4 shrink-0 text-blue-600" />
             <div className="flex-1 space-y-0.5 text-[11px]">
               <span className="font-black">قواعد القرعة الصارمة: </span>
-              <span>(القاعدة 1) منع مواجهة فريقي نفس المجموعة • (القاعدة 2) يلتقي متصدر المجموعة بوصيف مجموعة أخرى • (حماية الانغلاق الرياضي مفعّلة).</span>
+              <span>(القاعدة 1) منع مواجهة فريقي نفس المجموعة، (القاعدة 2) يلتقي متصدر المجموعة بوصيف مجموعة أخرى، (حماية الانغلاق الرياضي مفعّلة).</span>
             </div>
           </div>
 
@@ -890,8 +890,8 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
 
           {/* AREA A: QUALIFIED TEAMS POOL (Vertical & Touch/Drag-Friendly) */}
           {!isConfirmed && (
-            <div className="space-y-3 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5 sm:p-4">
-              <div className="flex items-center justify-between text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+            <div className="space-y-3 rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5 sm:p-4">
+              <div className="flex items-center justify-between text-xs font-bold text-ink dark:text-on-ink">
                 <span className="flex items-center gap-1.5">
                   <Users className="size-4 text-[#179955]" />
                   المنطقة أ — الفرق المتأهلة ({unassignedTeams.length} متبقي في الوعاء):
@@ -901,7 +901,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                     محدد: {selectedTeam.name} ({selectedTeam.rank === 1 ? 'متصدر' : 'وصيف'}) — انقر على الخانة المطلوبة في ربع النهائي
                   </span>
                 ) : (
-                  <span className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                  <span className="text-[11px] text-muted dark:text-[#B2B9B3]">
                     اسحب الفريق أو اضغط عليه لتحديده ثم اضغط على الخانة الفارغة
                   </span>
                 )}
@@ -909,7 +909,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
 
               {/* Pot 1: Group Winners (Rank 1) */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="text-[10px] font-black text-muted dark:text-[#B2B9B3]">
                   الوعاء 1 — أبطال المجموعات (المركز الأول):
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -931,7 +931,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                             ? 'opacity-40 bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 cursor-not-allowed'
                             : isSelected
                             ? 'border-[#179955] bg-[#179955]/15 text-[#179955] ring-2 ring-[#179955]/30 cursor-pointer'
-                            : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:border-[#179955] cursor-grab'
+                            : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:border-[#179955] cursor-grab'
                         }`}
                       >
                         <TeamAvatar team={team} className="size-7 shrink-0" />
@@ -941,7 +941,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                             <span className="rounded bg-emerald-100 dark:bg-emerald-900/40 px-1 py-0.2 text-[9px] font-bold text-emerald-800 dark:text-emerald-300">
                               بطل
                             </span>
-                            <span className="text-[10px] text-[#65706A] dark:text-[#B2B9B3]">
+                            <span className="text-[10px] text-muted dark:text-[#B2B9B3]">
                               {formatGroupName(team.group_name, { groupId: team.group_id, tournamentId: tournament?.id })}
                             </span>
                           </div>
@@ -957,7 +957,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
 
               {/* Pot 2: Group Runners-up (Rank 2) */}
               <div className="space-y-1.5 pt-2">
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="text-[10px] font-black text-muted dark:text-[#B2B9B3]">
                   الوعاء 2 — أوصياء المجموعات (المركز الثاني):
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -979,7 +979,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                             ? 'opacity-40 bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 cursor-not-allowed'
                             : isSelected
                             ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/30 text-blue-700 ring-2 ring-blue-500/30 cursor-pointer'
-                            : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:border-blue-500 cursor-grab'
+                            : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:border-blue-500 cursor-grab'
                         }`}
                       >
                         <TeamAvatar team={team} className="size-7 shrink-0" />
@@ -989,7 +989,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                             <span className="rounded bg-blue-100 dark:bg-blue-900/40 px-1 py-0.2 text-[9px] font-bold text-blue-800 dark:text-blue-300">
                               وصيف
                             </span>
-                            <span className="text-[10px] text-[#65706A] dark:text-[#B2B9B3]">
+                            <span className="text-[10px] text-muted dark:text-[#B2B9B3]">
                               {formatGroupName(team.group_name, { groupId: team.group_id, tournamentId: tournament?.id })}
                             </span>
                           </div>
@@ -1008,7 +1008,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
           {/* AREA B: FIRST-ROUND MATCH SLOTS (Visible & Interactive Destination Positions) */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-black text-[#111313] dark:text-[#F5F7F2] flex items-center gap-1.5">
+              <h4 className="text-xs font-black text-ink dark:text-on-ink flex items-center gap-1.5">
                 <Swords className="size-4 text-[#179955]" />
                 المنطقة ب — خانات مباريات ربع النهائي ({effectiveFixtures.length} مواجهات):
               </h4>
@@ -1055,12 +1055,12 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                         ? 'border-red-400 bg-red-50/50 dark:border-red-800 dark:bg-red-950/20'
                         : isCompleted
                         ? 'border-emerald-300 dark:border-emerald-900/60 bg-white dark:bg-[#1B201D] shadow-sm'
-                        : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]'
+                        : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]'
                     }`}
                   >
-                    <div className="mb-2 flex items-center justify-between text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <div className="mb-2 flex items-center justify-between text-[11px] text-muted dark:text-[#B2B9B3]">
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-lg bg-[#F7F8F5] dark:bg-[#252B27] px-2 py-0.5 font-black text-[#111313] dark:text-[#F5F7F2]">
+                        <span className="rounded-lg bg-paper dark:bg-[#252B27] px-2 py-0.5 font-black text-ink dark:text-on-ink">
                           QF{idx + 1}
                         </span>
                         <span className="font-bold">المباراة {idx + 1} (ربع النهائي)</span>
@@ -1088,10 +1088,10 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                           isConfirmed ? 'cursor-default' : 'cursor-pointer'
                         } ${
                           homeTeam
-                            ? 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] font-bold text-[#111313] dark:text-[#F5F7F2]'
+                            ? 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] font-bold text-ink dark:text-on-ink'
                             : selectedTeam && selectedTeam.rank === 1
                             ? 'border-dashed border-[#179955] bg-emerald-50/50 dark:bg-emerald-950/20 text-[#179955] ring-2 ring-[#179955]/30'
-                            : 'border-dashed border-[#E1E5DF] dark:border-[#303832] bg-transparent text-[#65706A] hover:border-[#179955]'
+                            : 'border-dashed border-line dark:border-[#303832] bg-transparent text-muted hover:border-[#179955]'
                         }`}
                       >
                         {homeTeam ? (
@@ -1099,7 +1099,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                             <TeamAvatar team={homeTeam} className="size-6 shrink-0" />
                             <div className="min-w-0">
                               <p className="truncate font-black">{homeTeam.name}</p>
-                              <div className="flex items-center gap-1 text-[10px] text-[#65706A] dark:text-[#B2B9B3]">
+                              <div className="flex items-center gap-1 text-[10px] text-muted dark:text-[#B2B9B3]">
                                 <span>{formatGroupName(homeTeam.group_name, { groupId: homeTeam.group_id, tournamentId: tournament?.id })}</span>
                                 <span className="font-bold">({homeTeam.rank === 1 ? 'متصدر' : 'وصيف'})</span>
                               </div>
@@ -1118,7 +1118,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                               e.stopPropagation()
                               handleSlotClick(fixture.id, 'home')
                             }}
-                            className="text-[#65706A] hover:text-red-500 p-1"
+                            className="text-muted hover:text-red-500 p-1"
                             title="إزالة الفريق من الخانة"
                           >
                             <X className="size-3.5" />
@@ -1128,7 +1128,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
 
                       {/* VS Divider */}
                       <div className="flex items-center justify-center">
-                        <span className="rounded-full bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-0.5 text-[10px] font-bold text-[#65706A]">
+                        <span className="rounded-full bg-paper dark:bg-[#252B27] px-2.5 py-0.5 text-[10px] font-bold text-muted">
                           ضد
                         </span>
                       </div>
@@ -1142,10 +1142,10 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                           isConfirmed ? 'cursor-default' : 'cursor-pointer'
                         } ${
                           awayTeam
-                            ? 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] font-bold text-[#111313] dark:text-[#F5F7F2]'
+                            ? 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] font-bold text-ink dark:text-on-ink'
                             : selectedTeam && selectedTeam.rank === 2
                             ? 'border-dashed border-blue-500 bg-blue-50/50 dark:bg-blue-950/20 text-blue-600 ring-2 ring-blue-500/30'
-                            : 'border-dashed border-[#E1E5DF] dark:border-[#303832] bg-transparent text-[#65706A] hover:border-blue-500'
+                            : 'border-dashed border-line dark:border-[#303832] bg-transparent text-muted hover:border-blue-500'
                         }`}
                       >
                         {awayTeam ? (
@@ -1153,7 +1153,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                             <TeamAvatar team={awayTeam} className="size-6 shrink-0" />
                             <div className="min-w-0">
                               <p className="truncate font-black">{awayTeam.name}</p>
-                              <div className="flex items-center gap-1 text-[10px] text-[#65706A] dark:text-[#B2B9B3]">
+                              <div className="flex items-center gap-1 text-[10px] text-muted dark:text-[#B2B9B3]">
                                 <span>{formatGroupName(awayTeam.group_name, { groupId: awayTeam.group_id, tournamentId: tournament?.id })}</span>
                                 <span className="font-bold">({awayTeam.rank === 1 ? 'متصدر' : 'وصيف'})</span>
                               </div>
@@ -1172,7 +1172,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                               e.stopPropagation()
                               handleSlotClick(fixture.id, 'away')
                             }}
-                            className="text-[#65706A] hover:text-red-500 p-1"
+                            className="text-muted hover:text-red-500 p-1"
                             title="إزالة الفريق من الخانة"
                           >
                             <X className="size-3.5" />
@@ -1183,12 +1183,12 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
 
                     {isSameGroupConflict && (
                       <p className="mt-2 text-center text-[10px] font-bold text-red-500">
-                        ⚠️ مخالفة: الفريقان من نفس المجموعة ({formatGroupName(homeTeam.group_name, { groupId: homeTeam.group_id, tournamentId: tournament?.id })})
+                        مخالفة: الفريقان من نفس المجموعة ({formatGroupName(homeTeam.group_name, { groupId: homeTeam.group_id, tournamentId: tournament?.id })})
                       </p>
                     )}
                     {isSameRankConflict && (
                       <p className="mt-2 text-center text-[10px] font-bold text-red-500">
-                        ⚠️ مخالفة: مواجهة بين فريقين من نفس الترتيب ({homeTeam.rank === 1 ? 'متصدرين' : 'وصيفين'})
+                        مخالفة: مواجهة بين فريقين من نفس الترتيب ({homeTeam.rank === 1 ? 'متصدرين' : 'وصيفين'})
                       </p>
                     )}
                   </div>
@@ -1207,7 +1207,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
               <div className="overflow-x-auto">
                 <table className="w-full text-start text-xs">
                   <thead>
-                    <tr className="border-b border-emerald-200 dark:border-emerald-900/40 text-[11px] text-[#65706A]">
+                    <tr className="border-b border-emerald-200 dark:border-emerald-900/40 text-[11px] text-muted">
                       <th className="py-2 pe-3 text-start">المباراة</th>
                       <th className="py-2 pe-3 text-start">الفريق الأول (المستضيف)</th>
                       <th className="py-2 pe-3 text-center">ضد</th>
@@ -1222,31 +1222,31 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
                       const a = pair.away ? teamMap[pair.away] : null
                       return (
                         <tr key={f.id} className="font-bold">
-                          <td className="py-2.5 pe-3 font-black text-[#111313] dark:text-[#F5F7F2]">QF{idx + 1}</td>
+                          <td className="py-2.5 pe-3 font-black text-ink dark:text-on-ink">QF{idx + 1}</td>
                           <td className="py-2.5 pe-3">
                             {h ? (
                               <div className="flex items-center gap-1.5">
                                 <TeamAvatar team={h} className="size-5 shrink-0" />
                                 <span>{h.name}</span>
-                                <span className="text-[10px] text-[#65706A]">({formatGroupName(h.group_name, { groupId: h.group_id, tournamentId: tournament?.id })})</span>
+                                <span className="text-[10px] text-muted">({formatGroupName(h.group_name, { groupId: h.group_id, tournamentId: tournament?.id })})</span>
                               </div>
                             ) : (
                               <span className="text-amber-600">فارغة</span>
                             )}
                           </td>
-                          <td className="py-2.5 pe-3 text-center text-[#65706A]">VS</td>
+                          <td className="py-2.5 pe-3 text-center text-muted">VS</td>
                           <td className="py-2.5 pe-3">
                             {a ? (
                               <div className="flex items-center gap-1.5">
                                 <TeamAvatar team={a} className="size-5 shrink-0" />
                                 <span>{a.name}</span>
-                                <span className="text-[10px] text-[#65706A]">({formatGroupName(a.group_name, { groupId: a.group_id, tournamentId: tournament?.id })})</span>
+                                <span className="text-[10px] text-muted">({formatGroupName(a.group_name, { groupId: a.group_id, tournamentId: tournament?.id })})</span>
                               </div>
                             ) : (
                               <span className="text-amber-600">فارغة</span>
                             )}
                           </td>
-                          <td className="py-2.5 pe-3 text-[11px] text-[#65706A]">
+                          <td className="py-2.5 pe-3 text-[11px] text-muted">
                             {drawMode === 'automatic' ? 'تلقائية حسب المجموعات' : 'يدوية موجهة'}
                           </td>
                         </tr>
@@ -1259,7 +1259,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
           )}
 
           {/* Section E: ACTIONS (Sticky Bottom Bar) */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E1E5DF] dark:border-[#303832] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line dark:border-[#303832] pt-4">
             <Button variant="ghost" onClick={onClose}>
               إغلاق
             </Button>
@@ -1297,7 +1297,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
               سيتم تثبيت هذه المواجهات الأربع (QF1 إلى QF4) رسمياً وتوليد مباريات الدور الأول في السلم الإقصائي. لن يمكن تعديل القرعة بعد انطلاق المباريات.
             </p>
           </div>
-          <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+          <p className="text-xs text-muted dark:text-[#B2B9B3]">
             هل راجعت كافة المواجهات وتحققت من استيفاء القواعد واللوائح وتود اعتمادها الآن؟
           </p>
           <div className="flex justify-end gap-2 pt-2">
@@ -1325,7 +1325,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
               سيؤدي هذا الإجراء إلى استبدال الخانات المسكنة حالياً بتوزيع تلقائي جديد حسب ترتيب المجموعات المجاورة.
             </p>
           </div>
-          <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+          <p className="text-xs text-muted dark:text-[#B2B9B3]">
             هل تريد المتابعة وتوليد التوزيع التلقائي الآن؟
           </p>
           <div className="flex justify-end gap-2 pt-2">
@@ -1353,7 +1353,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
         title="تأكيد إفراغ خانات القرعة"
       >
         <div className="space-y-4">
-          <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+          <p className="text-xs text-muted dark:text-[#B2B9B3]">
             هل أنت متأكد من رغبتك في إفراغ كافة الخانات المسكنة وإعادة الفرق إلى الأوعية؟
           </p>
           <div className="flex justify-end gap-2 pt-2">
@@ -1383,7 +1383,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2] mb-1">
+            <label className="block text-xs font-bold text-ink dark:text-on-ink mb-1">
               سبب التراجع وإعادة السحب (إلزامي للتوثيق):
             </label>
             <textarea
@@ -1391,7 +1391,7 @@ export default function KnockoutDrawModal({ open, onClose, tournament, onConfirm
               onChange={(e) => setRollbackReason(e.target.value)}
               rows={3}
               placeholder="مثال: رصد خطأ في تسكين الفرق، قرار اللجنة المنظمة بإعادة القرعة..."
-              className="w-full rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 text-xs text-[#111313] dark:text-[#F5F7F2] focus:border-[#179955] focus:outline-none"
+              className="w-full rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 text-xs text-ink dark:text-on-ink focus:border-[#179955] focus:outline-none"
             />
           </div>
 

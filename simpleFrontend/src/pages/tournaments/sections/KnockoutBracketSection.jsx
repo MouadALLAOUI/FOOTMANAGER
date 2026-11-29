@@ -33,11 +33,11 @@ export default function KnockoutBracketSection({
   // Empty state if no rounds
   if (!rounds || rounds.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
-        <span className="grid size-14 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A]">
+      <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
+        <span className="grid size-14 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted">
           <Network className="size-6" />
         </span>
-        <p className="text-sm font-bold text-[#65706A] dark:text-[#B2B9B3]">
+        <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">
           لم يتم إنشاء شجرة الإقصائيات لهذه البطولة بعد
         </p>
       </div>
@@ -124,16 +124,16 @@ export default function KnockoutBracketSection({
   return (
     <div className="space-y-6" dir="rtl">
       {/* Section Title & Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E1E5DF] dark:border-[#303832] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line dark:border-[#303832] pb-3">
         <div className="flex items-center gap-2.5">
           <div className="grid size-9 place-items-center rounded-xl bg-[#179955]/15 text-[#179955] dark:bg-[#42D889]/20 dark:text-[#42D889]">
             <Network className="size-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-black text-[#111313] dark:text-[#F5F7F2]">
+            <h2 className="text-base sm:text-lg font-black text-ink dark:text-on-ink">
               شجرة الإقصائيات
             </h2>
-            <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+            <p className="text-xs text-muted dark:text-[#B2B9B3]">
               مخطط الأدوار الإقصائية المباشر ومسارات التأهل وصولاً إلى النهائي
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function KnockoutBracketSection({
           <button
             type="button"
             onClick={onClearHighlight}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1.5 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] hover:text-[#179955] hover:border-[#179955] transition"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-1.5 text-xs font-bold text-muted dark:text-[#B2B9B3] hover:text-[#179955] hover:border-[#179955] transition"
           >
             <RotateCcw className="size-3.5" />
             <span>عرض الشجرة كاملة (إلغاء التمييز)</span>
@@ -160,10 +160,10 @@ export default function KnockoutBracketSection({
               <TeamAvatar team={highlightInfo} className="size-10 shrink-0 ring-2 ring-[#179955]/40" />
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                  <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                     مسار الفريق المميّز:
                   </span>
-                  <h3 className="text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                  <h3 className="text-sm font-black text-ink dark:text-on-ink">
                     {highlightInfo.teamName}
                   </h3>
                 </div>
@@ -171,8 +171,7 @@ export default function KnockoutBracketSection({
                   {highlightInfo.isChampion ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-black text-amber-700 dark:text-amber-400">
                       <Crown className="size-3" />
-                      بطل المسابقة الرسمي 🏆
-                    </span>
+                      بطل المسابقة الرسمي </span>
                   ) : highlightInfo.isEliminated ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-red-500/15 px-2.5 py-0.5 text-[10px] font-bold text-red-600 dark:text-red-400">
                       <XCircle className="size-3" />
@@ -185,8 +184,8 @@ export default function KnockoutBracketSection({
                   )}
 
                   {highlightInfo.nextOpponent && (
-                    <span className="text-[10px] text-[#65706A] dark:text-[#B2B9B3]">
-                      • المنافس القادم: <b className="text-[#111313] dark:text-[#F5F7F2]">{highlightInfo.nextOpponent.name}</b> في {highlightInfo.nextStageName}
+                    <span className="text-[10px] text-muted dark:text-[#B2B9B3]">
+                      ، المنافس القادم: <b className="text-ink dark:text-on-ink">{highlightInfo.nextOpponent.name}</b> في {highlightInfo.nextStageName}
                     </span>
                   )}
                 </div>
@@ -219,10 +218,10 @@ export default function KnockoutBracketSection({
                   <Crown className="size-3.5" />
                   بطل المسابقة الرسمي
                 </span>
-                <h3 className="mt-1 text-lg sm:text-xl font-black text-[#111313] dark:text-[#F5F7F2]">
+                <h3 className="mt-1 text-lg sm:text-xl font-black text-ink dark:text-on-ink">
                   {finalChampion.name}
                 </h3>
-                <p className="text-xs text-[#65706A] dark:text-[#B2B9B3]">
+                <p className="text-xs text-muted dark:text-[#B2B9B3]">
                   توج باللقب بعد فوزه في المباراة النهائية
                 </p>
               </div>
@@ -255,8 +254,8 @@ export default function KnockoutBracketSection({
                 onClick={() => setActiveStageIndex(idx)}
                 className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-black transition ${
                   isSelected
-                    ? 'bg-[#179955] text-white shadow-2xs'
-                    : 'border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#65706A] dark:text-[#B2B9B3]'
+                    ? 'bg-lime text-lime-ink shadow-2xs'
+                    : 'border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-muted dark:text-[#B2B9B3]'
                 }`}
               >
                 {stageLabel(t, round.stage, round.name)}
@@ -276,10 +275,10 @@ export default function KnockoutBracketSection({
           return (
             <div className="space-y-3">
               <div className="flex items-center justify-between px-1">
-                <span className="text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+                <span className="text-xs font-black text-ink dark:text-on-ink">
                   مباريات {stageLabel(t, currentRound.stage, currentRound.name)}:
                 </span>
-                <span className="text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="text-[11px] text-muted dark:text-[#B2B9B3]">
                   {currentRound.fixtures?.length || 0} مواجهات
                 </span>
               </div>
@@ -304,13 +303,13 @@ export default function KnockoutBracketSection({
                   type="button"
                   disabled={activeStageIndex <= 0}
                   onClick={() => setActiveStageIndex((prev) => Math.max(0, prev - 1))}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#65706A] disabled:opacity-30 disabled:pointer-events-none hover:text-[#179955]"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-muted disabled:opacity-30 disabled:pointer-events-none hover:text-[#179955]"
                 >
                   <ChevronRight className="size-4" />
                   <span>الدور السابق</span>
                 </button>
 
-                <span className="text-xs font-bold text-[#65706A]">
+                <span className="text-xs font-bold text-muted">
                   {activeStageIndex + 1} من {rounds.length}
                 </span>
 
@@ -318,7 +317,7 @@ export default function KnockoutBracketSection({
                   type="button"
                   disabled={activeStageIndex >= rounds.length - 1}
                   onClick={() => setActiveStageIndex((prev) => Math.min(rounds.length - 1, prev + 1))}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#65706A] disabled:opacity-30 disabled:pointer-events-none hover:text-[#179955]"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-muted disabled:opacity-30 disabled:pointer-events-none hover:text-[#179955]"
                 >
                   <span>الدور التالي</span>
                   <ChevronLeft className="size-4" />
@@ -332,7 +331,7 @@ export default function KnockoutBracketSection({
       {/* =========================================================================
           DESKTOP VIEW: Full Horizontal Knockout Tree with Bracket Connector Lines
          ========================================================================= */}
-      <div className="hidden md:block relative overflow-x-auto rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#141815] p-6 pb-8 shadow-2xs">
+      <div className="hidden md:block relative overflow-x-auto rounded-3xl border border-line dark:border-[#303832] bg-paper dark:bg-[#141815] p-6 pb-8 shadow-2xs">
         <div className="flex min-w-max items-stretch gap-0">
           {rounds.map((round, rIdx) => {
             const isFinalRound = round.stage === 'final'
@@ -349,12 +348,12 @@ export default function KnockoutBracketSection({
                       className={`inline-block rounded-xl px-4 py-1 text-xs font-black ${
                         isFinalRound
                           ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-400/30'
-                          : 'bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2]'
+                          : 'bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-ink dark:text-on-ink'
                       }`}
                     >
                       {stageLabel(t, round.stage, round.name)}
                     </span>
-                    <p className="mt-1 text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="mt-1 text-[11px] text-muted dark:text-[#B2B9B3]">
                       {round.fixtures?.length || 0} {round.fixtures?.length === 1 ? 'مباراة' : 'مباريات'}
                     </p>
                   </div>
@@ -415,7 +414,7 @@ function BracketConnectors({ currentCount, nextCount, highlightInfo, currentFixt
 
         return (
           <div key={pIdx} className="h-36 lg:h-44 w-full relative">
-            <svg
+            <svg aria-hidden="true"
               className="size-full overflow-visible"
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -512,33 +511,33 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
   return (
     <div
       onClick={() => canOpenMatch && onOpenMatch(fixture)}
-      className={`group relative rounded-2xl border transition-all ${
+      className={`group relative rounded-2xl border transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
         canOpenMatch ? 'cursor-pointer hover:border-[#179955] dark:hover:border-[#42D889]' : ''
       } ${
         isMatchHighlighted
           ? 'border-[#179955] dark:border-[#42D889] bg-white dark:bg-[#1B201D] shadow-md ring-2 ring-[#179955]/30'
           : hasHighlight
-          ? 'opacity-40 grayscale-20 border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:opacity-100 hover:grayscale-0'
+          ? 'opacity-40 grayscale-20 border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:opacity-100 hover:grayscale-0'
           : isFinalRound
           ? 'border-amber-300 dark:border-amber-500/40 bg-white dark:bg-[#1B201D] shadow-2xs'
-          : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs'
+          : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs'
       }`}
     >
       {/* Match Header (Tag, Status, Date) */}
-      <div className="flex items-center justify-between border-b border-[#E1E5DF]/60 dark:border-[#303832]/60 px-3.5 py-1.5 text-[10px] text-[#65706A] dark:text-[#B2B9B3]">
+      <div className="flex items-center justify-between border-b border-line/60 dark:border-[#303832]/60 px-3.5 py-1.5 text-[10px] text-muted dark:text-[#B2B9B3]">
         <div className="flex items-center gap-1.5">
           <span
             className={`font-black font-mono px-1.5 py-0.2 rounded ${
               isMatchHighlighted
-                ? 'bg-[#179955] text-white'
-                : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]'
+                ? 'bg-lime text-lime-ink'
+                : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink'
             }`}
           >
             {matchTag}
           </span>
           {isMatchHighlighted && (
             <span className="text-[#179955] dark:text-[#42D889] font-bold">
-              • مسار فريقك
+              مسار فريقك
             </span>
           )}
         </div>
@@ -551,9 +550,9 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
           ) : fixture.status === 'pending_approval' ? (
             <span className="font-bold text-purple-600 dark:text-purple-400">بانتظار اعتماد النتيجة</span>
           ) : !homeId && !awayId ? (
-            <span className="text-[#65706A]">لم تحدد المواجهة بعد</span>
+            <span className="text-muted">لم تحدد المواجهة بعد</span>
           ) : !homeId || !awayId ? (
-            <span className="text-[#65706A]">بانتظار المتأهل</span>
+            <span className="text-muted">بانتظار المتأهل</span>
           ) : fixture.scheduled_at ? (
             new Date(fixture.scheduled_at).toLocaleDateString('ar-MA', {
               month: 'short',
@@ -577,10 +576,10 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
         <div
           className={`flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 transition ${
             isHomeWinner
-              ? 'bg-[#179955]/10 dark:bg-[#42D889]/15 font-bold text-[#111313] dark:text-[#F5F7F2]'
+              ? 'bg-[#179955]/10 dark:bg-[#42D889]/15 font-bold text-ink dark:text-on-ink'
               : isHomeHighlighted
               ? 'bg-emerald-50 dark:bg-emerald-950/30 font-bold'
-              : 'text-[#65706A] dark:text-[#B2B9B3]'
+              : 'text-muted dark:text-[#B2B9B3]'
           }`}
         >
           <div className="flex min-w-0 items-center gap-2">
@@ -591,21 +590,21 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
                 className="group/t flex items-center gap-2 hover:opacity-80 transition-opacity"
               >
                 <TeamAvatar team={fixture.home_team} className="size-6 shrink-0" />
-                <span className="truncate text-xs font-black group-hover/t:underline text-[#111313] dark:text-[#F5F7F2]">
+                <span className="truncate text-xs font-black group-hover/t:underline text-ink dark:text-on-ink">
                   {fixture.home_team?.name || 'في انتظار المتأهل'}
                 </span>
               </Link>
             ) : (
               <div className="flex items-center gap-2">
                 <TeamAvatar team={fixture.home_team} className="size-6 shrink-0" />
-                <span className="truncate text-xs text-[#65706A]">
+                <span className="truncate text-xs text-muted">
                   {fixture.home_team?.name || 'في انتظار المتأهل'}
                 </span>
               </div>
             )}
             {isHomeWinner && <Crown className="size-3.5 shrink-0 text-amber-500" />}
             {isHomeHighlighted && (
-              <span className="rounded bg-[#179955] px-1 py-0.2 text-[9px] font-bold text-white">
+              <span className="rounded bg-lime px-1 py-0.2 text-[9px] font-bold text-lime-ink">
                 فريقك
               </span>
             )}
@@ -613,11 +612,11 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
 
           <div className="flex items-center gap-1.5 shrink-0">
             {hasPenalties && (
-              <span className="text-[10px] text-[#65706A]">
+              <span className="text-[10px] text-muted">
                 ({fixture.home_penalties})
               </span>
             )}
-            <span className="font-mono text-sm font-black tabular-nums text-[#111313] dark:text-[#F5F7F2]">
+            <span className="font-mono text-sm font-black tabular-nums text-ink dark:text-on-ink">
               {isPlayed ? fixture.home_score ?? 0 : '-'}
             </span>
           </div>
@@ -627,10 +626,10 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
         <div
           className={`flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 transition ${
             isAwayWinner
-              ? 'bg-[#179955]/10 dark:bg-[#42D889]/15 font-bold text-[#111313] dark:text-[#F5F7F2]'
+              ? 'bg-[#179955]/10 dark:bg-[#42D889]/15 font-bold text-ink dark:text-on-ink'
               : isAwayHighlighted
               ? 'bg-emerald-50 dark:bg-emerald-950/30 font-bold'
-              : 'text-[#65706A] dark:text-[#B2B9B3]'
+              : 'text-muted dark:text-[#B2B9B3]'
           }`}
         >
           <div className="flex min-w-0 items-center gap-2">
@@ -641,21 +640,21 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
                 className="group/t flex items-center gap-2 hover:opacity-80 transition-opacity"
               >
                 <TeamAvatar team={fixture.away_team} className="size-6 shrink-0" />
-                <span className="truncate text-xs font-black group-hover/t:underline text-[#111313] dark:text-[#F5F7F2]">
+                <span className="truncate text-xs font-black group-hover/t:underline text-ink dark:text-on-ink">
                   {fixture.away_team?.name || 'في انتظار المتأهل'}
                 </span>
               </Link>
             ) : (
               <div className="flex items-center gap-2">
                 <TeamAvatar team={fixture.away_team} className="size-6 shrink-0" />
-                <span className="truncate text-xs text-[#65706A]">
+                <span className="truncate text-xs text-muted">
                   {fixture.away_team?.name || 'في انتظار المتأهل'}
                 </span>
               </div>
             )}
             {isAwayWinner && <Crown className="size-3.5 shrink-0 text-amber-500" />}
             {isAwayHighlighted && (
-              <span className="rounded bg-[#179955] px-1 py-0.2 text-[9px] font-bold text-white">
+              <span className="rounded bg-lime px-1 py-0.2 text-[9px] font-bold text-lime-ink">
                 فريقك
               </span>
             )}
@@ -663,11 +662,11 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
 
           <div className="flex items-center gap-1.5 shrink-0">
             {hasPenalties && (
-              <span className="text-[10px] text-[#65706A]">
+              <span className="text-[10px] text-muted">
                 ({fixture.away_penalties})
               </span>
             )}
-            <span className="font-mono text-sm font-black tabular-nums text-[#111313] dark:text-[#F5F7F2]">
+            <span className="font-mono text-sm font-black tabular-nums text-ink dark:text-on-ink">
               {isPlayed ? fixture.away_score ?? 0 : '-'}
             </span>
           </div>
@@ -676,7 +675,7 @@ function BracketMatchCard({ fixture, round, fIdx, t, onOpenMatch, highlightInfo 
 
       {/* Match details click hint */}
       {canOpenMatch && (
-        <div className="border-t border-[#E1E5DF]/40 dark:border-[#303832]/40 px-3 py-1 text-center text-[10px] text-[#179955] dark:text-[#42D889] opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="border-t border-line/40 dark:border-[#303832]/40 px-3 py-1 text-center text-[10px] text-[#179955] dark:text-[#42D889] opacity-0 group-hover:opacity-100 transition-opacity">
           انقر لعرض تفاصيل وأحداث المباراة
         </div>
       )}

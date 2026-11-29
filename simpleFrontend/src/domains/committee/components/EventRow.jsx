@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Pencil, Trash2 } from 'lucide-react'
 import { absoluteMinute, eventMeta, minuteText } from '../constants'
 import EventSub from './EventSub'
+import { IconSlot } from '../../../components/ui/MatchIcons'
 
 export default function EventRow({ ev, index, total, fresh, onEdit, onDelete, halfDuration, readOnly = false, alreadyFinished = false }) {
   const { t } = useTranslation()
@@ -23,7 +24,7 @@ export default function EventRow({ ev, index, total, fresh, onEdit, onDelete, ha
       <div className="mb-3 min-w-0 flex-1 rounded-xl border border-slate-100 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-start gap-2.5">
-            <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm ring-1 ${meta.tone}`}>{meta.icon}</span>
+            <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm ring-1 ${meta.tone}`}><IconSlot icon={meta.icon} /></span>
             <div className="min-w-0">
               <p className="text-xs font-black text-slate-800">{t(meta.labelKey)}</p>
               {out && <EventSub player={out} inOut="out" />}

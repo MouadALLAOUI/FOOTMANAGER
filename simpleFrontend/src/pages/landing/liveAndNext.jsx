@@ -16,18 +16,21 @@ import { shareOrDownloadMatchCard } from '../../lib/cardExportUtils'
 import api from '../../api/client'
 import { matchDay, formatTime } from '../../lib/adapters'
 import TeamLogo from '../../components/profile/TeamLogo'
+import { Pause, CircleDot, Goal, X, RefreshCw, Activity, FileText, Circle } from 'lucide-react'
+import { YellowCardIcon, RedCardIcon } from '../../components/ui/MatchIcons'
+import { IconSlot } from '../../components/ui/MatchIcons'
 
 const EVENT_META = {
-  goal: '⚽',
-  own_goal: '⚽',
-  penalty_goal: '🥅',
-  missed_penalty: '❌',
-  yellow_card: '🟨',
-  second_yellow: '🟨🟥',
-  red_card: '🟥',
-  substitution: '🔄',
-  injury: '🩹',
-  other: '📝',
+  goal: CircleDot,
+  own_goal: CircleDot,
+  penalty_goal: Goal,
+  missed_penalty: X,
+  yellow_card: YellowCardIcon,
+  second_yellow: RedCardIcon,
+  red_card: RedCardIcon,
+  substitution: RefreshCw,
+  injury: Activity,
+  other: FileText,
 }
 
 function ShareButton({ cardRef, title, text, t }) {
@@ -61,7 +64,7 @@ function ShareButton({ cardRef, title, text, t }) {
       type="button"
       onClick={handleShare}
       disabled={sharing}
-      className="no-share-capture mx-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 px-7 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-[0_0_22px_rgba(16,185,129,0.5)] ring-1 ring-emerald-300/30 transition-all duration-300 hover:scale-105 hover:from-emerald-400 hover:to-green-500 hover:shadow-[0_0_30px_rgba(16,185,129,0.75)] active:scale-95 disabled:opacity-75 cursor-pointer"
+      className="no-share-capture mx-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 px-7 py-2.5 text-xs font-black text-white shadow-[0_0_22px_rgba(16,185,129,0.5)] ring-1 ring-emerald-300/30 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:scale-105 hover:from-emerald-400 hover:to-green-500 hover:shadow-[0_0_30px_rgba(16,185,129,0.75)] active:scale-95 disabled:opacity-75 cursor-pointer"
     >
       <FontAwesomeIcon icon={sharing ? faSpinner : faShareNodes} className={`size-3.5 ${sharing ? 'animate-spin' : ''}`} />
       <span>{sharing ? t('landing.liveNext.sharing') : t('landing.liveNext.share')}</span>
@@ -75,7 +78,7 @@ function TeamBadgeLink({ team, fallbackName, alignClass = '' }) {
       <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-lg ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105 group-hover/team:scale-105">
         <TeamLogo team={team} name={team?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
       </div>
-      <span className="bidi-plaintext max-w-[140px] truncate text-center text-xs sm:text-sm font-extrabold uppercase tracking-wide text-white group-hover/team:text-emerald-300 group-hover/team:underline">
+      <span className="bidi-plaintext max-w-[140px] truncate text-center text-xs sm:text-sm font-extrabold text-white group-hover/team:text-emerald-300 group-hover/team:underline">
         {team?.name || fallbackName || '—'}
       </span>
     </>
@@ -111,16 +114,16 @@ function LiveCard({ f, t }) {
   return (
     <article
       ref={cardRef}
-      className="group relative flex w-full flex-col overflow-hidden rounded-[28px] border border-emerald-500/30 bg-[#0c1815] p-5 sm:p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.4)] ring-1 ring-emerald-500/20 transition-all duration-300"
+      className="group relative flex w-full flex-col overflow-hidden rounded-[28px] border border-emerald-500/30 bg-[#0c1815] p-5 sm:p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.4)] ring-1 ring-emerald-500/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300"
     >
       {/* Top Header */}
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full bg-rose-500/20 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-rose-400 ring-1 ring-rose-500/30">
+        <span className="inline-flex items-center gap-2 rounded-full bg-rose-500/20 px-3.5 py-1 text-[11px] font-black text-rose-400 ring-1 ring-rose-500/30">
           <span className="size-2 animate-pulse rounded-full bg-rose-500" />
           <span>{t('landing.liveNext.live')}</span>
           {minute > 0 && <span className="tabular-nums font-black">{minute}'</span>}
         </span>
-        <div className="flex min-w-0 items-center gap-1.5 text-end text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
+        <div className="flex min-w-0 items-center gap-1.5 text-end text-[11px] font-extrabold text-slate-300">
           <FontAwesomeIcon icon={faTrophy} className="size-3 shrink-0 text-amber-400" />
           <span className="truncate bidi-plaintext">
             {t('landing.liveNext.tournament')}: {tournaments?.name || '—'}
@@ -142,7 +145,7 @@ function LiveCard({ f, t }) {
               <span className="opacity-70 font-sans">-</span>
               <span>{m.away_score ?? 0}</span>
             </span>
-            <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-400">
+            <span className="text-[9px] font-extrabold text-slate-400">
               {t('landing.liveNext.liveScore')}
             </span>
           </div>
@@ -164,14 +167,14 @@ function LiveCard({ f, t }) {
 
       {/* Bottom Container: Match Details & Recent Events */}
       <div className="mt-4 rounded-2xl border border-white/10 bg-black/40 p-3.5 backdrop-blur-sm">
-        <p className="mb-2 text-center text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+        <p className="mb-2 text-center text-[10px] font-extrabold text-slate-400">
           {t('landing.liveNext.matchDetails')}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-slate-300">
           {f.stadium && (
             <span className="flex min-w-0 items-center gap-1.5">
               <FontAwesomeIcon icon={faMapPin} className="size-3 shrink-0 text-emerald-400" />
-              <span className="bidi-plaintext truncate uppercase">
+              <span className="bidi-plaintext truncate">
                 {t('landing.liveNext.venue')}: {f.stadium.name}
               </span>
             </span>
@@ -188,12 +191,12 @@ function LiveCard({ f, t }) {
           <div className="mt-2.5 border-t border-white/10 pt-2">
             <ol className="space-y-1">
               {events.slice(0, 2).map((e) => {
-                const meta = EVENT_META[e.type] || { icon: '•' }
+                const meta = EVENT_META[e.type] || { icon: Circle }
                 const player = e.player_name || e.player?.name || ''
                 return (
                   <li key={e.id} className="flex items-center gap-2 text-[11px] text-slate-300">
                     <span className="w-6 shrink-0 text-end font-mono font-bold text-amber-400">{e.minute ?? 0}'</span>
-                    <span className="shrink-0 text-xs">{meta.icon}</span>
+                    <span className="shrink-0 text-xs"><IconSlot icon={meta.icon} /></span>
                     {player && <span className="min-w-0 flex-1 truncate font-medium">{player}</span>}
                     {e.team_name && <span className="shrink-0 text-[10px] text-slate-400">{e.team_name}</span>}
                   </li>
@@ -225,12 +228,12 @@ function NextCard({ f, t, i18n, index = 0, total = 1, onPrev, onNext }) {
   return (
     <article
       ref={cardRef}
-      className="group relative flex w-full flex-col overflow-hidden rounded-[28px] border border-emerald-500/30 bg-[#0c1815] p-5 sm:p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.4)] ring-1 ring-emerald-500/20 transition-all duration-300"
+      className="group relative flex w-full flex-col overflow-hidden rounded-[28px] border border-emerald-500/30 bg-[#0c1815] p-5 sm:p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.4)] ring-1 ring-emerald-500/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300"
     >
       {/* Top Header */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/10 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-amber-400 ring-1 ring-amber-400/25">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/10 px-3.5 py-1 text-[11px] font-black text-amber-400 ring-1 ring-amber-400/25">
             <span>{t('landing.liveNext.upNext')}</span>
           </span>
           {total > 1 && (
@@ -250,13 +253,12 @@ function NextCard({ f, t, i18n, index = 0, total = 1, onPrev, onNext }) {
                 aria-label="Next match"
                 className="size-4 grid place-items-center text-amber-400 hover:scale-125 transition cursor-pointer"
               >
-                ›
               </button>
             </div>
           )}
         </div>
 
-        <div className="flex min-w-0 items-center gap-1.5 text-end text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
+        <div className="flex min-w-0 items-center gap-1.5 text-end text-[11px] font-extrabold text-slate-300">
           <FontAwesomeIcon icon={faTrophy} className="size-3 shrink-0 text-amber-400" />
           <span className="truncate bidi-plaintext">
             {t('landing.liveNext.tournament')}: {tournaments?.name || '—'}
@@ -272,7 +274,7 @@ function NextCard({ f, t, i18n, index = 0, total = 1, onPrev, onNext }) {
         {/* Vertical Divider with VS Badge in Middle */}
         <div className="pointer-events-none absolute inset-y-0 start-1/2 -translate-x-1/2 flex flex-col items-center justify-center">
           <div className="h-full w-px bg-white/10" />
-          <span className="absolute z-10 rounded-xl bg-[#142320] px-3 py-1.5 text-xs font-black uppercase tracking-wider text-amber-400 shadow-xl ring-1 ring-white/15">
+          <span className="absolute z-10 rounded-xl bg-[#142320] px-3 py-1.5 text-xs font-black text-amber-400 shadow-xl ring-1 ring-white/15">
             VS
           </span>
         </div>
@@ -293,7 +295,7 @@ function NextCard({ f, t, i18n, index = 0, total = 1, onPrev, onNext }) {
 
       {/* Match Details Box */}
       <div className="mt-4 rounded-2xl border border-white/10 bg-black/40 p-3.5 backdrop-blur-sm">
-        <p className="mb-2 text-center text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+        <p className="mb-2 text-center text-[10px] font-extrabold text-slate-400">
           {t('landing.liveNext.matchDetails')}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-300">
@@ -301,7 +303,7 @@ function NextCard({ f, t, i18n, index = 0, total = 1, onPrev, onNext }) {
             <>
               <span className="flex items-center gap-1.5">
                 <FontAwesomeIcon icon={faCalendarDays} className="size-3.5 text-slate-400" />
-                <span className="uppercase">{matchDay(f.scheduled_at, i18n.language)}</span>
+                <span className="">{matchDay(f.scheduled_at, i18n.language)}</span>
               </span>
               <span className="flex items-center gap-1.5 tabular-nums">
                 <FontAwesomeIcon icon={faClock} className="size-3.5 text-slate-400" />
@@ -312,7 +314,7 @@ function NextCard({ f, t, i18n, index = 0, total = 1, onPrev, onNext }) {
           {f.stadium && (
             <span className="flex min-w-0 items-center gap-1.5">
               <FontAwesomeIcon icon={faMapPin} className="size-3.5 shrink-0 text-slate-400" />
-              <span className="bidi-plaintext truncate uppercase">
+              <span className="bidi-plaintext truncate">
                 {t('landing.liveNext.venue')}: {f.stadium.name}
               </span>
             </span>
@@ -422,7 +424,7 @@ export default function LiveAndNext() {
               <div className="space-y-4">
                 {noLive && (
                   <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-10 text-center">
-                    <span className="grid size-10 place-items-center rounded-xl bg-slate-100 text-xl">⏸</span>
+                    <span className="grid size-10 place-items-center rounded-xl bg-slate-100 text-xl"><Pause className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                     <p className="text-sm font-bold text-slate-600">{t('landing.liveNext.noLive')}</p>
                   </div>
                 )}
@@ -454,7 +456,7 @@ export default function LiveAndNext() {
                             type="button"
                             onClick={() => setUpcomingIndex(i)}
                             aria-label={`Match ${i + 1}`}
-                            className={`h-2 rounded-full transition-all duration-300 ${
+                            className={`h-2 rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ${
                               i === upcomingIndex ? 'w-6 bg-emerald-500' : 'w-2 bg-slate-300 hover:bg-slate-400'
                             }`}
                           />

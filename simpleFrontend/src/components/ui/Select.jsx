@@ -9,7 +9,7 @@ const bareClass =
   'w-full appearance-none bg-transparent py-0.5 pe-5 text-sm font-bold text-slate-800 outline-none cursor-pointer'
 
 const defaultClass =
-  'h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white px-4 pe-9 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10 disabled:cursor-not-allowed disabled:opacity-50'
+  'h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white px-4 pe-9 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10 disabled:cursor-not-allowed disabled:opacity-50'
 
 const Select = forwardRef(function Select(
   { options = [], value, onChange, placeholder, disabled, loading, bare, className, ...props },

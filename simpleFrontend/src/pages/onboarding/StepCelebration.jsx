@@ -22,8 +22,7 @@ export default function StepCelebration({ team, schedules = [], tournaments = []
         </div>
 
         <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">
-          مبروك! فريقك جاهز للانطلاق 🎉
-        </h1>
+          مبروك! فريقك جاهز للانطلاق </h1>
         <p className="mt-2 text-sm text-slate-500 leading-relaxed">
           تم حفظ تفاصيل فريقك بنجاح. أصبحت الآن جاهزاً لخوض المباريات وإدارة ناديك بكل سهولة.
         </p>
@@ -93,8 +92,7 @@ export default function StepCelebration({ team, schedules = [], tournaments = []
             onClick={onFinish}
             className="w-full text-base py-3.5 shadow-lg shadow-emerald-500/25"
           >
-            الانتقال إلى لوحة التحكم ⚽
-          </Button>
+            الانتقال إلى لوحة التحكم </Button>
         </div>
       </div>
     </div>

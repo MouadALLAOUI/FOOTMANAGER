@@ -1,17 +1,18 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Shield, MapPin, Phone, Award, Check, Sparkles, Calendar } from 'lucide-react'
+import { Shield, MapPin, Phone, Award, Check, Sparkles, Calendar, CircleDot, Hand, Zap, Target } from 'lucide-react'
 import api from '../../../api/client'
 import { useAuth } from '../../../context/AuthContext'
 import { useCitiesSelect } from '../../../api/queries'
 import { useToast } from '../../../components/ui/Toast'
 import { Button, Field, inputClass, selectClass } from '../../../components/dashboard/ui'
+import { IconSlot } from '../../../components/ui/MatchIcons'
 
 const positions = [
-  { id: 'goalkeeper', title: 'حارس مرمى', icon: '🧤', desc: 'حماية المرمى والتصدي للتسديدات' },
-  { id: 'defender', title: 'مدافع', icon: '🛡️', desc: 'قطع الكرات والتغطية الدفاعية' },
-  { id: 'midfielder', title: 'وسط ميدان', icon: '⚡', desc: 'صناعة اللعب والربط بين الخطوط' },
-  { id: 'forward', title: 'مهاجم', icon: '🎯', desc: 'تسجيل الأهداف وإنهاء الهجمات' },
+  { id: 'goalkeeper', title: 'حارس مرمى', icon: Hand, desc: 'حماية المرمى والتصدي للتسديدات' },
+  { id: 'defender', title: 'مدافع', icon: Shield, desc: 'قطع الكرات والتغطية الدفاعية' },
+  { id: 'midfielder', title: 'وسط ميدان', icon: Zap, desc: 'صناعة اللعب والربط بين الخطوط' },
+  { id: 'forward', title: 'مهاجم', icon: Target, desc: 'تسجيل الأهداف وإنهاء الهجمات' },
 ]
 
 const skillLevels = [
@@ -71,7 +72,7 @@ export default function PlayerOnboarding() {
       })
 
       if (refresh) await refresh()
-      toast.success('تم إكمال ملفك الرياضي بنجاح! مرحباً بك ⚽')
+      toast.success('تم إكمال ملفك الرياضي بنجاح! مرحباً بك ')
       navigate('/player', { replace: true })
     } catch (err) {
       const first = Object.values(err.response?.data?.errors || {})[0]
@@ -91,7 +92,7 @@ export default function PlayerOnboarding() {
         {/* Top Header Card */}
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 grid size-16 place-items-center rounded-3xl bg-sky-500/10 text-sky-600 shadow-sm">
-            <span className="text-3xl">⚽</span>
+            <span className="text-3xl"><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-black text-sky-700 ring-1 ring-sky-200">
             <Sparkles className="size-3.5" />
@@ -129,13 +130,13 @@ export default function PlayerOnboarding() {
                     key={pos.id}
                     type="button"
                     onClick={() => setPosition(pos.id)}
-                    className={`relative flex flex-col items-center gap-2 rounded-2xl border p-4 text-center transition-all ${
+                    className={`relative flex flex-col items-center gap-2 rounded-2xl border p-4 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       selected
                         ? 'border-sky-500 bg-sky-50/80 ring-2 ring-sky-500/20 shadow-xs'
                         : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
-                    <span className="text-3xl">{pos.icon}</span>
+                    <span className="text-3xl"><IconSlot icon={pos.icon} /></span>
                     <span className="text-xs font-extrabold text-slate-900">
                       {pos.title}
                     </span>
@@ -267,8 +268,7 @@ export default function PlayerOnboarding() {
               loading={busy}
               className="w-full sm:w-auto min-w-[200px]"
             >
-              حفظ والانطلاق للوحة التحكم ⚽
-            </Button>
+              حفظ والانطلاق للوحة التحكم </Button>
           </div>
         </form>
       </div>

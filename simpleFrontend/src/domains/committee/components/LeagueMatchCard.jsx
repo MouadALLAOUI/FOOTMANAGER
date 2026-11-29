@@ -27,7 +27,7 @@ import api from '../../../api/client'
 // Distinctive Stadium Arena Icon for the far-right panel
 function StadiumIcon({ className, color = 'currentColor' }) {
   return (
-    <svg className={className} viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" className={className} viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="18" cy="12" rx="16" ry="9" stroke={color} strokeWidth="1.8" />
       <ellipse cx="18" cy="12" rx="10" ry="5.5" stroke={color} strokeWidth="1.4" strokeDasharray="2 1.5" />
       <circle cx="18" cy="12" r="2" stroke={color} strokeWidth="1.2" />
@@ -112,19 +112,19 @@ export default function LeagueMatchCard({
       {/* ======================================================== */}
       <div
         onClick={() => onManageMatch?.(fixture)}
-        className="group rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 sm:p-3.5 shadow-2xs transition-all hover:border-[#B8F000] dark:hover:border-[#D0FF38]/60 cursor-pointer"
+        className="group rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 sm:p-3.5 shadow-2xs transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-lime dark:hover:border-[#D0FF38]/60 cursor-pointer"
       >
         {/* Top Row: Round / Venue / Status Badges + Kickoff Time & Compact Actions */}
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
             {roundLabel && (
-              <span className="inline-flex items-center rounded-md bg-[#F7F8F5] dark:bg-[#252B27] border border-[#E1E5DF] dark:border-[#303832] px-2 py-0.5 text-[10px] font-black text-[#111313] dark:text-[#F5F7F2]">
+              <span className="inline-flex items-center rounded-md bg-paper dark:bg-[#252B27] border border-line dark:border-[#303832] px-2 py-0.5 text-[10px] font-black text-ink dark:text-on-ink">
                 {roundLabel}
               </span>
             )}
 
             {venueName && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] truncate max-w-[140px] sm:max-w-[200px]">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-muted dark:text-[#B2B9B3] truncate max-w-[140px] sm:max-w-[200px]">
                 <MapPin className="size-3 shrink-0 text-[#16834A] dark:text-[#D0FF38]" />
                 <span className="truncate">{venueName}</span>
               </span>
@@ -160,15 +160,15 @@ export default function LeagueMatchCard({
 
           {/* Kickoff Time + Quick Result CTA + ⋮ Menu */}
           <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
-            <span className="inline-flex items-center gap-1 text-xs font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+            <span className="inline-flex items-center gap-1 text-xs font-black text-ink dark:text-on-ink font-mono tabular-nums">
               <span>{timeStr || '—:—'}</span>
-              <Clock className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+              <Clock className="size-3.5 text-muted dark:text-[#B2B9B3]" />
             </span>
 
             <button
               type="button"
               onClick={() => onResult?.(fixture)}
-              className="rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-2.5 py-1 text-[10px] font-black text-[#111313] hover:opacity-90 transition cursor-pointer"
+              className="rounded-lg bg-lime dark:bg-[#D0FF38] px-2.5 py-1 text-[10px] font-black text-lime-ink hover:opacity-90 transition cursor-pointer"
               title="تسجيل النتيجة والأحداث"
             >
               {isPlayed ? 'النتيجة ✓' : 'النتيجة'}
@@ -178,7 +178,7 @@ export default function LeagueMatchCard({
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="خيارات إضافية للمباراة"
-              className="flex size-7 items-center justify-center rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:opacity-80 transition cursor-pointer"
+              className="flex size-7 items-center justify-center rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:opacity-80 transition cursor-pointer"
             >
               <MoreVertical className="size-3.5" />
             </button>
@@ -199,16 +199,16 @@ export default function LeagueMatchCard({
               <TeamLogo
                 team={fixture.home_team}
                 size="sm"
-                className="size-8 rounded-xl border border-[#E1E5DF] dark:border-[#303832]"
+                className="size-8 rounded-xl border border-line dark:border-[#303832]"
               />
               <span
-                className="absolute -bottom-1 -end-1 flex size-3.5 items-center justify-center rounded-full bg-[#111313] dark:bg-[#D0FF38] text-white dark:text-[#111313]"
+                className="absolute -bottom-1 -end-1 flex size-3.5 items-center justify-center rounded-full bg-ink dark:bg-[#D0FF38] text-white dark:text-ink"
                 title="المستضيف (صاحب الأرض)"
               >
                 <Home className="size-2 stroke-[2.5]" />
               </span>
             </div>
-            <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] transition-colors group-hover/team:text-[#16834A] dark:group-hover/team:text-[#D0FF38]">
+            <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink transition-colors group-hover/team:text-[#16834A] dark:group-hover/team:text-[#D0FF38]">
               {fixture.home_team?.name || 'فريق غير محدد'}
             </span>
           </div>
@@ -216,13 +216,13 @@ export default function LeagueMatchCard({
           {/* Score or VS */}
           <div className="shrink-0 px-2 text-center">
             {isPlayed || isLive ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#111313] dark:bg-[#D0FF38] px-2.5 py-0.5 text-xs font-black text-white dark:text-[#111313] font-mono tabular-nums">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink dark:bg-[#D0FF38] px-2.5 py-0.5 text-xs font-black text-white dark:text-ink font-mono tabular-nums">
                 <span>{fixture.match?.home_score ?? 0}</span>
                 <span className="font-sans opacity-70">-</span>
                 <span>{fixture.match?.away_score ?? 0}</span>
               </span>
             ) : (
-              <span className="text-xs font-black text-[#65706A] dark:text-[#B2B9B3]">VS</span>
+              <span className="text-xs font-black text-muted dark:text-[#B2B9B3]">VS</span>
             )}
           </div>
 
@@ -234,13 +234,13 @@ export default function LeagueMatchCard({
             }}
             role={fixture.away_team?.id != null ? 'button' : undefined} tabIndex={fixture.away_team?.id != null ? 0 : undefined} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && fixture.away_team?.id != null) { e.preventDefault(); e.stopPropagation(); openTeam(fixture.away_team) } }} className={`group/team flex items-center justify-end gap-2 min-w-0 ${fixture.away_team?.id != null ? 'cursor-pointer' : ''}`}
           >
-            <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] transition-colors group-hover/team:text-[#16834A] dark:group-hover/team:text-[#D0FF38]">
+            <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink transition-colors group-hover/team:text-[#16834A] dark:group-hover/team:text-[#D0FF38]">
               {fixture.away_team?.name || 'فريق غير محدد'}
             </span>
             <TeamLogo
               team={fixture.away_team}
               size="sm"
-              className="size-8 shrink-0 rounded-xl border border-[#E1E5DF] dark:border-[#303832]"
+              className="size-8 shrink-0 rounded-xl border border-line dark:border-[#303832]"
             />
           </div>
         </div>

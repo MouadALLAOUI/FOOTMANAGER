@@ -187,7 +187,7 @@ export default function EditFreeTeamModal({
                 onClick={clearLogoChoice}
                 title={t('committee.detail.editFreeTeamRemoveLogo') || 'إزالة الشعار'}
                 aria-label={t('committee.detail.editFreeTeamRemoveLogo') || 'إزالة الشعار'}
-                className="absolute -bottom-2 -start-2 grid size-8 place-items-center rounded-full bg-white dark:bg-slate-800 text-rose-500 shadow-[0_8px_20px_rgba(15,23,42,0.14)] ring-1 ring-rose-100 dark:ring-rose-900 transition-all hover:bg-rose-50 active:scale-95 cursor-pointer"
+                className="absolute -bottom-2 -start-2 grid size-8 place-items-center rounded-full bg-white dark:bg-slate-800 text-rose-500 shadow-[0_8px_20px_rgba(15,23,42,0.14)] ring-1 ring-rose-100 dark:ring-rose-900 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-rose-50 active:scale-95 cursor-pointer"
               >
                 <X className="size-3.5" />
               </button>
@@ -223,13 +223,13 @@ export default function EditFreeTeamModal({
                     type="button"
                     onClick={() => setSelectedPreset((prev) => (prev?.id === p.id ? null : p))}
                     title={p.name}
-                    className={`relative grid size-12 place-items-center overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800 transition-all hover:scale-105 active:scale-95 cursor-pointer ${
+                    className={`relative grid size-12 place-items-center overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-105 active:scale-95 cursor-pointer ${
                       active ? 'ring-2 ring-emerald-500 ring-offset-2' : 'ring-1 ring-slate-200 dark:ring-slate-700'
                     }`}
                   >
                     <img src={p.image_thumbnail_url || p.image_url} alt={p.name} loading="lazy" className="size-full object-contain" />
                     {active && (
-                      <span className="absolute grid size-4 place-items-center rounded-full bg-emerald-600 text-white">
+                      <span className="absolute grid size-4 place-items-center rounded-full bg-lime text-lime-ink">
                         <Check className="size-2.5" strokeWidth={3.5} />
                       </span>
                     )}
@@ -255,7 +255,7 @@ export default function EditFreeTeamModal({
                         onClick={() => setPrimaryColor(c.value)}
                         aria-label={c.id}
                         title={c.id}
-                        className={`grid size-7 place-items-center rounded-full transition-all hover:scale-110 active:scale-95 cursor-pointer ${
+                        className={`grid size-7 place-items-center rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-110 active:scale-95 cursor-pointer ${
                           active ? 'ring-2 ring-slate-400 ring-offset-1' : ''
                         }`}
                         style={{ backgroundColor: c.value }}
@@ -278,7 +278,7 @@ export default function EditFreeTeamModal({
                         onClick={() => setSecondaryColor(c.value)}
                         aria-label={c.id}
                         title={c.id}
-                        className={`grid size-7 place-items-center rounded-full transition-all hover:scale-110 active:scale-95 cursor-pointer ${
+                        className={`grid size-7 place-items-center rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-110 active:scale-95 cursor-pointer ${
                           active ? 'ring-2 ring-slate-400 ring-offset-1' : ''
                         }`}
                         style={{ backgroundColor: c.value }}
@@ -352,7 +352,7 @@ export default function EditFreeTeamModal({
         </div>
 
         <div className="flex gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <Button className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold" loading={busy} onClick={save}>
+          <Button className="flex-1 bg-lime hover:opacity-90 text-lime-ink font-bold" loading={busy} onClick={save}>
             <Save className="size-4" />
             {t('common.save') || 'حفظ التعديلات'}
           </Button>

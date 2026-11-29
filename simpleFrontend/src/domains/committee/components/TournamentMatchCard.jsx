@@ -32,6 +32,7 @@ import { getGroupColor } from '../../../lib/groupColors'
 import ReassignFreedSlotModal from './ReassignFreedSlotModal'
 import { useToast } from '../../../components/ui/Toast'
 import api from '../../../api/client'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 const DATE_THEMES = [
   {
@@ -153,11 +154,11 @@ export default function TournamentMatchCard({
       ? (fixture.home_team?.name || 'الفريق المنسحب/المُقصى')
       : (fixture.away_team?.name || 'الفريق المنسحب/المُقصى')
 
-    const confirmed = window.confirm(
+    const confirmed = (await appConfirm(
       `هل تريد اعتماد الفوز الاعتباري ومنح 3 نقاط لصالح (${opponentName}) بسبب طرد/انسحاب (${disciplinedName})؟\n\n` +
       `- تُمنح 3 نقاط فقط في الترتيب دون احتساب أهداف إضافية.\n` +
       `- يتم تحرير موعد المباراة إذا كان معاراً، أو إلغاء حجز المطرود إن كان خاصاً به.`
-    )
+    ))
     if (!confirmed) return
 
     setApplyingDefault(true)
@@ -235,9 +236,46 @@ export default function TournamentMatchCard({
 
   const venueName = fixture.stadium?.name || fixture.venue_name || 'ملعب معتمد'
 
+  // One side of the match: logo large on top, name under it, status badges.
+  const teamSide = (team, role) => {
+    const hasTeamId = team?.id != null
+    const withdrawn = team?.status === 'withdrawn'
+    const disqualified = team?.status === 'disqualified'
+    return (
+      <div className="flex min-w-0 flex-col items-center gap-2 text-center">
+        <TeamLogo
+          team={team}
+          name={team?.name}
+          className="size-14 sm:size-16 shrink-0"
+          rounded="rounded-2xl"
+          fontSize="text-base font-black"
+          ring="ring-1 ring-slate-200/80"
+          onClick={hasTeamId ? (e) => { e?.stopPropagation?.(); openTeam(team) } : undefined}
+        />
+        <div className="w-full min-w-0">
+          <p className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">{role}</p>
+          <p className="truncate text-xs sm:text-sm font-extrabold text-ink dark:text-on-ink">
+            {hasTeamId ? (
+              <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(team) }} className="max-w-full truncate hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">
+                {team.name}
+              </button>
+            ) : (
+              team?.name || (role === 'المضيف' ? 'فريق مضيف' : 'فريق ضيف')
+            )}
+          </p>
+          {(withdrawn || disqualified) && (
+            <span className={`mt-1 inline-block rounded-md px-1.5 py-0.5 text-[10px] font-black ${withdrawn ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}>
+              {withdrawn ? 'منسحب' : 'مُقصى'}
+            </span>
+          )}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div
-      className={`overflow-hidden rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-sm transition hover:shadow-md ${
+      className={`overflow-hidden rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 sm:p-4 shadow-sm transition hover:shadow-md ${
         groupColor ? 'border-s-4' : ''
       }`}
       style={groupColor ? { borderInlineStartColor: groupColor.hex } : undefined}
@@ -251,7 +289,7 @@ export default function TournamentMatchCard({
               ? groupColor
                 ? groupColor.softCardCls
                 : theme.banner
-              : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] border-[#E1E5DF] dark:border-[#303832]'
+              : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] border-line dark:border-[#303832]'
           }`}
         >
           {isScheduled && dateInfo ? (
@@ -270,8 +308,8 @@ export default function TournamentMatchCard({
           ) : (
             <>
               <Calendar className="size-5 text-slate-400 mb-1" />
-              <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] leading-tight">بانتظار</span>
-              <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] leading-tight">الموعد</span>
+              <span className="text-[10px] font-bold text-muted dark:text-[#B2B9B3] leading-tight">بانتظار</span>
+              <span className="text-[10px] font-bold text-muted dark:text-[#B2B9B3] leading-tight">الموعد</span>
             </>
           )}
         </div>
@@ -412,94 +450,35 @@ export default function TournamentMatchCard({
             </div>
           </div>
 
-          {/* Teams and Score Row (Centerpiece) */}
-          <div className="flex items-center justify-between gap-2 py-1">
-            {/* Home Team (Right side in Arabic RTL) */}
-            <div className="flex flex-1 items-center gap-2 min-w-0">
-              <TeamLogo
-                team={fixture.home_team}
-                name={fixture.home_team?.name}
-                className="size-11 sm:size-12 shrink-0"
-                rounded="rounded-2xl"
-                fontSize="text-sm font-black"
-                ring="ring-1 ring-slate-200/80"
-                onClick={fixture.home_team?.id != null ? (e) => { e?.stopPropagation?.(); openTeam(fixture.home_team) } : undefined}
-              />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1">
-                  <Home className="size-3 shrink-0 text-slate-600" title="الفريق المضيف" />
-                  <span className="truncate text-xs sm:text-sm font-extrabold text-[#111313] dark:text-[#F5F7F2]">
-                    {fixture.home_team?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(fixture.home_team) }} className="block max-w-full truncate text-start hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{fixture.home_team.name}</button> : (fixture.home_team?.name || 'فريق مضيف')}
-                  </span>
-                  {fixture.home_team?.status === 'withdrawn' && (
-                    <span className="shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-black text-amber-800">
-                      منسحب
-                    </span>
-                  )}
-                  {fixture.home_team?.status === 'disqualified' && (
-                    <span className="shrink-0 rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-800">
-                      مُقصى
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Score Pill in Center */}
-            <div className="shrink-0 px-1">
-              <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 sm:px-4 py-1.5 text-center text-xs sm:text-sm font-black text-white shadow-xs tracking-wider font-mono tabular-nums">
+          {/* Teams and score: logos, names and the score in the centre */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-2 py-2">
+            {teamSide(fixture.home_team, 'المضيف')}
+            <div className="flex flex-col items-center pt-4">
+              <div className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 sm:px-4 py-1.5 text-center text-sm sm:text-base font-black text-white shadow-xs font-mono tabular-nums">
                 <span>{hasScore ? (fixture.match?.home_score ?? 0) : 0}</span>
                 <span className="opacity-70 font-sans">-</span>
                 <span>{hasScore ? (fixture.match?.away_score ?? 0) : 0}</span>
               </div>
+              {!hasScore && <span className="mt-1 text-[10px] font-bold text-muted dark:text-[#B2B9B3]">ضد</span>}
             </div>
-
-            {/* Away Team (Left side in Arabic RTL) */}
-            <div className="flex flex-1 items-center justify-end gap-2 min-w-0 text-end">
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-end gap-1">
-                  {fixture.away_team?.status === 'withdrawn' && (
-                    <span className="shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-black text-amber-800">
-                      منسحب
-                    </span>
-                  )}
-                  {fixture.away_team?.status === 'disqualified' && (
-                    <span className="shrink-0 rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-800">
-                      مُقصى
-                    </span>
-                  )}
-                  <span className="truncate text-xs sm:text-sm font-extrabold text-[#111313] dark:text-[#F5F7F2] block">
-                    {fixture.away_team?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(fixture.away_team) }} className="block max-w-full truncate text-end hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{fixture.away_team.name}</button> : (fixture.away_team?.name || 'فريق ضيف')}
-                  </span>
-                </div>
-              </div>
-              <TeamLogo
-                team={fixture.away_team}
-                name={fixture.away_team?.name}
-                className="size-11 sm:size-12 shrink-0"
-                rounded="rounded-2xl"
-                fontSize="text-sm font-black"
-                ring="ring-1 ring-slate-200/80"
-                onClick={fixture.away_team?.id != null ? (e) => { e?.stopPropagation?.(); openTeam(fixture.away_team) } : undefined}
-              />
-            </div>
+            {teamSide(fixture.away_team, 'الضيف')}
           </div>
 
           {/* Match Info Row (Time, Date, Venue) */}
-          <div className="mt-2.5 flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3] pt-2 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70">
+          <div className="mt-2.5 flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[11px] font-semibold text-muted dark:text-[#B2B9B3] pt-2 border-t border-line/70 dark:border-[#303832]/70">
             {isScheduled && dateInfo ? (
               <>
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] shadow-2xs">
+                <span className="inline-flex items-center gap-1.5 rounded-xl bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs sm:text-sm font-black text-ink dark:text-on-ink shadow-2xs">
                   <Clock className="size-3.5 text-[#1F9D55] dark:text-[#D0FF38]" />
                   <span className="tabular-nums tracking-wide">{dateInfo.time}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+                  <CalendarDays className="size-3.5 text-muted dark:text-[#B2B9B3]" />
                   <span>{dateInfo.fullDate}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
-                  <span className="text-[#111313] dark:text-[#F5F7F2] font-bold">{venueName}</span>
+                  <MapPin className="size-3.5 text-muted dark:text-[#B2B9B3]" />
+                  <span className="text-ink dark:text-on-ink font-bold">{venueName}</span>
                 </span>
               </>
             ) : (
@@ -523,7 +502,7 @@ export default function TournamentMatchCard({
           </div>
           <Button
             size="sm"
-            className="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black px-3 py-1 rounded-xl shadow-2xs"
+            className="shrink-0 bg-lime hover:opacity-90 text-lime-ink text-[11px] font-black px-3 py-1 rounded-xl shadow-2xs"
             onClick={() => onQuickAssign(fixture, nearestSlot)}
             disabled={busy || locked}
           >
@@ -533,7 +512,7 @@ export default function TournamentMatchCard({
       )}
 
       {/* Bottom Action Bar: Compact Primary Actions + ⋮ Overflow Menu */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E1E5DF] dark:border-[#303832] pt-3">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line dark:border-[#303832] pt-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {/* Review Delegated Submission Button (if pending) */}
           {fixture.delegated_submission && !isPlayed && onReviewSubmission && (
@@ -588,7 +567,7 @@ export default function TournamentMatchCard({
               type="button"
               onClick={() => onResult(fixture)}
               disabled={busy || locked}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] hover:opacity-90 px-3.5 text-xs font-black text-[#111313] shadow-2xs transition cursor-pointer disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-lime dark:bg-[#D0FF38] hover:opacity-90 px-3.5 text-xs font-black text-lime-ink shadow-2xs transition cursor-pointer disabled:opacity-50"
             >
               <Play className="size-3 fill-current" />
               <span>{isPlayed ? 'تعديل النتيجة' : 'تسجيل النتيجة'}</span>
@@ -601,7 +580,7 @@ export default function TournamentMatchCard({
               type="button"
               onClick={() => (onManageMatch ? onManageMatch(fixture) : onReschedule(fixture))}
               disabled={busy || locked}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] hover:bg-[#E9ECE7] dark:hover:bg-[#303832] px-3 text-xs font-black text-[#111313] dark:text-[#F5F7F2] transition cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] hover:bg-paper-2 dark:hover:bg-[#303832] px-3 text-xs font-black text-ink dark:text-on-ink transition cursor-pointer"
             >
               <CalendarDays className="size-3.5" />
               <span>{isScheduled ? 'تعديل الموعد' : 'تحديد الموعد'}</span>
@@ -613,7 +592,7 @@ export default function TournamentMatchCard({
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="خيارات إضافية للمباراة"
-            className="flex size-9 items-center justify-center rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832] transition cursor-pointer"
+            className="flex size-9 items-center justify-center rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832] transition cursor-pointer"
           >
             <MoreVertical className="size-4" />
           </button>
@@ -628,20 +607,20 @@ export default function TournamentMatchCard({
             onClick={() => setMenuOpen(false)}
           />
 
-          <div className="relative w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#E1E5DF] dark:border-[#303832] pb-3">
+          <div className="relative w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-line dark:border-[#303832] pb-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                <p className="text-sm font-black text-ink dark:text-on-ink truncate">
                   {fixture.home_team?.name || 'فريق 1'} ضد {fixture.away_team?.name || 'فريق 2'}
                 </p>
-                <p className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                <p className="text-xs font-bold text-muted dark:text-[#B2B9B3] mt-0.5">
                   {roundText} · {venueName}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                className="flex size-9 items-center justify-center rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]"
+                className="flex size-9 items-center justify-center rounded-xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]"
               >
                 <X className="size-4" />
               </button>
@@ -655,13 +634,13 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onDetails(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Eye className="size-4 text-[#65706A]" />
+                    <Eye className="size-4 text-muted" />
                     عرض تفاصيل المباراة
                   </span>
-                  <ChevronLeft className="size-4 text-[#65706A]" />
+                  <ChevronLeft className="size-4 text-muted" />
                 </button>
               )}
 
@@ -671,13 +650,13 @@ export default function TournamentMatchCard({
                   setMenuOpen(false)
                   handleCopyPublicLiveLink(e)
                 }}
-                className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Share2 className="size-4 text-[#16834A] dark:text-[#D0FF38]" />
                   نسخ رابط المتابعة المباشرة
                 </span>
-                <ChevronLeft className="size-4 text-[#65706A]" />
+                <ChevronLeft className="size-4 text-muted" />
               </button>
 
               {onDelegatedLink && !isPlayed && (
@@ -687,13 +666,13 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onDelegatedLink(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Link2 className="size-4 text-[#16834A] dark:text-[#D0FF38]" />
                     إنشاء رابط تسجيل المباراة (للمندوب / الحكم)
                   </span>
-                  <ChevronLeft className="size-4 text-[#65706A]" />
+                  <ChevronLeft className="size-4 text-muted" />
                 </button>
               )}
 
@@ -704,13 +683,13 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onMoveToOwnSlot(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <ArrowLeftRight className="size-4 text-purple-600" />
                     نقل إلى موعد أحد الفريقين
                   </span>
-                  <ChevronLeft className="size-4 text-[#65706A]" />
+                  <ChevronLeft className="size-4 text-muted" />
                 </button>
               )}
 
@@ -721,13 +700,13 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onSwapOpponent(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <ArrowLeftRight className="size-4 text-[#65706A]" />
+                    <ArrowLeftRight className="size-4 text-muted" />
                     تبديل الفريق الخصم
                   </span>
-                  <ChevronLeft className="size-4 text-[#65706A]" />
+                  <ChevronLeft className="size-4 text-muted" />
                 </button>
               )}
 
@@ -738,13 +717,13 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onUnassign(fixture.id)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <Unlink className="size-4 text-[#65706A]" />
+                    <Unlink className="size-4 text-muted" />
                     إلغاء ربط الحجز
                   </span>
-                  <ChevronLeft className="size-4 text-[#65706A]" />
+                  <ChevronLeft className="size-4 text-muted" />
                 </button>
               )}
 
@@ -755,7 +734,7 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onRescheduleSuggestion(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#16834A] dark:text-[#D0FF38] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#16834A] dark:text-[#D0FF38] hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Sparkles className="size-4" />
@@ -772,7 +751,7 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onPostpone(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#B87500] dark:text-[#FFC857] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#B87500] dark:text-[#FFC857] hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Clock4 className="size-4" />
@@ -789,7 +768,7 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onRestore(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <RotateCcw className="size-4" />
@@ -806,7 +785,7 @@ export default function TournamentMatchCard({
                     setMenuOpen(false)
                     onCancel(fixture)
                   }}
-                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#D93636] dark:text-[#FF6868] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]"
+                  className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-black text-[#D93636] dark:text-[#FF6868] hover:bg-paper dark:hover:bg-[#252B27]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Ban className="size-4" />

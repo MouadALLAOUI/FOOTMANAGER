@@ -236,9 +236,9 @@ export default function TerrainCalendarPage() {
                   key={t.id}
                   type="button"
                   onClick={() => selectTerrain(t.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-black transition-all ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     active
-                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
+                      ? 'bg-lime text-lime-ink shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
                       : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
@@ -256,7 +256,7 @@ export default function TerrainCalendarPage() {
         <button
           type="button"
           onClick={() => setShowGuestModal(true)}
-          className="ms-auto inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-black text-white shadow-sm shadow-emerald-600/25 transition-all hover:bg-emerald-700 active:scale-95"
+          className="ms-auto inline-flex items-center gap-1.5 rounded-xl bg-lime px-3.5 py-2 text-xs font-black text-lime-ink shadow-sm shadow-emerald-600/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:opacity-90 active:scale-95"
         >
           <Plus className="size-4" />
           <span>إنشاء حجز زائر</span>

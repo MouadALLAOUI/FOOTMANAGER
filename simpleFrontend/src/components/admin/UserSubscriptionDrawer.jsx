@@ -97,14 +97,14 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
           <div className="rounded-3xl border border-slate-100 bg-slate-50 p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">الخطة الحالية</p>
+                <p className="text-[11px] font-black text-slate-400">الخطة الحالية</p>
                 <div className="mt-2">
                   <PlanBadge plan={plan} />
                 </div>
               </div>
               {sub && (
                 <div className="text-start">
-                  <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">حالة الاشتراك</p>
+                  <p className="text-[11px] font-black text-slate-400">حالة الاشتراك</p>
                   <div className="mt-2">
                     <Badge tone={sub.status === 'active' ? 'green' : 'slate'}>
                       {sub.status === 'active' ? 'نشط' : sub.status}
@@ -133,7 +133,7 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
 
           {usage.length > 0 && (
             <div className="rounded-3xl border border-slate-100 p-5">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">الاستهلاك</h4>
+              <h4 className="text-xs font-black text-slate-400">الاستهلاك</h4>
               <div className="mt-3 space-y-3">
                 {usage.map((u) => (
                   <div key={u.feature} className="flex items-center justify-between">
@@ -154,7 +154,7 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
           )}
 
           <div className="rounded-3xl border border-slate-100 p-5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">تغيير الخطة</h4>
+            <h4 className="text-xs font-black text-slate-400">تغيير الخطة</h4>
             <div className="mt-3 grid grid-cols-1 gap-2">
               {plans.map((p) => {
                 const isCurrent = p.id === plan?.id
@@ -164,7 +164,7 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
                     key={p.id}
                     type="button"
                     onClick={() => setSelectedPlanId(p.id)}
-                    className={`flex items-center justify-between rounded-2xl border-2 p-4 text-start transition-all ${
+                    className={`flex items-center justify-between rounded-2xl border-2 p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       isSelected
                         ? 'border-green-500 bg-green-50/50'
                         : 'border-slate-100 hover:border-slate-200 bg-white'
@@ -199,7 +199,7 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
 
           {history.length > 0 && (
             <div className="rounded-3xl border border-slate-100 p-5">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">سجل الاشتراكات</h4>
+              <h4 className="text-xs font-black text-slate-400">سجل الاشتراكات</h4>
               <div className="mt-3 space-y-2">
                 {history.map((h) => (
                   <div key={h.id} className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
@@ -220,7 +220,7 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
 
           {plan?.features?.length > 0 && (
             <div className="rounded-3xl border border-slate-100 p-5">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">مزايا الخطة</h4>
+              <h4 className="text-xs font-black text-slate-400">مزايا الخطة</h4>
               <div className="mt-3 space-y-2">
                 {plan.features.map((f) => (
                   <div key={f.key || f.feature} className="flex items-center justify-between rounded-xl bg-slate-50 p-3">

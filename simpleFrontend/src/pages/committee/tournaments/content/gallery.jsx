@@ -70,7 +70,7 @@ export default function CommitteeGallery({ tournament, refresh }) {
   }
 
   const remove = async (img) => {
-    if (!window.confirm(t('committee.content.confirmDelete'))) return
+    if (!(await appConfirm(t('committee.content.confirmDelete')))) return
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/gallery/${img.id}`)
       toast.success(t('committee.content.deleted'))

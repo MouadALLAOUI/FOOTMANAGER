@@ -108,7 +108,7 @@ export default function ModuleMaintenance() {
         </div>
         <div>
           <h3 className="text-sm font-black text-slate-900">صيانة الوحدات</h3>
-          <p className="text-[11px] text-slate-400">تحكم في صيانة كل وحدة على حدة — يمنع التعديلات فقط ما لم تفعّل منع القراءة</p>
+          <p className="text-[11px] text-slate-400">تحكم في صيانة كل وحدة على حدة. يمنع التعديلات فقط ما لم تفعّل منع القراءة</p>
         </div>
         {Object.keys(values).length > 0 && <Badge tone="amber" className="ms-auto">تعديلات غير محفوظة</Badge>}
       </div>

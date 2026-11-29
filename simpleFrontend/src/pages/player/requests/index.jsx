@@ -200,7 +200,7 @@ export default function Requests() {
             onClick={() => setTab(tKey)}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
               tab === tKey
-                ? 'bg-green-600 text-white shadow'
+                ? 'bg-lime text-lime-ink shadow'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -239,7 +239,7 @@ export default function Requests() {
           <div>
             <label className="mb-1.5 block text-xs font-bold text-slate-600">{t('playerTeamRequest.teamName')}</label>
             <input
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
               placeholder={t('playerTeamRequest.teamNamePlaceholder')}
               value={form.team_name}
               onChange={(e) => setForm((p) => ({ ...p, team_name: e.target.value }))}
@@ -248,7 +248,7 @@ export default function Requests() {
           <div>
             <label className="mb-1.5 block text-xs font-bold text-slate-600">{t('playerTeamRequest.message')}</label>
             <textarea
-              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
               placeholder={t('playerTeamRequest.messagePlaceholder')}
               value={form.message}
               onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}

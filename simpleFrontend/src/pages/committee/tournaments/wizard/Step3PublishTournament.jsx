@@ -65,7 +65,7 @@ export default function Step3PublishTournament({
         if (refresh) refresh()
       } catch {}
     }
-    const text = `🏆 *دعوة للمشاركة في بطولة ${tournament.name}*\n\nتعلن اللجنة المنظمة عن فتح باب التسجيل الرسمي في البطولة عبر منصة "أجي نقصرو".\n\n🔗 *رابط تفاصيل البطولة والتسجيل المباشر:*\n${publicUrl}\n\nسارعوا بتسجيل فرقكم والمشاركة في المنافسات!`
+    const text = `*دعوة للمشاركة في بطولة ${tournament.name}*\n\nتعلن اللجنة المنظمة عن فتح باب التسجيل الرسمي في البطولة عبر منصة "أجي نقصرو".\n\n *رابط تفاصيل البطولة والتسجيل المباشر:*\n${publicUrl}\n\nسارعوا بتسجيل فرقكم والمشاركة في المنافسات!`
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
 
@@ -115,7 +115,7 @@ export default function Step3PublishTournament({
                 type="button"
                 disabled={publishing}
                 onClick={handlePublish}
-                className="flex h-13 min-w-[220px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-sm shadow-xl shadow-[#10B981]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer disabled:opacity-50"
+                className="flex h-13 min-w-[220px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#10B981] to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black text-sm shadow-xl shadow-[#10B981]/30 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-105 active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 {publishing ? (
                   <>
@@ -134,7 +134,7 @@ export default function Step3PublishTournament({
                 <button
                   type="button"
                   onClick={handleShareWhatsApp}
-                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs px-5 shadow-lg transition-all active:scale-95 cursor-pointer"
+                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-lime hover:opacity-90 text-lime-ink font-black text-xs px-5 shadow-lg transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 cursor-pointer"
                 >
                   <Share2 className="size-4" />
                   <span>مشاركة عبر واتساب</span>
@@ -183,7 +183,7 @@ export default function Step3PublishTournament({
         <button
           type="button"
           onClick={onProceedToTeams}
-          className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs px-6 shadow-sm transition-all cursor-pointer"
+          className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-white font-black text-xs px-6 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
         >
           <span>المتابعة لفرق البطولة</span>
           <ArrowLeft className="size-4 rtl:rotate-0" />

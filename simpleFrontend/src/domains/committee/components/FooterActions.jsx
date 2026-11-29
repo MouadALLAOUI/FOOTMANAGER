@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Flag, Menu, Pause, Play, RefreshCw, StepForward, Clock, Sparkles, LogOut } from 'lucide-react'
 import { Button } from '../../../components/dashboard/ui'
+import { IconSlot } from '../../../components/ui/MatchIcons'
 
 export default function FooterActions({
   saveError,
@@ -123,7 +124,7 @@ export default function FooterActions({
             type="button"
             disabled={saving}
             onClick={primary.action}
-            className={`h-12 flex-1 min-w-0 rounded-2xl px-4 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-all active:scale-98 shadow-md ${
+            className={`h-12 flex-1 min-w-0 rounded-2xl px-4 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98 shadow-md ${
               primary.variant === 'danger'
                 ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-600/25'
                 : primary.variant === 'amber'
@@ -133,7 +134,7 @@ export default function FooterActions({
                     : 'bg-gradient-to-r from-[#00C853] to-[#009E3D] hover:from-[#00B84D] hover:to-[#008A35] text-white shadow-emerald-500/25'
             }`}
           >
-            {primary.icon}
+            <IconSlot icon={primary.icon} />
             <span className="truncate">{primary.label}</span>
           </button>
         ) : (
@@ -141,7 +142,7 @@ export default function FooterActions({
             type="button"
             disabled={saving}
             onClick={saveDraft}
-            className="h-12 flex-1 min-w-0 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-all active:scale-98 shadow-xs"
+            className="h-12 flex-1 min-w-0 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98 shadow-xs"
           >
             <span>{t('committee.result.saveDraft')}</span>
           </button>
@@ -151,7 +152,7 @@ export default function FooterActions({
         <button
           type="button"
           onClick={onClose}
-          className="h-12 shrink-0 px-3 sm:px-4 rounded-2xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 active:scale-95 transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black shadow-xs cursor-pointer select-none"
+          className="h-12 shrink-0 px-3 sm:px-4 rounded-2xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 active:scale-95 transition-[color,background-color,border-color,opacity,transform,box-shadow] flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black shadow-xs cursor-pointer select-none"
           title="خروج مؤقت من نافذة المباراة"
         >
           <LogOut className="size-4 text-slate-600 rotate-180" />
@@ -164,7 +165,7 @@ export default function FooterActions({
             type="button"
             disabled={saving}
             onClick={onQuickFinish}
-            className="h-12 shrink-0 px-3.5 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md active:scale-98 transition-all"
+            className="h-12 shrink-0 px-3.5 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md active:scale-98 transition-[color,background-color,border-color,opacity,transform,box-shadow]"
           >
             <span>{t('committee.result.finishMatch')}</span>
           </button>
@@ -175,7 +176,7 @@ export default function FooterActions({
           <button
             type="button"
             onClick={onTogglePause}
-            className={`size-12 rounded-2xl font-black text-xs flex items-center justify-center shrink-0 transition-all select-none shadow-md active:scale-95 ${
+            className={`size-12 rounded-2xl font-black text-xs flex items-center justify-center shrink-0 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none shadow-md active:scale-95 ${
               isPaused
                 ? 'bg-[#00C853] hover:bg-[#00B048] text-white shadow-emerald-500/25'
                 : 'bg-[#FF9100] hover:bg-[#E68200] text-white shadow-amber-500/25'

@@ -142,7 +142,7 @@ export default function Feed() {
                           )}
                         </p>
                         <p className="text-xs text-slate-500">
-                          {team?.city || t('player.feed.noCity')} • {team?.category || t('player.feed.noCategory')}
+                          {team?.city || t('player.feed.noCity')}، {team?.category || t('player.feed.noCategory')}
                         </p>
                       </div>
                     </div>
@@ -241,7 +241,7 @@ export default function Feed() {
             )}
 
             <textarea
-              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
               placeholder={t('player.feed.optionalMessage')}
               value={message}
               onChange={(e) => setMessage(e.target.value)}

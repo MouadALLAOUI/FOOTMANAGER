@@ -29,7 +29,7 @@ function FaqAccordion({ items }) {
         return (
           <div
             key={item.q}
-            className={`overflow-hidden rounded-2xl bg-white ring-1 transition-all duration-300 ${
+            className={`overflow-hidden rounded-2xl bg-white ring-1 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ${
               isOpen ? 'shadow-[0_14px_36px_-18px_rgba(15,23,42,0.28)] ring-green-500' : 'ring-slate-200/70 hover:ring-slate-300'
             }`}
           >
@@ -42,7 +42,7 @@ function FaqAccordion({ items }) {
               <span className="flex-1 text-[15px] font-bold text-slate-900 sm:text-base">{item.q}</span>
               <span
                 className={`grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
-                  isOpen ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-500'
+                  isOpen ? 'bg-lime text-lime-ink' : 'bg-slate-100 text-slate-500'
                 }`}
               >
                 <ChevronDown
@@ -51,7 +51,7 @@ function FaqAccordion({ items }) {
               </span>
             </button>
             <div
-              className={`grid transition-all duration-300 ease-in-out ${
+              className={`grid transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-in-out ${
                 isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               }`}
             >

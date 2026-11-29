@@ -148,13 +148,13 @@ export default function TopNewsTicker() {
       }}
     >
       <div className="mx-auto flex h-8 max-h-8 items-center justify-between px-2 sm:px-4 text-xs">
-        {/* Right Badge: عاجل ⚽ */}
+        {/* Right Badge: عاجل */}
         <div className="z-20 flex shrink-0 items-center gap-1.5 pe-2.5 ps-1">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-black border backdrop-blur-xs shadow-xs ${tone.badgeBg}`}
           >
             <span className={`size-1.5 rounded-full animate-ping ${tone.dot}`} />
-            <span className="whitespace-nowrap">عاجل ⚽</span>
+            <span className="whitespace-nowrap">عاجل </span>
           </span>
         </div>
 

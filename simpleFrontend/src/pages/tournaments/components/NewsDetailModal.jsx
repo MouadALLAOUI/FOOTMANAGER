@@ -24,7 +24,7 @@ export default function NewsDetailModal({ open, onClose, tournamentKey, newsId }
       <div className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl">
         <div className="flex items-center justify-between gap-3 px-6 pb-2 pt-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-2xl bg-green-500 text-white">
+            <span className="grid size-10 place-items-center rounded-2xl bg-lime text-lime-ink">
               <Newspaper className="size-5" />
             </span>
             <p className="text-sm font-black text-slate-900">{t('public.news.detailTitle')}</p>

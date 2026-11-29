@@ -14,7 +14,7 @@ function InfoRow({ icon: Icon, label, value }) {
         <Icon className="size-4" />
       </span>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{label}</p>
+        <p className="text-[10px] font-bold text-slate-400">{label}</p>
         <p className="truncate text-sm font-extrabold text-slate-900">{value}</p>
       </div>
     </div>
@@ -72,7 +72,7 @@ export default function RegisterModal({ open, onClose, tour, availability, team,
       <div className="relative flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl">
         <div className="flex items-start justify-between gap-3 px-6 pb-2 pt-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-12 place-items-center rounded-2xl bg-green-500 text-white shadow-[0_10px_24px_rgba(22,163,74,0.4)]">
+            <span className="grid size-12 place-items-center rounded-2xl bg-lime text-lime-ink shadow-[0_10px_24px_rgba(22,163,74,0.4)]">
               {step === 'done' ? <CheckCircle2 className="size-6" /> : <Trophy className="size-6" />}
             </span>
             <div>
@@ -165,7 +165,7 @@ export default function RegisterModal({ open, onClose, tour, availability, team,
                     <ScrollText className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                    <span className="block text-[10px] font-bold text-slate-400">
                       {t('public.registration.rules')}
                     </span>
                     <span className="block text-xs font-bold text-slate-700">
@@ -193,7 +193,7 @@ export default function RegisterModal({ open, onClose, tour, availability, team,
                 type="button"
                 disabled={busy}
                 onClick={submit}
-                className="btn-ripple flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-green-500 text-sm font-extrabold text-white shadow-[0_12px_30px_rgba(22,163,74,0.4)] transition-all hover:-translate-y-0.5 hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-70"
+                className="btn-ripple flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-lime text-sm font-extrabold text-lime-ink shadow-[0_12px_30px_rgba(22,163,74,0.4)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:-translate-y-0.5 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {busy ? <Loader2 className="size-4 animate-spin" /> : <CheckCircle2 className="size-4" />}
                 {busy ? t('public.registration.submitting') : t('public.registration.submit')}

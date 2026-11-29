@@ -186,7 +186,7 @@ export default function FoulPanel({
                       })
                     )}
                     <span className="mt-0.5 block text-[10px] font-semibold text-amber-500">
-                      {minuteText(s.minute, 0)} • {t('committee.result.foulPanel.batch')} #{s.batch}
+                      {minuteText(s.minute, 0)}، {t('committee.result.foulPanel.batch')} #{s.batch}
                     </span>
                   </div>
                 </div>
@@ -248,7 +248,7 @@ export default function FoulPanel({
                   {!readOnly && (
                     <div className="mt-2 flex gap-2">
                       <Button size="sm" className="flex-1" loading={busy} onClick={() => (onAwardConverted ? onAwardConverted(a) : resolveAward(a, 'converted'))}>
-                        ⚽ {t('committee.result.foulPanel.outcomeConverted')}
+                        {t('committee.result.foulPanel.outcomeConverted')}
                       </Button>
                       <Button size="sm" variant="soft" className="flex-1" loading={busy} onClick={() => resolveAward(a, 'missed')}>
                         {t('committee.result.foulPanel.outcomeMissed')}

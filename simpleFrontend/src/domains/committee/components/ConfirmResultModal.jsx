@@ -1,15 +1,18 @@
+import { HeadingIcon } from '../../../components/ui/MatchIcons'
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, Check, ShieldAlert, X } from 'lucide-react'
+import { AlertTriangle, Check, ShieldAlert, X, Flag, CircleDot, RefreshCw, Square } from 'lucide-react'
 import { Button } from '../../../components/dashboard/ui'
 import { EVENT_META, absoluteMinute, minuteText } from '../constants'
 import { REFEREE_ROLES } from '../../../data/matchConstants'
+import { YellowCardIcon } from '../../../components/ui/MatchIcons'
+import { IconSlot } from '../../../components/ui/MatchIcons'
 
 function SectionCard({ icon, title, children }) {
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-100 bg-white">
       <header className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/60 px-4 py-2.5">
-        <span className="text-sm leading-none">{icon}</span>
+        <span className="text-sm leading-none">{typeof icon === 'string' ? icon : <HeadingIcon icon={icon} />}</span>
         <h4 className="text-xs font-black text-slate-700">{title}</h4>
       </header>
       <div className="p-3">{children}</div>
@@ -25,7 +28,7 @@ function GoalRow({ ev, teamName, own, minute, t }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-[11px] font-black text-slate-800">{ev.player || t('committee.result.player')}</p>
-        <p className="truncate text-[10px] font-semibold text-slate-400">{ev.team_id != null ? <Link to={`/teams/${ev.team_id}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{teamName}</Link> : teamName}{own ? ` • ${t('committee.result.ev.ownGoal')}` : ''}</p>
+        <p className="truncate text-[10px] font-semibold text-slate-400">{ev.team_id != null ? <Link to={`/teams/${ev.team_id}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{teamName}</Link> : teamName}{own ? `، ${t('committee.result.ev.ownGoal')}` : ''}</p>
         {ev.assist_player && (
           <p className="truncate text-[10px] font-semibold text-emerald-600">{t('committee.result.assist')}: {ev.assist_player}</p>
         )}
@@ -41,10 +44,10 @@ function CardRow({ ev, teamName, minute, t }) {
       <span className="w-11 shrink-0 rounded-md bg-white px-1 py-0.5 text-center text-[10px] font-black tabular-nums text-slate-600 ring-1 ring-slate-100">
         {minute}
       </span>
-      <span className="text-sm leading-none">{meta.icon}</span>
+      <span className="text-sm leading-none"><IconSlot icon={meta.icon} /></span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-[11px] font-black text-slate-800">{ev.player || t('committee.result.player')}</p>
-        <p className="truncate text-[10px] font-semibold text-slate-400">{ev.team_id != null ? <Link to={`/teams/${ev.team_id}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{teamName}</Link> : teamName}{ev.reason ? ` • ${ev.reason}` : ''}</p>
+        <p className="truncate text-[10px] font-semibold text-slate-400">{ev.team_id != null ? <Link to={`/teams/${ev.team_id}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{teamName}</Link> : teamName}{ev.reason ? `، ${ev.reason}` : ''}</p>
       </div>
     </li>
   )
@@ -128,7 +131,7 @@ export default function ConfirmResultModal({
         <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div className="flex items-center gap-2">
             <span className={`grid size-9 place-items-center rounded-2xl text-lg ${alreadyFinished ? 'bg-rose-50 text-rose-600' : 'bg-green-50'}`}>
-              {alreadyFinished ? <AlertTriangle className="size-5" /> : '🏁'}
+              {alreadyFinished ? <AlertTriangle className="size-5" /> : Flag}
             </span>
             <div>
               <h3 className="text-sm font-black text-slate-900">
@@ -150,7 +153,7 @@ export default function ConfirmResultModal({
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
           <div className="rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-4 text-white">
-            <p className="text-center text-[10px] font-black uppercase tracking-wider text-emerald-100">{t('committee.result.reviewScore')}</p>
+            <p className="text-center text-[10px] font-black text-emerald-100">{t('committee.result.reviewScore')}</p>
             <div className="mt-2 flex items-center justify-center gap-3">
               <div className="min-w-0 flex-1 text-end">
                 <p className="truncate text-sm font-black">{homeId != null ? <Link to={`/teams/${homeId}`} target="_blank" rel="noopener noreferrer" className="hover:underline">{homeName}</Link> : homeName}</p>
@@ -183,11 +186,11 @@ export default function ConfirmResultModal({
           )}
 
           {goals.length > 0 && (
-            <SectionCard icon="⚽" title={t('committee.result.goals')}>
+            <SectionCard icon={CircleDot} title={t('committee.result.goals')}>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   {homeGoals.length > 0 && (
-                    <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">{homeId != null ? <Link to={`/teams/${homeId}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{homeName}</Link> : homeName}</p>
+                    <p className="text-[10px] font-black text-slate-400">{homeId != null ? <Link to={`/teams/${homeId}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{homeName}</Link> : homeName}</p>
                   )}
                   {homeGoals.map((ev) => (
                     <GoalRow key={ev._key} ev={ev} teamName={teamNameOf(ev.team_id)} own={ev.type === 'own_goal'} minute={evMinute(ev)} t={t} />
@@ -198,7 +201,7 @@ export default function ConfirmResultModal({
                 </div>
                 <div className="space-y-1.5">
                   {awayGoals.length > 0 && (
-                    <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">{awayId != null ? <Link to={`/teams/${awayId}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{awayName}</Link> : awayName}</p>
+                    <p className="text-[10px] font-black text-slate-400">{awayId != null ? <Link to={`/teams/${awayId}`} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-600 transition-colors">{awayName}</Link> : awayName}</p>
                   )}
                   {awayGoals.map((ev) => (
                     <GoalRow key={ev._key} ev={ev} teamName={teamNameOf(ev.team_id)} own={ev.type === 'own_goal'} minute={evMinute(ev)} t={t} />
@@ -212,7 +215,7 @@ export default function ConfirmResultModal({
           )}
 
           {cards.length > 0 && (
-            <SectionCard icon="🟨" title={t('committee.result.reviewCards')}>
+            <SectionCard icon={YellowCardIcon} title={t('committee.result.reviewCards')}>
               <ul className="space-y-1.5">
                 {cards.map((ev) => (
                   <CardRow key={ev._key} ev={ev} teamName={teamNameOf(ev.team_id)} minute={evMinute(ev)} t={t} />
@@ -222,7 +225,7 @@ export default function ConfirmResultModal({
           )}
 
           {subs.length > 0 && (
-            <SectionCard icon="🔄" title={t('committee.result.substitutions')}>
+            <SectionCard icon={RefreshCw} title={t('committee.result.substitutions')}>
               <ul className="space-y-1.5">
                 {subs.map((ev) => (
                   <SubRow key={ev._key} ev={ev} minute={evMinute(ev)} t={t} />
@@ -231,7 +234,7 @@ export default function ConfirmResultModal({
             </SectionCard>
           )}
 
-          <SectionCard icon="🟦" title={t('committee.result.reviewReferee')}>
+          <SectionCard icon={Square} title={t('committee.result.reviewReferee')}>
             {assignedReferees.length === 0 ? (
               <p className="py-1 text-center text-[11px] font-bold text-slate-400">{t('committee.result.noReferee')}</p>
             ) : (

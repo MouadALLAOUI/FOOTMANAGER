@@ -13,6 +13,7 @@ use App\Domains\Subscription\Models\Plan;
 use App\Domains\Subscription\Models\Subscription;
 use App\Domains\Subscription\ValueObjects\SubscriptionLimitResult;
 use App\Domains\Tournament\Models\Tournament;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -43,7 +44,39 @@ class SubscriptionService
     /** Tournament statuses that no longer consume the tournament quota. */
     public const TOURNAMENT_ARCHIVED_STATUSES = ['completed', 'cancelled'];
 
+    /** How long a per-tournament subscription stays valid after it is activated. */
+    public const PER_TOURNAMENT_DAYS = 30;
+
     private ?Collection $plansCache = null;
+
+    private ?bool $subscriptionsEnabledCache = null;
+
+    /**
+     * Whether gating is active. While the admin keeps subscriptions off, every feature
+     * and limit is granted to everyone, so the platform behaves as free.
+     */
+    public function subscriptionsEnabled(): bool
+    {
+        return $this->subscriptionsEnabledCache ??= (bool) Setting::query()
+            ->where('key', 'subscriptions_enabled')
+            ->value('value');
+    }
+
+    /** A configuration that grants everything, used while subscriptions are off. */
+    private function unlimitedConfig(string $featureKey): array
+    {
+        return [
+            'feature' => $featureKey,
+            'key' => $featureKey,
+            'name' => $featureKey,
+            'type' => FeatureType::Boolean->value,
+            'scope' => 'shared',
+            'enabled' => true,
+            'value' => null,
+            'is_unlimited' => true,
+            'plan' => 'free',
+        ];
+    }
 
     /** All active plans ordered by display_order (cheapest first), used for pricing + inheritance. */
     public function plans(): Collection
@@ -99,9 +132,11 @@ class SubscriptionService
             'plan_id' => $plan->id,
             'status' => SubscriptionStatus::Active,
             'starts_at' => $now,
-            'ends_at' => $plan->billing_interval === BillingInterval::Yearly
-                ? $now->addYear()
-                : $now->addMonth(),
+            'ends_at' => match ($plan->billing_interval) {
+                BillingInterval::Yearly => $now->addYear(),
+                BillingInterval::PerTournament => $now->addDays(self::PER_TOURNAMENT_DAYS),
+                default => $now->addMonth(),
+            },
             'price_at_start' => $plan->price,
             'currency' => $plan->currency,
             'billing_interval' => $plan->billing_interval,
@@ -119,6 +154,10 @@ class SubscriptionService
      */
     public function getFeature(User $user, string $featureKey): ?array
     {
+        if (! $this->subscriptionsEnabled()) {
+            return $this->unlimitedConfig($featureKey);
+        }
+
         $plan = $this->getCurrentPlan($user);
 
         return $plan ? $this->effectiveConfig($plan, $featureKey) : null;
@@ -152,6 +191,12 @@ class SubscriptionService
      */
     public function getEffectiveFeatures(User $user): array
     {
+        if (! $this->subscriptionsEnabled()) {
+            return collect($this->allAttachedFeatureKeys())
+                ->mapWithKeys(fn (string $key) => [$key => $this->unlimitedConfig($key)])
+                ->all();
+        }
+
         $plan = $this->getCurrentPlan($user);
 
         if (! $plan) {
@@ -177,6 +222,17 @@ class SubscriptionService
      */
     public function canCreateResource(User $user, string $featureKey, int $currentUsage): SubscriptionLimitResult
     {
+        if (! $this->subscriptionsEnabled()) {
+            return new SubscriptionLimitResult(
+                allowed: true,
+                feature: $featureKey,
+                currentUsage: max($currentUsage, 0),
+                limit: null,
+                unlimited: true,
+                requiredPlan: null,
+            );
+        }
+
         // Tournaments are free and unrestricted (upgrade limits postponed to a future phase)
         if ($featureKey === 'tournament_limit') {
             return new SubscriptionLimitResult(

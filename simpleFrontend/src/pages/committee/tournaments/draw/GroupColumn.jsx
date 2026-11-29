@@ -47,10 +47,10 @@ export default function GroupColumn({
       const url = new URL(window.location.href)
       url.searchParams.set('group', groupObj?.id || groupName || '')
       navigator.clipboard.writeText(url.toString())
-      toast?.success?.('تم نسخ رابط المجموعة بنجاح! 📋')
+      toast?.success?.('تم نسخ رابط المجموعة بنجاح! ')
     } catch {
       navigator.clipboard?.writeText?.(title || groupName || '')
-      toast?.success?.('تم نسخ اسم المجموعة! 📋')
+      toast?.success?.('تم نسخ اسم المجموعة! ')
     }
   }
 
@@ -58,10 +58,10 @@ export default function GroupColumn({
     <div
       onDragOver={(e) => !locked && e.preventDefault()}
       onDrop={onDrop}
-      className={`overflow-hidden rounded-2xl border border-s-4 transition-all ${
+      className={`overflow-hidden rounded-2xl border border-s-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
         expanded
-          ? 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-sm'
-          : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:border-slate-300 dark:hover:border-slate-600 shadow-2xs'
+          ? 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-sm'
+          : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:border-slate-300 dark:hover:border-slate-600 shadow-2xs'
       }`}
       style={{ borderInlineStartColor: groupColor.hex }}
     >
@@ -70,14 +70,14 @@ export default function GroupColumn({
         onClick={() => onToggleExpand?.()}
         className={`flex items-center justify-between gap-2.5 px-4 py-3.5 cursor-pointer select-none transition-colors ${
           expanded
-            ? `${groupColor.headerBgCls} border-b border-[#E1E5DF] dark:border-[#303832]`
+            ? `${groupColor.headerBgCls} border-b border-line dark:border-[#303832]`
             : 'bg-white dark:bg-[#1B201D]'
         }`}
       >
         {/* Right Side in RTL: Chevron + Group Color Dot + Group Title + Visible Edit Icon */}
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <ChevronDown
-            className={`size-4 shrink-0 text-[#111313] dark:text-[#F5F7F2] transition-transform duration-200 ${
+            className={`size-4 shrink-0 text-ink dark:text-on-ink transition-transform duration-200 ${
               expanded ? 'rotate-180' : 'rotate-0'
             }`}
           />
@@ -85,7 +85,7 @@ export default function GroupColumn({
             className="size-2.5 shrink-0 rounded-full ring-2 ring-white/70 dark:ring-black/30"
             style={{ backgroundColor: groupColor.hex }}
           />
-          <span className="truncate text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+          <span className="truncate text-sm sm:text-base font-black text-ink dark:text-on-ink">
             {title}
           </span>
 
@@ -121,7 +121,7 @@ export default function GroupColumn({
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
-                className="grid size-8 place-items-center rounded-xl text-[#111313] dark:text-[#F5F7F2] hover:bg-black/5 dark:hover:bg-white/10 transition touch-manipulation cursor-pointer"
+                className="grid size-8 place-items-center rounded-xl text-ink dark:text-on-ink hover:bg-black/5 dark:hover:bg-white/10 transition touch-manipulation cursor-pointer"
                 aria-label="خيارات المجموعة"
               >
                 <MoreVertical className="size-4" />
@@ -129,7 +129,7 @@ export default function GroupColumn({
               {menuOpen && (
                 <>
                   <div className="fixed inset-0 z-20" onClick={() => setMenuOpen(false)} />
-                  <div className="absolute end-0 top-9 z-30 w-48 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-xl animate-in fade-in zoom-in-95">
+                  <div className="absolute end-0 top-9 z-30 w-48 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-xl animate-in fade-in zoom-in-95">
                     {onOpenRenameModal && (
                       <button
                         type="button"
@@ -137,7 +137,7 @@ export default function GroupColumn({
                           setMenuOpen(false)
                           onOpenRenameModal()
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] cursor-pointer"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27] cursor-pointer"
                       >
                         <Pencil className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                         <span>تغيير اسم المجموعة</span>
@@ -149,7 +149,7 @@ export default function GroupColumn({
                         setMenuOpen(false)
                         handleCopyGroupLink()
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] cursor-pointer"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27] cursor-pointer"
                     >
                       <Copy className="size-3.5 text-blue-600 dark:text-blue-400" />
                       <span>نسخ رابط المجموعة</span>
@@ -161,7 +161,7 @@ export default function GroupColumn({
                           setMenuOpen(false)
                           onEditTeams()
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] cursor-pointer"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27] cursor-pointer"
                       >
                         <Edit3 className="size-3.5 text-amber-600 dark:text-amber-400" />
                         <span>تعديل فرق المجموعة</span>
@@ -190,17 +190,17 @@ export default function GroupColumn({
 
       {/* Expanded Body */}
       {expanded && (
-        <div className="divide-y divide-[#E1E5DF]/70 dark:divide-[#303832]/70">
+        <div className="divide-y divide-line/70 dark:divide-[#303832]/70">
           {members.length === 0 ? (
             <div className="px-4 py-6 text-center">
-              <p className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <p className="text-xs font-bold text-muted dark:text-[#B2B9B3]">
                 لا توجد فرق موزعة في هذه المجموعة بعد
               </p>
               {!locked && onEditTeams && (
                 <button
                   type="button"
                   onClick={onEditTeams}
-                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] px-3.5 py-1.5 text-xs font-black text-[#111313] cursor-pointer"
+                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-lime dark:bg-[#D0FF38] px-3.5 py-1.5 text-xs font-black text-lime-ink cursor-pointer"
                 >
                   <Edit3 className="size-3.5" />
                   <span>إضافة فرق للمجموعة</span>
@@ -208,14 +208,14 @@ export default function GroupColumn({
               )}
             </div>
           ) : (
-            <div className="divide-y divide-[#E1E5DF]/60 dark:divide-[#303832]/60">
+            <div className="divide-y divide-line/60 dark:divide-[#303832]/60">
               {members.map((member) => (
                 <div
                   key={member.team.id}
                   draggable={!locked}
                   onDragStart={onDragStart?.(member.team.id)}
                   className={`flex items-center justify-between gap-3 px-4 py-3 bg-white dark:bg-[#1B201D] transition ${
-                    locked ? '' : 'hover:bg-[#F7F8F5]/80 dark:hover:bg-[#252B27]/60 cursor-grab active:cursor-grabbing'
+                    locked ? '' : 'hover:bg-paper/80 dark:hover:bg-[#252B27]/60 cursor-grab active:cursor-grabbing'
                   }`}
                 >
                   {/* Right side in RTL: Team Logo (CLICKABLE) + Team Name */}
@@ -227,7 +227,7 @@ export default function GroupColumn({
                         e.stopPropagation()
                         if (member.team) openTeam(member.team)
                       }}
-                      className="shrink-0 touch-manipulation cursor-pointer hover:opacity-80 active:scale-90 transition-transform rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F000]"
+                      className="shrink-0 touch-manipulation cursor-pointer hover:opacity-80 active:scale-90 transition-transform rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-lime"
                       title="عرض معلومات الفريق"
                       aria-label={`عرض معلومات ${member.team?.name || 'الفريق'}`}
                     >
@@ -240,7 +240,7 @@ export default function GroupColumn({
                         e.stopPropagation()
                         if (member.team) openTeam(member.team)
                       }}
-                      className="truncate text-start text-sm font-black text-[#111313] dark:text-[#F5F7F2] hover:underline touch-manipulation cursor-pointer"
+                      className="truncate text-start text-sm font-black text-ink dark:text-on-ink hover:underline touch-manipulation cursor-pointer"
                     >
                       {member.team?.name}
                     </button>
@@ -256,13 +256,13 @@ export default function GroupColumn({
                           e.stopPropagation()
                           onRemoveTeam(member.team.id)
                         }}
-                        className="grid size-7 place-items-center rounded-lg text-[#65706A] dark:text-[#B2B9B3] hover:bg-[#D92D20]/10 hover:text-[#D92D20] transition touch-manipulation cursor-pointer"
+                        className="grid size-7 place-items-center rounded-lg text-muted dark:text-[#B2B9B3] hover:bg-[#D92D20]/10 hover:text-[#D92D20] transition touch-manipulation cursor-pointer"
                         title="إزالة الفريق من المجموعة"
                       >
                         <X className="size-3.5" />
                       </button>
                     )}
-                    {!locked && <GripVertical className="size-4 text-[#65706A]/60 dark:text-[#B2B9B3]/60" />}
+                    {!locked && <GripVertical className="size-4 text-muted/60 dark:text-[#B2B9B3]/60" />}
                   </div>
                 </div>
               ))}
@@ -270,7 +270,7 @@ export default function GroupColumn({
           )}
 
           {/* Group Footer: Match Count + Status Pill + Action Buttons */}
-          <div className="bg-[#F7F8F5]/60 dark:bg-[#252B27]/50 px-4 py-3 space-y-3">
+          <div className="bg-paper/60 dark:bg-[#252B27]/50 px-4 py-3 space-y-3">
             <div className="flex items-center justify-between gap-2 text-xs">
               {isComplete ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F9D55]/15 dark:bg-[#30D158]/20 px-2.5 py-0.5 text-[11px] font-black text-[#1F9D55] dark:text-[#30D158]">
@@ -283,7 +283,7 @@ export default function GroupColumn({
                 </span>
               )}
 
-              <span className="inline-flex items-center gap-1.5 font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="inline-flex items-center gap-1.5 font-bold text-muted dark:text-[#B2B9B3]">
                 <Calendar className="size-3.5" />
                 <span>{groupMatchesCount} مباريات في المجموعة</span>
               </span>
@@ -295,7 +295,7 @@ export default function GroupColumn({
                   <button
                     type="button"
                     onClick={onEditTeams}
-                    className="flex flex-1 h-10 items-center justify-center gap-2 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#E9ECE7] dark:hover:bg-[#303832] text-xs font-black text-[#111313] dark:text-[#F5F7F2] transition active:scale-98 cursor-pointer"
+                    className="flex flex-1 h-10 items-center justify-center gap-2 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper-2 dark:hover:bg-[#303832] text-xs font-black text-ink dark:text-on-ink transition active:scale-98 cursor-pointer"
                   >
                     <Edit3 className="size-3.5" />
                     <span>تعديل الفرق</span>

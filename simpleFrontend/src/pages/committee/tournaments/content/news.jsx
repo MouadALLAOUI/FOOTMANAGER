@@ -85,7 +85,7 @@ export default function CommitteeNews({ tournament, refresh }) {
   }
 
   const remove = async (item) => {
-    if (!window.confirm(t('committee.content.confirmDelete'))) return
+    if (!(await appConfirm(t('committee.content.confirmDelete')))) return
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/news/${item.id}`)
       toast.success(t('committee.content.deleted'))

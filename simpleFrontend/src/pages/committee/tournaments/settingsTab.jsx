@@ -464,7 +464,7 @@ export default function SettingsTab({ tournament, refresh }) {
                   >
                     <span
                       className={`grid size-9 shrink-0 place-items-center rounded-xl ${
-                        selected ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-500'
+                        selected ? 'bg-lime text-lime-ink' : 'bg-slate-100 text-slate-500'
                       }`}
                     >
                       <Icon className="size-4" />

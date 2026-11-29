@@ -22,7 +22,7 @@ export default function Maintenance({ announcement }) {
         <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-7 text-sm font-bold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"
+            className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-7 text-sm font-bold text-white transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400"
           >
             <Home className="size-5" />
             {t('errorPage.home')}

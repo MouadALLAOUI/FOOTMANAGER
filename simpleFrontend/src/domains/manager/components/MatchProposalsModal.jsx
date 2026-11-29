@@ -48,7 +48,7 @@ export default function MatchProposalsModal({ open, onClose, match, onConfirmed 
 
   const handleConfirmProposal = async (proposal) => {
     const oppName = proposal.type === 'registered' ? proposal.team?.name : proposal.guest_team_name
-    if (!window.confirm(`هل أنت متأكد من اختيار "${oppName}" كمنافس وتأكيد المباراة؟`)) return
+    if (!(await appConfirm(`هل أنت متأكد من اختيار "${oppName}" كمنافس وتأكيد المباراة؟`))) return
 
     setConfirmingId(proposal.id)
     try {
@@ -84,7 +84,7 @@ export default function MatchProposalsModal({ open, onClose, match, onConfirmed 
           minute: '2-digit',
         })
       : ''
-    const msg = `⚽ *تحدي مباراة ودية!*\nفريق *[${match.host_team?.name || 'فريقنا'}]* يبحث عن منافس!\n📍 *الملعب:* ${fieldName}\n📅 *الموعد:* ${matchDate}\n⚔️ *هل تقبل التحدي؟ أرسل طلب التحدي هنا:*\n${inviteUrl}`
+    const msg = `*تحدي مباراة ودية!*\nفريق *[${match.host_team?.name || 'فريقنا'}]* يبحث عن منافس!\n *الملعب:* ${fieldName}\n *الموعد:* ${matchDate}\n *هل تقبل التحدي؟ أرسل طلب التحدي هنا:*\n${inviteUrl}`
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank')
   }
 
@@ -110,7 +110,7 @@ export default function MatchProposalsModal({ open, onClose, match, onConfirmed 
             </Button>
             <Button
               size="sm"
-              className="bg-emerald-600 text-white hover:bg-emerald-700"
+              className="bg-lime text-lime-ink hover:opacity-90"
               onClick={handleWhatsAppShare}
             >
               <MessageCircle className="size-3.5" />
@@ -132,7 +132,7 @@ export default function MatchProposalsModal({ open, onClose, match, onConfirmed 
               انشر رابط التحدي في واتساب أو فيسبوك لجلب منافسين لمباراتك!
             </p>
             <div className="mt-4 flex justify-center gap-2">
-              <Button size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={handleWhatsAppShare}>
+              <Button size="sm" className="bg-lime text-lime-ink hover:opacity-90" onClick={handleWhatsAppShare}>
                 <MessageCircle className="size-3.5" />
                 نشر في واتساب الآن
               </Button>
@@ -153,7 +153,7 @@ export default function MatchProposalsModal({ open, onClose, match, onConfirmed 
               return (
                 <div
                   key={p.id}
-                  className={`relative overflow-hidden rounded-2xl border p-4 transition-all ${
+                  className={`relative overflow-hidden rounded-2xl border p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     isAccepted
                       ? 'border-emerald-500 bg-emerald-50/40 shadow-sm'
                       : 'border-slate-200 bg-white hover:border-slate-300'
@@ -223,7 +223,7 @@ export default function MatchProposalsModal({ open, onClose, match, onConfirmed 
                       )}
 
                       {isAccepted ? (
-                        <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-black text-white">
+                        <span className="inline-flex items-center gap-1 rounded-xl bg-lime px-3 py-2 text-xs font-black text-lime-ink">
                           <CheckCircle2 className="size-3.5" />
                           تم اختياره
                         </span>

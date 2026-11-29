@@ -11,6 +11,7 @@ import ActivityLockBanner from './components/system/ActivityLockBanner'
 import PageSkeleton from './components/system/PageSkeleton'
 import { ThemeProvider } from './context/ThemeContext'
 import { ProfileModalProvider } from './components/profile/ProfileModalContext'
+import { AppConfirmProvider } from './components/ui/AppConfirm'
 import { useRealtimeNotifications } from './hooks/useRealtimeNotifications'
 import PwaUpdatePrompt from './components/pwa/PwaUpdatePrompt'
 import SmartGenieModal from './components/mascot/SmartGenieModal'
@@ -27,6 +28,7 @@ const Pricing = lazy(() => import('./pages/pricing'))
 const Fields = lazy(() => import('./pages/fields'))
 const Matches = lazy(() => import('./pages/matches'))
 const MatchInvitePage = lazy(() => import('./pages/matches/invite'))
+const MatchDetailsPage = lazy(() => import('./pages/matches/details'))
 const DelegatedMatchEntryPage = lazy(() => import('./pages/matches/delegatedEntry'))
 const PublicLiveMatchPage = lazy(() => import('./pages/matches/live'))
 const PublicTournaments = lazy(() => import('./pages/tournaments'))
@@ -68,6 +70,7 @@ function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
+      <AppConfirmProvider>
       <Suspense fallback={<RouteFallback />}>
         <ErrorBoundary>
           <ActivityLockBanner />
@@ -90,6 +93,7 @@ function App() {
                 <Route path="/matches" element={<PageMaintenanceGate><Matches /></PageMaintenanceGate>} />
                 <Route path="/live" element={<Navigate to="/matches" replace />} />
                 <Route path="/matches/invite/:token" element={<PageMaintenanceGate><MatchInvitePage /></PageMaintenanceGate>} />
+                <Route path="/matches/details/:matchId" element={<PageMaintenanceGate><MatchDetailsPage /></PageMaintenanceGate>} />
                 <Route path="/tournaments" element={<PageMaintenanceGate><PublicTournaments /></PageMaintenanceGate>} />
                 <Route path="/tournaments/:slug" element={<PageMaintenanceGate><PublicTournamentDetail /></PageMaintenanceGate>} />
                 <Route path="/tournaments/:slug/join" element={<PageMaintenanceGate><TournamentJoinPage /></PageMaintenanceGate>} />
@@ -173,6 +177,7 @@ function App() {
           </MaintenanceGate>
         </ErrorBoundary>
       </Suspense>
+      </AppConfirmProvider>
       <SmartGenieModal />
       <PwaUpdatePrompt />
       <ToastContainer />

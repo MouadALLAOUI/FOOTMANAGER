@@ -1,9 +1,12 @@
+import { HeadingIcon } from '../../../../components/ui/MatchIcons'
+import { Handshake } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import i18n from '../../../../i18n'
 import { logoThumb, coverThumb } from '../../../../lib/thumb'
 import { LIVE_STATUSES } from '../../../../data/fixtures'
 import { statusLabels } from '../../../../components/dashboard/ui'
 import { formatGroupName } from '../../../../lib/groupNames'
+import { Info } from 'lucide-react'
 
 function currentLang() {
   return (i18n.resolvedLanguage || i18n.language || 'ar').startsWith('en') ? 'en' : 'ar'
@@ -120,7 +123,7 @@ function SectionHeading({ title, icon }) {
   const { t } = useTranslation()
   return (
     <div className="tm-print-section-heading">
-      <span className="tm-print-section-icon">{icon}</span>
+      <span className="tm-print-section-icon">{typeof icon === 'string' ? icon : <HeadingIcon icon={icon} />}</span>
       <h2>{t(title)}</h2>
     </div>
   )
@@ -148,7 +151,7 @@ function DetailsSection({ tournament }) {
   const statusKey = statusLabels[tournament.status] ? t(statusLabels[tournament.status]) : tournament.status
   return (
     <section className="tm-print-section">
-      <SectionHeading title="committee.export.section.details" icon="ℹ" />
+      <SectionHeading title="committee.export.section.details" icon={Info} />
       <div className="tm-print-grid">
         <InfoItem label="committee.export.organizer" value={tournament.organizer?.name} />
         <InfoItem label="committee.export.location" value={tournament.location} />
@@ -638,7 +641,7 @@ function PartnersSection({ sponsors, partners }) {
   if (s.length === 0 && p.length === 0) return null
   return (
     <section className="tm-print-section">
-      <SectionHeading title="committee.export.section.sponsors" icon="©" />
+      <SectionHeading title="committee.export.section.sponsors" icon={Handshake} />
       {s.length === 0 && p.length === 0 ? (
         <EmptyRow label="committee.export.noSponsors" />
       ) : (
@@ -720,11 +723,11 @@ export default function TournamentExportSheet({ data, appName }) {
           <h1>{tournament.name}</h1>
           <p>
             {[tournament.edition, tournament.category].filter(Boolean).join(' — ')}
-            {tournament.organizer?.name ? ` • ${tournament.organizer.name}` : ''}
+            {tournament.organizer?.name ? `، ${tournament.organizer.name}` : ''}
           </p>
           <p className="tm-print-header-sub">
-            {tournament.location ? `${tournament.location} • ` : ''}
-            {fmtDate(tournament.start_date, lang)}{tournament.end_date ? ` — ${fmtDate(tournament.end_date, lang)}` : ''} • {statusKey}
+            {tournament.location ? `${tournament.location}، ` : ''}
+            {fmtDate(tournament.start_date, lang)}{tournament.end_date ? ` — ${fmtDate(tournament.end_date, lang)}` : ''}، {statusKey}
           </p>
         </div>
       </header>

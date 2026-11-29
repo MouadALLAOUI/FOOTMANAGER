@@ -158,7 +158,7 @@ export default function TournamentsIndex() {
           <section id="tournaments-directory" className="scroll-mt-24" aria-labelledby="directory-heading">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-[11px] font-black tracking-wider text-green-600 uppercase">
+                <p className="text-[11px] font-black text-green-600">
                   {t('public.tournaments.directoryEyebrow', 'دليل المسابقات')}
                 </p>
                 <h2 id="directory-heading" className="mt-1 text-2xl font-black text-slate-900 md:text-3xl">

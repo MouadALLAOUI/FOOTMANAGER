@@ -44,6 +44,7 @@ import BatchRescheduleModal from './BatchRescheduleModal'
 import DaySelectorBar from './DaySelectorBar'
 import { parseDayKeyMeta } from './dayMeta'
 import QuickActionsMenu from './QuickActionsMenu'
+import { appConfirm } from '../../../../components/ui/AppConfirm'
 
 function getFixtureStatus(f) {
   const m = f.match
@@ -77,12 +78,12 @@ function SlotTargetZone({
   const baseCls = error
     ? 'border-[#D92D20] bg-[#D92D20]/10'
     : dragOver
-      ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/18 dark:bg-[#D0FF38]/15'
+      ? 'border-lime dark:border-[#D0FF38] bg-lime/18 dark:bg-[#D0FF38]/15'
       : canAcceptSelected && !team
-        ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/12 dark:bg-[#D0FF38]/12 hover:bg-[#B8F000]/22'
+        ? 'border-lime dark:border-[#D0FF38] bg-lime/12 dark:bg-[#D0FF38]/12 hover:bg-lime/22'
         : canAcceptSelected
-          ? 'border-[#B8F000]/75 dark:border-[#D0FF38]/65 bg-[#F7F8F5] dark:bg-[#252B27] hover:border-[#B8F000] dark:hover:border-[#D0FF38]'
-          : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27]'
+          ? 'border-lime/75 dark:border-[#D0FF38]/65 bg-paper dark:bg-[#252B27] hover:border-lime dark:hover:border-[#D0FF38]'
+          : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27]'
 
   return (
     <div
@@ -138,7 +139,7 @@ function SlotTargetZone({
                   : undefined
               }
             />
-            <span className="truncate text-[11px] font-black text-[#111313] dark:text-[#F5F7F2]">
+            <span className="truncate text-[11px] font-black text-ink dark:text-on-ink">
               {team?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(team) }} className="block max-w-full truncate text-start hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{team.name}</button> : team.name}
             </span>
           </div>
@@ -149,7 +150,7 @@ function SlotTargetZone({
               e.stopPropagation()
               onClear?.()
             }}
-            className="grid size-6 shrink-0 place-items-center rounded-lg text-[#65706A] dark:text-[#B2B9B3] hover:bg-white dark:hover:bg-[#1B201D] hover:text-[#D92D20] transition cursor-pointer disabled:opacity-40"
+            className="grid size-6 shrink-0 place-items-center rounded-lg text-muted dark:text-[#B2B9B3] hover:bg-white dark:hover:bg-[#1B201D] hover:text-[#D92D20] transition cursor-pointer disabled:opacity-40"
             title="إفراغ المقعد"
             aria-label="إفراغ المقعد"
           >
@@ -158,7 +159,7 @@ function SlotTargetZone({
         </div>
       ) : (
         <div className="flex items-center justify-center py-0.5 text-center">
-          <span className="truncate text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+          <span className="truncate text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
             {canAcceptSelected
               ? `اضغط لوضع ${selectedPoolTeam.name}`
               : side === 'home'
@@ -285,7 +286,7 @@ function DayMatchCard({
       : isPostponed
         ? { cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30', label: 'مؤجلة' }
         : isCancelled
-          ? { cls: 'bg-slate-500/12 text-[#65706A] dark:text-[#B2B9B3] border-[#E1E5DF] dark:border-[#303832]', label: 'ملغاة' }
+          ? { cls: 'bg-slate-500/12 text-muted dark:text-[#B2B9B3] border-line dark:border-[#303832]', label: 'ملغاة' }
           : null
 
   return (
@@ -294,10 +295,10 @@ function DayMatchCard({
         groupColor ? 'border-s-4' : ''
       } ${
         batchChecked
-          ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/14 dark:bg-[#D0FF38]/12'
+          ? 'border-lime dark:border-[#D0FF38] bg-lime/14 dark:bg-[#D0FF38]/12'
           : isOpening
-            ? 'border-[#B8F000] dark:border-[#D0FF38]/60 bg-[#B8F000]/14 dark:bg-[#D0FF38]/10'
-            : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5]/60 dark:bg-[#252B27]/50 hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+            ? 'border-lime dark:border-[#D0FF38]/60 bg-lime/14 dark:bg-[#D0FF38]/10'
+            : 'border-line dark:border-[#303832] bg-paper/60 dark:bg-[#252B27]/50 hover:bg-paper dark:hover:bg-[#252B27]'
       }`}
       style={groupColor ? { borderInlineStartColor: groupColor.hex } : undefined}
     >
@@ -312,8 +313,8 @@ function DayMatchCard({
               aria-label="تحديد المباراة"
               className={`grid size-5 shrink-0 place-items-center rounded-md border transition cursor-pointer disabled:opacity-35 ${
                 batchChecked
-                  ? 'border-[#111313] bg-[#111313] dark:border-[#D0FF38] dark:bg-[#D0FF38] text-white dark:text-[#111313]'
-                  : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]'
+                  ? 'border-ink bg-ink dark:border-[#D0FF38] dark:bg-[#D0FF38] text-white dark:text-ink'
+                  : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]'
               }`}
             >
               {batchChecked && <Check className="size-3.5 stroke-[3]" />}
@@ -321,7 +322,7 @@ function DayMatchCard({
           )}
 
           {isOpening && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#B8F000] dark:bg-[#D0FF38] px-2.5 py-0.5 text-[10px] font-black text-[#111313]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-lime dark:bg-[#D0FF38] px-2.5 py-0.5 text-[10px] font-black text-lime-ink">
               <Trophy className="size-3" />
               <span>المباراة الافتتاحية</span>
             </span>
@@ -332,7 +333,7 @@ function DayMatchCard({
               className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black ${
                 groupColor
                   ? groupColor.badgeCls
-                  : 'bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#65706A] dark:text-[#B2B9B3]'
+                  : 'bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-muted dark:text-[#B2B9B3]'
               }`}
             >
               {groupColor && (
@@ -343,13 +344,13 @@ function DayMatchCard({
               </span>
             </span>
           ) : fixture.round?.name ? (
-            <span className="inline-flex items-center rounded-md bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-2 py-0.5 text-[10px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+            <span className="inline-flex items-center rounded-md bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-2 py-0.5 text-[10px] font-black text-muted dark:text-[#B2B9B3]">
               {fixture.round.name}
             </span>
           ) : null}
 
           {fixture.matchday && (
-            <span className="rounded-md bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-1.5 py-0.5 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <span className="rounded-md bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-1.5 py-0.5 text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
               ج {fixture.matchday}
             </span>
           )}
@@ -364,12 +365,12 @@ function DayMatchCard({
 
         <div className="flex items-center gap-2 shrink-0">
           {fixture.stadium?.name && (
-            <span className="hidden sm:inline-flex items-center gap-1 max-w-[140px] truncate text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <span className="hidden sm:inline-flex items-center gap-1 max-w-[140px] truncate text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
               <MapPin className="size-3 shrink-0" />
               <span className="truncate">{fixture.stadium.name}</span>
             </span>
           )}
-          <span className="inline-flex items-center gap-1 rounded-lg bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-2 py-0.5 text-[11px] font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums">
+          <span className="inline-flex items-center gap-1 rounded-lg bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-2 py-0.5 text-[11px] font-black text-ink dark:text-on-ink font-mono tabular-nums">
             <Clock className="size-3 text-[#1F9D55] dark:text-[#D0FF38]" />
             <span>{timeStr}</span>
           </span>
@@ -390,7 +391,7 @@ function DayMatchCard({
             onTapAssign={(team) => onTapAssignSlot?.(fixture, 'home', team)}
           />
           <div className="flex items-center justify-center">
-            <span className="rounded-lg bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-2 py-0.5 text-[11px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+            <span className="rounded-lg bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-2 py-0.5 text-[11px] font-black text-muted dark:text-[#B2B9B3]">
               VS
             </span>
           </div>
@@ -424,7 +425,7 @@ function DayMatchCard({
                   : undefined
               }
             />
-            <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+            <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
               {effHome?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(effHome) }} className="block max-w-full truncate text-start hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{homeName}</button> : homeName}
             </span>
           </div>
@@ -432,13 +433,13 @@ function DayMatchCard({
           {/* Score / VS */}
           <div className="shrink-0 px-1.5">
             {showScore ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#111313] dark:bg-[#D0FF38] px-2.5 py-0.5 text-xs font-black text-white dark:text-[#111313] font-mono tabular-nums">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink dark:bg-[#D0FF38] px-2.5 py-0.5 text-xs font-black text-white dark:text-ink font-mono tabular-nums">
                 <span>{fixture.match?.home_score ?? 0}</span>
                 <span className="font-sans opacity-70">-</span>
                 <span>{fixture.match?.away_score ?? 0}</span>
               </span>
             ) : (
-              <span className="rounded-lg bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-2 py-0.5 text-[11px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="rounded-lg bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-2 py-0.5 text-[11px] font-black text-muted dark:text-[#B2B9B3]">
                 VS
               </span>
             )}
@@ -446,7 +447,7 @@ function DayMatchCard({
 
           {/* Away Team (Left in RTL) */}
           <div className="flex items-center justify-end gap-2 min-w-0">
-            <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+            <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
               {effAway?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(effAway) }} className="block max-w-full truncate text-end hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{awayName}</button> : awayName}
             </span>
             <TeamAvatar
@@ -466,8 +467,8 @@ function DayMatchCard({
       )}
 
       {/* Footer Info + Compact Actions */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 pt-2">
-        <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] min-w-0">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 dark:border-[#303832]/70 pt-2">
+        <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-muted dark:text-[#B2B9B3] min-w-0">
           {fixture.stadium?.name && (
             <span className="inline-flex items-center gap-1 truncate sm:hidden">
               <MapPin className="size-3 shrink-0" />
@@ -491,7 +492,7 @@ function DayMatchCard({
             <button
               type="button"
               onClick={() => onOpenReschedule?.(fixture)}
-              className="inline-flex h-8 items-center gap-1 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-[#E9ECE7] dark:hover:bg-[#303832] px-2.5 text-[11px] font-black text-[#111313] dark:text-[#F5F7F2] transition cursor-pointer"
+              className="inline-flex h-8 items-center gap-1 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:bg-paper-2 dark:hover:bg-[#303832] px-2.5 text-[11px] font-black text-ink dark:text-on-ink transition cursor-pointer"
             >
               <Calendar className="size-3" />
               <span>{fixture.scheduled_at ? 'تعديل الموعد' : 'تحديد الموعد'}</span>
@@ -502,7 +503,7 @@ function DayMatchCard({
             <button
               type="button"
               onClick={() => onOpenResult?.(fixture)}
-              className="inline-flex h-8 items-center gap-1 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] hover:opacity-90 px-2.5 text-[11px] font-black text-[#111313] shadow-2xs transition cursor-pointer"
+              className="inline-flex h-8 items-center gap-1 rounded-xl bg-lime dark:bg-[#D0FF38] hover:opacity-90 px-2.5 text-[11px] font-black text-lime-ink shadow-2xs transition cursor-pointer"
             >
               <Play className="size-3 fill-current" />
               <span>{isPlayed ? 'تعديل النتيجة' : 'النتيجة'}</span>
@@ -514,7 +515,7 @@ function DayMatchCard({
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="خيارات إضافية"
-              className="grid size-8 place-items-center rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2] transition cursor-pointer"
+              className="grid size-8 place-items-center rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink transition cursor-pointer"
             >
               <MoreVertical className="size-3.5" />
             </button>
@@ -522,7 +523,7 @@ function DayMatchCard({
             {menuOpen && (
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setMenuOpen(false)} />
-                <div className="absolute end-0 bottom-9 z-40 w-48 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-xl space-y-0.5">
+                <div className="absolute end-0 bottom-9 z-40 w-48 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-xl space-y-0.5">
                   {onOpenDetails && (
                     <button
                       type="button"
@@ -530,9 +531,9 @@ function DayMatchCard({
                         setMenuOpen(false)
                         onOpenDetails(fixture)
                       }}
-                      className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] font-bold text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27] cursor-pointer"
                     >
-                      <Eye className="size-3.5 text-[#65706A]" />
+                      <Eye className="size-3.5 text-muted" />
                       <span>عرض التفاصيل</span>
                     </button>
                   )}
@@ -544,7 +545,7 @@ function DayMatchCard({
                       setMenuOpen(false)
                       handleCopyPublicLiveLink(e)
                     }}
-                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] cursor-pointer disabled:opacity-50"
+                    className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] font-bold text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27] cursor-pointer disabled:opacity-50"
                   >
                     {copyingLink ? (
                       <Loader2 className="size-3.5 animate-spin text-[#16834A] dark:text-[#D0FF38]" />
@@ -561,7 +562,7 @@ function DayMatchCard({
                         setMenuOpen(false)
                         onDelegatedLink(fixture)
                       }}
-                      className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[11px] font-bold text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27] cursor-pointer"
                     >
                       <Link2 className="size-3.5 text-blue-600 dark:text-blue-400" />
                       <span>رابط تفويض المندوب</span>
@@ -993,9 +994,9 @@ export default function DayWorkspacePanel({
       return
     }
     if (
-      !window.confirm(
+      !(await appConfirm(
         `سيتم إفراغ فرق ${clearTargets.length} مباراة غير ملعوبة في هذا اليوم مع الإبقاء على قوالب المواعيد. هل تريد المتابعة؟`,
-      )
+      ))
     ) {
       return
     }
@@ -1010,11 +1011,11 @@ export default function DayWorkspacePanel({
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+            <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink truncate">
               برمجة المباريات حسب الأيام
             </h3>
             {orderedGroups.length > 0 && (
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F7F8F5] dark:bg-[#252B27] border border-[#E1E5DF] dark:border-[#303832] px-2.5 py-0.5 text-[11px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-paper dark:bg-[#252B27] border border-line dark:border-[#303832] px-2.5 py-0.5 text-[11px] font-black text-muted dark:text-[#B2B9B3]">
                 {days.length} يوم · {orderedGroups.length} مجموعات
               </span>
             )}
@@ -1047,8 +1048,8 @@ export default function DayWorkspacePanel({
               }}
               className={`inline-flex h-10 items-center gap-1.5 rounded-xl border px-2.5 sm:px-3 text-[11px] sm:text-xs font-black transition cursor-pointer ${
                 batchSelectMode
-                  ? 'border-[#111313] dark:border-[#D0FF38] bg-[#111313] dark:bg-[#D0FF38] text-white dark:text-[#111313]'
-                  : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+                  ? 'border-ink dark:border-[#D0FF38] bg-ink dark:bg-[#D0FF38] text-white dark:text-ink'
+                  : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]'
               }`}
             >
               <ListChecks className="size-4 shrink-0" />
@@ -1086,8 +1087,8 @@ export default function DayWorkspacePanel({
 
       {/* Batch Multi-Select Floating Bar */}
       {batchSelectMode && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#B8F000] dark:border-[#D0FF38]/60 bg-[#B8F000]/16 dark:bg-[#D0FF38]/12 px-3.5 py-2.5">
-          <div className="flex items-center gap-2 text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-lime dark:border-[#D0FF38]/60 bg-lime/16 dark:bg-[#D0FF38]/12 px-3.5 py-2.5">
+          <div className="flex items-center gap-2 text-xs font-black text-ink dark:text-on-ink">
             <ListChecks className="size-4 text-[#1F9D55] dark:text-[#D0FF38]" />
             <span>تم تحديد {batchCheckedIds.length} مباراة</span>
           </div>
@@ -1133,8 +1134,8 @@ export default function DayWorkspacePanel({
 
       {/* Unsaved Draft Slot Save Bar */}
       {draftCount > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/18 dark:bg-[#D0FF38]/14 px-4 py-3 shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-black text-[#111313] dark:text-[#F5F7F2]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-lime dark:border-[#D0FF38] bg-lime/18 dark:bg-[#D0FF38]/14 px-4 py-3 shadow-xs">
+          <div className="flex items-center gap-2 text-xs font-black text-ink dark:text-on-ink">
             <AlertCircle className="size-4 text-[#1F9D55] dark:text-[#D0FF38] shrink-0" />
             <span>لديك {draftCount} تعديلات في توزيع المقاعد بانتظار الحفظ</span>
           </div>
@@ -1182,7 +1183,7 @@ export default function DayWorkspacePanel({
             return (
               <div
                 key={day.dateKey}
-                className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs"
+                className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs"
               >
                 <div className="flex items-center justify-between gap-2 px-3.5 sm:px-4 py-3">
                   <button
@@ -1191,15 +1192,15 @@ export default function DayWorkspacePanel({
                     className="flex items-center gap-2 min-w-0 flex-1 text-start cursor-pointer"
                   >
                     <ChevronDown
-                      className={`size-4 shrink-0 text-[#65706A] dark:text-[#B2B9B3] transition-transform ${
+                      className={`size-4 shrink-0 text-muted dark:text-[#B2B9B3] transition-transform ${
                         isCollapsed ? '' : 'rotate-180'
                       }`}
                     />
-                    <Calendar className="size-4 shrink-0 text-[#111313] dark:text-[#D0FF38]" />
-                    <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
-                      {day.meta.dayTitle} – {day.meta.fullLabel}
+                    <Calendar className="size-4 shrink-0 text-ink dark:text-[#D0FF38]" />
+                    <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
+                      {day.meta.dayTitle}: {day.meta.fullLabel}
                     </span>
-                    <span className="rounded-full bg-[#F7F8F5] dark:bg-[#252B27] px-2 py-0.5 text-[10px] font-black text-[#65706A] dark:text-[#B2B9B3] shrink-0">
+                    <span className="rounded-full bg-paper dark:bg-[#252B27] px-2 py-0.5 text-[10px] font-black text-muted dark:text-[#B2B9B3] shrink-0">
                       {day.matchCount}
                     </span>
                   </button>
@@ -1218,7 +1219,7 @@ export default function DayWorkspacePanel({
                     <button
                       type="button"
                       onClick={() => onSelectDayKey?.(day.dateKey)}
-                      className="rounded-lg bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 px-2.5 py-1 text-[10px] font-black text-[#111313] dark:text-[#D0FF38] hover:bg-[#B8F000]/45 transition cursor-pointer"
+                      className="rounded-lg bg-lime/25 dark:bg-[#D0FF38]/15 px-2.5 py-1 text-[10px] font-black text-lime-ink dark:text-[#D0FF38] hover:bg-lime/45 transition cursor-pointer"
                     >
                       برمجة اليوم ←
                     </button>
@@ -1226,9 +1227,9 @@ export default function DayWorkspacePanel({
                 </div>
 
                 {!isCollapsed && (
-                  <div className="border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 p-2.5 sm:p-3 space-y-2">
+                  <div className="border-t border-line/70 dark:border-[#303832]/70 p-2.5 sm:p-3 space-y-2">
                     {day.items.length === 0 ? (
-                      <p className="py-4 text-center text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                      <p className="py-4 text-center text-xs font-bold text-muted dark:text-[#B2B9B3]">
                         لا توجد مباريات مبرمجة في هذا اليوم بعد — اضغط «برمجة اليوم» لإضافة أو نقل مباريات.
                       </p>
                     ) : (
@@ -1322,15 +1323,15 @@ export default function DayWorkspacePanel({
         /* ACTIVE DAY 3-AREA INTERACTIVE SCHEDULING WORKSPACE */
         <div className="space-y-3.5">
           {/* AREA (A): Active Day Info + Multi-Group Selector Bar */}
-          <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 space-y-3 shadow-2xs">
+          <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3.5 space-y-3 shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                <p className="text-xs sm:text-sm font-black text-ink dark:text-on-ink truncate">
                   {selectedDayKey === 'unscheduled'
                     ? 'مباريات بدون موعد'
                     : `${activeDayObj?.meta?.dayTitle || 'اليوم'} — ${activeDayObj?.meta?.fullLabel || selectedDayKey}`}
                 </p>
-                <p className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] mt-0.5">
+                <p className="text-[11px] font-bold text-muted dark:text-[#B2B9B3] mt-0.5">
                   {activeDayFixtures.length} مباراة على هذا اليوم
                   {groupCountMap.size > 0 ? ` · ${groupCountMap.size} ${groupCountMap.size === 1 ? 'مجموعة' : 'مجموعات'}` : ''}
                 </p>
@@ -1346,8 +1347,8 @@ export default function DayWorkspacePanel({
                     }}
                     className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-black transition cursor-pointer ${
                       slotEditMode
-                        ? 'border-[#111313] dark:border-[#D0FF38] bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313]'
-                        : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]'
+                        ? 'border-ink dark:border-[#D0FF38] bg-lime dark:bg-[#D0FF38] text-lime-ink'
+                        : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink'
                     }`}
                   >
                     <MousePointerClick className="size-3.5" />
@@ -1359,7 +1360,7 @@ export default function DayWorkspacePanel({
                   <button
                     type="button"
                     onClick={() => setBatchModalOpen(true)}
-                    className="inline-flex h-8 items-center gap-1 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] hover:bg-[#E9ECE7] dark:hover:bg-[#303832] px-2.5 text-[11px] font-black text-[#111313] dark:text-[#F5F7F2] transition cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] hover:bg-paper-2 dark:hover:bg-[#303832] px-2.5 text-[11px] font-black text-ink dark:text-on-ink transition cursor-pointer"
                   >
                     <CalendarRange className="size-3.5 text-[#1F9D55] dark:text-[#D0FF38]" />
                     <span>{activeDayFixtures.length > 0 ? 'تعديل موعد اليوم' : 'نقل مباريات لهذا اليوم'}</span>
@@ -1370,7 +1371,7 @@ export default function DayWorkspacePanel({
 
             {/* Multi-Group Selection Chips */}
             {(orderedGroups.length > 0 || knockoutOnDayCount > 0) && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70">
+              <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-line/70 dark:border-[#303832]/70">
                 <button
                   type="button"
                   onClick={() => {
@@ -1379,8 +1380,8 @@ export default function DayWorkspacePanel({
                   }}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[11px] font-black transition cursor-pointer ${
                     selectedGroupIds.length === 0 && !showKnockoutOnly
-                      ? 'border-[#111313] dark:border-[#D0FF38] bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313]'
-                      : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
+                      ? 'border-ink dark:border-[#D0FF38] bg-lime dark:bg-[#D0FF38] text-lime-ink'
+                      : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]'
                   }`}
                 >
                   <Layers className="size-3" />
@@ -1401,8 +1402,8 @@ export default function DayWorkspacePanel({
                         active
                           ? gc.activePillCls
                           : countOnDay > 0
-                            ? 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
-                            : 'border-[#E1E5DF]/60 dark:border-[#303832]/60 bg-[#F7F8F5]/60 dark:bg-[#252B27]/50 text-[#65706A] dark:text-[#B2B9B3] opacity-75'
+                            ? 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink hover:bg-paper dark:hover:bg-[#252B27]'
+                            : 'border-line/60 dark:border-[#303832]/60 bg-paper/60 dark:bg-[#252B27]/50 text-muted dark:text-[#B2B9B3] opacity-75'
                       }`}
                     >
                       <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: gc.hex }} />
@@ -1419,7 +1420,7 @@ export default function DayWorkspacePanel({
                     className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[11px] font-black transition cursor-pointer ${
                       showKnockoutOnly
                         ? 'border-amber-500 bg-amber-500/18 text-amber-900 dark:text-amber-200'
-                        : 'border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2]'
+                        : 'border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink'
                     }`}
                   >
                     <Trophy className="size-3 text-amber-500" />
@@ -1434,36 +1435,36 @@ export default function DayWorkspacePanel({
           <div className="grid gap-4 xl:grid-cols-[310px_minmax(0,1fr)] items-start">
             {/* AREA (B): Teams Pool for Selected Group(s) on Active Day */}
             {teamsPoolByGroup.length > 0 && !showKnockoutOnly && (
-              <aside className="xl:sticky xl:top-4 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs overflow-hidden">
+              <aside className="xl:sticky xl:top-4 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setMobilePoolOpen((v) => !v)}
                   className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-start xl:cursor-default cursor-pointer"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-lime/25 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]">
                       <Users className="size-4" />
                     </span>
                     <div className="min-w-0">
-                      <h4 className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] truncate">
+                      <h4 className="text-xs sm:text-sm font-black text-ink dark:text-on-ink truncate">
                         فرق المجموعات المتاحة
                       </h4>
-                      <p className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                      <p className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                         {effectiveSlotEditing ? 'اضغط فريقين للتعبئة أو اسحب للمباراة' : 'حالة برمجة الفرق في هذا اليوم'}
                       </p>
                     </div>
                   </div>
                   <ChevronDown
-                    className={`size-4 shrink-0 text-[#65706A] xl:hidden transition-transform ${
+                    className={`size-4 shrink-0 text-muted xl:hidden transition-transform ${
                       mobilePoolOpen || effectiveSlotEditing ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
 
-                <div className={`${mobilePoolOpen || effectiveSlotEditing ? 'block' : 'hidden xl:block'} border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 p-3 space-y-3`}>
+                <div className={`${mobilePoolOpen || effectiveSlotEditing ? 'block' : 'hidden xl:block'} border-t border-line/70 dark:border-[#303832]/70 p-3 space-y-3`}>
                   {/* Active 2-Tap Selection Helper Banner */}
                   {selectedPoolTeam && (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/18 dark:bg-[#D0FF38]/14 px-2.5 py-2 text-[11px] font-black text-[#111313] dark:text-[#F5F7F2]">
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-lime dark:border-[#D0FF38] bg-lime/18 dark:bg-[#D0FF38]/14 px-2.5 py-2 text-[11px] font-black text-lime-ink dark:text-on-ink">
                       <span className="truncate">
                         اختر الخصم من نفس المجموعة أو اضغط مقعداً: <strong>{selectedPoolTeam.name}</strong>
                       </span>
@@ -1481,14 +1482,14 @@ export default function DayWorkspacePanel({
                     {teamsPoolByGroup.map((grpSection) => (
                       <div key={grpSection.group.id} className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2 px-0.5">
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-black text-[#111313] dark:text-[#F5F7F2]">
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-black text-ink dark:text-on-ink">
                             <span
                               className="size-2 shrink-0 rounded-full"
                               style={{ backgroundColor: grpSection.color.hex }}
                             />
                             <span>{grpSection.title}</span>
                           </span>
-                          <span className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                          <span className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                             {grpSection.teams.length} فرق
                           </span>
                         </div>
@@ -1515,8 +1516,8 @@ export default function DayWorkspacePanel({
                                 }}
                                 className={`flex items-center justify-between gap-2 rounded-xl border border-s-4 px-2.5 py-2 transition cursor-pointer ${
                                   isPicked
-                                    ? 'border-[#B8F000] dark:border-[#D0FF38] bg-[#B8F000]/20 dark:bg-[#D0FF38]/16 ring-1 ring-[#B8F000]'
-                                    : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5]/75 dark:bg-[#252B27]/75 hover:bg-[#F7F8F5] dark:hover:bg-[#252B27]'
+                                    ? 'border-lime dark:border-[#D0FF38] bg-lime/20 dark:bg-[#D0FF38]/16 ring-1 ring-lime'
+                                    : 'border-line dark:border-[#303832] bg-paper/75 dark:bg-[#252B27]/75 hover:bg-paper dark:hover:bg-[#252B27]'
                                 }`}
                                 style={{ borderInlineStartColor: grpSection.color.hex }}
                               >
@@ -1529,7 +1530,7 @@ export default function DayWorkspacePanel({
                                       openTeam(team)
                                     }}
                                   />
-                                  <span className="truncate text-[11px] font-black text-[#111313] dark:text-[#F5F7F2]">
+                                  <span className="truncate text-[11px] font-black text-ink dark:text-on-ink">
                                     {team?.id != null ? <button type="button" draggable={false} onClick={(e) => { e.stopPropagation(); openTeam(team) }} className="block max-w-full truncate text-start hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{team.name}</button> : team.name}
                                   </span>
                                 </div>
@@ -1540,12 +1541,12 @@ export default function DayWorkspacePanel({
                                       {entries[0].time}
                                     </span>
                                   ) : (
-                                    <span className="rounded-md bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] px-1.5 py-0.5 text-[9px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                                    <span className="rounded-md bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] px-1.5 py-0.5 text-[9px] font-bold text-muted dark:text-[#B2B9B3]">
                                       متاح
                                     </span>
                                   )}
                                   {effectiveSlotEditing && (
-                                    <GripVertical className="size-3.5 text-[#65706A]/50 hidden sm:inline" />
+                                    <GripVertical className="size-3.5 text-muted/50 hidden sm:inline" />
                                   )}
                                 </div>
                               </div>
@@ -1562,17 +1563,17 @@ export default function DayWorkspacePanel({
             {/* AREA (C): Active Day's Matches Grouped by Group */}
             <div className="min-w-0 space-y-3">
               {groupedSections.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-8 text-center space-y-3">
-                  <div className="mx-auto grid size-11 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
+                <div className="rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-8 text-center space-y-3">
+                  <div className="mx-auto grid size-11 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]">
                     <CalendarPlus className="size-5" />
                   </div>
                   <div>
-                    <p className="text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                    <p className="text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                       {selectedGroupIds.length > 0
                         ? 'لا توجد مباريات للمجموعة المحددة في هذا اليوم'
                         : 'لا توجد مباريات مبرمجة في هذا اليوم بعد'}
                     </p>
-                    <p className="mt-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="mt-1 text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
                       يمكنك نقل مباريات غير منجزة إلى هذا اليوم أو إنشاء قوالب/جدول يبدأ من هذا التاريخ.
                     </p>
                   </div>
@@ -1599,11 +1600,11 @@ export default function DayWorkspacePanel({
                 groupedSections.map((sec) => (
                   <div
                     key={sec.key}
-                    className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs"
+                    className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs"
                   >
                     <div
-                      className={`flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#E1E5DF]/70 dark:border-[#303832]/70 ${
-                        sec.color ? sec.color.headerBgCls : 'bg-[#F7F8F5] dark:bg-[#252B27]'
+                      className={`flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-line/70 dark:border-[#303832]/70 ${
+                        sec.color ? sec.color.headerBgCls : 'bg-paper dark:bg-[#252B27]'
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -1615,14 +1616,14 @@ export default function DayWorkspacePanel({
                         ) : (
                           <Trophy className="size-3.5 shrink-0 text-amber-500" />
                         )}
-                        <h4 className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                        <h4 className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                           {sec.title}
                         </h4>
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
                             sec.color
                               ? sec.color.badgeCls
-                              : 'bg-white dark:bg-[#1B201D] text-[#65706A] dark:text-[#B2B9B3]'
+                              : 'bg-white dark:bg-[#1B201D] text-muted dark:text-[#B2B9B3]'
                           }`}
                         >
                           {sec.items.length} مباريات

@@ -20,7 +20,7 @@ export default function PricingCta() {
           {isAuthenticated ? (
             <Link
               to={homeForRole(user.role)}
-              className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-green-500 px-7 text-sm font-bold text-white shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0"
+              className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-lime px-7 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0"
             >
               <LayoutDashboard className="size-5" />
               {t('pricing.page.ctaDashboard')}
@@ -29,7 +29,7 @@ export default function PricingCta() {
             <>
               <Link
                 to="/register"
-                className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-green-500 px-7 text-sm font-bold text-white shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0"
+                className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-2xl bg-lime px-7 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 active:translate-y-0"
               >
                 <UserPlus className="size-5" />
                 {t('pricing.page.ctaGuest')}

@@ -70,7 +70,7 @@ export default function PlayerHeader({ player, onShareClick }) {
   const statusMeta = formatStatusArabic(player.status)
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-7 text-[#111313] dark:text-[#F5F7F2] shadow-sm">
+    <div className="relative overflow-hidden rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-7 text-ink dark:text-on-ink shadow-sm">
       <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6">
         {/* Avatar Frame with Glowing Shield/Circle Effect */}
         <div className="relative shrink-0">
@@ -137,7 +137,7 @@ export default function PlayerHeader({ player, onShareClick }) {
 
           {/* Player Name */}
           <div className="flex items-center justify-center md:justify-start gap-2">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#111313] dark:text-[#F5F7F2] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-ink dark:text-on-ink tracking-tight">
               {player.name}
             </h1>
             <CheckCircle2 className="size-5 sm:size-6 text-emerald-400 fill-emerald-500/20 shrink-0" title="لاعب موثق رسمياً" />
@@ -149,7 +149,7 @@ export default function PlayerHeader({ player, onShareClick }) {
               player.team.id != null ? (
                 <Link
                   to={`/teams/${player.team.id}`}
-                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/50 px-3.5 py-1.5 text-xs font-bold text-slate-200 transition-all shadow-sm"
+                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/50 px-3.5 py-1.5 text-xs font-bold text-slate-200 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-sm"
                 >
                   <TeamLogo team={player.team} className="size-6 rounded-lg" />
                   <span className="group-hover:text-emerald-300 transition-colors">
@@ -181,29 +181,29 @@ export default function PlayerHeader({ player, onShareClick }) {
           </div>
 
           {/* Secondary Physical Attributes (Foot, Height, Weight, Age) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold text-slate-400 border-t border-[#E1E5DF] dark:border-[#303832] pt-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold text-slate-400 border-t border-line dark:border-[#303832] pt-3">
             {player.preferred_foot && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] px-2.5 py-1">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
                 <Footprints className="size-3.5 text-emerald-400" />
-                <span>القدم: <strong className="text-[#111313] dark:text-[#F5F7F2]">{formatFootArabic(player.preferred_foot)}</strong></span>
+                <span>القدم: <strong className="text-ink dark:text-on-ink">{formatFootArabic(player.preferred_foot)}</strong></span>
               </div>
             )}
             {player.height_cm && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] px-2.5 py-1">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
                 <Ruler className="size-3.5 text-amber-400" />
-                <span>الطول: <strong className="text-[#111313] dark:text-[#F5F7F2]">{player.height_cm} سم</strong></span>
+                <span>الطول: <strong className="text-ink dark:text-on-ink">{player.height_cm} سم</strong></span>
               </div>
             )}
             {player.weight_kg && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] px-2.5 py-1">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
                 <Weight className="size-3.5 text-sky-400" />
-                <span>الوزن: <strong className="text-[#111313] dark:text-[#F5F7F2]">{player.weight_kg} كغ</strong></span>
+                <span>الوزن: <strong className="text-ink dark:text-on-ink">{player.weight_kg} كغ</strong></span>
               </div>
             )}
             {player.age && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] px-2.5 py-1">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
                 <Calendar className="size-3.5 text-teal-400" />
-                <span>العمر: <strong className="text-[#111313] dark:text-[#F5F7F2]">{player.age} سنة</strong></span>
+                <span>العمر: <strong className="text-ink dark:text-on-ink">{player.age} سنة</strong></span>
               </div>
             )}
           </div>
@@ -215,7 +215,7 @@ export default function PlayerHeader({ player, onShareClick }) {
             type="button"
             onClick={onShareClick}
             aria-label="مشاركة بطاقة اللاعب"
-            className="flex w-full md:w-auto items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 px-5 py-2.5 text-sm font-black text-[#111313] shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+            className="flex w-full md:w-auto items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-5 py-2.5 text-sm font-black text-lime-ink shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98] cursor-pointer"
           >
             <Share2 className="size-4" />
             <span>مشاركة بطاقة اللاعب</span>

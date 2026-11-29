@@ -45,7 +45,7 @@ export default function ManagerTournaments() {
     const confirmed = tournament.my_registration === 'registered'
     const confirmKey = confirmed ? 'manager.tournaments.cancelRegisteredConfirm' : 'manager.tournaments.cancelConfirm'
     const successKey = confirmed ? 'manager.tournaments.cancelRegisteredSuccess' : 'manager.tournaments.cancelSuccess'
-    if (!window.confirm(t(confirmKey))) return
+    if (!(await appConfirm(t(confirmKey)))) return
     setBusy(`cancel-${tournament.id}`)
     try {
       await api.delete(`/manager/tournaments/${tournament.id}/register`)
@@ -171,7 +171,7 @@ export default function ManagerTournaments() {
             return (
               <div
                 key={tour.id}
-                className="flex flex-col rounded-3xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
+                className="flex flex-col rounded-3xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -181,7 +181,7 @@ export default function ManagerTournaments() {
                     <div className="min-w-0">
                       <p className="truncate text-sm font-extrabold text-slate-900">{tour.name}</p>
                       <p className="text-[11px] font-semibold text-slate-400">
-                        {tour.edition || ''} {tour.category || ''} • {t(`committee.tournaments.formats.${tour.tournament_format}`)}
+                        {tour.edition || ''} {tour.category || ''}، {t(`committee.tournaments.formats.${tour.tournament_format}`)}
                       </p>
                     </div>
                   </div>
@@ -194,7 +194,7 @@ export default function ManagerTournaments() {
                     {t('committee.detail.teamsCount', { count: registered })}
                     <span className="text-slate-300">/</span>
                     {max}
-                    {remaining > 0 && <span className="text-slate-400">• {t('manager.tournaments.remaining', { count: remaining })}</span>}
+                    {remaining > 0 && <span className="text-slate-400">، {t('manager.tournaments.remaining', { count: remaining })}</span>}
                   </div>
                   {(start || end) && (
                     <div className="flex items-center gap-2.5 text-xs font-bold text-slate-600">

@@ -182,7 +182,7 @@ function NewBookingModal({ open, onClose, onSaved }) {
             <option value="">{t('dash.chooseAField')}</option>
             {stadiums.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name} — {s.city} {s.price_per_team ? t('dash.perTeamPrice', { price: s.price_per_team }) : ''}
+                {s.name}، {s.city} {s.price_per_team ? t('dash.perTeamPrice', { price: s.price_per_team }) : ''}
               </option>
             ))}
           </select>
@@ -199,7 +199,7 @@ function NewBookingModal({ open, onClose, onSaved }) {
                 key={t.value}
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, booking_type: t.value }))}
-                className={`flex-1 rounded-xl border px-3 py-2.5 text-xs font-bold transition-all ${
+                className={`flex-1 rounded-xl border px-3 py-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   form.booking_type === t.value
                     ? 'border-green-500 bg-green-50 text-green-700'
                     : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
@@ -222,7 +222,7 @@ function NewBookingModal({ open, onClose, onSaved }) {
                 key={t.value}
                 type="button"
                 onClick={() => handleReservationTypeChange(t.value)}
-                className={`flex-1 rounded-xl border px-3 py-2.5 text-xs font-bold transition-all ${
+                className={`flex-1 rounded-xl border px-3 py-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   form.reservation_type === t.value
                     ? 'border-green-500 bg-green-50 text-green-700'
                     : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
@@ -388,7 +388,7 @@ function BookingDetail({ booking, onClose, onCancel, onConvert }) {
             <p className="mt-3 text-lg font-black">{typeof terrain.name === 'string' ? terrain.name : t('dash.field3')}</p>
             <p className="mt-0.5 flex items-center justify-center gap-1 text-xs font-semibold text-white/60">
               <MapPin className="size-3.5" />
-              {typeof terrain.city === 'string' ? terrain.city : '—'} {typeof terrain.type === 'string' ? `• ${terrain.type}` : ''}
+              {typeof terrain.city === 'string' ? terrain.city : '—'} {typeof terrain.type === 'string' ? `، ${terrain.type}` : ''}
             </p>
           </div>
 
@@ -451,9 +451,9 @@ function BookingDetail({ booking, onClose, onCancel, onConvert }) {
                     <div
                       key={d.date}
                       onClick={() => !d.is_past && setSelectedMatchDate(d.date)}
-                      className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+                      className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                         isChosen
-                          ? 'bg-green-600 text-white shadow-xs'
+                          ? 'bg-lime text-lime-ink shadow-xs'
                           : d.is_today
                           ? 'bg-green-100 text-green-800 font-bold'
                           : d.is_next
@@ -544,7 +544,7 @@ export default function Bookings() {
   )
 
   const convert = async (b, dateOverride) => {
-    if (!window.confirm(t('dash.convertThisBookingIntoAMatchRequestLookingForAnOpponent'))) return
+    if (!(await appConfirm(t('dash.convertThisBookingIntoAMatchRequestLookingForAnOpponent')))) return
     setBusyId(b.id)
     try {
       const payload = dateOverride ? { date: dateOverride } : {}
@@ -605,7 +605,7 @@ export default function Bookings() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {[
           { label: t('dash.upcoming'), value: Number(counts.upcoming) || 0, icon: CalendarCheck, color: 'text-green-600', bg: 'bg-green-50' },
           { label: t('dash.past'), value: Number(counts.past) || 0, icon: Clock, color: 'text-sky-600', bg: 'bg-sky-50' },
@@ -632,7 +632,7 @@ export default function Bookings() {
             key={t.key}
             type="button"
             onClick={() => setCategory(t.key)}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               category === t.key
                 ? 'bg-slate-900 text-white shadow'
                 : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300'
@@ -654,9 +654,9 @@ export default function Bookings() {
             key={t.key}
             type="button"
             onClick={() => setType(t.key)}
-            className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            className={`rounded-full px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
               type === t.key
-                ? 'bg-green-500 text-white shadow'
+                ? 'bg-lime text-lime-ink shadow'
                 : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300'
             }`}
           >

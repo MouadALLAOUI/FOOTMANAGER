@@ -74,7 +74,7 @@ export default function OrganizerSection() {
               return (
                 <div
                   key={idx}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-md transition-all duration-300 hover:border-green-400/40 hover:bg-white/[0.08]"
+                  className="group rounded-2xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-md transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:border-green-400/40 hover:bg-white/[0.08]"
                 >
                   <div className="flex items-start gap-4">
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-green-500/20 text-green-400 ring-1 ring-green-400/30 transition-transform duration-300 group-hover:scale-110">
@@ -99,7 +99,7 @@ export default function OrganizerSection() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ripple inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 px-8 text-sm font-black text-white shadow-[0_16px_36px_rgba(16,185,129,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-400 hover:shadow-[0_20px_45px_rgba(16,185,129,0.55)] sm:w-auto"
+              className="btn-ripple inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-2xl bg-lime px-8 text-sm font-black text-lime-ink shadow-[0_16px_36px_rgba(16,185,129,0.4)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-emerald-400 hover:shadow-[0_20px_45px_rgba(16,185,129,0.55)] sm:w-auto"
             >
               <FontAwesomeIcon icon={faWhatsapp} className="size-5" />
               <span>

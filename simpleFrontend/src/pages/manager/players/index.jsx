@@ -324,7 +324,7 @@ function PlayerModal({ open, onClose, editing, initial, onSaved }) {
                         setPreviewUrl(p.image_thumbnail_url || p.image_url)
                         setPresetModalOpen(false)
                       }}
-                      className="group flex flex-col items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 transition-all hover:border-violet-400 hover:shadow-md hover:ring-2 hover:ring-violet-400/20 active:scale-95"
+                      className="group flex flex-col items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-violet-400 hover:shadow-md hover:ring-2 hover:ring-violet-400/20 active:scale-95"
                     >
                       <img
                         src={p.image_thumbnail_url || p.image_url}
@@ -358,7 +358,7 @@ function PlayerRow({ p, busyId, onOpen, onEdit, onRemove }) {
 
   return (
     <div
-      className="group flex cursor-pointer items-center gap-4 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
+      className="group flex cursor-pointer items-center gap-4 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
       onClick={() => onOpen(p)}
     >
       {p.photo_thumbnail_url || p.photo_url ? (
@@ -393,7 +393,7 @@ function PlayerRow({ p, busyId, onOpen, onEdit, onRemove }) {
         </div>
         <p className="text-[11px] font-semibold text-slate-400">
           {positionLabels[p.position] || p.position || t('dash.player')}
-          {p.phone ? ' • ' : ''}
+          {p.phone ? '، ' : ''}
           {p.phone}
         </p>
       </div>
@@ -497,7 +497,7 @@ export default function Players() {
     })
 
   const remove = async (p) => {
-    if (!window.confirm(t('dash.removePlayerConfirm', { name: p.name }))) return
+    if (!(await appConfirm(t('dash.removePlayerConfirm', { name: p.name })))) return
     setBusyId(p.id)
     try {
       await api.delete(`/manager/players/${p.id}`)
@@ -565,7 +565,7 @@ export default function Players() {
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder={t('dash.searchByNameNumberOrPhone')}
                     aria-label={t('dash.searchByNameNumberOrPhone2')}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pe-9 ps-10 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pe-9 ps-10 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10"
                   />
                   {search && (
                     <button
@@ -584,7 +584,7 @@ export default function Players() {
                       key={c.value}
                       type="button"
                       onClick={() => setPosition(c.value)}
-                      className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all ${
+                      className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                         position === c.value
                           ? 'bg-slate-900 text-white'
                           : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300'

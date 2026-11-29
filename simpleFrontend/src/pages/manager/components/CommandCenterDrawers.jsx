@@ -54,7 +54,7 @@ export function MatchDrawer() {
   const mine = isHost(m, myTeamId)
 
   const cancel = async () => {
-    if (!window.confirm(t('ov.drawers.cancelMatchConfirm'))) return
+    if (!(await appConfirm(t('ov.drawers.cancelMatchConfirm')))) return
     setBusy(true)
     try {
       await api.delete(`/manager/match-requests/${m.id}`)
@@ -238,7 +238,7 @@ export function BookingDrawer() {
             <p className="mt-3 text-lg font-black">{typeof terrain.name === 'string' ? terrain.name : 'ملعب'}</p>
             <p className="mt-0.5 flex items-center justify-center gap-1 text-xs font-semibold text-white/60">
               <MapPin className="size-3.5" />
-              {typeof terrain.city === 'string' ? terrain.city : '—'} {typeof terrain.type === 'string' ? `• ${terrain.type}` : ''}
+              {typeof terrain.city === 'string' ? terrain.city : '—'} {typeof terrain.type === 'string' ? `، ${terrain.type}` : ''}
             </p>
           </div>
 
@@ -277,9 +277,9 @@ export function BookingDrawer() {
                     <div
                       key={d.date}
                       onClick={() => !d.is_past && setSelectedMatchDate(d.date)}
-                      className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-all ${
+                      className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                         isChosen
-                          ? 'bg-green-600 text-white shadow-xs'
+                          ? 'bg-lime text-lime-ink shadow-xs'
                           : d.is_today
                           ? 'bg-green-100 text-green-800 font-bold'
                           : d.is_next
@@ -711,7 +711,7 @@ export function BookTerrainDrawer() {
             <p className="truncate text-sm font-extrabold text-slate-900">{typeof terrain.name === 'string' ? terrain.name : 'ملعب'}</p>
             <p className="flex items-center gap-1 text-[11px] font-semibold text-slate-400">
               <MapPin className="size-3 text-green-500" />
-              {typeof terrain.city === 'string' ? terrain.city : '—'} {typeof terrain.type === 'string' ? `• ${terrain.type}` : ''}
+              {typeof terrain.city === 'string' ? terrain.city : '—'} {typeof terrain.type === 'string' ? `، ${terrain.type}` : ''}
             </p>
             {typeof terrain.price_per_team === 'number' && terrain.price_per_team > 0 && (
               <p className="text-[11px] font-black text-slate-700">{terrain.price_per_team} {t('ov.common.perTeam')}</p>
@@ -730,7 +730,7 @@ export function BookTerrainDrawer() {
                 key={o.value}
                 type="button"
                 onClick={() => setType(o.value)}
-                className={`flex-1 rounded-xl border px-3 py-2.5 text-xs font-bold transition-all ${
+                className={`flex-1 rounded-xl border px-3 py-2.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   type === o.value
                     ? 'border-green-500 bg-green-50 text-green-700'
                     : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
@@ -883,7 +883,7 @@ export function CreateMatchDrawer() {
               key={m.key}
               type="button"
               onClick={() => setMode(m.key)}
-              className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+              className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 mode === m.key ? 'bg-white text-slate-900 shadow' : 'text-slate-500 hover:text-slate-700'
               }`}
             >
@@ -898,7 +898,7 @@ export function CreateMatchDrawer() {
               <option value="">{t('ov.drawers.chooseStadiumPlaceholder')}</option>
               {stadiums.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.name} — {s.city} {s.price_per_team ? `(${s.price_per_team} ${t('ov.common.currency')})` : ''}
+                  {s.name}، {s.city} {s.price_per_team ? `(${s.price_per_team} ${t('ov.common.currency')})` : ''}
                 </option>
               ))}
             </select>
@@ -1019,13 +1019,13 @@ export function InviteDrawer() {
                     key={m.id}
                     type="button"
                     onClick={() => setMatchId(String(m.id))}
-                    className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-start transition-all ${
+                    className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       selected ? 'border-green-500 bg-green-50' : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                   >
                     <span
-                      className={`grid size-6 shrink-0 place-items-center rounded-full border transition-all ${
-                        selected ? 'border-green-500 bg-green-500 text-white' : 'border-slate-300 text-transparent'
+                      className={`grid size-6 shrink-0 place-items-center rounded-full border transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
+                        selected ? 'border-green-500 bg-lime text-lime-ink' : 'border-slate-300 text-transparent'
                       }`}
                     >
                       <CheckCircle2 className="size-3.5" />

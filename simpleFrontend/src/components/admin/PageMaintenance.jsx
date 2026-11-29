@@ -82,7 +82,7 @@ export default function PageMaintenance() {
   }
 
   const deletePage = async (path) => {
-    if (!confirm('هل تريد حذف إعداد صيانة هذه الصفحة؟')) return
+    if (!(await appConfirm('هل تريد حذف إعداد صيانة هذه الصفحة؟'))) return
     setBusy(path)
     setMsg('')
     setError('')

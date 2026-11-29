@@ -64,14 +64,14 @@ export default function KnockoutOptionModal({
             type="button"
             disabled={busy}
             onClick={() => onConfirm(id)}
-            className={`group relative flex flex-col gap-2 rounded-2xl bg-gradient-to-br p-4 text-start ring-1 transition-all hover:-translate-y-0.5 hover:shadow-lg ${cls}`}
+            className={`group relative flex flex-col gap-2 rounded-2xl bg-gradient-to-br p-4 text-start ring-1 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:-translate-y-0.5 hover:shadow-lg ${cls}`}
           >
             {recommended && (
               <span className="absolute end-3 top-3 rounded-full bg-amber-400/90 px-2 py-0.5 text-[10px] font-black text-white">
                 {t(recommendedKey)}
               </span>
             )}
-            <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-[0_8px_20px_rgba(16,185,129,0.35)]">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-lime text-lime-ink shadow-[0_8px_20px_rgba(16,185,129,0.35)]">
               <Icon className="size-5" />
             </span>
             <span className="text-sm font-black text-slate-900">{t(itemTitle)}</span>

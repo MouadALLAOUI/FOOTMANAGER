@@ -40,7 +40,7 @@ export default function Facilities() {
   }
 
   const remove = async (id) => {
-    if (!window.confirm(t('dash.permanentlyDeleteThisFacility'))) return
+    if (!(await appConfirm(t('dash.permanentlyDeleteThisFacility')))) return
     setDeleting(id)
     try {
       const res = await api.delete(`/admin/facilities/${id}`)
@@ -79,7 +79,7 @@ export default function Facilities() {
           {facilities.map((f, i) => (
             <div
               key={f.id}
-              className="fade-in group rounded-3xl bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/60 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+              className="fade-in group rounded-3xl bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/60 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-xl"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <div className="flex items-center gap-4">

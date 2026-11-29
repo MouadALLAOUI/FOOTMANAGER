@@ -1,24 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Check,
-  ListChecks,
-  Pencil,
-  Plus,
-  RotateCcw,
-  Trash2,
-  UserPlus,
-  Wallet,
-  X,
-  CalendarDays,
-  Copy,
-  Phone,
-  Users,
-  Search,
-  SlidersHorizontal,
-  ChevronLeft,
-  MoreVertical,
-} from 'lucide-react'
+import { Check, ListChecks, Pencil, Plus, RotateCcw, Trash2, UserPlus, Wallet, X, CalendarDays, Copy, Phone, Users, Search, SlidersHorizontal, ChevronLeft, MoreVertical, CircleCheck } from 'lucide-react'
 import { useProfileModal } from '../../../components/profile/ProfileModalContext'
 import api from '../../../api/client'
 import { useApi } from '../../../hooks/useApi'
@@ -33,6 +15,7 @@ import QuickShareCard from '../../../components/tournaments/QuickShareCard'
 import { matchesArabicSearch } from '../../../lib/searchUtils'
 import { formatGroupName } from '../../../lib/groupNames'
 import { getGroupColor } from '../../../lib/groupColors'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 function getGroupBadge(group, orderedGroups = []) {
   const color = getGroupColor(group, orderedGroups)
@@ -232,7 +215,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
 
   const removeTeam = async (targetId) => {
     if (!targetId) return
-    if (!window.confirm(t('committee.detail.removeTeamConfirm'))) return
+    if (!(await appConfirm(t('committee.detail.removeTeamConfirm')))) return
     setBusy(`remove-${targetId}`)
     try {
       await api.delete(`/committee/tournaments/${tournament.id}/teams/${targetId}`)
@@ -246,7 +229,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
   }
 
   const bulkRemove = async () => {
-    if (!window.confirm(t('committee.detail.bulkRemoveConfirm', { count: bulkSelected.length }))) return
+    if (!(await appConfirm(t('committee.detail.bulkRemoveConfirm', { count: bulkSelected.length })))) return
     setBusy('bulkRemove')
     try {
       await Promise.all(
@@ -308,7 +291,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
       {/* Header matching reference image: Title + count + action buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-10 place-items-center rounded-2xl bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]">
+          <span className="grid size-10 place-items-center rounded-2xl bg-lime/30 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]">
             <Users className="size-5" />
           </span>
           <div>
@@ -328,9 +311,9 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
           <Badge variant={over ? 'danger' : capped && remaining > 0 ? 'warning' : 'success'}>
             {t('committee.detail.teamsCount', { count })}
             {over
-              ? ` • ${t('committee.detail.teamsOverLimit', { max: expected })}`
+              ? `، ${t('committee.detail.teamsOverLimit', { max: expected })}`
               : capped && remaining > 0
-                ? ` • ${t('committee.detail.remaining', { count: remaining })}`
+                ? `، ${t('committee.detail.remaining', { count: remaining })}`
                 : ''}
           </Badge>
           {(teams || []).length > 0 && (
@@ -382,7 +365,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
               onClick={() => setSelectedGroupFilter('all')}
               className={`shrink-0 h-8 px-3.5 rounded-full text-xs font-black transition active:scale-95 cursor-pointer ${
                 selectedGroupFilter === 'all'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-lime text-lime-ink shadow-xs'
                   : 'bg-white dark:bg-[#1B201D] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300'
               }`}
             >
@@ -414,7 +397,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                 onClick={() => setSelectedGroupFilter('unassigned')}
                 className={`shrink-0 h-8 px-3 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer ${
                   selectedGroupFilter === 'unassigned'
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-lime text-lime-ink shadow-xs'
                     : 'bg-white dark:bg-[#1B201D] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800'
                 }`}
               >
@@ -472,7 +455,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                               onClick={(e) => {
                                 e.stopPropagation()
                                 navigator.clipboard.writeText(r.team.manager_phone)
-                                toast.success('تم نسخ الرابط بنجاح! 📋')
+                                toast.success('تم نسخ الرابط بنجاح! ')
                               }}
                               className="text-emerald-600 hover:text-emerald-800 p-0.5 rounded hover:bg-emerald-100 transition-colors cursor-pointer"
                               title="نسخ رقم الهاتف"
@@ -505,8 +488,8 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                       variant="dangerSoft"
                       className="font-bold"
                       loading={busy === `respond-${r.team_id || r.team?.id}`}
-                      onClick={() => {
-                        if (!window.confirm(t('committee.detail.rejectRequestConfirm'))) return
+                      onClick={async () => {
+                        if (!(await appConfirm(t('committee.detail.rejectRequestConfirm')))) return
                         respond(r.team_id || r.team?.id, 'reject', r.team)
                       }}
                     >
@@ -556,176 +539,8 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
         />
       ) : (
         <>
-          {/* MOBILE VIEW (< md): Modern, sleek, touch-friendly team card rows matching reference image */}
-          <div className="space-y-2 md:hidden">
-            {filteredTeams.map((p) => {
-              const teamId = p.team_id || p.team?.id
-              const targetId = teamId || p.id
-              const checked = bulkSelected.includes(targetId)
-              const isDeleted = Boolean(p.team?.is_deleted || !p.team)
-              const badgeInfo = getGroupBadge(p.group, uniqueGroups)
-
-              return (
-                <div
-                  key={p.id}
-                  onClick={() => !selectMode && p.team && !isDeleted && setSquadTeam(p)}
-                  className={`flex items-center justify-between gap-3 p-3 rounded-2xl border transition-all ${
-                    selectMode && checked
-                      ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30'
-                      : isDeleted
-                        ? 'border-rose-200 bg-rose-50/20 dark:border-rose-900/40 dark:bg-rose-950/10'
-                        : 'border-slate-200/80 dark:border-[#303832] bg-white dark:bg-[#1B201D] hover:border-slate-300 shadow-2xs cursor-pointer'
-                  }`}
-                >
-                  {/* Right Side (RTL start): Checkbox or Avatar + Team Name */}
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    {selectMode ? (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          toggleBulk(targetId)
-                        }}
-                        className={`grid size-6 shrink-0 place-items-center rounded-lg border text-white ${
-                          checked ? 'border-emerald-500 bg-emerald-500' : 'border-slate-300 bg-white dark:bg-slate-800'
-                        }`}
-                        aria-label={t('committee.detail.selectTeams')}
-                      >
-                        {checked && <Check className="size-4" />}
-                      </button>
-                    ) : (
-                      <TeamAvatar
-                        team={p.team}
-                        className="size-10 shrink-0 rounded-xl"
-                        onClick={!isDeleted && p.team?.id != null ? (e) => { e?.stopPropagation?.(); openTeam(p.team) } : undefined}
-                      />
-                    )}
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <p className="truncate text-sm font-black text-slate-900 dark:text-white">
-                          {!isDeleted && p.team?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(p.team) }} className="max-w-full truncate text-start hover:text-emerald-600 dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{p.team.name}</button> : (p.team?.name || (isDeleted ? 'فريق محذوف' : '—'))}
-                        </p>
-                        {isDeleted && <Badge variant="danger" size="xs">محذوف</Badge>}
-                        {p.team?.is_free && <Badge variant="info" size="xs">حر</Badge>}
-                      </div>
-                      <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-400">
-                        {p.team?.manager_name && (
-                          <span className="truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                            {p.team.manager_name}
-                          </span>
-                        )}
-                        {p.team?.players_count > 0 && (
-                          <span className="text-[10px] font-bold text-slate-400">
-                            • {p.team.players_count} لاعبين
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Left Side (RTL end): Group Badge + 3-dots Menu + Chevron */}
-                  <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
-                    {/* Group Badge */}
-                    <span
-                      className={`grid size-7 place-items-center rounded-full text-xs font-black ${badgeInfo.colorClass}`}
-                      title={p.group?.name ? formatGroupName(p.group.name, { groupId: p.group.id, tournamentId: tournament.id }) : 'غير محدد'}
-                    >
-                      {badgeInfo.letter}
-                    </span>
-
-                    {/* 3-dots Menu Button */}
-                    {!selectMode && (
-                      <div className="relative">
-                        <button
-                          type="button"
-                          onClick={() => setActiveMenuId(activeMenuId === targetId ? null : targetId)}
-                          className="grid size-8 place-items-center rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-                          aria-label="خيارات الفريق"
-                        >
-                          <MoreVertical className="size-4" />
-                        </button>
-                        {activeMenuId === targetId && (
-                          <>
-                            <div className="fixed inset-0 z-30" onClick={() => setActiveMenuId(null)} />
-                            <div className="absolute end-0 top-9 z-40 w-48 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1B201D] p-1.5 shadow-xl animate-in fade-in zoom-in-95">
-                              <button
-                                type="button"
-                                onClick={() => { setActiveMenuId(null); setSquadTeam(p); }}
-                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-start cursor-pointer"
-                              >
-                                <Users className="size-3.5 text-emerald-600" />
-                                <span>التشكيلة واللاعبين</span>
-                              </button>
-                              {p.team && !isDeleted && (
-                                <button
-                                  type="button"
-                                  onClick={() => { setActiveMenuId(null); openTeam(p.team); }}
-                                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-start cursor-pointer"
-                                >
-                                  <CalendarDays className="size-3.5 text-blue-600" />
-                                  <span>الملف والحجوزات</span>
-                                </button>
-                              )}
-                              {p.team?.is_free && (
-                                <button
-                                  type="button"
-                                  onClick={() => { setActiveMenuId(null); setEditFreeTeam(p.team); }}
-                                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 text-start cursor-pointer"
-                                >
-                                  <Pencil className="size-3.5 text-amber-600" />
-                                  <span>تعديل بيانات الفريق</span>
-                                </button>
-                              )}
-                              {!isDeleted && p.payment_status === 'pending' && (
-                                <button
-                                  type="button"
-                                  onClick={() => { setActiveMenuId(null); markPaid(targetId); }}
-                                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-start cursor-pointer"
-                                >
-                                  <Wallet className="size-3.5 text-emerald-600" />
-                                  <span>تأكيد أداء المستحقات</span>
-                                </button>
-                              )}
-                              {!isDeleted && p.payment_status === 'completed' && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setActiveMenuId(null)
-                                    if (window.confirm('هل أنت متأكد من إلغاء تأكيد الأداء لهذا الفريق؟')) {
-                                      unmarkPaid(targetId)
-                                    }
-                                  }}
-                                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-start cursor-pointer"
-                                >
-                                  <RotateCcw className="size-3.5 text-amber-600" />
-                                  <span>إلغاء تأكيد الأداء</span>
-                                </button>
-                              )}
-                              <button
-                                type="button"
-                                onClick={() => { setActiveMenuId(null); removeTeam(targetId); }}
-                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-start cursor-pointer"
-                              >
-                                <Trash2 className="size-3.5 text-rose-500" />
-                                <span>حذف من البطولة</span>
-                              </button>
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Chevron to navigate */}
-                    <ChevronLeft className="size-4 text-slate-300 dark:text-slate-600 shrink-0" />
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-
-          {/* DESKTOP VIEW (>= md): Full rich card grid with manager contact & full action toolbar */}
-          <div className="hidden md:grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {/* TEAM CARDS: one responsive grid for every screen size */}
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {filteredTeams.map((p) => {
               const teamId = p.team_id || p.team?.id
               const targetId = teamId || p.id
@@ -735,7 +550,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                 <div
                   key={p.id}
                   onClick={() => !selectMode && p.team && !isDeleted && setSquadTeam(p)}
-                  className={`flex items-center gap-3 rounded-3xl border p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all ${
+                  className={`flex items-start gap-4 rounded-3xl border p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     selectMode && checked
                       ? 'border-green-400 bg-green-50/70 dark:bg-green-950/30'
                       : selectMode
@@ -759,7 +574,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                   ) : (
                     <TeamAvatar
                       team={p.team}
-                      className="size-10"
+                      className="size-16 rounded-2xl ring-1 ring-slate-200 dark:ring-slate-700"
                       onClick={!isDeleted && p.team?.id != null ? (e) => { e?.stopPropagation?.(); openTeam(p.team) } : undefined}
                     />
                   )}
@@ -808,7 +623,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                             onClick={(e) => {
                               e.stopPropagation()
                               navigator.clipboard.writeText(p.team.manager_phone)
-                              toast.success('تم نسخ الرابط بنجاح! 📋')
+                              toast.success('تم نسخ الرابط بنجاح! ')
                             }}
                             className="text-emerald-600 hover:text-emerald-800 p-0.5 rounded hover:bg-emerald-100 transition-colors cursor-pointer"
                             title="نسخ رقم الهاتف"
@@ -825,7 +640,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                     </div>
                   </div>
                   {!selectMode && (
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
                       {!isDeleted && p.team && (
                         <button
                           type="button"
@@ -1037,11 +852,11 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
             setApprovedActivation(null)
             setCopiedPinLink(false)
           }}
-          title="🎉 تم قبول الفريق وتفعيل الحساب"
+          title="تم قبول الفريق وتفعيل الحساب"
         >
           <div className="space-y-4 p-1 text-slate-800">
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
-              <span className="text-2xl">✅</span>
+              <span className="text-2xl"><CircleCheck className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
               <p className="mt-1 text-sm font-black text-emerald-950">
                 {approvedActivation.teamName}
               </p>
@@ -1056,7 +871,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
             </div>
 
             <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs">
-              <p className="font-bold text-slate-800">📌 رابط إعداد كلمة المرور للمسير:</p>
+              <p className="font-bold text-slate-800">رابط إعداد كلمة المرور للمسير:</p>
               <p className="text-[11px] text-slate-500 leading-relaxed">
                 إذا لم يفتح واتساب تلقائياً، يمكنك نسخ هذا الرابط وإرساله للمسير في أي وقت:
               </p>
@@ -1071,10 +886,10 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                   onClick={() => {
                     navigator.clipboard.writeText(approvedActivation.activationUrl)
                     setCopiedPinLink(true)
-                    toast.success('تم نسخ الرابط بنجاح! 📋')
+                    toast.success('تم نسخ الرابط بنجاح! ')
                     setTimeout(() => setCopiedPinLink(false), 2500)
                   }}
-                  className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer"
+                  className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-xl bg-lime hover:opacity-90 text-lime-ink font-bold text-xs transition cursor-pointer"
                 >
                   <Copy className="size-3.5" />
                   <span>{copiedPinLink ? 'تم النسخ!' : 'نسخ'}</span>
@@ -1090,7 +905,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                   rel="noreferrer"
                   className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs transition shadow-xs"
                 >
-                  <span>📲 فتح واتساب مجدداً</span>
+                  <span>فتح واتساب مجدداً</span>
                 </a>
               )}
               <Button

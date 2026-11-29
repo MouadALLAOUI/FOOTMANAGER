@@ -61,12 +61,12 @@ export default function StatsBar({ theme = 'dark' }) {
   return (
     <section aria-label="إحصائيات المنصة" className="relative z-0 mx-auto w-full max-w-4xl px-4 sm:px-6 -mt-6 mb-4 sm:mb-6">
       <div
-        className={`grid ${gridColsClass} divide-x divide-x-reverse rounded-2xl border p-3 sm:p-5 transition-all shadow-sm bg-white dark:bg-[#1B201D] border-[#E1E5DF] dark:border-[#303832] divide-[#E1E5DF] dark:divide-[#303832] text-[#111313] dark:text-[#F5F7F2]`}
+        className={`grid ${gridColsClass} divide-x divide-x-reverse rounded-2xl border p-3 sm:p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-sm bg-white dark:bg-[#1B201D] border-line dark:border-[#303832] divide-line dark:divide-[#303832] text-ink dark:text-on-ink`}
       >
         {activeItems.map((item) => (
           <div key={item.key} className="flex flex-col items-center justify-center text-center px-2">
             <span
-              className="text-2xl sm:text-3xl md:text-4xl font-black font-mono tabular-nums text-[#111313] dark:text-[#F5F7F2]"
+              className="text-2xl sm:text-3xl md:text-4xl font-black font-mono tabular-nums text-ink dark:text-on-ink"
             >
               {item.value}
             </span>

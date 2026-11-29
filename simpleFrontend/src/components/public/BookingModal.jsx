@@ -105,7 +105,7 @@ export default function BookingModal({ open, onClose, field, onSaved }) {
                     key={type}
                     type="button"
                     onClick={() => setBookingType(type)}
-                    className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+                    className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       bookingType === type ? 'bg-white text-slate-900 shadow' : 'text-slate-500 hover:text-slate-700'
                     }`}
                   >

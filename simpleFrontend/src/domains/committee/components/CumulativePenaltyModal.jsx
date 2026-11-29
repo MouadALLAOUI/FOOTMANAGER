@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, ArrowRight, Check, Loader2, Search, User, X } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Check, Loader2, Search, User, X, Goal, CircleDot } from 'lucide-react'
 import api from '../../../api/client'
 import TeamLogo from '../../../components/profile/TeamLogo'
 import useScrollLock from '../../../components/useScrollLock'
@@ -167,7 +167,7 @@ export default function CumulativePenaltyModal({
 
                   {/* Indicator Arrow & Goal */}
                   <div className="flex flex-col items-center px-1 sm:px-2">
-                    <span className="text-2xl sm:text-3xl animate-bounce">🥅</span>
+                    <span className="text-2xl sm:text-3xl animate-bounce"><Goal className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                     <span className="text-[10px] sm:text-xs font-black text-emerald-700 mt-1 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                       ركلة جزاء لصالح
                     </span>
@@ -196,7 +196,7 @@ export default function CumulativePenaltyModal({
                   className="group flex flex-col items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 active:scale-95 text-white font-black p-4 shadow-lg shadow-emerald-700/25 border border-emerald-400/40 transition cursor-pointer disabled:opacity-50"
                 >
                   <div className="size-13 rounded-2xl bg-white/20 grid place-items-center text-3xl group-hover:scale-110 transition-transform shadow-inner">
-                    ⚽
+                    <CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
                   </div>
                   <span className="text-base sm:text-lg font-black tracking-wide">سُجلت (هدف)</span>
                   <span className="text-[11px] font-semibold text-emerald-100 opacity-90 leading-tight">
@@ -212,7 +212,7 @@ export default function CumulativePenaltyModal({
                   className="group flex flex-col items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 active:scale-95 text-white font-black p-4 shadow-lg shadow-rose-600/25 border border-rose-300/40 transition cursor-pointer disabled:opacity-50"
                 >
                   <div className="size-13 rounded-2xl bg-white/20 grid place-items-center text-3xl group-hover:scale-110 transition-transform shadow-inner">
-                    ❌
+                    <X className="inline-block size-4 align-text-bottom shrink-0 text-red-500" aria-hidden="true" />
                   </div>
                   <span className="text-base sm:text-lg font-black tracking-wide">ضاعت</span>
                   <span className="text-[11px] font-semibold text-rose-100 opacity-90 leading-tight">
@@ -302,7 +302,7 @@ export default function CumulativePenaltyModal({
                             type="button"
                             disabled={isBusy}
                             onClick={() => handleChoosePlayer(player)}
-                            className="group relative flex flex-col items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-2.5 text-center shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md hover:ring-2 hover:ring-emerald-400/20 active:scale-95 disabled:opacity-50 cursor-pointer"
+                            className="group relative flex flex-col items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-2.5 text-center shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md hover:ring-2 hover:ring-emerald-400/20 active:scale-95 disabled:opacity-50 cursor-pointer"
                           >
                             {/* Visual: Photo or Jersey */}
                             <div className="relative my-1 flex items-center justify-center">
@@ -378,7 +378,7 @@ export default function CumulativePenaltyModal({
                       <button
                         type="submit"
                         disabled={!customPlayerName.trim() || isBusy}
-                        className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-black text-white hover:bg-emerald-700 transition disabled:opacity-50"
+                        className="rounded-xl bg-lime px-3.5 py-2 text-xs font-black text-lime-ink hover:opacity-90 transition disabled:opacity-50"
                       >
                         {isBusy ? <Loader2 className="size-3.5 animate-spin" /> : 'احتساب الهدف'}
                       </button>

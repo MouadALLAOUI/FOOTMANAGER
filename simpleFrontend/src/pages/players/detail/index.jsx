@@ -34,7 +34,7 @@ function PlayerNotFound({ onBack }) {
         <div className="grid size-20 place-items-center rounded-3xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 text-rose-400 shadow-xl">
           <UserX className="size-10 text-rose-400" />
         </div>
-        <span className="absolute -bottom-1 -end-1 grid size-7 place-items-center rounded-full bg-slate-950 border border-slate-800 text-[#65706A] dark:text-[#B2B9B3]">
+        <span className="absolute -bottom-1 -end-1 grid size-7 place-items-center rounded-full bg-slate-950 border border-slate-800 text-muted dark:text-[#B2B9B3]">
           <ShieldAlert className="size-4" />
         </span>
       </div>
@@ -58,7 +58,7 @@ function PlayerNotFound({ onBack }) {
 
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 text-xs font-bold text-white transition-colors shadow-lg shadow-emerald-950/40"
+          className="inline-flex items-center gap-2 rounded-2xl bg-lime hover:opacity-90 px-5 py-2.5 text-xs font-bold text-lime-ink transition-colors shadow-lg shadow-emerald-950/40"
         >
           <Home className="size-4" />
           <span>الرئيسية</span>
@@ -134,7 +134,7 @@ export default function PublicPlayerDetail() {
     <>
       <SEO title={pageTitle} description={pageDesc} />
 
-      <main className="min-h-screen bg-[#F7F8F5] dark:bg-[#101211] text-[#111313] dark:text-[#F5F7F2] py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
+      <main className="min-h-screen bg-paper dark:bg-[#101211] text-ink dark:text-on-ink py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl space-y-6">
           {/* Breadcrumb Navigation */}
           <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-xs font-bold text-slate-400">

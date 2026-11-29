@@ -117,7 +117,7 @@ export default function Step1BasicInfo({
                 </span>
               </div>
 
-              <div className="relative overflow-hidden rounded-3xl border-2 border-dashed border-slate-300 bg-slate-50/70 transition-all hover:border-[#10B981]/50">
+              <div className="relative overflow-hidden rounded-3xl border-2 border-dashed border-slate-300 bg-slate-50/70 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-[#10B981]/50">
                 {data.cover_url ? (
                   <div className="relative aspect-[3/1] w-full group">
                     <img
@@ -400,7 +400,7 @@ export default function Step1BasicInfo({
 
           <div className="space-y-2 text-xs">
             <div className="flex items-center gap-2">
-              <span className={`grid size-4 place-items-center rounded-full text-[10px] ${data.name?.trim() ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'}`}>
+              <span className={`grid size-4 place-items-center rounded-full text-[10px] ${data.name?.trim() ? 'bg-lime text-lime-ink' : 'bg-slate-200 text-slate-500'}`}>
                 {data.name?.trim() ? <Check className="size-3 stroke-[3]" /> : '1'}
               </span>
               <span className={data.name?.trim() ? 'font-bold text-slate-800' : 'text-slate-500'}>
@@ -409,7 +409,7 @@ export default function Step1BasicInfo({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className={`grid size-4 place-items-center rounded-full text-[10px] ${data.start_date ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'}`}>
+              <span className={`grid size-4 place-items-center rounded-full text-[10px] ${data.start_date ? 'bg-lime text-lime-ink' : 'bg-slate-200 text-slate-500'}`}>
                 {data.start_date ? <Check className="size-3 stroke-[3]" /> : '2'}
               </span>
               <span className={data.start_date ? 'font-bold text-slate-800' : 'text-slate-500'}>

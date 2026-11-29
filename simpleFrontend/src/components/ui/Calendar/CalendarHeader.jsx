@@ -70,7 +70,7 @@ export default function CalendarHeader({
             value={dateValue}
             onChange={(e) => e.target.value && onDateChange?.(e.target.value)}
             aria-label={t('terrain.calendar.pickDate', 'اختر التاريخ')}
-            className="h-8 w-32 rounded-xl border border-slate-200 bg-white px-2 ps-7 text-[11px] font-bold text-slate-700 outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 cursor-pointer"
+            className="h-8 w-32 rounded-xl border border-slate-200 bg-white px-2 ps-7 text-[11px] font-bold text-slate-700 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/10 cursor-pointer"
           />
         </div>
 
@@ -84,9 +84,9 @@ export default function CalendarHeader({
               aria-pressed={view === v.key}
               disabled={weekDisabled && v.key === 'week'}
               title={weekDisabled && v.key === 'week' ? t('terrain.calendar.weekUnavailable') : undefined}
-              className={`rounded-lg px-3 py-1 text-xs font-black transition-all ${
+              className={`rounded-lg px-3 py-1 text-xs font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 view === v.key
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-lime text-lime-ink shadow-xs'
                   : weekDisabled && v.key === 'week'
                     ? 'cursor-not-allowed text-slate-300'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'

@@ -89,22 +89,23 @@ export default function NotificationPreferences({ types, containerClassName = ''
       ) : groups.length === 0 ? (
         <p className="py-6 text-center text-xs text-slate-400">{t('notifications.empty')}</p>
       ) : (
-        <div className="space-y-5">
-          {groups.map(({ category, items }) => {
+        <div className="space-y-2">
+          {groups.map(({ category, items }, index) => {
             const Meta = categoryMeta[category] || categoryMeta.system
             return (
-              <div key={category}>
-                <div className="mb-2 flex items-center gap-2">
+              <details key={category} open={index === 0} className="group rounded-2xl border border-slate-100 bg-white">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 py-2 [&::-webkit-details-marker]:hidden">
                   <span className={`grid size-7 place-items-center rounded-xl ${Meta.cls}`}>
                     <Meta.icon className="size-3.5" />
                   </span>
-                  <p className="text-xs font-extrabold text-slate-700">{t(`notifications.categories.${category}`)}</p>
-                </div>
-                <div className="space-y-2">
+                  <p className="flex-1 text-xs font-extrabold text-slate-700">{t(`notifications.categories.${category}`)}</p>
+                  <span className="text-[10px] font-bold text-slate-400">{items.length}</span>
+                </summary>
+                <div className="space-y-1.5 px-2 pb-2">
                   {items.map((type) => {
                     const locked = systemTypes.has(type)
                     return (
-                      <div key={type} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
+                      <div key={type} className="flex items-center justify-between gap-3 rounded-xl bg-slate-50/60 px-3 py-2">
                         <div className="flex min-w-0 items-center gap-2">
                           <p className="truncate text-sm font-extrabold text-slate-800">
                             {t(`notifications.types.${type}`)}
@@ -127,7 +128,7 @@ export default function NotificationPreferences({ types, containerClassName = ''
                     )
                   })}
                 </div>
-              </div>
+              </details>
             )
           })}
         </div>
@@ -146,7 +147,7 @@ function ButtonSmall({ saving, disabled, onSave, t }) {
       type="button"
       onClick={onSave}
       disabled={saving || disabled}
-      className="inline-flex items-center gap-2 rounded-xl bg-green-500 px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-green-600 disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-lime px-4 py-2 text-xs font-bold text-lime-ink shadow-sm transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
     >
       <Save className="size-3.5" />
       {saving ? t('notifications.settings.saving') : t('notifications.settings.save')}

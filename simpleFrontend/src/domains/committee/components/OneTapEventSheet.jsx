@@ -1,14 +1,5 @@
 import React, { useState } from 'react'
-import {
-  X,
-  ArrowRight,
-  Play,
-  Users,
-  Clock,
-  FileText,
-  AlertTriangle,
-  RotateCcw,
-} from 'lucide-react'
+import { X, ArrowRight, Play, Users, Clock, FileText, AlertTriangle, RotateCcw, CircleDot, RectangleVertical, TriangleAlert, RefreshCw } from 'lucide-react'
 import Jersey from '../../../pages/manager/live/components/Jersey'
 
 /**
@@ -65,7 +56,7 @@ export default function OneTapEventSheet({
 
   return (
     <div
-      className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-3 sm:p-4 transition-all"
+      className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-3 sm:p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow]"
       dir="rtl"
       onClick={onClose}
     >
@@ -105,7 +96,7 @@ export default function OneTapEventSheet({
               </div>
               <p className="text-xs font-bold text-slate-500 truncate flex items-center gap-1.5 mt-0.5">
                 <span>{teamName}</span>
-                <span>•</span>
+                <span>،</span>
                 <span className="inline-flex items-center gap-1 text-emerald-700 font-black">
                   <Clock className="size-3" />
                   الدقيقة {currentMinute}'
@@ -143,7 +134,7 @@ export default function OneTapEventSheet({
                     onStartMatch()
                     onClose()
                   }}
-                  className="w-full h-12 rounded-2xl bg-[#00C853] hover:bg-[#00B048] active:scale-98 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-all"
+                  className="w-full h-12 rounded-2xl bg-[#00C853] hover:bg-[#00B048] active:scale-98 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow]"
                 >
                   <Play className="size-5 fill-current" />
                   <span>ابدأ المباراة أولاً</span>
@@ -167,7 +158,7 @@ export default function OneTapEventSheet({
                     onResumeTimer()
                     onClose()
                   }}
-                  className="w-full h-12 rounded-2xl bg-[#00C853] hover:bg-[#00B048] active:scale-98 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-all"
+                  className="w-full h-12 rounded-2xl bg-[#00C853] hover:bg-[#00B048] active:scale-98 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow]"
                 >
                   <Play className="size-5 fill-current" />
                   <span>استئناف المؤقت للمتابعة</span>
@@ -209,7 +200,7 @@ export default function OneTapEventSheet({
                         key={bp.id}
                         type="button"
                         onClick={() => handleSelectBench(bp)}
-                        className="group flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200/90 bg-slate-50/70 hover:bg-white hover:border-[#8A2BE2] hover:shadow-md active:scale-95 transition-all text-center select-none"
+                        className="group flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200/90 bg-slate-50/70 hover:bg-white hover:border-[#8A2BE2] hover:shadow-md active:scale-95 transition-[color,background-color,border-color,opacity,transform,box-shadow] text-center select-none"
                       >
                         <div className="relative my-1">
                           {bpPhoto ? (
@@ -251,9 +242,9 @@ export default function OneTapEventSheet({
                 <button
                   type="button"
                   onClick={() => handleAction('goal')}
-                  className="h-20 rounded-2xl bg-gradient-to-br from-[#00C853] to-[#00A844] hover:from-[#00B84D] hover:to-[#00943C] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-emerald-500/25 transition-all select-none group"
+                  className="h-20 rounded-2xl bg-gradient-to-br from-[#00C853] to-[#00A844] hover:from-[#00B84D] hover:to-[#00943C] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-emerald-500/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none group"
                 >
-                  <span className="text-2xl leading-none transition-transform group-hover:scale-110">⚽</span>
+                  <span className="text-2xl leading-none transition-transform group-hover:scale-110"><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                   <span className="text-xs sm:text-sm">هدف</span>
                 </button>
 
@@ -261,9 +252,9 @@ export default function OneTapEventSheet({
                 <button
                   type="button"
                   onClick={() => handleAction('yellow_card')}
-                  className="h-20 rounded-2xl bg-gradient-to-br from-[#FFD54F] to-[#FFB300] hover:from-[#FFE082] hover:to-[#FFA000] active:scale-96 text-amber-950 font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-amber-500/20 transition-all select-none group"
+                  className="h-20 rounded-2xl bg-gradient-to-br from-[#FFD54F] to-[#FFB300] hover:from-[#FFE082] hover:to-[#FFA000] active:scale-96 text-amber-950 font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-amber-500/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none group"
                 >
-                  <span className="text-2xl leading-none transition-transform group-hover:scale-110">🟨</span>
+                  <span className="text-2xl leading-none transition-transform group-hover:scale-110"><RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-amber-400 text-amber-500" aria-hidden="true" /></span>
                   <span className="text-xs sm:text-sm">بطاقة صفراء</span>
                 </button>
 
@@ -271,9 +262,9 @@ export default function OneTapEventSheet({
                 <button
                   type="button"
                   onClick={() => handleAction('red_card')}
-                  className="h-20 rounded-2xl bg-gradient-to-br from-[#FF1744] to-[#D50000] hover:from-[#FF4569] hover:to-[#C50000] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-rose-500/25 transition-all select-none group"
+                  className="h-20 rounded-2xl bg-gradient-to-br from-[#FF1744] to-[#D50000] hover:from-[#FF4569] hover:to-[#C50000] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-rose-500/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none group"
                 >
-                  <span className="text-2xl leading-none transition-transform group-hover:scale-110">🟥</span>
+                  <span className="text-2xl leading-none transition-transform group-hover:scale-110"><RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-red-500 text-red-500" aria-hidden="true" /></span>
                   <span className="text-xs sm:text-sm">بطاقة حمراء</span>
                 </button>
 
@@ -281,9 +272,9 @@ export default function OneTapEventSheet({
                 <button
                   type="button"
                   onClick={() => handleAction('foul')}
-                  className="h-20 rounded-2xl bg-gradient-to-br from-[#087FFF] to-[#0066D6] hover:from-[#2190FF] hover:to-[#0052B3] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-blue-500/25 transition-all select-none group"
+                  className="h-20 rounded-2xl bg-gradient-to-br from-[#087FFF] to-[#0066D6] hover:from-[#2190FF] hover:to-[#0052B3] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-blue-500/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none group"
                 >
-                  <span className="text-2xl leading-none transition-transform group-hover:scale-110">⚠️</span>
+                  <span className="text-2xl leading-none transition-transform group-hover:scale-110"><TriangleAlert className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                   <span className="text-xs sm:text-sm">خطأ</span>
                 </button>
 
@@ -291,9 +282,9 @@ export default function OneTapEventSheet({
                 <button
                   type="button"
                   onClick={() => handleAction('substitution')}
-                  className="h-20 rounded-2xl bg-gradient-to-br from-[#8A2BE2] to-[#701ED1] hover:from-[#9D44EB] hover:to-[#5E14B8] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-purple-500/25 transition-all select-none group"
+                  className="h-20 rounded-2xl bg-gradient-to-br from-[#8A2BE2] to-[#701ED1] hover:from-[#9D44EB] hover:to-[#5E14B8] active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-purple-500/25 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none group"
                 >
-                  <span className="text-2xl leading-none transition-transform group-hover:scale-110">🔄</span>
+                  <span className="text-2xl leading-none transition-transform group-hover:scale-110"><RefreshCw className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                   <span className="text-xs sm:text-sm">تبديل</span>
                 </button>
 
@@ -301,9 +292,9 @@ export default function OneTapEventSheet({
                 <button
                   type="button"
                   onClick={() => handleAction('other')}
-                  className="h-20 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-800 hover:from-slate-500 hover:to-slate-700 active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-slate-600/20 transition-all select-none group"
+                  className="h-20 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-800 hover:from-slate-500 hover:to-slate-700 active:scale-96 text-white font-black flex flex-col items-center justify-center gap-1 shadow-md shadow-slate-600/20 transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none group"
                 >
-                  <span className="text-2xl leading-none transition-transform group-hover:scale-110">📝</span>
+                  <span className="text-2xl leading-none transition-transform group-hover:scale-110"><FileText className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                   <span className="text-xs sm:text-sm">أخرى</span>
                 </button>
               </div>

@@ -6,6 +6,7 @@ import api from '../../api/client'
 import { useApi } from '../../hooks/useApi'
 import { toStadiumCard, formatCount } from '../../lib/adapters'
 import { hideBrokenImage } from '../../lib/imageErrors'
+import { useVisitorCity } from '../../lib/visitorLocation'
 import BookingModal from '../../components/public/BookingModal'
 import { usePublicActions } from '../../components/public/usePublicActions'
 
@@ -14,7 +15,7 @@ function FieldCard({ card, liked, onToggleLike, onBook, isDark }) {
 
   return (
     <article
-      className="group w-[260px] sm:w-[290px] shrink-0 snap-start flex flex-col justify-between overflow-hidden rounded-2xl border transition-all hover:scale-[1.01] bg-[#F7F8F5] dark:bg-[#252B27] border-[#E1E5DF] dark:border-[#303832] shadow-xs"
+      className="group w-[260px] sm:w-[290px] shrink-0 snap-start flex flex-col justify-between overflow-hidden rounded-2xl border transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-[1.01] bg-paper dark:bg-[#252B27] border-line dark:border-[#303832] shadow-xs"
     >
       {/* Thumbnail Banner */}
       <div className="relative h-[140px] overflow-hidden bg-slate-800">
@@ -54,7 +55,7 @@ function FieldCard({ card, liked, onToggleLike, onBook, isDark }) {
       <div className="p-3.5 flex flex-col flex-1 justify-between">
         <div>
           <div className="flex items-center justify-between gap-1 mb-1">
-            <h3 className={`text-xs sm:text-sm font-black truncate ${isDark ? 'text-[#F5F7F2]' : 'text-[#111313]'}`}>
+            <h3 className={`text-xs sm:text-sm font-black truncate ${isDark ? 'text-on-ink' : 'text-ink'}`}>
               {card.name}
             </h3>
             {card.rating != null && (
@@ -91,7 +92,7 @@ function FieldCard({ card, liked, onToggleLike, onBook, isDark }) {
           <button
             type="button"
             onClick={() => onBook(card)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-1.5 text-xs font-black text-[#111313] shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-1.5 text-xs font-black text-lime-ink shadow-xs transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 cursor-pointer"
           >
             <span>احجز الآن</span>
           </button>
@@ -106,7 +107,11 @@ export default function AvailableFields({ theme = 'dark' }) {
   const navigate = useNavigate()
   const [liked, setLiked] = useState({})
   const [booking, setBooking] = useState(null)
-  const { data, loading } = useApi(() => api.get('/v1/home').then((r) => r.data.data))
+  const city = useVisitorCity()
+  const { data, loading } = useApi(
+    () => api.get('/v1/home', { params: city ? { city_id: city.id } : {} }).then((r) => r.data.data),
+    [city?.id ?? null],
+  )
 
   const { openBooking } = usePublicActions({ onBooking: setBooking })
 
@@ -125,14 +130,14 @@ export default function AvailableFields({ theme = 'dark' }) {
 
   return (
     <section id="fields" aria-labelledby="fields-heading" className="mx-auto w-full max-w-6xl px-4 sm:px-6 my-6 sm:my-8">
-      <div className="relative overflow-hidden rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-7 text-[#111313] dark:text-[#F5F7F2] shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-7 text-ink dark:text-on-ink shadow-sm">
         {/* Section Header */}
-        <header className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E1E5DF] dark:border-[#303832] pb-4 mb-5">
+        <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line dark:border-[#303832] pb-4 mb-5">
           <div>
-            <h2 id="fields-heading" className="text-xl sm:text-2xl font-black text-[#111313] dark:text-[#F5F7F2]">
+            <h2 id="fields-heading" className="text-xl sm:text-2xl font-black text-ink dark:text-on-ink">
               ملاعب القرب المتاحة للحجز
             </h2>
-            <p className="mt-1 text-xs sm:text-sm font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+            <p className="mt-1 text-xs sm:text-sm font-semibold text-muted dark:text-[#B2B9B3]">
               اختر الملعب الأنسب لفريقك واحجز توقيتك المفضل بسهولة وسرعة
             </p>
           </div>

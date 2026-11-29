@@ -5,11 +5,11 @@ export const DEFAULT_MASCOT_SETTINGS = {
   ticker_text: '',
   ticker_type: 'info',
   banner_enabled: true,
-  banner_text: 'سجّل ملفك الدائم كلاعب أو فريق مجاناً - مشوارك الكروي كله في مكان واحد ⚽',
+  banner_text: 'سجّل ملفك الدائم كلاعب أو فريق مجاناً - مشوارك الكروي كله في مكان واحد ',
   banner_player_btn: 'سجّل كلاعب (برقم الهاتف)',
   banner_manager_btn: 'سجّل كمسير فريق',
   mascot_enabled: true,
-  mascot_message: 'سجّل ملفك الدائم كلاعب أو فريق مجاناً - مشوارك الكروي كله في مكان واحد ⚽',
+  mascot_message: 'سجّل ملفك الدائم كلاعب أو فريق مجاناً - مشوارك الكروي كله في مكان واحد ',
   mascot_subtext: 'مشوارك الكروي، إحصائياتك ومبارياتك كلها في منصة واحدة وبأداء احترافي!',
 }
 

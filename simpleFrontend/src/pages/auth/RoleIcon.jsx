@@ -6,7 +6,7 @@ export default function RoleIcon({ role, className = 'size-14' }) {
       return (
         <div className={`relative grid place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-500/25 ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105 ${className}`}>
           {/* Tactical Clipboard + Football */}
-          <svg className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             {/* Clipboard board */}
             <rect x="4" y="4" width="16" height="17" rx="3" fill="currentColor" fillOpacity="0.12" />
             {/* Clipboard clip */}
@@ -26,7 +26,7 @@ export default function RoleIcon({ role, className = 'size-14' }) {
       return (
         <div className={`relative grid place-items-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/25 ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105 ${className}`}>
           {/* Football Stadium / Pitch */}
-          <svg className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             {/* Pitch boundary */}
             <rect x="3" y="5" width="18" height="14" rx="2.5" fill="currentColor" fillOpacity="0.12" />
             {/* Center line */}
@@ -44,7 +44,7 @@ export default function RoleIcon({ role, className = 'size-14' }) {
       return (
         <div className={`relative grid place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-500/25 ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105 ${className}`}>
           {/* Football Player / Jersey */}
-          <svg className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             {/* Jersey Body */}
             <path
               d="M8 4l-4 3 2 4 2-1v9h8v-9l2 1 2-4-4-3a4 4 0 0 1-8 0z"
@@ -63,7 +63,7 @@ export default function RoleIcon({ role, className = 'size-14' }) {
       return (
         <div className={`relative grid place-items-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-lg shadow-purple-500/25 ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105 ${className}`}>
           {/* Championship Trophy Cup */}
-          <svg className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             {/* Trophy Cup */}
             <path
               d="M7 4h10v6a5 5 0 0 1-10 0V4z"
@@ -88,7 +88,7 @@ export default function RoleIcon({ role, className = 'size-14' }) {
       return (
         <div className={`relative grid place-items-center rounded-2xl bg-gradient-to-br from-indigo-500 to-slate-800 text-white shadow-lg shadow-indigo-500/25 ring-1 ring-white/30 transition-transform duration-300 group-hover:scale-105 ${className}`}>
           {/* Admin Shield */}
-          <svg className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fillOpacity="0.15" />
             <path d="M9 12l2 2 4-4" />
           </svg>

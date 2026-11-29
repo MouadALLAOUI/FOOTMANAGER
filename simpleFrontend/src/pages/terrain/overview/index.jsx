@@ -1,28 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import {
-  AlertTriangle,
-  Ban,
-  CalendarCheck,
-  CalendarDays,
-  Check,
-  CircleDollarSign,
-  CircleX,
-  Clock,
-  Landmark,
-  Map,
-  MapPin,
-  Percent,
-  Settings2,
-  Star,
-  Swords,
-  TrendingDown,
-  TrendingUp,
-  Trophy,
-  UserPlus,
-  X,
-} from 'lucide-react'
+import { AlertTriangle, Ban, CalendarCheck, CalendarDays, Check, CircleDollarSign, CircleX, Clock, Landmark, Map, MapPin, Percent, Settings2, Star, Swords, TrendingDown, TrendingUp, Trophy, UserPlus, X } from 'lucide-react'
 import api from '../../../api/client'
 import { SectionError } from '../../../components/errors'
 import { mapHttpError } from '../../../lib/errorState'
@@ -244,7 +223,7 @@ export default function Overview() {
               {(user?.name || '؟').slice(0, 1)}
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-green-400">{greeting} 👋</p>
+              <p className="text-xs font-bold text-green-400">{greeting} </p>
               <h2 className="mt-0.5 truncate text-xl font-black sm:text-2xl">{user?.name || t('terrain.overview.ownerLabel')}</h2>
               <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-white/50">
                 <Landmark className="size-3.5" />
@@ -286,7 +265,7 @@ export default function Overview() {
       </div>
 
       {/* Stats */}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat icon={Landmark} label={t('terrain.overview.stats.total')} value={stats.total_terrains ?? terrains.length} />
         <Stat icon={MapPin} label={t('terrain.overview.stats.available')} value={stats.available_terrains ?? 0} accent="sky" />
         <Stat icon={Swords} label={t('terrain.overview.stats.confirmedMatches')} value={stats.booked_matches ?? 0} accent="violet" />
@@ -317,7 +296,7 @@ export default function Overview() {
                   key={s.key}
                   type="button"
                   onClick={s.onClick}
-                  className="flex items-center gap-3 rounded-3xl border border-slate-200/70 bg-white p-4 text-start shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
+                  className="flex items-center gap-3 rounded-3xl border border-slate-200/70 bg-white p-4 text-start shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
                 >
                   {inner}
                 </button>
@@ -327,7 +306,7 @@ export default function Overview() {
               <Link
                 key={s.key}
                 to={s.to}
-                className="group flex items-center gap-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
+                className="group flex items-center gap-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)]"
               >
                 {inner}
               </Link>
@@ -399,14 +378,14 @@ export default function Overview() {
                       </p>
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-slate-500">
                         <span className="truncate">{typeof b.terrain?.name === 'string' ? b.terrain.name : t('ov.common.terrain')}</span>
-                        <span className="text-slate-300">•</span>
+                        <span className="text-slate-300">،</span>
                         <span className="whitespace-nowrap">{formatDate(b.booking_date || b.start_date)}</span>
                         {b.start_time && (
                           <>
-                            <span className="text-slate-300">•</span>
+                            <span className="text-slate-300">،</span>
                             <span className="inline-flex items-center gap-1 whitespace-nowrap">
                               <Clock className="size-3" />
-                              {b.start_time} — {b.end_time}
+                              {b.start_time} إلى {b.end_time}
                             </span>
                           </>
                         )}
@@ -467,7 +446,7 @@ export default function Overview() {
                         {img ? (
                           <img loading="lazy" decoding="async" src={img} alt="" className="size-full object-cover" />
                         ) : (
-                          <div className="grid size-full place-items-center bg-gradient-to-br from-green-50 to-emerald-100 text-lg">🏟️</div>
+                          <div className="grid size-full place-items-center bg-gradient-to-br from-green-50 to-emerald-100 text-lg"><MapPin className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></div>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -479,7 +458,7 @@ export default function Overview() {
                           </span>
                         </div>
                         <p className="mt-0.5 truncate text-[11px] font-semibold text-slate-500">
-                          {typeof terrain.city === 'string' ? terrain.city : '—'} • {typeLabels[terrain.type] || terrain.type}
+                          {typeof terrain.city === 'string' ? terrain.city : '—'}، {typeLabels[terrain.type] || terrain.type}
                         </p>
                         {!open && terrain.closure_reason && (
                           <p className="mt-0.5 truncate text-[10px] font-semibold text-slate-400">{terrain.closure_reason}</p>
@@ -525,7 +504,7 @@ export default function Overview() {
                   key={m.key}
                   type="button"
                   onClick={() => setMode(m.key)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${mode === m.key ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${mode === m.key ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                 >
                   {t(m.label)}
                 </button>
@@ -573,7 +552,7 @@ export default function Overview() {
                   </div>
                   {h.bar !== undefined && (
                     <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
-                      <div className={`h-full rounded-full ${h.barColor} transition-all duration-700`} style={{ width: `${Math.min(h.bar, 100)}%` }} />
+                      <div className={`h-full rounded-full ${h.barColor} transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-700`} style={{ width: `${Math.min(h.bar, 100)}%` }} />
                     </div>
                   )}
                   {h.sub && <p className="mt-1.5 text-[10px] font-semibold text-slate-500">{h.sub}</p>}
@@ -604,7 +583,7 @@ export default function Overview() {
                 const isGuest = b.is_guest === true || Boolean(b.guest_name)
                 const displayName = b.guest_name || b.manager?.name || b.team?.name || t('terrain.overview.pending.unknownBooker')
                 return (
-                  <div key={b.id} className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 p-3.5 transition-all hover:border-green-200 hover:bg-white">
+                  <div key={b.id} className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 p-3.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-green-200 hover:bg-white">
                     <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-xs font-black text-white ${isGuest ? 'bg-gradient-to-br from-amber-400 to-orange-500' : 'bg-gradient-to-br from-green-400 to-emerald-600'}`}>
                       {displayName.slice(0, 1)}
                     </span>
@@ -622,7 +601,7 @@ export default function Overview() {
                         <span className="truncate">{typeof b.terrain?.name === 'string' ? b.terrain.name : t('ov.common.terrain')}</span>
                         {b.start_time && (
                           <>
-                            <span className="text-slate-300">•</span>
+                            <span className="text-slate-300">،</span>
                             <span className="inline-flex items-center gap-1 whitespace-nowrap">
                               <Clock className="size-3" />
                               {b.start_time} — {b.end_time}

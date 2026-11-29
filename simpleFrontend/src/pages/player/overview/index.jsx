@@ -28,7 +28,7 @@ import TeamLogo from '../../../components/profile/TeamLogo'
 
 const quickLinks = [
   { to: '/player/feed', label: 'player.overview.quick.findMatch', icon: Search },
-  { to: '/player/applications', label: 'player.overview.quick.applications', icon: FileCheck },
+  { to: '/player/requests?tab=applications', label: 'player.overview.quick.applications', icon: FileCheck },
   { to: '/player/matches', label: 'player.overview.quick.matches', icon: Swords },
   { to: '/player/profile', label: 'player.overview.quick.profile', icon: UserRound },
 ]
@@ -164,7 +164,7 @@ export default function Overview() {
             <div>
               <p className="text-base font-extrabold text-slate-900">{data?.user?.name || '—'}</p>
               <p className="text-xs text-slate-500">
-                {positions[profile?.position] || t('player.overview.noPosition')} • {profile?.city || t('player.overview.noCity')}
+                {positions[profile?.position] || t('player.overview.noPosition')}، {profile?.city || t('player.overview.noCity')}
               </p>
             </div>
           </div>
@@ -175,12 +175,12 @@ export default function Overview() {
         </div>
       </Card>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {quickLinks.map((q) => (
           <Link
             key={q.to}
             to={q.to}
-            className="group flex items-center gap-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
+            className="group flex items-center gap-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]"
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-green-50 text-green-600 transition-colors group-hover:bg-green-500 group-hover:text-white">
               <q.icon className="size-5" strokeWidth={2.2} />
@@ -197,7 +197,7 @@ export default function Overview() {
             <div className="pointer-events-none absolute -bottom-16 -end-24 size-56 rounded-full bg-white/5" />
             <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-green-50">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-extrabold text-green-50">
                   <Swords className="size-4" />
                   {t('player.overview.upcoming.label')}
                 </span>
@@ -268,7 +268,7 @@ export default function Overview() {
         )}
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat icon={faStar} label={t('player.overview.stat.rating')} value={stats.rating ?? 0} />
         <Stat icon={faMedal} label={t('player.overview.stat.points')} value={stats.points ?? 0} />
         <Stat icon={faFutbol} label={t('player.overview.stat.matchesPlayed')} value={stats.matches_played ?? 0} />
@@ -346,7 +346,7 @@ export default function Overview() {
                     team.name
                   )}
                 </p>
-                <p className="text-xs text-slate-500">{[team.city, team.category, team.level].filter(Boolean).join(' • ') || '—'}</p>
+                <p className="text-xs text-slate-500">{[team.city, team.category, team.level].filter(Boolean).join('، ') || '—'}</p>
                 <p className="mt-1 text-[11px] text-slate-500">
                   {t('player.overview.teamState.stadium')}: {team.primary_stadium || '—'}
                 </p>
@@ -447,7 +447,7 @@ export default function Overview() {
         <Modal open onClose={() => setApplyTarget(null)} title={`${t('player.overview.discovery.apply')} — ${applyTarget.host_team?.name || ''}`}>
           <div className="space-y-4">
             <textarea
-              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
               placeholder={t('player.overview.discovery.optionalMessage')}
               value={applyMessage}
               onChange={(e) => setApplyMessage(e.target.value)}
@@ -469,7 +469,7 @@ export default function Overview() {
           <div>
             <label className="mb-1.5 block text-xs font-bold text-slate-600">{t('player.teamRequest.teamName')}</label>
             <input
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
               placeholder={t('player.teamRequest.teamNamePlaceholder')}
               value={teamReq.team_name}
               onChange={(e) => setTeamReq((p) => ({ ...p, team_name: e.target.value }))}
@@ -478,7 +478,7 @@ export default function Overview() {
           <div>
             <label className="mb-1.5 block text-xs font-bold text-slate-600">{t('player.teamRequest.message')}</label>
             <textarea
-              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+              className="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
               placeholder={t('player.teamRequest.messagePlaceholder')}
               value={teamReq.message}
               onChange={(e) => setTeamReq((p) => ({ ...p, message: e.target.value }))}

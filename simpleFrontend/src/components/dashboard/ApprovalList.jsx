@@ -37,7 +37,7 @@ export default function ApprovalList({ endpoint, dataKey, searchable = true }) {
               key={t}
               type="button"
               onClick={() => setStatus(t)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${status === t ? 'bg-green-500 text-white' : 'text-white/50 hover:text-white'}`}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${status === t ? 'bg-lime text-lime-ink' : 'text-white/50 hover:text-white'}`}
             >
               {t === 'pending' && 'بانتظار الموافقة'}
               {t === 'approved' && 'مفعلون'}

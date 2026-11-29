@@ -47,7 +47,7 @@ export default function TeamCard({ team, onChallenge }) {
         <FontAwesomeIcon icon={faFutbol} style={{ color: accent.color }} className="size-11" />
       </div>
 
-      <h3 className={`mt-4 text-base font-black text-[#111313] dark:text-[#F5F7F2] ${clickable ? 'group-hover:underline' : ''}`}>
+      <h3 className={`mt-4 text-base font-black text-ink dark:text-on-ink ${clickable ? 'group-hover:underline' : ''}`}>
         {team.name}
       </h3>
 
@@ -61,7 +61,7 @@ export default function TeamCard({ team, onChallenge }) {
   )
 
   return (
-    <article className="group flex h-full flex-col rounded-xl bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2] p-5 shadow-sm transition-all">
+    <article className="group flex h-full flex-col rounded-xl bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-ink dark:text-on-ink p-5 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]">
       {clickable ? (
         <Link to={`/teams/${team.teamId}`} className="relative block w-full text-center">
           {headerInner}

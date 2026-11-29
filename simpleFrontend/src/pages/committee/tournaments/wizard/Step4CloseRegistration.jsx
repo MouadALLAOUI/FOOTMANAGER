@@ -77,7 +77,7 @@ export default function Step4CloseRegistration({
             <div className="flex items-center gap-3">
               <div
                 className={`grid size-12 shrink-0 place-items-center rounded-2xl ${
-                  isQuotaReached ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-white'
+                  isQuotaReached ? 'bg-lime text-lime-ink' : 'bg-amber-500 text-lime-ink'
                 }`}
               >
                 <Users className="size-6" />
@@ -121,7 +121,7 @@ export default function Step4CloseRegistration({
                   <button
                     type="button"
                     onClick={() => navigate(`/committee/tournaments/${tournament.id}`)}
-                    className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-6 shadow-md transition-all cursor-pointer"
+                    className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-lime hover:opacity-90 text-lime-ink font-black text-xs px-6 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer"
                   >
                     <Trophy className="size-4" />
                     <span>الدخول لمركز إدارة البطولة والقرعة</span>
@@ -158,7 +158,7 @@ export default function Step4CloseRegistration({
                     type="button"
                     disabled={busy || registeredCount === 0}
                     onClick={handleCloseRegistration}
-                    className="flex h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm px-8 shadow-xl transition-all cursor-pointer disabled:opacity-50 mx-auto"
+                    className="flex h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm px-8 shadow-xl transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer disabled:opacity-50 mx-auto"
                   >
                     <Lock className="size-4" />
                     <span>إغلاق باب التسجيل رسمياً</span>

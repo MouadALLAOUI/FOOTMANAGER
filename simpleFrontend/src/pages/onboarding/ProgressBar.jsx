@@ -1,5 +1,4 @@
-import { Shield, Calendar, Trophy, Users, CheckCircle2 } from 'lucide-react'
-
+import { Shield, Calendar, Trophy, Users, CheckCircle2, CircleDot } from 'lucide-react'
 export const STEPS = [
   { id: 'team', label: 'الفريق', icon: Shield, stepNum: 1 },
   { id: 'schedule', label: 'المواعيد', icon: Calendar, stepNum: 2 },
@@ -18,7 +17,7 @@ export default function ProgressBar({ currentStep, percentage = 25, onExit }) {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-500/15 text-lg font-black text-emerald-600">
-              ⚽
+              <CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" />
             </span>
             <div>
               <h2 className="text-sm font-black text-slate-900">إعداد الفريق لأول مرة</h2>
@@ -43,7 +42,7 @@ export default function ProgressBar({ currentStep, percentage = 25, onExit }) {
         {/* Progress bar line */}
         <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-green-400 transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-green-400 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500 ease-out"
             style={{ width: `${Math.max(percentage, 10)}%` }}
           />
         </div>
@@ -58,7 +57,7 @@ export default function ProgressBar({ currentStep, percentage = 25, onExit }) {
             return (
               <div
                 key={s.id}
-                className={`flex flex-col items-center gap-1 transition-all ${
+                className={`flex flex-col items-center gap-1 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                   isCurrent
                     ? 'text-emerald-600'
                     : isDone
@@ -67,9 +66,9 @@ export default function ProgressBar({ currentStep, percentage = 25, onExit }) {
                 }`}
               >
                 <div
-                  className={`flex size-8 items-center justify-center rounded-xl border text-xs font-bold transition-all sm:size-9 ${
+                  className={`flex size-8 items-center justify-center rounded-xl border text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] sm:size-9 ${
                     isDone
-                      ? 'border-emerald-500 bg-emerald-500 text-white shadow-sm'
+                      ? 'border-emerald-500 bg-lime text-lime-ink shadow-sm'
                       : isCurrent
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-600 shadow-sm ring-4 ring-emerald-500/10'
                       : 'border-slate-200 bg-slate-50 text-slate-400'

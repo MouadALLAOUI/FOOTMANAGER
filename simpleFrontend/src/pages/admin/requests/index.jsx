@@ -395,11 +395,11 @@ export default function Requests() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-slate-100 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">{t('dash.teamName')}</p>
+                <p className="text-[11px] font-black text-slate-400">{t('dash.teamName')}</p>
                 <p className="mt-1 text-sm font-bold text-slate-800">{detailRow?.team_name || '—'}</p>
               </div>
               <div className="rounded-2xl border border-slate-100 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">{t('dash.submittedOn')}</p>
+                <p className="text-[11px] font-black text-slate-400">{t('dash.submittedOn')}</p>
                 <p className="mt-1 text-sm font-bold text-slate-800">
                   {detailRow?.created_at ? new Date(detailRow.created_at).toLocaleDateString('ar-MA', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}
                 </p>
@@ -410,7 +410,7 @@ export default function Requests() {
               <div className="rounded-2xl border border-slate-100 p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <MessageSquare className="size-4 text-slate-400" />
-                  <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">{t('dash.playerMessage')}</p>
+                  <p className="text-[11px] font-black text-slate-400">{t('dash.playerMessage')}</p>
                 </div>
                 <p className="text-sm leading-relaxed text-slate-700">{request.message}</p>
               </div>
@@ -418,7 +418,7 @@ export default function Requests() {
 
             {request?.handled_by && (
               <div className="rounded-2xl border border-slate-100 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">{t('dash.reviewedBy')}</p>
+                <p className="text-[11px] font-black text-slate-400">{t('dash.reviewedBy')}</p>
                 <div className="flex items-center gap-2 mt-2">
                   <Avatar name={request.handled_by.name} className="size-8" />
                   <div>
@@ -431,7 +431,7 @@ export default function Requests() {
 
             {request?.rejection_reason && (
               <div className="rounded-2xl border border-rose-100 bg-rose-50/50 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-rose-400">{t('dash.rejectionReason')}</p>
+                <p className="text-[11px] font-black text-rose-400">{t('dash.rejectionReason')}</p>
                 <p className="mt-1 text-sm leading-relaxed text-rose-700">{request.rejection_reason}</p>
               </div>
             )}

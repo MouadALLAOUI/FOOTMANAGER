@@ -64,7 +64,7 @@ export default function ProductionSuggestedTeams() {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-3.5 py-1.5 text-xs font-black text-white shadow-xs transition-colors"
+              className="inline-flex items-center gap-1 rounded-xl bg-lime hover:opacity-90 px-3.5 py-1.5 text-xs font-black text-lime-ink shadow-xs transition-colors"
             >
               <Plus className="size-3" />
               <span>{isRtl ? 'إنشاء تحدٍ' : 'Create Challenge'}</span>
@@ -90,7 +90,7 @@ export default function ProductionSuggestedTeams() {
             return (
               <div
                 key={tItem.id || idx}
-                className="group flex flex-col items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-3.5 text-center shadow-xs hover:border-emerald-300 hover:shadow-sm transition-all"
+                className="group flex flex-col items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-3.5 text-center shadow-xs hover:border-emerald-300 hover:shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]"
               >
                 <div>
                   <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-50 p-1 border border-slate-200 shadow-2xs group-hover:scale-105 transition-transform">

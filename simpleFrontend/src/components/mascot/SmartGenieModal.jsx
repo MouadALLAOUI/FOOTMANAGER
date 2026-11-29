@@ -1,50 +1,73 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
-import {
-  Sparkles,
-  Trophy,
-  MapPin,
-  X,
-  Phone,
-  Shield,
-  ChevronLeft,
-  ArrowRight,
-  HelpCircle,
-  Calendar,
-  Clock,
-  RotateCcw,
-  LogIn,
-  CheckCircle2,
-  AlertCircle,
-  FolderOpen,
-} from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { X, ChevronLeft, ArrowRight, Calendar, Clock, MapPin, CheckCircle2, AlertCircle, RotateCcw, LogIn } from 'lucide-react'
 import GenieMascot from './GenieMascot'
 import api from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
 import { useMascotSettings } from '../../utils/mascotSettings'
+import { buildGenieView } from '../../lib/genieGuide'
+
+const POS_KEY = 'aji_genie_pos'
+const DEFAULT_POS = { side: 'end', ratio: 0.7 }
+const MAX_RATIO = 0.85
+const MAX_ACTIONS = 4
+
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
+
+function readPos() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null')
+    if (saved && (saved.side === 'start' || saved.side === 'end') && typeof saved.ratio === 'number') {
+      return { side: saved.side, ratio: clamp(saved.ratio, 0, MAX_RATIO) }
+    }
+  } catch {
+    /* ignore a broken saved value */
+  }
+  return DEFAULT_POS
+}
+
+// The mascot's height is a ratio of the visible screen, so it stays clear of the top bar and the bottom nav.
+// The panel opens above the mascot when it sits in the lower half of the screen, and below otherwise.
+function anchorStyle(pos, above) {
+  const r = pos.ratio
+  return above
+    ? { bottom: `calc(100dvh - 68px - (100dvh - 140px) * ${r})` }
+    : { top: `calc(12px + (100dvh - 140px) * ${r})` }
+}
+
+// The panel can use only the space on its side of the mascot, so it never leaves the screen.
+function panelMaxHeight(pos, above) {
+  const r = pos.ratio
+  const room = above ? `calc((100dvh - 140px) * ${r} - 4px)` : `calc(100dvh - 80px - (100dvh - 140px) * ${r})`
+  return `min(460px, ${room})`
+}
 
 export default function SmartGenieModal() {
   const settings = useMascotSettings()
   const { user } = useAuth()
+  const { pathname } = useLocation()
 
   const [open, setOpen] = useState(false)
+  const [pos, setPos] = useState(readPos)
+  const posRef = useRef(pos)
+  const dragRef = useRef(null)
+  const rootRef = useRef(null)
+
   const [contextLoading, setContextLoading] = useState(false)
   const [contextError, setContextError] = useState(false)
   const [contextData, setContextData] = useState(null)
 
-  // Current question & answer state (kept purely in memory, never persisted)
-  const [activeQuestion, setActiveQuestion] = useState(null)
+  const [activeAction, setActiveAction] = useState(null)
   const [answerLoading, setAnswerLoading] = useState(false)
   const [answerData, setAnswerData] = useState(null)
   const [answerError, setAnswerError] = useState(null)
   const [sessionExpired, setSessionExpired] = useState(false)
 
-  // Fetch server-driven role and context on modal open
+  const currentUserId = user?.id ?? null
+
   const loadContext = useCallback(async () => {
     setContextLoading(true)
     setContextError(false)
-    setSessionExpired(false)
     try {
       const response = await api.get('/genie/context')
       setContextData(response.data)
@@ -55,502 +78,366 @@ export default function SmartGenieModal() {
     }
   }, [])
 
-  // Clear chat/question state on user change or logout
-  const currentUserId = user?.id ?? null
-  const prevUserIdRef = useRef(currentUserId)
-
+  // Refresh the personal suggestions each time the panel opens, or when the user changes.
   useEffect(() => {
-    if (prevUserIdRef.current !== currentUserId) {
-      prevUserIdRef.current = currentUserId
-      setActiveQuestion(null)
-      setAnswerData(null)
-      setAnswerError(null)
-      setSessionExpired(false)
-      if (open) {
-        loadContext()
-      } else {
-        setContextData(null)
-      }
+    if (open) loadContext()
+  }, [open, currentUserId, loadContext])
+
+  // A new page starts a new conversation.
+  useEffect(() => {
+    setActiveAction(null)
+    setAnswerData(null)
+    setAnswerError(null)
+    setSessionExpired(false)
+  }, [pathname])
+
+  // Close with Escape or a tap outside the panel.
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
     }
-  }, [currentUserId, open, loadContext])
-
-  useEffect(() => {
-    if (open) {
-      loadContext()
-    } else {
-      setActiveQuestion(null)
-      setAnswerData(null)
-      setAnswerError(null)
-      setSessionExpired(false)
+    const onDown = (e) => {
+      if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false)
     }
-  }, [open, loadContext])
-
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden'
-      const onKey = (e) => {
-        if (e.key === 'Escape') setOpen(false)
-      }
-      window.addEventListener('keydown', onKey)
-      return () => {
-        document.body.style.overflow = ''
-        window.removeEventListener('keydown', onKey)
-      }
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
     }
   }, [open])
 
   if (settings.mascot_enabled === false) return null
 
-  const handleOpen = () => {
-    setOpen(true)
+  const role = !user ? 'visitor' : user.role === 'admin' ? 'committee' : user.role
+  const firstName = user?.name?.trim().split(/\s+/)[0] || ''
+  const view = buildGenieView(pathname, contextData?.suggestions || [], role)
+  const actions = view.actions.slice(0, MAX_ACTIONS)
+  const above = pos.ratio > 0.5
+
+  const movePos = (next) => {
+    posRef.current = next
+    setPos(next)
   }
 
-  const handleClose = () => {
-    setOpen(false)
+  // Drag the mascot up or down. It snaps to the nearest side on release.
+  const onPointerDown = (e) => {
+    dragRef.current = { x: e.clientX, y: e.clientY, moved: false }
+    e.currentTarget.setPointerCapture?.(e.pointerId)
   }
 
-  // Fetch personalized answer inside the window
-  const handleSelectQuestion = async (suggestion) => {
-    setActiveQuestion(suggestion)
+  const onPointerMove = (e) => {
+    const drag = dragRef.current
+    if (!drag) return
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return
+    drag.moved = true
+    // In RTL, "end" is the left edge and "start" is the right edge.
+    movePos({
+      side: e.clientX < window.innerWidth / 2 ? 'end' : 'start',
+      ratio: clamp((e.clientY - 12 - 28) / (window.innerHeight - 140), 0, MAX_RATIO),
+    })
+  }
+
+  const onPointerUp = () => {
+    const drag = dragRef.current
+    dragRef.current = null
+    if (!drag) return
+    if (drag.moved) {
+      try {
+        localStorage.setItem(POS_KEY, JSON.stringify(posRef.current))
+      } catch {
+        /* storage unavailable: the position lasts for this visit */
+      }
+    } else {
+      setOpen((value) => !value)
+    }
+  }
+
+  const handleSelect = async (action) => {
+    setActiveAction(action)
     setAnswerLoading(true)
     setAnswerData(null)
     setAnswerError(null)
     setSessionExpired(false)
-
     try {
-      const response = await api.get(suggestion.endpoint)
+      const response = await api.get(action.endpoint)
       setAnswerData(response.data)
     } catch (err) {
-      const status = err.response?.status
-      if (status === 401) {
-        setSessionExpired(true)
-      } else {
-        setAnswerError('تعذّر جلب البيانات. أعد المحاولة.')
-      }
+      if (err.response?.status === 401) setSessionExpired(true)
+      else setAnswerError('تعذّر جلب البيانات. أعد المحاولة.')
     } finally {
       setAnswerLoading(false)
     }
   }
 
-  const handleRetryAnswer = () => {
-    if (activeQuestion) {
-      handleSelectQuestion(activeQuestion)
-    }
-  }
-
-  const handleBackToSuggestions = () => {
-    setActiveQuestion(null)
+  const closePanel = () => setOpen(false)
+  const backToActions = () => {
+    setActiveAction(null)
     setAnswerData(null)
     setAnswerError(null)
     setSessionExpired(false)
   }
 
+  const panel = (
+    <section
+      role="dialog"
+      aria-label="الجني"
+      style={{ maxHeight: panelMaxHeight(pos, above) }}
+      className={`fade-in flex w-[min(320px,calc(100vw-24px))] flex-col overflow-hidden rounded-3xl bg-white text-ink shadow-2xl ring-1 ring-line dark:bg-[#1B201D] dark:text-on-ink dark:ring-[#303832] ${above ? 'mb-3' : 'mt-3'}`}
+    >
+      <header className="flex shrink-0 items-center justify-between gap-3 px-4 pb-2 pt-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <GenieMascot size={40} border status animated />
+          <div className="min-w-0">
+            <h3 className="text-sm font-black">الجني</h3>
+            <p className="truncate text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">{view.pageTitle}</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={closePanel}
+          aria-label="إغلاق"
+          className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl text-muted transition-colors hover:bg-paper hover:text-ink dark:text-[#B2B9B3] dark:hover:bg-[#252B27] dark:hover:text-on-ink"
+        >
+          <X className="size-5" />
+        </button>
+      </header>
+
+      <div className="flex-1 space-y-3 overflow-y-auto px-4 pb-4">
+        <div className="rounded-2xl bg-paper px-4 py-3 dark:bg-[#252B27]">
+          <p className="text-sm font-black text-ink dark:text-on-ink">
+            {firstName ? `أهلاً ${firstName}!` : 'أهلاً بك!'}
+          </p>
+          <p className="mt-1 text-xs font-semibold leading-relaxed text-muted dark:text-[#B2B9B3]">{view.intro}</p>
+        </div>
+
+        {activeAction ? (
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={backToActions}
+              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#16834A] dark:text-[#D0FF38]"
+            >
+              <ArrowRight className="size-3.5" />
+              <span>رجوع</span>
+            </button>
+            <GenieAnswer
+              title={activeAction.title}
+              loading={answerLoading}
+              sessionExpired={sessionExpired}
+              error={answerError}
+              data={answerData}
+              onRetry={() => handleSelect(activeAction)}
+              onNavigate={closePanel}
+            />
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {contextError && (
+              <button
+                type="button"
+                onClick={loadContext}
+                className="flex w-full cursor-pointer items-center justify-between rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 dark:bg-rose-950/30 dark:text-rose-300"
+              >
+                <span>تعذّر تحميل اقتراحاتك</span>
+                <RotateCcw className="size-3.5" />
+              </button>
+            )}
+            {contextLoading && !contextData && <div className="h-12 animate-pulse rounded-2xl bg-paper dark:bg-[#252B27]" />}
+            {actions.map((action) => (
+              <ActionRow
+                key={action.id || action.to || action.endpoint}
+                action={action}
+                onSelect={handleSelect}
+                onNavigate={closePanel}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+
   return (
-    <>
-      <aside
-        aria-label="الجني الذكي"
-        className="fixed bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom,0px)+12px)] end-4 sm:bottom-6 sm:end-6 z-[var(--z-genie)] flex flex-col items-end select-none"
-        dir="rtl"
+    <div
+      ref={rootRef}
+      dir="rtl"
+      style={anchorStyle(pos, above)}
+      className={`fixed z-[var(--z-genie)] flex w-max max-w-[calc(100vw-24px)] select-none flex-col ${
+        pos.side === 'end' ? 'end-3 items-end' : 'start-3 items-start'
+      }`}
+    >
+      {open && above && panel}
+
+      <button
+        type="button"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (dragRef.current = null)}
+        aria-label="الجني"
+        aria-expanded={open}
+        title="اضغط للمساعدة، واسحب لتغيير مكانه"
+        className="relative flex size-14 touch-none cursor-grab items-center justify-center overflow-hidden rounded-full bg-white p-0 shadow-xl ring-2 ring-[#16834A]/30 transition-transform hover:scale-105 active:scale-95 dark:bg-[#0F172A]"
       >
-        {/* Floating Trigger Button: 56px circle with Genie image ONLY, no text inside or over button */}
-        <div className="flex items-center gap-2">
-          {!open && (
-            <div className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#0F172A] border border-[#10B981]/60 px-3 py-1 text-xs font-bold text-white shadow-lg pointer-events-none animate-in fade-in slide-in-from-start-2">
-              <span>الجني الذكي</span>
+        <video
+          src="/genie-attente.mp4"
+          className="size-full object-cover pointer-events-none"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && !above && panel}
+    </div>
+  )
+}
+
+// One suggestion: a page link, or a button that fetches a short answer.
+function ActionRow({ action, onSelect, onNavigate }) {
+  const className =
+    'flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 text-start text-sm font-bold text-ink transition-colors hover:bg-paper dark:border-[#303832] dark:bg-[#1B201D] dark:text-on-ink dark:hover:bg-[#252B27]'
+  const content = (
+    <>
+      <span className="truncate">{action.title}</span>
+      <ChevronLeft className="size-4 shrink-0 text-muted dark:text-[#B2B9B3]" />
+    </>
+  )
+
+  if (action.to) {
+    return (
+      <Link to={action.to} onClick={onNavigate} className={className}>
+        {content}
+      </Link>
+    )
+  }
+  return (
+    <button type="button" onClick={() => onSelect(action)} className={className}>
+      {content}
+    </button>
+  )
+}
+
+// The answer to a suggestion: a match, a standing, a booking, or a short message.
+function GenieAnswer({ title, loading, sessionExpired, error, data, onRetry, onNavigate }) {
+  const card = 'rounded-2xl border border-line bg-white p-4 dark:border-[#303832] dark:bg-[#1B201D]'
+  return (
+    <div className="space-y-3">
+      <h4 className="text-sm font-black text-ink dark:text-on-ink">{title}</h4>
+
+      {loading && (
+        <div className="space-y-2 py-3">
+          <div className="h-4 w-3/4 animate-pulse rounded bg-paper dark:bg-[#252B27]" />
+          <div className="h-4 w-1/2 animate-pulse rounded bg-paper dark:bg-[#252B27]" />
+        </div>
+      )}
+
+      {!loading && sessionExpired && (
+        <div className={`${card} space-y-3 text-center`}>
+          <LogIn className="mx-auto size-6 text-[#16834A] dark:text-[#D0FF38]" />
+          <p className="text-sm font-bold text-ink dark:text-on-ink">لعرض هذه المعلومة سجّل الدخول أولاً.</p>
+          <Link
+            to="/login"
+            onClick={onNavigate}
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-lime px-5 text-sm font-black text-lime-ink"
+          >
+            تسجيل الدخول
+          </Link>
+        </div>
+      )}
+
+      {!loading && !sessionExpired && error && (
+        <div className={`${card} space-y-3 text-center`}>
+          <AlertCircle className="mx-auto size-6 text-rose-500" />
+          <p className="text-sm font-semibold text-ink dark:text-on-ink">{error}</p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl bg-paper px-4 text-sm font-bold text-ink dark:bg-[#252B27] dark:text-on-ink"
+          >
+            <RotateCcw className="size-4" />
+            إعادة المحاولة
+          </button>
+        </div>
+      )}
+
+      {!loading && !sessionExpired && !error && data && !data.has_data && (
+        <div className={`${card} space-y-2 text-center`}>
+          <p className="text-sm font-bold text-ink dark:text-on-ink">{data.message || 'لا توجد بيانات حالياً.'}</p>
+          {data.description && <p className="text-xs text-muted dark:text-[#B2B9B3]">{data.description}</p>}
+          {data.cta_link && data.cta_text && (
+            <Link to={data.cta_link} onClick={onNavigate} className="inline-flex min-h-11 items-center gap-1.5 font-bold text-[#16834A] dark:text-[#D0FF38]">
+              {data.cta_text}
+              <ChevronLeft className="size-4" />
+            </Link>
+          )}
+        </div>
+      )}
+
+      {!loading && !sessionExpired && !error && data && data.has_data && (
+        <div className={`${card} space-y-3`}>
+          {data.card?.title && <p className="text-xs font-bold text-muted dark:text-[#B2B9B3]">{data.card.title}</p>}
+
+          {data.card?.home_team && data.card?.away_team && (
+            <div className="flex items-center justify-between gap-2 text-sm font-black text-ink dark:text-on-ink">
+              <span className="truncate">{data.card.home_team}</span>
+              <span className="shrink-0 rounded-lg bg-paper px-2.5 py-1 text-base dark:bg-[#252B27]">
+                {data.card.score || 'ضد'}
+              </span>
+              <span className="truncate">{data.card.away_team}</span>
             </div>
           )}
 
-          <button
-            type="button"
-            onClick={() => (open ? handleClose() : handleOpen())}
-            aria-label="الجني الذكي"
-            title="الجني الذكي"
-            className="relative flex size-14 items-center justify-center rounded-full bg-[#0F172A] border border-[#10B981] shadow-xl shadow-emerald-950/70 transition-all hover:scale-105 active:scale-95 cursor-pointer ring-2 ring-[#10B981]/30 p-0 overflow-visible"
-          >
-            <GenieMascot size={50} border={false} status={true} animated />
-          </button>
-        </div>
-      </aside>
+          {data.card?.rank && (
+            <p className="text-sm font-bold text-ink dark:text-on-ink">
+              الترتيب الحالي: <span className="text-[#16834A] dark:text-[#D0FF38]">{data.card.rank}</span>
+            </p>
+          )}
+          {data.card?.summary && <p className="text-sm leading-relaxed text-ink dark:text-on-ink">{data.card.summary}</p>}
 
-      {/* Interactive Contextual Modal Popup via Portal */}
-      {open &&
-        createPortal(
-          <div className="fixed inset-0 z-[var(--z-modal)] flex items-end sm:items-center justify-end p-3 sm:p-6" dir="rtl">
-            <div
-              className="fixed inset-0 z-[var(--z-overlay)] bg-slate-950/65 backdrop-blur-xs transition-opacity"
-              onClick={handleClose}
-              aria-hidden="true"
-            />
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="genie-modal-title"
-              className="fade-in relative z-[var(--z-modal)] w-[360px] sm:w-[420px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[24px] border border-[#10B981] bg-[#0F172A] text-white shadow-2xl shadow-emerald-950/90 ring-1 ring-[#10B981]/30 flex flex-col max-h-[calc(100dvh-32px)] sm:max-h-[min(650px,calc(100dvh-60px))] animate-in fade-in zoom-in-95 duration-200"
-            >
-              {/* Header: Title, Mascot with Online Dot, and >=44px Close Button */}
-              <div className="flex items-center justify-between gap-3 border-b border-emerald-500/20 bg-[#0a101d] px-4 py-3 shrink-0">
-                <div className="flex items-center gap-3">
-                  <GenieMascot size={42} border status={true} animated />
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 id="genie-modal-title" className="text-sm font-black text-white">
-                        الجني الذكي
-                      </h3>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
-                        <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>متاح الآن</span>
-                      </span>
-                    </div>
-                    <p className="text-[11px] font-medium text-slate-400">
-                      مرشدك الذكي لخدمات منصة أجي نقصرو
-                    </p>
-                  </div>
-                </div>
-
-                {/* Close button with min-width and min-height >= 44px */}
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  aria-label="إغلاق نافذة الجني الذكي"
-                  className="grid min-w-[44px] min-h-[44px] size-11 place-items-center rounded-xl bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700 hover:border-emerald-500/40 border border-slate-700 transition-colors cursor-pointer"
-                >
-                  <X className="size-5" />
-                </button>
-              </div>
-
-          {/* Body Content */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {contextLoading || (!contextData && !contextError) ? (
-              <div className="space-y-3 py-6">
-                <div className="h-14 rounded-xl bg-slate-800/60 animate-pulse" />
-                <div className="h-10 rounded-xl bg-slate-800/40 animate-pulse" />
-                <div className="h-10 rounded-xl bg-slate-800/40 animate-pulse" />
-                <div className="h-10 rounded-xl bg-slate-800/40 animate-pulse" />
-              </div>
-            ) : contextError ? (
-              <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-4 text-center space-y-3">
-                <AlertCircle className="size-6 text-rose-400 mx-auto" />
-                <p className="text-xs text-rose-300 font-semibold">
-                  تعذّر جلب البيانات. يرجى إعادة المحاولة.
-                </p>
-                <button
-                  type="button"
-                  onClick={loadContext}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-500 transition-colors"
-                >
-                  <RotateCcw className="size-3.5" />
-                  <span>إعادة المحاولة</span>
-                </button>
-              </div>
-            ) : (
-              <>
-                {/* Personalized Welcome Speech Bubble */}
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/25 p-3.5 shadow-inner">
-                  <div className="flex items-start gap-2.5">
-                    <div className="shrink-0 mt-0.5">
-                      <Sparkles className="size-4 text-emerald-400" />
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-xs font-black text-emerald-300 leading-relaxed">
-                        {contextData?.greeting || 'مرحبًا بك في أجي نقصرو. كيف أساعدك؟'}
-                      </p>
-                      {!activeQuestion && (
-                        <p className="text-[11px] font-medium text-slate-300 leading-relaxed">
-                          اختر أحد الاقتراحات السريعة للحصول على إجابة فورية داخل هذه النافذة:
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* View Mode: Selected Question Answer OR Suggestions List */}
-                {activeQuestion ? (
-                  <div className="space-y-3 animate-in fade-in duration-200">
-                    <button
-                      type="button"
-                      onClick={handleBackToSuggestions}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
-                    >
-                      <ArrowRight className="size-3.5" />
-                      <span>العودة للاقتراحات</span>
-                    </button>
-
-                    <div className="rounded-xl border border-slate-700/80 bg-slate-800/60 p-3.5 space-y-3">
-                      <div className="flex items-start gap-2 text-white font-black text-xs sm:text-sm">
-                        <HelpCircle className="size-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{activeQuestion.title}</span>
-                      </div>
-
-                      {/* State 1: Answer Loading Skeleton */}
-                      {answerLoading && (
-                        <div className="space-y-2 py-4">
-                          <div className="h-4 rounded bg-slate-700/50 animate-pulse w-3/4" />
-                          <div className="h-4 rounded bg-slate-700/40 animate-pulse w-1/2" />
-                          <div className="h-4 rounded bg-slate-700/40 animate-pulse w-5/6" />
-                        </div>
-                      )}
-
-                      {/* State 2: Session Expired / Authentication Required */}
-                      {!answerLoading && sessionExpired && (
-                        <div className="rounded-lg border border-amber-500/30 bg-amber-950/20 p-3.5 text-center space-y-2.5">
-                          <LogIn className="size-5 text-amber-400 mx-auto" />
-                          <p className="text-xs font-bold text-amber-300">
-                            لعرض هذه المعلومة سجّل الدخول أولًا.
-                          </p>
-                          <Link
-                            to="/login"
-                            onClick={handleClose}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-xs font-black text-white transition-colors"
-                          >
-                            <LogIn className="size-3.5" />
-                            <span>تسجيل الدخول</span>
-                          </Link>
-                        </div>
-                      )}
-
-                      {/* State 3: Error State */}
-                      {!answerLoading && !sessionExpired && answerError && (
-                        <div className="rounded-lg border border-rose-500/30 bg-rose-950/20 p-3.5 text-center space-y-2.5">
-                          <p className="text-xs font-semibold text-rose-300">{answerError}</p>
-                          <button
-                            type="button"
-                            onClick={handleRetryAnswer}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer"
-                          >
-                            <RotateCcw className="size-3.5" />
-                            <span>إعادة المحاولة</span>
-                          </button>
-                        </div>
-                      )}
-
-                      {/* State 4: Empty Answer State */}
-                      {!answerLoading && !sessionExpired && !answerError && answerData && !answerData.has_data && (
-                        <div className="rounded-lg border border-slate-700 bg-[#0F172A]/80 p-3.5 text-center space-y-2">
-                          <p className="text-xs font-black text-slate-200">
-                            {answerData.message || 'لا توجد بيانات متاحة حاليًا.'}
-                          </p>
-                          {answerData.description && (
-                            <p className="text-[11px] text-slate-400">{answerData.description}</p>
-                          )}
-                          {answerData.cta_link && answerData.cta_text && (
-                            <div className="pt-1">
-                              <Link
-                                to={answerData.cta_link}
-                                onClick={handleClose}
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-bold text-emerald-400 transition-colors"
-                              >
-                                <span>{answerData.cta_text}</span>
-                                <ChevronLeft className="size-3.5" />
-                              </Link>
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                      {/* State 5: Success Answer Cards */}
-                      {!answerLoading && !sessionExpired && !answerError && answerData && answerData.has_data && (
-                        <div className="space-y-3">
-                          {/* Match Card Format */}
-                          {answerData.card?.home_team && answerData.card?.away_team && (
-                            <div className="rounded-xl border border-emerald-500/30 bg-[#0F172A] p-3 space-y-2.5 shadow-sm">
-                              {answerData.card.title && (
-                                <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 border-b border-slate-800 pb-1.5">
-                                  <span>{answerData.card.title}</span>
-                                  {answerData.card.status_label && (
-                                    <span className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] text-emerald-400 font-bold">
-                                      {answerData.card.status_label}
-                                    </span>
-                                  )}
-                                </div>
-                              )}
-
-                              {/* Teams Row */}
-                              <div className="flex items-center justify-between gap-2 py-1 text-xs font-black text-white">
-                                <span className="truncate text-emerald-300">{answerData.card.home_team}</span>
-                                {answerData.card.score ? (
-                                  <span className="shrink-0 px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-amber-400 text-sm font-black">
-                                    {answerData.card.score}
-                                  </span>
-                                ) : (
-                                  <span className="shrink-0 text-slate-500 text-[11px] font-bold">ضد</span>
-                                )}
-                                <span className="truncate text-slate-200">{answerData.card.away_team}</span>
-                              </div>
-
-                              {/* Date, Time & Stadium Details */}
-                              <div className="space-y-1 pt-1 border-t border-slate-800/80 text-[11px] text-slate-300">
-                                {answerData.card.date && (
-                                  <div className="flex items-center gap-1.5">
-                                    <Calendar className="size-3 text-slate-400 shrink-0" />
-                                    <span>{answerData.card.date}</span>
-                                    {answerData.card.time && (
-                                      <>
-                                        <span className="text-slate-600">•</span>
-                                        <Clock className="size-3 text-slate-400 shrink-0" />
-                                        <span>{answerData.card.time}</span>
-                                      </>
-                                    )}
-                                  </div>
-                                )}
-
-                                {answerData.card.stadium && (
-                                  <div className="flex items-center gap-1.5">
-                                    <MapPin className="size-3 text-slate-400 shrink-0" />
-                                    <span className="truncate">{answerData.card.stadium}</span>
-                                  </div>
-                                )}
-
-                                {answerData.card.result_summary && (
-                                  <div className="flex items-center gap-1.5 text-amber-400 font-bold">
-                                    <CheckCircle2 className="size-3 shrink-0" />
-                                    <span>{answerData.card.result_summary}</span>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Tournament Standing / Committee / Terrain Summary Cards */}
-                          {(!answerData.card?.home_team || !answerData.card?.away_team) && answerData.card && (
-                            <div className="rounded-xl border border-emerald-500/30 bg-[#0F172A] p-3 space-y-2">
-                              {answerData.card.title && (
-                                <h4 className="text-xs font-black text-white">
-                                  {answerData.card.title}
-                                </h4>
-                              )}
-
-                              {answerData.card.rank && (
-                                <div className="flex items-center justify-between text-xs font-bold text-slate-200 py-1">
-                                  <span className="text-slate-400">الترتيب الحالي:</span>
-                                  <span className="text-emerald-400 font-black text-sm">
-                                    {answerData.card.rank}
-                                  </span>
-                                </div>
-                              )}
-
-                              {answerData.card.tournament_name && (
-                                <div className="text-[11px] text-slate-300">
-                                  <span className="text-slate-400">البطولة: </span>
-                                  <span className="font-bold">{answerData.card.tournament_name}</span>
-                                </div>
-                              )}
-
-                              {answerData.card.time_slot && (
-                                <div className="text-[11px] text-slate-300">
-                                  <span className="text-slate-400">التوقيت: </span>
-                                  <span className="font-bold">{answerData.card.time_slot}</span>
-                                </div>
-                              )}
-
-                              {answerData.card.customer && (
-                                <div className="text-[11px] text-slate-300">
-                                  <span className="text-slate-400">اسم الحاجز: </span>
-                                  <span className="font-bold">{answerData.card.customer}</span>
-                                </div>
-                              )}
-
-                              {answerData.card.summary && (
-                                <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                                  {answerData.card.summary}
-                                </p>
-                              )}
-
-                              {answerData.card.advice && (
-                                <p className="text-[11px] text-slate-400 leading-relaxed">
-                                  {answerData.card.advice}
-                                </p>
-                              )}
-                            </div>
-                          )}
-
-                          {/* Secondary 'عرض التفاصيل' Button beneath Answer */}
-                          {answerData.cta_link && answerData.cta_text && (
-                            <Link
-                              to={answerData.cta_link}
-                              onClick={handleClose}
-                              className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 hover:border-emerald-500/40 px-3 py-2 text-xs font-black text-emerald-400 transition-colors"
-                            >
-                              <span>{answerData.cta_text}</span>
-                              <ChevronLeft className="size-3.5" />
-                            </Link>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  /* Suggestions List */
-                  <div className="space-y-2.5">
-                    <p className="text-[11px] font-bold text-slate-400">
-                      الاقتراحات المتاحة:
-                    </p>
-
-                    <div className="space-y-2">
-                      {contextData?.suggestions?.map((s) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => handleSelectQuestion(s)}
-                          className="w-full text-start flex items-center justify-between gap-3 rounded-xl border border-slate-700/70 bg-slate-800/50 hover:bg-slate-800 hover:border-emerald-500/50 p-2.5 text-xs font-semibold text-slate-200 hover:text-white transition-all group cursor-pointer"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
-                              <HelpCircle className="size-3.5" />
-                            </span>
-                            <span className="truncate">{s.title}</span>
-                          </div>
-                          <ChevronLeft className="size-4 text-slate-500 group-hover:text-emerald-400 group-hover:-translate-x-0.5 transition-all shrink-0" />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+          <div className="space-y-1.5 text-xs text-muted dark:text-[#B2B9B3]">
+            {data.card?.date && (
+              <p className="flex items-center gap-1.5">
+                <Calendar className="size-3.5" />
+                {data.card.date}
+                {data.card.time && (
+                  <>
+                    <Clock className="size-3.5" />
+                    {data.card.time}
+                  </>
                 )}
-              </>
+              </p>
+            )}
+            {data.card?.stadium && (
+              <p className="flex items-center gap-1.5">
+                <MapPin className="size-3.5" />
+                {data.card.stadium}
+              </p>
+            )}
+            {data.card?.result_summary && (
+              <p className="flex items-center gap-1.5 font-bold text-[#16834A] dark:text-[#D0FF38]">
+                <CheckCircle2 className="size-3.5" />
+                {data.card.result_summary}
+              </p>
             )}
           </div>
 
-          {/* Quick Access Footer Shortcuts */}
-          <div className="border-t border-slate-800 bg-[#0a101d] px-4 py-2.5 flex items-center justify-between gap-2 text-[11px]">
+          {data.cta_link && data.cta_text && (
             <Link
-              to="/fields"
-              onClick={handleClose}
-              className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-1 font-bold"
+              to={data.cta_link}
+              onClick={onNavigate}
+              className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-lime text-sm font-black text-lime-ink"
             >
-              <MapPin className="size-3" />
-              <span>الملاعب</span>
+              {data.cta_text}
+              <ChevronLeft className="size-4" />
             </Link>
-            <span className="text-slate-700">•</span>
-            <Link
-              to="/tournaments"
-              onClick={handleClose}
-              className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-1 font-bold"
-            >
-              <Trophy className="size-3" />
-              <span>البطولات</span>
-            </Link>
-            <span className="text-slate-700">•</span>
-            <Link
-              to="/matches"
-              onClick={handleClose}
-              className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-1 font-bold"
-            >
-              <Shield className="size-3" />
-              <span>المباريات</span>
-            </Link>
-            <span className="text-slate-700">•</span>
-            <Link
-              to="/register-player"
-              onClick={handleClose}
-              className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1 font-black"
-            >
-              <Phone className="size-3" />
-              <span>سجّل كلاعب</span>
-            </Link>
-          </div>
+          )}
         </div>
-      </div>,
-      document.body,
-    )}
-    </>
+      )}
+    </div>
   )
 }

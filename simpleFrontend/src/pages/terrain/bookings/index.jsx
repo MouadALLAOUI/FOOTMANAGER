@@ -222,7 +222,7 @@ export default function Bookings() {
                 key={s.key}
                 type="button"
                 onClick={() => setSegment(s.key)}
-                className={`rounded-lg px-4 py-2 text-xs font-bold transition-all ${segment === s.key ? 'bg-slate-900 text-white shadow' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`rounded-lg px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${segment === s.key ? 'bg-slate-900 text-white shadow' : 'text-slate-500 hover:text-slate-700'}`}
               >
                 {s.label}
               </button>
@@ -254,7 +254,7 @@ export default function Bookings() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('terrain.bookings.searchPlaceholder')}
                 aria-label={t('terrain.bookings.searchLabel')}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-white ps-11 pe-4 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10"
               />
               <Search className="absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
             </div>
@@ -274,7 +274,7 @@ export default function Bookings() {
                   key={t.key}
                   type="button"
                   onClick={() => setStatus(t.key)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${status === t.key ? 'bg-green-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${status === t.key ? 'bg-lime text-lime-ink shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
                 >
                   {t.label}
                   <span className="ms-1 text-[10px] opacity-70">{counts[t.key] || 0}</span>
@@ -284,7 +284,7 @@ export default function Bookings() {
             <button
               type="button"
               onClick={() => setShowAll((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                 showAll
                   ? 'border-green-500 bg-green-50 text-green-700'
                   : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
@@ -375,7 +375,7 @@ export default function Bookings() {
                       <p className="text-[11px] font-semibold text-slate-400">
                         {formatDate(m.match_datetime, i18n.language)}
                         {m.match_datetime && (
-                          <> • {new Intl.DateTimeFormat('ar-MA', { hour: '2-digit', minute: '2-digit' }).format(new Date(m.match_datetime))}</>
+                          <>، {new Intl.DateTimeFormat('ar-MA', { hour: '2-digit', minute: '2-digit' }).format(new Date(m.match_datetime))}</>
                         )}
                       </p>
                     </div>

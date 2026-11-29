@@ -199,7 +199,7 @@ export default function PublicTournamentDetail() {
     if (!tour) return ''
     return (
       tour.description ||
-      [tour.location, `${tour.start_date || ''}${tour.end_date ? ` → ${tour.end_date}` : ''}`].filter(Boolean).join(' • ')
+      [tour.location, `${tour.start_date || ''}${tour.end_date ? ` → ${tour.end_date}` : ''}`].filter(Boolean).join('، ')
     )
   }, [tour])
 
@@ -250,17 +250,17 @@ export default function PublicTournamentDetail() {
   if (!tour) {
     return (
       <div className="mx-auto w-full max-w-[1400px] px-4 pb-24 pt-24 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-5 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-6 py-20 text-center">
-          <span className="grid size-16 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A]">
+        <div className="flex flex-col items-center gap-5 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-6 py-20 text-center">
+          <span className="grid size-16 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted">
             <Trophy className="size-7" />
           </span>
           <div>
-            <p className="text-base font-extrabold text-[#111313] dark:text-[#F5F7F2]">{t('public.detail.notFound')}</p>
-            <p className="mt-1 text-xs text-[#65706A] dark:text-[#B2B9B3]">{t('public.tournamentPage.notFoundDesc')}</p>
+            <p className="text-base font-extrabold text-ink dark:text-on-ink">{t('public.detail.notFound')}</p>
+            <p className="mt-1 text-xs text-muted dark:text-[#B2B9B3]">{t('public.tournamentPage.notFoundDesc')}</p>
           </div>
           <Link
             to="/tournaments"
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#111313] dark:bg-[#D0FF38] px-5 text-sm font-black text-white dark:text-[#111313] transition-opacity hover:opacity-90"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink dark:bg-[#D0FF38] px-5 text-sm font-black text-white dark:text-ink transition-opacity hover:opacity-90"
           >
             <ArrowRight className="size-4 rtl:rotate-180" />
             {t('public.detail.back')}
@@ -293,7 +293,7 @@ export default function PublicTournamentDetail() {
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-4 px-3 sm:px-6 lg:px-8 pb-24 lg:pb-32">
       {/* Unified Hero Header + 4-Segment Primary Navigation Bar */}
-      <div className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs">
+      <div className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs">
         <Hero tour={tourWithViews} embedded />
 
         <nav aria-label={t('public.detail.ariaTabs')} className="p-2 sm:p-2.5 bg-white dark:bg-[#1B201D]">
@@ -311,10 +311,10 @@ export default function PublicTournamentDetail() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleSection(key)}
-                  className={`flex flex-col items-center justify-center gap-1 rounded-2xl py-2 sm:py-2.5 px-1 sm:px-1.5 text-center transition-all cursor-pointer ${
+                  className={`flex flex-col items-center justify-center gap-1 rounded-2xl py-2 sm:py-2.5 px-1 sm:px-1.5 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                     isActive
-                      ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                      : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832]'
+                      ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                      : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832]'
                   }`}
                 >
                   <Icon className="size-4 sm:size-4.5 stroke-[2.3]" />
@@ -327,7 +327,7 @@ export default function PublicTournamentDetail() {
           </div>
 
           {secondarySections.length > 0 && (
-            <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 pt-2">
+            <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-line/70 dark:border-[#303832]/70 pt-2">
               {secondarySections.map(({ key, icon: Icon, label }) => {
                 const isActive = active === key
                 return (
@@ -337,8 +337,8 @@ export default function PublicTournamentDetail() {
                     onClick={() => handleSection(key)}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#111313] dark:bg-[#D0FF38] text-white dark:text-[#111313]'
-                        : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2]'
+                        ? 'bg-ink dark:bg-[#D0FF38] text-white dark:text-ink'
+                        : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink'
                     }`}
                   >
                     <Icon className="size-3.5" />
@@ -432,11 +432,11 @@ export default function PublicTournamentDetail() {
           const nonEmptyStandingGroups = (standingsQuery.data?.groups || []).filter((g) => (g.rows || g.teams || []).length > 0)
           if (nonEmptyStandingGroups.length === 0) {
             return (
-              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
-                <span className="grid size-14 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A]">
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
+                <span className="grid size-14 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted">
                   <Trophy className="size-6" />
                 </span>
-                <p className="text-sm font-bold text-[#65706A] dark:text-[#B2B9B3]">{t('public.tournamentPage.noStandings')}</p>
+                <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">{t('public.tournamentPage.noStandings')}</p>
               </div>
             )
           }
@@ -446,11 +446,11 @@ export default function PublicTournamentDetail() {
         {active === 'scorers' && <ScorersSection stats={statsQuery.data} />}
 
         {active === 'bracket' && (bracketQuery.data?.length ?? 0) === 0 ? (
-          <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
-            <span className="grid size-14 place-items-center rounded-2xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A]">
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-16 text-center">
+            <span className="grid size-14 place-items-center rounded-2xl bg-paper dark:bg-[#252B27] text-muted">
               <Network className="size-6" />
             </span>
-            <p className="text-sm font-bold text-[#65706A] dark:text-[#B2B9B3]">{t('public.tournamentPage.noBracket')}</p>
+            <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">{t('public.tournamentPage.noBracket')}</p>
           </div>
         ) : (
           active === 'bracket' && (

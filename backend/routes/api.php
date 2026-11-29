@@ -28,6 +28,7 @@ use App\Domains\Review\Controllers\StadiumReviewController;
 use App\Domains\Shared\Controllers\CityController;
 use App\Domains\Shared\Controllers\HomeController;
 use App\Domains\Social\Controllers\CommentController;
+use App\Http\Controllers\Public\LiveMatchFollowController;
 use App\Http\Controllers\Public\MatchReminderController;
 use App\Domains\Social\Controllers\FavoriteController;
 use App\Domains\Social\Controllers\FeedController;
@@ -62,6 +63,7 @@ use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\AdminPlayerTeamRequestController;
 use App\Http\Controllers\Admin\ManagerApprovalController;
 use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\Admin\FeatureController;
 use App\Http\Controllers\Admin\PresetController;
 use App\Http\Controllers\Admin\UserSubscriptionController;
 use App\Http\Controllers\Admin\PlayerApprovalController;
@@ -93,6 +95,7 @@ use App\Http\Controllers\Committee\TournamentTeamController;
 use App\Http\Controllers\Committee\TournamentTeamDisciplineController;
 use App\Http\Controllers\Committee\DelegatedMatchLinkController;
 use App\Http\Controllers\Committee\TournamentContactController;
+use App\Http\Controllers\Committee\TournamentRegulationsController;
 use App\Http\Controllers\Committee\TournamentSponsorController;
 use App\Http\Controllers\Manager\ManagerFixtureDisputeController;
 use App\Http\Controllers\Manager\MatchFeedController;
@@ -125,7 +128,11 @@ use App\Http\Controllers\Public\TeamProfileController as PublicTeamProfileContro
 use App\Http\Controllers\Public\PlayerProfileController as PublicPlayerProfileController;
 use App\Http\Controllers\Public\TerrainOwnerProfileController;
 use App\Http\Controllers\Public\CommitteeMemberProfileController;
+use App\Http\Controllers\Public\AchievementController as PublicAchievementController;
+use App\Http\Controllers\Admin\AchievementController as AdminAchievementController;
 use App\Http\Controllers\Public\MediaProxyController;
+use App\Http\Controllers\Public\PlayerOfTheWeekController;
+use App\Http\Controllers\Public\VisitorLocationController;
 use App\Http\Controllers\StadiumController;
 use App\Http\Controllers\Terrain\BookingController;
 use App\Http\Controllers\Terrain\DirectBookingController;
@@ -252,6 +259,9 @@ Route::post('/tournaments/{tournament}/join', [TournamentRegistrationController:
     Route::get('/terrain-owners/{id}/profile', [TerrainOwnerProfileController::class, 'show']);
     Route::get('/committee-members/{id}/profile', [CommitteeMemberProfileController::class, 'show']);
     Route::get('/media/proxy', [MediaProxyController::class, 'proxy']);
+    Route::get('/achievements', [PublicAchievementController::class, 'index']);
+    Route::get('/player-of-the-week', [PlayerOfTheWeekController::class, 'show']);
+    Route::get('/location/nearest', [VisitorLocationController::class, 'nearest'])->middleware('throttle:60,1');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/devices', [DeviceController::class, 'index']);
@@ -269,6 +279,11 @@ Route::post('/tournaments/{tournament}/join', [TournamentRegistrationController:
         Route::put('/notifications/{id}/pin', [NotificationController::class, 'togglePin']);
         Route::put('/notifications/{id}/important', [NotificationController::class, 'toggleImportant']);
         Route::delete('/notifications/{id}', [NotificationController::class, 'destroy']);
+
+        // Live match link: follow a match to be notified when it starts
+        Route::get('/live/{match}/follow', [LiveMatchFollowController::class, 'show']);
+        Route::post('/live/{match}/follow', [LiveMatchFollowController::class, 'store']);
+        Route::delete('/live/{match}/follow', [LiveMatchFollowController::class, 'destroy']);
 
         // Match 12-Hour Reminders
         Route::post('/matches/reminders', [MatchReminderController::class, 'store']);
@@ -663,6 +678,10 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
     });
 
     Route::prefix('admin')->middleware(['admin', 'throttle:admin'])->group(function () {
+        Route::get('/achievements', [AdminAchievementController::class, 'index']);
+        Route::post('/achievements', [AdminAchievementController::class, 'store']);
+        Route::post('/achievements/{achievement}', [AdminAchievementController::class, 'update']);
+        Route::delete('/achievements/{achievement}', [AdminAchievementController::class, 'destroy']);
         Route::get('/permissions', [SubAdminController::class, 'permissions']);
         Route::apiResource('sub-admins', SubAdminController::class)->except('create', 'edit');
         Route::put('/sub-admins/{id}/permissions', [SubAdminController::class, 'updatePermissions']);
@@ -821,6 +840,10 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
             Route::put('/plans/{plan}/discount', [PlanController::class, 'updateDiscount']);
             Route::post('/plans/reorder', [PlanController::class, 'reorder']);
             Route::delete('/plans/{plan}', [PlanController::class, 'destroy']);
+
+            Route::post('/features', [FeatureController::class, 'store']);
+            Route::put('/features/{feature}', [FeatureController::class, 'update']);
+            Route::delete('/features/{feature}', [FeatureController::class, 'destroy']);
 
             Route::get('/users/{id}/subscription', [UserSubscriptionController::class, 'show']);
             Route::put('/users/{id}/subscription', [UserSubscriptionController::class, 'update']);
@@ -1076,6 +1099,12 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
                 Route::post('/partners', [TournamentPartnerController::class, 'store']);
                 Route::put('/partners/{partner}', [TournamentPartnerController::class, 'update']);
                 Route::delete('/partners/{partner}', [TournamentPartnerController::class, 'destroy']);
+            });
+
+            Route::get('/regulations', [TournamentRegulationsController::class, 'show']);
+
+            Route::middleware('activity.not_locked')->group(function () {
+                Route::put('/regulations', [TournamentRegulationsController::class, 'update']);
             });
 
             Route::get('/contact', [TournamentContactController::class, 'showContact']);

@@ -60,7 +60,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
   const categoryLabel = formatCategoryArabic(team.category)
   const levelLabel = formatLevelArabic(team.level)
   const locationParts = [team.city, team.region].filter(Boolean)
-  const uniqueLocation = [...new Set(locationParts)].join(' • ')
+  const uniqueLocation = [...new Set(locationParts)].join('، ')
 
   const captainName = typeof team.captain === 'object' ? team.captain?.name : team.captain
   const captainId = typeof team.captain === 'object' ? team.captain?.id : null
@@ -69,10 +69,10 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
   const hasPhoto = Boolean(team.cover_image_url)
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs">
+    <section className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs">
       {hasPhoto ? (
         /* Top Header with Collective Photo Banner */
-        <div className="relative w-full overflow-hidden bg-gradient-to-l from-[#10291B] via-[#173A26] to-[#111313] p-3 sm:p-5">
+        <div className="relative w-full overflow-hidden bg-gradient-to-l from-[#10291B] via-[#173A26] to-ink p-3 sm:p-5">
           {/* Top Corner Badges & Share Button */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -94,7 +94,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
               type="button"
               onClick={onShareClick}
               aria-label="مشاركة بطاقة الفريق"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-2 text-xs font-black text-[#111313] shadow-md transition-all active:scale-[0.98] cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-2 text-xs font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98] cursor-pointer shrink-0"
             >
               <Share2 className="size-3.5" />
               <span>مشاركة البطاقة</span>
@@ -114,9 +114,9 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
         </div>
       ) : (
         /* Subtle Top Stadium Cover Banner (when team has no collective photo) */
-        <div className="relative h-24 sm:h-32 w-full overflow-hidden bg-gradient-to-l from-[#10291B] via-[#173A26] to-[#111313]">
-          <div className="pointer-events-none absolute -top-12 -end-12 size-44 rounded-full bg-[#B8F000]/20 blur-2xl" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#B8F000]/50 to-transparent" />
+        <div className="relative h-24 sm:h-32 w-full overflow-hidden bg-gradient-to-l from-[#10291B] via-[#173A26] to-ink">
+          <div className="pointer-events-none absolute -top-12 -end-12 size-44 rounded-full bg-lime/20 blur-2xl" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-lime/50 to-transparent" />
 
           {/* Top Corner Badges */}
           <div className="absolute inset-x-3 top-3 sm:inset-x-5 sm:top-4 flex items-center justify-between gap-2">
@@ -139,7 +139,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
               type="button"
               onClick={onShareClick}
               aria-label="مشاركة بطاقة الفريق"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-2 text-xs font-black text-[#111313] shadow-md transition-all active:scale-[0.98] cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-3.5 py-2 text-xs font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98] cursor-pointer shrink-0"
             >
               <Share2 className="size-3.5" />
               <span>مشاركة البطاقة</span>
@@ -154,7 +154,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
           /* Approved Centered Structure (Overlapping 16:9 Collective Photo) */
           <div className="relative -mt-12 sm:-mt-14 flex flex-col items-center text-center">
             {/* Team Emblem Frame Overlapping Photo */}
-            <div className="relative shrink-0 rounded-3xl bg-white dark:bg-[#1B201D] p-1.5 shadow-lg ring-1 ring-[#E1E5DF] dark:ring-[#303832]">
+            <div className="relative shrink-0 rounded-3xl bg-white dark:bg-[#1B201D] p-1.5 shadow-lg ring-1 ring-line dark:ring-[#303832]">
               <TeamLogo
                 team={team}
                 className="size-24 sm:size-28"
@@ -171,13 +171,13 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
                 </span>
               )}
               {levelLabel && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-ink dark:text-on-ink">
                   <Sparkles className="size-3 text-[#179955] dark:text-[#D0FF38]" />
                   <span>المستوى: {levelLabel}</span>
                 </span>
               )}
               {team.founded_year && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                   <CalendarDays className="size-3" />
                   <span>تأسس {team.founded_year}</span>
                 </span>
@@ -189,12 +189,12 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
                 className="size-6 shrink-0 text-[#179955] dark:text-[#D0FF38]"
                 title="فريق مسجل في أجي نقصرو"
               />
-              <h1 className="text-2xl sm:text-3xl font-black text-[#111313] dark:text-[#F5F7F2] tracking-tight break-words" dir="auto">
+              <h1 className="text-2xl sm:text-3xl font-black text-ink dark:text-on-ink tracking-tight break-words" dir="auto">
                 {team.name}
               </h1>
             </div>
 
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-bold text-muted dark:text-[#B2B9B3]">
               {team.players_count != null && (
                 <span className="inline-flex items-center gap-1">
                   <span>{team.players_count} لاعب في القائمة</span>
@@ -218,7 +218,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
             {/* Recent Form Pills (Last 5 Finished Matches) */}
             {form.length > 0 && (
               <div className="mt-3.5 flex flex-col items-center gap-1.5">
-                <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                   الفورمة الأخيرة
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -243,7 +243,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
           <div className="relative -mt-12 sm:-mt-14 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 text-center sm:text-start min-w-0">
               {/* Team Emblem Frame */}
-              <div className="relative shrink-0 rounded-3xl bg-white dark:bg-[#1B201D] p-1.5 shadow-lg ring-1 ring-[#E1E5DF] dark:ring-[#303832]">
+              <div className="relative shrink-0 rounded-3xl bg-white dark:bg-[#1B201D] p-1.5 shadow-lg ring-1 ring-line dark:ring-[#303832]">
                 <TeamLogo
                   team={team}
                   className="size-24 sm:size-28"
@@ -261,13 +261,13 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
                     </span>
                   )}
                   {levelLabel && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-ink dark:text-on-ink">
                       <Sparkles className="size-3 text-[#179955] dark:text-[#D0FF38]" />
                       <span>المستوى: {levelLabel}</span>
                     </span>
                   )}
                   {team.founded_year && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-0.5 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                       <CalendarDays className="size-3" />
                       <span>تأسس {team.founded_year}</span>
                     </span>
@@ -275,7 +275,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
                 </div>
 
                 <div className="flex items-center justify-center sm:justify-start gap-2 min-w-0">
-                  <h1 className="text-2xl sm:text-3xl font-black text-[#111313] dark:text-[#F5F7F2] tracking-tight break-words" dir="auto">
+                  <h1 className="text-2xl sm:text-3xl font-black text-ink dark:text-on-ink tracking-tight break-words" dir="auto">
                     {team.name}
                   </h1>
                   <CheckCircle2
@@ -284,7 +284,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
                   />
                 </div>
 
-                <div className="mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <div className="mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 text-xs font-bold text-muted dark:text-[#B2B9B3]">
                   {uniqueLocation && (
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="size-3.5 text-[#179955] dark:text-[#D0FF38] shrink-0" />
@@ -310,7 +310,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
             {/* Recent Form Pills (Last 5 Finished Matches) */}
             {form.length > 0 && (
               <div className="flex flex-col items-center md:items-end gap-1.5 shrink-0">
-                <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                   الفورمة الأخيرة
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -334,8 +334,8 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
 
         {/* Team Description if provided */}
         {team.description && (
-          <div className="mt-4 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
-            <p className="text-xs sm:text-sm leading-relaxed text-[#111313] dark:text-[#F5F7F2] whitespace-pre-line">
+          <div className="mt-4 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
+            <p className="text-xs sm:text-sm leading-relaxed text-ink dark:text-on-ink whitespace-pre-line">
               {team.description}
             </p>
           </div>
@@ -343,7 +343,7 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
 
         {/* Secondary Info Row: Team Manager, Captain, Primary Stadium */}
         {(team.manager?.name || captainName || team.primary_stadium?.name) && (
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 pt-4">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 border-t border-line/70 dark:border-[#303832]/70 pt-4">
             {/* Manager Card */}
             {team.manager?.name && (
               <div
@@ -364,9 +364,9 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
                       }
                     : undefined
                 }
-                className={`flex items-center gap-3 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 ${
+                className={`flex items-center gap-3 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 ${
                   team.manager.id != null
-                    ? 'cursor-pointer transition-colors hover:border-[#B8F000] dark:hover:border-[#D0FF38]'
+                    ? 'cursor-pointer transition-colors hover:border-lime dark:hover:border-[#D0FF38]'
                     : ''
                 }`}
               >
@@ -374,23 +374,23 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
                   <img
                     src={team.manager.avatar_url}
                     alt={team.manager.name}
-                    className="size-10 shrink-0 rounded-full object-cover ring-1 ring-[#E1E5DF] dark:ring-[#303832]"
+                    className="size-10 shrink-0 rounded-full object-cover ring-1 ring-line dark:ring-[#303832]"
                   />
                 ) : (
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 text-sm font-black text-[#111313] dark:text-[#D0FF38]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime/30 dark:bg-[#D0FF38]/20 text-sm font-black text-lime-ink dark:text-[#D0FF38]">
                     {team.manager.name.trim().slice(0, 1)}
                   </span>
                 )}
                 <div className="min-w-0 flex-1 text-start">
-                  <p className="flex items-center gap-1 text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                  <p className="flex items-center gap-1 text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                     <Trophy className="size-3 text-[#179955] dark:text-[#D0FF38]" />
                     <span>مدير / مسير الفريق</span>
                   </p>
-                  <p className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]" dir="auto">
+                  <p className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink" dir="auto">
                     {team.manager.name}
                   </p>
                   {team.manager.city && (
-                    <p className="truncate text-[10px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="truncate text-[10px] font-semibold text-muted dark:text-[#B2B9B3]">
                       {team.manager.city}
                     </p>
                   )}
@@ -403,27 +403,27 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
               captainId ? (
                 <Link
                   to={`/players/${captainId}`}
-                  className="flex items-center gap-3 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 transition-colors hover:border-[#B8F000] dark:hover:border-[#D0FF38]"
+                  className="flex items-center gap-3 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 transition-colors hover:border-lime dark:hover:border-[#D0FF38]"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
                     <Crown className="size-5" />
                   </span>
                   <div className="min-w-0 flex-1 text-start">
-                    <p className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">عميد الفريق</p>
-                    <p className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]" dir="auto">
+                    <p className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">عميد الفريق</p>
+                    <p className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink" dir="auto">
                       {captainName}
                       {captainNumber != null ? ` (#${captainNumber})` : ''}
                     </p>
                   </div>
                 </Link>
               ) : (
-                <div className="flex items-center gap-3 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3">
+                <div className="flex items-center gap-3 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
                     <Crown className="size-5" />
                   </span>
                   <div className="min-w-0 flex-1 text-start">
-                    <p className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">عميد الفريق</p>
-                    <p className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]" dir="auto">
+                    <p className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">عميد الفريق</p>
+                    <p className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink" dir="auto">
                       {captainName}
                       {captainNumber != null ? ` (#${captainNumber})` : ''}
                     </p>
@@ -434,17 +434,17 @@ export default function TeamHeader({ team, form = [], isPrivate = false, onShare
 
             {/* Primary Stadium Card */}
             {team.primary_stadium?.name && (
-              <div className="flex items-center gap-3 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3">
+              <div className="flex items-center gap-3 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#179955]/15 dark:bg-[#42D889]/20 text-[#179955] dark:text-[#42D889]">
                   <Landmark className="size-5" />
                 </span>
                 <div className="min-w-0 flex-1 text-start">
-                  <p className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">الملعب الأساسي</p>
-                  <p className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]" dir="auto">
+                  <p className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">الملعب الأساسي</p>
+                  <p className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink" dir="auto">
                     {team.primary_stadium.name}
                   </p>
                   {team.primary_stadium.city && (
-                    <p className="truncate text-[10px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                    <p className="truncate text-[10px] font-semibold text-muted dark:text-[#B2B9B3]">
                       {team.primary_stadium.city}
                     </p>
                   )}

@@ -1,28 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  Clock,
-  User,
-  Phone,
-  ShieldAlert,
-  ArrowRight,
-  Eye,
-  Edit3,
-  Calendar,
-  FileText,
-  Users,
-  History,
-  ShieldCheck,
-  Pencil,
-  RotateCcw,
-  Info,
-} from 'lucide-react'
+import { CheckCircle2, XCircle, AlertTriangle, Clock, User, Phone, ShieldAlert, ArrowRight, Eye, Edit3, Calendar, FileText, Users, History, ShieldCheck, Pencil, RotateCcw, Info, Siren, ClipboardList, CircleDot, RefreshCw } from 'lucide-react'
 import { Modal, Button } from '../../../components/dashboard/ui'
 import { useToast } from '../../../components/ui/Toast'
 import api from '../../../api/client'
+import { YellowCardIcon, RedCardIcon } from '../../../components/ui/MatchIcons'
+import { IconSlot } from '../../../components/ui/MatchIcons'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 function getEventDisplayInfo(ev) {
   const type = ev.type || 'other'
@@ -37,7 +21,7 @@ function getEventDisplayInfo(ev) {
     else if (goalType === 'header') label = 'هدف (رأسية)'
 
     return {
-      icon: '⚽',
+      icon: CircleDot,
       label,
       tone: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
       badgeBg: 'bg-emerald-50 text-emerald-700',
@@ -46,7 +30,7 @@ function getEventDisplayInfo(ev) {
 
   if (type === 'yellow_card' || (type === 'foul' && punishment === 'yellow')) {
     return {
-      icon: '🟨',
+      icon: YellowCardIcon,
       label: 'بطاقة صفراء',
       tone: 'bg-amber-50 text-amber-700 ring-amber-200',
       badgeBg: 'bg-amber-50 text-amber-700',
@@ -55,7 +39,7 @@ function getEventDisplayInfo(ev) {
 
   if (type === 'second_yellow' || (type === 'foul' && punishment === 'second_yellow')) {
     return {
-      icon: '🟨🟥',
+      icon: RedCardIcon,
       label: 'إنذار ثانٍ (طرد)',
       tone: 'bg-rose-50 text-rose-700 ring-rose-200',
       badgeBg: 'bg-rose-50 text-rose-700',
@@ -64,7 +48,7 @@ function getEventDisplayInfo(ev) {
 
   if (type === 'red_card' || (type === 'foul' && punishment === 'red')) {
     return {
-      icon: '🟥',
+      icon: RedCardIcon,
       label: 'بطاقة حمراء مباشرة',
       tone: 'bg-rose-50 text-rose-700 ring-rose-200',
       badgeBg: 'bg-rose-50 text-rose-700',
@@ -73,7 +57,7 @@ function getEventDisplayInfo(ev) {
 
   if (type === 'substitution') {
     return {
-      icon: '🔄',
+      icon: RefreshCw,
       label: 'تبديل',
       tone: 'bg-sky-50 text-sky-700 ring-sky-200',
       badgeBg: 'bg-sky-50 text-sky-700',
@@ -82,7 +66,7 @@ function getEventDisplayInfo(ev) {
 
   if (type === 'foul') {
     return {
-      icon: '🚦',
+      icon: Siren,
       label: 'مخالفة / خطأ',
       tone: 'bg-slate-100 text-slate-700 ring-slate-200',
       badgeBg: 'bg-slate-100 text-slate-700',
@@ -90,7 +74,7 @@ function getEventDisplayInfo(ev) {
   }
 
   return {
-    icon: '📝',
+    icon: FileText,
     label: 'حدث',
     tone: 'bg-slate-100 text-slate-700 ring-slate-200',
     badgeBg: 'bg-slate-100 text-slate-700',
@@ -134,7 +118,7 @@ function EventItem({ ev, idx, homeTeamId, awayTeamId, homeName, awayName, onEdit
 
       {/* Icon */}
       <span className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs ring-1 ${meta.tone}`}>
-        {meta.icon}
+        <IconSlot icon={meta.icon} />
       </span>
 
       {/* Details */}
@@ -399,9 +383,9 @@ export default function DelegatedSubmissionReviewModal({
     }
 
     if (hasUnassignedGoals) {
-      const confirmUnassigned = window.confirm(
-        '⚠️ تنبيه أحداث بلا لاعب:\nتتضمن هذه النتيجة أهدافاً مسجلة دون تعيين اللاعب صاحب الهدف (وضع بسيط).\nلن تُحتسب هذه الأهداف في قائمة الهدّافين حتى تقوم بتعيين أصحابها من لوحة المباراة.\n\nهل تريد المتابعة واعتماد النتيجة الآن؟'
-      )
+      const confirmUnassigned = (await appConfirm(
+        'تنبيه أحداث بلا لاعب:\nتتضمن هذه النتيجة أهدافاً مسجلة دون تعيين اللاعب صاحب الهدف (وضع بسيط).\nلن تُحتسب هذه الأهداف في قائمة الهدّافين حتى تقوم بتعيين أصحابها من لوحة المباراة.\n\nهل تريد المتابعة واعتماد النتيجة الآن؟'
+      ))
       if (!confirmUnassigned) return
     }
     setLoading(true)
@@ -483,7 +467,7 @@ export default function DelegatedSubmissionReviewModal({
             <History className="size-3.5" />
             <span>سجل التدقيق والتعديلات</span>
             {audits.length > 0 && (
-              <span className="ms-1 rounded-full bg-emerald-500 text-white px-1.5 py-0.2 text-[10px] font-mono">
+              <span className="ms-1 rounded-full bg-lime text-lime-ink px-1.5 py-0.2 text-[10px] font-mono">
                 {audits.length}
               </span>
             )}
@@ -704,7 +688,7 @@ export default function DelegatedSubmissionReviewModal({
           <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 space-y-2 shadow-xs">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 font-black text-xs text-slate-800">
-                <span className="text-sm">🚦</span>
+                <span className="text-sm"><Siren className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                 <span>المخالفات المسجلة والأخطاء التراكمية:</span>
               </div>
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-black text-slate-600 tabular-nums">
@@ -720,7 +704,7 @@ export default function DelegatedSubmissionReviewModal({
                 </div>
                 {homeFouls >= 6 && (
                   <p className="text-[10px] font-black text-rose-700 mt-1">
-                    ⚠️ تجاوز حد 6 أخطاء — ركلة جزاء مستحقة للخصم
+                    تجاوز حد 6 أخطاء. ركلة جزاء مستحقة للخصم
                   </p>
                 )}
               </div>
@@ -732,7 +716,7 @@ export default function DelegatedSubmissionReviewModal({
                 </div>
                 {awayFouls >= 6 && (
                   <p className="text-[10px] font-black text-rose-700 mt-1">
-                    ⚠️ تجاوز حد 6 أخطاء — ركلة جزاء مستحقة للخصم
+                    تجاوز حد 6 أخطاء — ركلة جزاء مستحقة للخصم
                   </p>
                 )}
               </div>
@@ -744,7 +728,7 @@ export default function DelegatedSubmissionReviewModal({
         <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 space-y-2.5 shadow-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 font-black text-xs text-slate-800">
-              <span className="text-sm">📋</span>
+              <span className="text-sm"><ClipboardList className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
               <span>أحداث المباراة المسجلة:</span>
             </div>
             <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-black text-slate-600 tabular-nums">
@@ -772,7 +756,7 @@ export default function DelegatedSubmissionReviewModal({
                   onClick={() => setActiveTab('home')}
                   className={`rounded-lg px-2.5 py-1 transition-colors ${
                     activeTab === 'home'
-                      ? 'bg-emerald-600 text-white shadow-2xs'
+                      ? 'bg-lime text-lime-ink shadow-2xs'
                       : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                   }`}
                 >
@@ -830,7 +814,7 @@ export default function DelegatedSubmissionReviewModal({
               <span className="text-emerald-700">
                 {homeTeamId > 0 ? <Link to={`/teams/${homeTeamId}`} target="_blank" rel="noopener noreferrer" className="hover:underline">{homeName}</Link> : homeName}: {sub.client_meta.presence.home?.length || 0} لاعب حاضر
               </span>
-              <span>•</span>
+              <span>،</span>
               <span className="text-sky-700">
                 {awayTeamId > 0 ? <Link to={`/teams/${awayTeamId}`} target="_blank" rel="noopener noreferrer" className="hover:underline">{awayName}</Link> : awayName}: {sub.client_meta.presence.away?.length || 0} لاعب حاضر
               </span>
@@ -908,7 +892,7 @@ export default function DelegatedSubmissionReviewModal({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
           <div className="flex gap-2">
             <Button
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl px-4 py-2 gap-1.5 shadow-xs"
+              className="bg-lime hover:opacity-90 text-lime-ink font-black text-xs rounded-xl px-4 py-2 gap-1.5 shadow-xs"
               loading={loading}
               onClick={handleApprove}
             >
@@ -991,7 +975,7 @@ export default function DelegatedSubmissionReviewModal({
 
             <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
               <Button
-                className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl py-2"
+                className="flex-1 bg-lime hover:opacity-90 text-lime-ink font-black text-xs rounded-xl py-2"
                 onClick={handleSavePlayer}
               >
                 تأكيد تعديل اللاعب

@@ -50,8 +50,8 @@ export default function RangeFilter({ value, onChange, className = '' }) {
             onClick={() => {
               if (preset !== 'custom') onChange(rangeForPreset(preset))
             }}
-            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
-              activePreset === preset ? 'bg-green-500 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
+              activePreset === preset ? 'bg-lime text-lime-ink shadow-sm' : 'text-slate-500 hover:text-slate-700'
             }`}
           >
             {t(`analytics.filters.${preset}`)}

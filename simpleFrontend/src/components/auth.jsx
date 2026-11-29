@@ -12,15 +12,15 @@ export function LoadingScreen() {
   )
 }
 
-export function ProtectedRoute({ role, children }) {
+export function ProtectedRoute({ role, allowedRoles, children }) {
   const { user, loading } = useAuth()
 
   if (loading) return <LoadingScreen />
   if (!user) return <Navigate to="/login" replace />
-  if (role && user.role !== role) {
-    if (!(role === 'admin' && user.role === 'sub_admin')) {
-      return <Navigate to={homeForRole(user.role)} replace />
-    }
+  const roles = allowedRoles ?? (role ? [role] : null)
+  if (roles) {
+    const allowed = roles.includes(user.role) || (roles.includes('admin') && user.role === 'sub_admin')
+    if (!allowed) return <Navigate to={homeForRole(user.role)} replace />
   }
   if (user.status !== 'approved') return <Navigate to="/pending" replace />
 

@@ -85,10 +85,10 @@ function FormRow({ form = [], align = 'start' }) {
 function EmptyBlock({ icon: Icon, text }) {
   return (
     <div className="flex flex-col items-center gap-2 py-6 text-center">
-      <span className="grid size-10 place-items-center rounded-xl bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]">
+      <span className="grid size-10 place-items-center rounded-xl bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]">
         <Icon className="size-4.5" />
       </span>
-      <p className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">{text}</p>
+      <p className="text-xs font-bold text-muted dark:text-[#B2B9B3]">{text}</p>
     </div>
   )
 }
@@ -97,9 +97,9 @@ function PlayerThumb({ player }) {
   const src = coverThumb(player?.photo_url)
   const initial = (player?.name || '?').trim().charAt(0)
   return src ? (
-    <img src={src} alt={player?.name || ''} className="size-9 shrink-0 rounded-xl object-cover ring-1 ring-[#E1E5DF] dark:ring-[#303832]" />
+    <img src={src} alt={player?.name || ''} className="size-9 shrink-0 rounded-xl object-cover ring-1 ring-line dark:ring-[#303832]" />
   ) : (
-    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 text-xs font-black text-[#111313] dark:text-[#D0FF38]">
+    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/20 text-xs font-black text-lime-ink dark:text-[#D0FF38]">
       {initial}
     </span>
   )
@@ -125,16 +125,16 @@ function QuickInfoStrip({ tour, stats }) {
   const dashOffset = circumference - (progress / 100) * circumference
 
   return (
-    <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] py-3 px-2 sm:px-4 sm:py-3.5 shadow-2xs overflow-x-auto no-scrollbar">
-      <div className="grid grid-cols-5 divide-x divide-x-reverse divide-[#E1E5DF] dark:divide-[#303832] items-center min-w-[340px] sm:min-w-0">
+    <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-3 px-2 sm:px-4 sm:py-3.5 shadow-2xs overflow-x-auto no-scrollbar">
+      <div className="grid grid-cols-5 divide-x divide-x-reverse divide-line dark:divide-[#303832] items-center min-w-[340px] sm:min-w-0">
         {/* 1. Teams Count */}
         <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
-          <Users className="size-4 sm:size-5 shrink-0 text-[#111313] dark:text-[#D0FF38]" strokeWidth={2} />
+          <Users className="size-4 sm:size-5 shrink-0 text-ink dark:text-[#D0FF38]" strokeWidth={2} />
           <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-[#111313] dark:text-[#F5F7F2] tabular-nums">
+            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
               {Number(teams).toLocaleString('ar-MA')}
             </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] truncate">
+            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
               فريقاً
             </p>
           </div>
@@ -142,12 +142,12 @@ function QuickInfoStrip({ tour, stats }) {
 
         {/* 2. Total Matches */}
         <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
-          <Swords className="size-4 sm:size-5 shrink-0 text-[#111313] dark:text-[#D0FF38]" strokeWidth={2} />
+          <Swords className="size-4 sm:size-5 shrink-0 text-ink dark:text-[#D0FF38]" strokeWidth={2} />
           <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-[#111313] dark:text-[#F5F7F2] tabular-nums">
+            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
               {Number(totalMatches).toLocaleString('ar-MA')}
             </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] truncate">
+            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
               مباراة
             </p>
           </div>
@@ -157,10 +157,10 @@ function QuickInfoStrip({ tour, stats }) {
         <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
           <CheckCircle2 className="size-4 sm:size-5 shrink-0 text-[#179955] dark:text-[#42D889]" strokeWidth={2.2} />
           <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-[#111313] dark:text-[#F5F7F2] tabular-nums">
+            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
               {Number(played).toLocaleString('ar-MA')}
             </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] truncate">
+            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
               <span className="hidden sm:inline">مباراة </span>منجزة
             </p>
           </div>
@@ -169,7 +169,7 @@ function QuickInfoStrip({ tour, stats }) {
         {/* 4. Progress Ring + Percentage */}
         <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
           <div className="relative shrink-0 grid place-items-center" style={{ width: size, height: size }}>
-            <svg width={size} height={size} className="-rotate-90">
+            <svg aria-hidden="true" width={size} height={size} className="-rotate-90">
               <circle
                 cx={size / 2}
                 cy={size / 2}
@@ -177,7 +177,7 @@ function QuickInfoStrip({ tour, stats }) {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={strokeWidth}
-                className="text-[#E9ECE7] dark:text-[#252B27]"
+                className="text-paper-2 dark:text-[#252B27]"
               />
               <circle
                 cx={size / 2}
@@ -189,15 +189,15 @@ function QuickInfoStrip({ tour, stats }) {
                 strokeLinecap="round"
                 strokeDasharray={circumference}
                 strokeDashoffset={dashOffset}
-                className="text-[#B8F000] dark:text-[#D0FF38] transition-all duration-500"
+                className="text-lime dark:text-[#D0FF38] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500"
               />
             </svg>
           </div>
           <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-[#111313] dark:text-[#F5F7F2] tabular-nums">
+            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
               {progress}%
             </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] truncate">
+            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
               <span className="hidden sm:inline">نسبة </span>التقدم
             </p>
           </div>
@@ -207,10 +207,10 @@ function QuickInfoStrip({ tour, stats }) {
         <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
           <Eye className="size-4 sm:size-5 shrink-0 text-[#179955] dark:text-[#42D889]" strokeWidth={2} />
           <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-[#111313] dark:text-[#F5F7F2] tabular-nums">
+            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
               {Number(views).toLocaleString('ar-MA')}
             </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] truncate">
+            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
               مشاهدة
             </p>
           </div>
@@ -253,7 +253,7 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-2xs ${
+      className={`overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-2xs ${
         groupColor ? 'border-s-4' : ''
       }`}
       style={groupColor ? { borderInlineStartColor: groupColor.hex } : undefined}
@@ -261,10 +261,10 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
       {/* Header Row */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
+          <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
             <CalendarDays className="size-4" />
           </span>
-          <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink">
             {t('public.overview.nextMatch', 'المباراة القادمة')}
           </h3>
         </div>
@@ -274,7 +274,7 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
             className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 text-[11px] font-bold ${
               groupColor
                 ? groupColor.badgeCls
-                : 'border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3]'
+                : 'border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3]'
             }`}
           >
             {groupColor && <span className="size-1.5 rounded-full shrink-0" style={{ backgroundColor: groupColor.hex }} />}
@@ -301,7 +301,7 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
                   <div className="min-w-0 flex-1">
                     <Link
                       to={`/teams/${fixture.home_team.id}`}
-                      className="block max-w-full truncate text-start text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] hover:underline"
+                      className="block max-w-full truncate text-start text-xs sm:text-sm font-black text-ink dark:text-on-ink hover:underline"
                     >
                       {fixture.home_team?.name || t('committee.detail.tbd')}
                     </Link>
@@ -312,7 +312,7 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
                 <>
                   <TeamAvatar team={fixture.home_team} className="size-9 sm:size-11 shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <span className="block max-w-full truncate text-start text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                    <span className="block max-w-full truncate text-start text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                       {fixture.home_team?.name || t('committee.detail.tbd')}
                     </span>
                     <FormRow form={formMap[fixture.home_team?.id]} align="start" />
@@ -323,10 +323,10 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
 
             {/* Center: VS + Time Pill */}
             <div className="flex flex-col items-center justify-center px-1">
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="text-[10px] sm:text-xs font-black text-muted dark:text-[#B2B9B3]">
                 VS
               </span>
-              <span className="mt-1 inline-flex items-center justify-center rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-1 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] tabular-nums shadow-2xs">
+              <span className="mt-1 inline-flex items-center justify-center rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-1 text-xs sm:text-sm font-black text-ink dark:text-on-ink tabular-nums shadow-2xs">
                 {fixture.scheduled_at ? formatTime(fixture.scheduled_at) : '—:—'}
               </span>
             </div>
@@ -338,7 +338,7 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
                   <div className="min-w-0 flex-1 text-end">
                     <Link
                       to={`/teams/${fixture.away_team.id}`}
-                      className="ms-auto block max-w-full truncate text-end text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] hover:underline"
+                      className="ms-auto block max-w-full truncate text-end text-xs sm:text-sm font-black text-ink dark:text-on-ink hover:underline"
                     >
                       {fixture.away_team?.name || t('committee.detail.tbd')}
                     </Link>
@@ -353,7 +353,7 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
               ) : (
                 <>
                   <div className="min-w-0 flex-1 text-end">
-                    <span className="ms-auto block max-w-full truncate text-end text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                    <span className="ms-auto block max-w-full truncate text-end text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                       {fixture.away_team?.name || t('committee.detail.tbd')}
                     </span>
                     <FormRow form={formMap[fixture.away_team?.id]} align="end" />
@@ -366,7 +366,7 @@ function NextMatchCard({ fixture, tour, standings, loading }) {
 
           {/* Bottom Venue / Date Bar */}
           {(fixture.stadium?.name || fixture.scheduled_at) && (
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 pt-2.5 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 border-t border-line/70 dark:border-[#303832]/70 pt-2.5 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
               {fixture.stadium?.name && (
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="size-3.5 text-[#179955] dark:text-[#D0FF38]" />
@@ -406,14 +406,14 @@ function RecentResults({ fixtures, loading, onOpen, onShowTab }) {
   }, [fixtures])
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-2xs">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
-          <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
+          <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
             <Clock className="size-4" />
           </span>
-          <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink">
             {t('public.overview.recentResults', 'آخر النتائج')}
           </h3>
         </div>
@@ -427,7 +427,7 @@ function RecentResults({ fixtures, loading, onOpen, onShowTab }) {
         </div>
       ) : list.length > 0 ? (
         <div>
-          <div className="divide-y divide-[#E1E5DF]/70 dark:divide-[#303832]/70">
+          <div className="divide-y divide-line/70 dark:divide-[#303832]/70">
             {list.map((f) => {
               const clickable = Boolean(onOpen) && Boolean(f.match?.id ?? f.match_id)
               const pens =
@@ -443,19 +443,19 @@ function RecentResults({ fixtures, loading, onOpen, onShowTab }) {
                   onClick={() => clickable && onOpen(f)}
                   className={`grid grid-cols-[56px_1fr_auto_1fr] sm:grid-cols-[78px_1fr_auto_1fr] items-center gap-1.5 sm:gap-2.5 py-2.5 transition-colors ${
                     clickable
-                      ? 'cursor-pointer hover:bg-[#F7F8F5]/70 dark:hover:bg-[#252B27]/50 rounded-xl px-1'
+                      ? 'cursor-pointer hover:bg-paper/70 dark:hover:bg-[#252B27]/50 rounded-xl px-1'
                       : ''
                   }`}
                 >
                   {/* Date & Time Column (Right in RTL) */}
                   <div className="text-start leading-tight">
                     {dayStr && (
-                      <p className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3] line-clamp-2">
+                      <p className="text-[10px] font-bold text-muted dark:text-[#B2B9B3] line-clamp-2">
                         {dayStr}
                       </p>
                     )}
                     {timeStr && (
-                      <p className="text-[10px] font-bold text-[#65706A]/85 dark:text-[#B2B9B3]/85 tabular-nums">
+                      <p className="text-[10px] font-bold text-muted/85 dark:text-[#B2B9B3]/85 tabular-nums">
                         {timeStr}
                       </p>
                     )}
@@ -469,14 +469,14 @@ function RecentResults({ fixtures, loading, onOpen, onShowTab }) {
                       className="flex min-w-0 items-center gap-1.5 sm:gap-2 hover:underline"
                     >
                       <TeamAvatar team={f.home_team} className="size-6 sm:size-7 shrink-0" />
-                      <span className="min-w-0 truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="min-w-0 truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                         {f.home_team.name}
                       </span>
                     </Link>
                   ) : (
                     <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                       <TeamAvatar team={f.home_team} className="size-6 sm:size-7 shrink-0" />
-                      <span className="min-w-0 truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="min-w-0 truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                         {f.home_team.name}
                       </span>
                     </div>
@@ -484,12 +484,12 @@ function RecentResults({ fixtures, loading, onOpen, onShowTab }) {
 
                   {/* Center Score Pill */}
                   <div className="flex flex-col items-center px-1">
-                    <span className="inline-flex min-w-[52px] sm:min-w-[60px] items-center justify-center gap-1.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-1 text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] font-mono tabular-nums shadow-2xs">
+                    <span className="inline-flex min-w-[52px] sm:min-w-[60px] items-center justify-center gap-1.5 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-2.5 py-1 text-xs sm:text-sm font-black text-ink dark:text-on-ink font-mono tabular-nums shadow-2xs">
                       <span>{f.match.home_score}</span>
-                      <span className="text-[#65706A] font-sans">-</span>
+                      <span className="text-muted font-sans">-</span>
                       <span>{f.match.away_score}</span>
                     </span>
-                    {pens && <span className="mt-0.5 text-[9px] font-bold text-[#65706A]">{pens}</span>}
+                    {pens && <span className="mt-0.5 text-[9px] font-bold text-muted">{pens}</span>}
                   </div>
 
                   {/* Away Team */}
@@ -499,14 +499,14 @@ function RecentResults({ fixtures, loading, onOpen, onShowTab }) {
                       onClick={(e) => e.stopPropagation()}
                       className="flex min-w-0 items-center justify-end gap-1.5 sm:gap-2 hover:underline"
                     >
-                      <span className="min-w-0 truncate text-end text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="min-w-0 truncate text-end text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                         {f.away_team.name}
                       </span>
                       <TeamAvatar team={f.away_team} className="size-6 sm:size-7 shrink-0" />
                     </Link>
                   ) : (
                     <div className="flex min-w-0 items-center justify-end gap-1.5 sm:gap-2">
-                      <span className="min-w-0 truncate text-end text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="min-w-0 truncate text-end text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                         {f.away_team.name}
                       </span>
                       <TeamAvatar team={f.away_team} className="size-6 sm:size-7 shrink-0" />
@@ -518,7 +518,7 @@ function RecentResults({ fixtures, loading, onOpen, onShowTab }) {
           </div>
 
           {onShowTab && (
-            <div className="mt-2.5 border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 pt-2.5 flex justify-end">
+            <div className="mt-2.5 border-t border-line/70 dark:border-[#303832]/70 pt-2.5 flex justify-end">
               <button
                 type="button"
                 onClick={() => onShowTab('matches')}
@@ -551,14 +551,14 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
   const rows = (active?.rows || []).slice(0, 4)
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-2">
-          <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
+          <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
             <Trophy className="size-4" />
           </span>
-          <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+          <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink">
             {t('public.overview.standingsPreview', 'الترتيب')}
           </h3>
         </div>
@@ -581,7 +581,7 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                   className={`inline-flex items-center gap-1.5 shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-black transition-colors cursor-pointer ${
                     isActive
                       ? gc.activePillCls
-                      : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] hover:text-[#111313] dark:hover:text-[#F5F7F2]'
+                      : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink'
                   }`}
                 >
                   <span className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: gc.hex }} />
@@ -599,7 +599,7 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
         </div>
       ) : rows.length > 0 ? (
         <div>
-          <div className="w-full overflow-x-hidden border-t border-[#E1E5DF] dark:border-[#303832]">
+          <div className="w-full overflow-x-hidden border-t border-line dark:border-[#303832]">
             <table className="w-full table-fixed border-collapse text-center">
               <colgroup>
                 <col className="w-[26px] sm:w-[38px]" />
@@ -614,7 +614,7 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                 <col className="w-[34px] sm:w-[52px]" />
               </colgroup>
               <thead>
-                <tr className="border-b border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] text-[10px] sm:text-xs font-black text-[#65706A] dark:text-[#B2B9B3]">
+                <tr className="border-b border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-[10px] sm:text-xs font-black text-muted dark:text-[#B2B9B3]">
                   <th className="py-2 px-0.5 text-center">#</th>
                   <th className="py-2 px-1 text-start">{t('committee.detail.team', 'الفريق')}</th>
                   <th className="py-2 px-0.5 text-center" title="لعب">لعب</th>
@@ -627,7 +627,7 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                   <th className="py-2 px-0.5 text-center" title="النقاط">نقاط</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E1E5DF]/70 dark:divide-[#303832]/70">
+              <tbody className="divide-y divide-line/70 dark:divide-[#303832]/70">
                 {rows.map((row, idx) => {
                   const isFirst = idx === 0
                   const gd = row.goal_difference ?? (row.goals_for ?? 0) - (row.goals_against ?? 0)
@@ -635,8 +635,8 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                   return (
                     <tr
                       key={row.team_id ?? idx}
-                      className={`transition-colors hover:bg-[#F7F8F5]/70 dark:hover:bg-[#252B27]/50 ${
-                        isFirst ? 'bg-[#B8F000]/18 dark:bg-[#D0FF38]/10' : ''
+                      className={`transition-colors hover:bg-paper/70 dark:hover:bg-[#252B27]/50 ${
+                        isFirst ? 'bg-lime/18 dark:bg-[#D0FF38]/10' : ''
                       }`}
                     >
                       {/* Rank # */}
@@ -644,8 +644,8 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                         <span
                           className={`mx-auto inline-flex size-5 sm:size-6 items-center justify-center rounded-full text-[10px] sm:text-xs font-black tabular-nums ${
                             isFirst
-                              ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                              : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]'
+                              ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                              : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink'
                           }`}
                         >
                           {idx + 1}
@@ -661,7 +661,7 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                             title={row.team?.name || ''}
                           >
                             <TeamAvatar team={row.team} className="size-5 sm:size-6 shrink-0" />
-                            <span className="min-w-0 flex-1 truncate text-[11px] sm:text-xs md:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                            <span className="min-w-0 flex-1 truncate text-[11px] sm:text-xs md:text-sm font-black text-ink dark:text-on-ink">
                               {row.team?.name || '—'}
                             </span>
                           </Link>
@@ -671,7 +671,7 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                             title={row.team?.name || ''}
                           >
                             <TeamAvatar team={row.team} className="size-5 sm:size-6 shrink-0" />
-                            <span className="min-w-0 flex-1 truncate text-[11px] sm:text-xs md:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                            <span className="min-w-0 flex-1 truncate text-[11px] sm:text-xs md:text-sm font-black text-ink dark:text-on-ink">
                               {row.team?.name || '—'}
                             </span>
                           </div>
@@ -679,32 +679,32 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                       </td>
 
                       {/* Played */}
-                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-[#111313] dark:text-[#F5F7F2] tabular-nums">
+                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-ink dark:text-on-ink tabular-nums">
                         {row.played ?? 0}
                       </td>
 
                       {/* Wins */}
-                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-[#111313] dark:text-[#F5F7F2] tabular-nums">
+                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-ink dark:text-on-ink tabular-nums">
                         {row.wins ?? 0}
                       </td>
 
                       {/* Draws */}
-                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] tabular-nums">
+                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] tabular-nums">
                         {row.draws ?? 0}
                       </td>
 
                       {/* Losses */}
-                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] tabular-nums">
+                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] tabular-nums">
                         {row.losses ?? 0}
                       </td>
 
                       {/* GF */}
-                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] tabular-nums">
+                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] tabular-nums">
                         {row.goals_for ?? 0}
                       </td>
 
                       {/* GA */}
-                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] tabular-nums">
+                      <td className="py-2.5 px-0.5 text-[11px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] tabular-nums">
                         {row.goals_against ?? 0}
                       </td>
 
@@ -713,10 +713,10 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                         dir="ltr"
                         className={`py-2.5 px-0.5 text-[10px] sm:text-xs font-black tabular-nums ${
                           gd > 0
-                            ? 'text-[#111313] dark:text-[#42D889]'
+                            ? 'text-ink dark:text-[#42D889]'
                             : gd < 0
                               ? 'text-[#D93636] dark:text-[#FF6868]'
-                              : 'text-[#65706A] dark:text-[#B2B9B3]'
+                              : 'text-muted dark:text-[#B2B9B3]'
                         }`}
                       >
                         {gd > 0 ? `+${gd}` : gd}
@@ -727,8 +727,8 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
                         <span
                           className={`mx-auto inline-flex min-w-[24px] sm:min-w-[30px] items-center justify-center rounded-lg px-1.5 py-0.5 text-[11px] sm:text-xs font-black tabular-nums ${
                             isFirst
-                              ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                              : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2]'
+                              ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                              : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink'
                           }`}
                         >
                           {row.points ?? 0}
@@ -742,7 +742,7 @@ function StandingsMini({ standings, tour, loading, onShowTab }) {
           </div>
 
           {onShowTab && (
-            <div className="border-t border-[#E1E5DF]/70 dark:border-[#303832]/70 px-4 py-2.5 flex justify-end">
+            <div className="border-t border-line/70 dark:border-[#303832]/70 px-4 py-2.5 flex justify-end">
               <button
                 type="button"
                 onClick={() => onShowTab('standings')}
@@ -818,12 +818,12 @@ function RecordsCard({ stats, loading }) {
   const hasAny = Boolean(bw || highGoals || cleanTeam || streak)
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-2xs">
+    <div className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-2xs">
       <div className="flex items-center gap-2 mb-3">
-        <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-[#B8F000]/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
+        <span className="grid size-7 sm:size-8 shrink-0 place-items-center rounded-xl bg-lime/25 dark:bg-[#D0FF38]/15 text-[#179955] dark:text-[#D0FF38]">
           <Award className="size-4" />
         </span>
-        <h3 className="text-sm sm:text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+        <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink">
           {t('public.overview.records', 'أرقام قياسية')}
         </h3>
       </div>
@@ -833,32 +833,32 @@ function RecordsCard({ stats, loading }) {
           {tiles.map((tile) => (
             <div
               key={tile.key}
-              className="flex flex-col items-center justify-between rounded-2xl border border-[#E1E5DF]/80 dark:border-[#303832]/80 bg-[#F7F8F5] dark:bg-[#252B27] p-3 text-center"
+              className="flex flex-col items-center justify-between rounded-2xl border border-line/80 dark:border-[#303832]/80 bg-paper dark:bg-[#252B27] p-3 text-center"
             >
               <span className={`grid size-8 place-items-center rounded-xl bg-white dark:bg-[#1B201D] shadow-2xs ${tile.iconTone}`}>
                 <tile.icon className="size-4" />
               </span>
-              <p className="mt-2 text-[10px] sm:text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3] leading-snug">
+              <p className="mt-2 text-[10px] sm:text-[11px] font-bold text-muted dark:text-[#B2B9B3] leading-snug">
                 {tile.label}
               </p>
-              <p className="mt-1 truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]" dir="auto">
+              <p className="mt-1 truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink" dir="auto">
                 {tile.figure}
               </p>
               {tile.team ? (
                 tile.target?.id != null ? (
                   <Link
                     to={`/teams/${tile.target.id}`}
-                    className="mt-0.5 block max-w-full truncate text-[10px] sm:text-[11px] font-bold text-[#111313]/80 dark:text-[#F5F7F2]/80 hover:underline"
+                    className="mt-0.5 block max-w-full truncate text-[10px] sm:text-[11px] font-bold text-ink/80 dark:text-on-ink/80 hover:underline"
                   >
                     {tile.team}
                   </Link>
                 ) : (
-                  <span className="mt-0.5 block max-w-full truncate text-[10px] sm:text-[11px] font-bold text-[#111313]/80 dark:text-[#F5F7F2]/80">
+                  <span className="mt-0.5 block max-w-full truncate text-[10px] sm:text-[11px] font-bold text-ink/80 dark:text-on-ink/80">
                     {tile.team}
                   </span>
                 )
               ) : (
-                <span className="mt-0.5 text-[10px] text-[#65706A]">—</span>
+                <span className="mt-0.5 text-[10px] text-muted">—</span>
               )}
             </div>
           ))}
@@ -877,9 +877,9 @@ function InfoPanel({ tour, standings }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const dates = formatTournamentDateRange(tour.start_date, tour.end_date, lang)
-  const venue = [tour.location, tour.stadium?.name].filter(Boolean).join(' • ')
+  const venue = [tour.location, tour.stadium?.name].filter(Boolean).join('، ')
   const format = tour.tournament_format ? t(`committee.tournaments.formats.${tour.tournament_format}`) : null
-  const category = [tour.category, tour.edition].filter(Boolean).join(' • ')
+  const category = [tour.category, tour.edition].filter(Boolean).join('، ')
   const activeGroupCount =
     tour.group_count && Array.isArray(standings?.groups)
       ? standings.groups.filter((g) => (g.rows || g.teams || []).length > 0).length
@@ -906,11 +906,11 @@ function InfoPanel({ tour, standings }) {
     <Collapsible icon={Info} title={t('public.overview.tournamentInfo', 'معلومات البطولة')} defaultOpen={false}>
       <div className="space-y-4">
         {tour.description && (
-          <div className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
-            <p className="text-[11px] font-black uppercase tracking-wider text-[#65706A] dark:text-[#B2B9B3]">
+          <div className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
+            <p className="text-[11px] font-black text-muted dark:text-[#B2B9B3]">
               {t('public.overview.about')}
             </p>
-            <p className="mt-1.5 whitespace-pre-line text-xs sm:text-sm leading-relaxed text-[#111313] dark:text-[#F5F7F2]">
+            <p className="mt-1.5 whitespace-pre-line text-xs sm:text-sm leading-relaxed text-ink dark:text-on-ink">
               {tour.description}
             </p>
           </div>
@@ -921,14 +921,14 @@ function InfoPanel({ tour, standings }) {
             {rows.map((r, i) => (
               <div
                 key={i}
-                className="flex items-start gap-2.5 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-2.5"
+                className="flex items-start gap-2.5 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-2.5"
               >
-                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#D0FF38] shadow-2xs">
+                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-white dark:bg-[#1B201D] text-ink dark:text-[#D0FF38] shadow-2xs">
                   <r.icon className="size-3.5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">{r.label}</p>
-                  <p className="mt-0.5 truncate text-xs font-extrabold text-[#111313] dark:text-[#F5F7F2]">{r.value}</p>
+                  <p className="text-[10px] font-bold text-muted dark:text-[#B2B9B3]">{r.label}</p>
+                  <p className="mt-0.5 truncate text-xs font-extrabold text-ink dark:text-on-ink">{r.value}</p>
                 </div>
               </div>
             ))}
@@ -995,7 +995,7 @@ function KeyStats({ stats, standings, loading }) {
     <Collapsible icon={ShieldCheck} title={t('public.overview.keyStats', 'إحصائيات بارزة')} defaultOpen={false}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {/* Best Attack */}
-        <div className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
+        <div className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
           <div className="flex items-center gap-2 text-[#179955] dark:text-[#42D889]">
             <Flame className="size-4" />
             <span className="text-[11px] font-black">{t('public.overview.bestAttack')}</span>
@@ -1008,7 +1008,7 @@ function KeyStats({ stats, standings, loading }) {
               >
                 <TeamAvatar team={toTeam(attack)} className="size-8 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{attack.name}</p>
+                  <p className="truncate text-xs font-black text-ink dark:text-on-ink">{attack.name}</p>
                   <p className="text-[11px] font-bold text-[#179955] dark:text-[#42D889]">
                     {t('public.overview.goalsCount', { count: attack.goals })}
                   </p>
@@ -1018,7 +1018,7 @@ function KeyStats({ stats, standings, loading }) {
               <div className="mt-2.5 flex w-full items-center gap-2.5 text-start">
                 <TeamAvatar team={toTeam(attack)} className="size-8 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{attack.name}</p>
+                  <p className="truncate text-xs font-black text-ink dark:text-on-ink">{attack.name}</p>
                   <p className="text-[11px] font-bold text-[#179955] dark:text-[#42D889]">
                     {t('public.overview.goalsCount', { count: attack.goals })}
                   </p>
@@ -1026,12 +1026,12 @@ function KeyStats({ stats, standings, loading }) {
               </div>
             )
           ) : (
-            <p className="mt-2 text-xs text-[#65706A]">—</p>
+            <p className="mt-2 text-xs text-muted">—</p>
           )}
         </div>
 
         {/* Best Defense */}
-        <div className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
+        <div className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
           <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400">
             <ShieldCheck className="size-4" />
             <span className="text-[11px] font-black">{t('public.overview.bestDefense')}</span>
@@ -1044,7 +1044,7 @@ function KeyStats({ stats, standings, loading }) {
               >
                 <TeamAvatar team={toTeam(defense)} className="size-8 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{defense.name}</p>
+                  <p className="truncate text-xs font-black text-ink dark:text-on-ink">{defense.name}</p>
                   <p className="text-[11px] font-bold text-sky-600 dark:text-sky-400">
                     {t('public.overview.concededCount', { count: defense.goals_against })}
                   </p>
@@ -1054,7 +1054,7 @@ function KeyStats({ stats, standings, loading }) {
               <div className="mt-2.5 flex w-full items-center gap-2.5 text-start">
                 <TeamAvatar team={toTeam(defense)} className="size-8 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{defense.name}</p>
+                  <p className="truncate text-xs font-black text-ink dark:text-on-ink">{defense.name}</p>
                   <p className="text-[11px] font-bold text-sky-600 dark:text-sky-400">
                     {t('public.overview.concededCount', { count: defense.goals_against })}
                   </p>
@@ -1062,12 +1062,12 @@ function KeyStats({ stats, standings, loading }) {
               </div>
             )
           ) : (
-            <p className="mt-2 text-xs text-[#65706A]">—</p>
+            <p className="mt-2 text-xs text-muted">—</p>
           )}
         </div>
 
         {/* Top Scorer */}
-        <div className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
+        <div className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
           <div className="flex items-center gap-2 text-[#D9822B] dark:text-[#FFC857]">
             <Target className="size-4" />
             <span className="text-[11px] font-black">{t('public.overview.topScorer')}</span>
@@ -1081,19 +1081,19 @@ function KeyStats({ stats, standings, loading }) {
             >
               <PlayerThumb player={scorer} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{scorer.name}</p>
-                <p className="truncate text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
-                  {scorer.team_name} • {scorer.count} أهداف
+                <p className="truncate text-xs font-black text-ink dark:text-on-ink">{scorer.name}</p>
+                <p className="truncate text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
+                  {scorer.team_name}، {scorer.count} أهداف
                 </p>
               </div>
             </button>
           ) : (
-            <p className="mt-2 text-xs text-[#65706A]">—</p>
+            <p className="mt-2 text-xs text-muted">—</p>
           )}
         </div>
 
         {/* Best Goalkeeper */}
-        <div className="rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
+        <div className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5">
           <div className="flex items-center gap-2 text-violet-600 dark:text-violet-400">
             <Hand className="size-4" />
             <span className="text-[11px] font-black">{t('public.overview.bestGoalkeeper')}</span>
@@ -1107,14 +1107,14 @@ function KeyStats({ stats, standings, loading }) {
             >
               <PlayerThumb player={keeper} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-black text-[#111313] dark:text-[#F5F7F2]">{keeper.name}</p>
-                <p className="truncate text-[10px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                <p className="truncate text-xs font-black text-ink dark:text-on-ink">{keeper.name}</p>
+                <p className="truncate text-[10px] font-bold text-muted dark:text-[#B2B9B3]">
                   {keeper.team_name}
                 </p>
               </div>
             </button>
           ) : (
-            <p className="mt-2 text-xs text-[#65706A]">—</p>
+            <p className="mt-2 text-xs text-muted">—</p>
           )}
         </div>
       </div>

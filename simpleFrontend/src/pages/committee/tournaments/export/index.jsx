@@ -118,7 +118,7 @@ export default function TournamentExport({ tournament, onClose }) {
                 title="توليد صورة ملخص عالية الجودة للمشاركة على واتساب"
               >
                 <ImageIcon size={18} />
-                <span>ملخص البطولة — صورة</span>
+                <span>ملخص البطولة: صورة</span>
               </button>
 
               {/* Output 2: التقرير الختامي الكامل — PDF */}

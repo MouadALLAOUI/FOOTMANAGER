@@ -153,7 +153,7 @@ export default function ScoreActions({
         <button
           type="button"
           onClick={onAddEvent}
-          className="mt-3 flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-[#00C853] hover:bg-[#00b047] active:scale-[0.99] text-white text-base font-black shadow-[0_6px_20px_rgba(0,200,83,0.35)] transition-all cursor-pointer select-none"
+          className="mt-3 flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-[#00C853] hover:bg-[#00b047] active:scale-[0.99] text-white text-base font-black shadow-[0_6px_20px_rgba(0,200,83,0.35)] transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer select-none"
         >
           <div className="size-6 rounded-full bg-white/20 flex items-center justify-center">
             <Plus className="size-4 stroke-[3]" />

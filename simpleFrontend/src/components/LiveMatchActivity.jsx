@@ -12,11 +12,11 @@ const EVENT_COLORS = {
   red_card: 'bg-[#D93636]/15 text-[#D93636] dark:bg-[#FF6868]/20 dark:text-[#FF6868]',
   substitution: 'bg-[#0284C7]/15 text-[#0284C7] dark:bg-[#38BDF8]/20 dark:text-[#38BDF8]',
   penalty_scored: 'bg-[#179955]/15 text-[#179955] dark:bg-[#42D889]/20 dark:text-[#42D889]',
-  penalty_missed: 'bg-[#F7F8F5] text-[#65706A] dark:bg-[#252B27] dark:text-[#B2B9B3]',
+  penalty_missed: 'bg-paper text-muted dark:bg-[#252B27] dark:text-[#B2B9B3]',
 }
 
 function EventChip({ event, t }) {
-  const cls = EVENT_COLORS[event.event_type] || 'bg-[#F7F8F5] text-[#65706A] dark:bg-[#252B27] dark:text-[#B2B9B3]'
+  const cls = EVENT_COLORS[event.event_type] || 'bg-paper text-muted dark:bg-[#252B27] dark:text-[#B2B9B3]'
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${cls}`}>
       {event.minute != null && <span className="font-black tabular-nums">{event.minute}'</span>}
@@ -68,7 +68,7 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
                 <Radio className="size-3.5 animate-pulse" />
                 <span>{t('committee.detail.live.badge', 'مباريات مباشرة')}</span>
               </span>
-              <span className="text-xs font-bold text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="text-xs font-bold text-muted dark:text-[#B2B9B3]">
                 {t('committee.detail.live.subtitle', { count: live.length })}
               </span>
             </div>
@@ -78,7 +78,7 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
             {live.map((f) => (
               <div
                 key={f.id}
-                className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3.5"
+                className="rounded-2xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3.5"
               >
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                   {f.home_team?.id != null ? (
@@ -87,20 +87,20 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
                       className="group flex min-w-0 items-center gap-2 hover:opacity-85 transition-opacity"
                     >
                       <TeamLogo team={f.home_team} className="size-8 shrink-0" />
-                      <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] group-hover:underline">
+                      <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink group-hover:underline">
                         {f.home_team?.name}
                       </span>
                     </Link>
                   ) : (
                     <div className="flex min-w-0 items-center gap-2">
                       <TeamLogo team={f.home_team} className="size-8 shrink-0" />
-                      <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                         {f.home_team?.name}
                       </span>
                     </div>
                   )}
                   <div className="flex flex-col items-center px-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#111313] dark:bg-[#D0FF38] px-2.5 py-1 text-sm font-black text-white dark:text-[#111313] font-mono tabular-nums">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-ink dark:bg-[#D0FF38] px-2.5 py-1 text-sm font-black text-white dark:text-ink font-mono tabular-nums">
                       <span>{f.match?.home_score ?? 0}</span>
                       <span className="font-sans opacity-70">-</span>
                       <span>{f.match?.away_score ?? 0}</span>
@@ -116,14 +116,14 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
                       to={`/teams/${f.away_team.id}`}
                       className="group flex min-w-0 items-center justify-end gap-2 hover:opacity-85 transition-opacity"
                     >
-                      <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2] group-hover:underline">
+                      <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink group-hover:underline">
                         {f.away_team?.name}
                       </span>
                       <TeamLogo team={f.away_team} className="size-8 shrink-0" />
                     </Link>
                   ) : (
                     <div className="flex min-w-0 items-center justify-end gap-2">
-                      <span className="truncate text-xs sm:text-sm font-black text-[#111313] dark:text-[#F5F7F2]">
+                      <span className="truncate text-xs sm:text-sm font-black text-ink dark:text-on-ink">
                         {f.away_team?.name}
                       </span>
                       <TeamLogo team={f.away_team} className="size-8 shrink-0" />
@@ -131,12 +131,12 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
                   )}
                 </div>
                 {f.stadium && (
-                  <p className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">
+                  <p className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-muted dark:text-[#B2B9B3]">
                     <MapPin className="size-3" /> {f.stadium.name}
                   </p>
                 )}
                 {(f.events?.length ?? 0) > 0 && (
-                  <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#E1E5DF] dark:border-[#303832] pt-2">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-line dark:border-[#303832] pt-2">
                     {f.events.slice(-6).map((ev) => (
                       <EventChip key={ev.id} event={ev} t={t} />
                     ))}
@@ -149,8 +149,8 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
       )}
 
       {recentWithEvents.length > 0 && (
-        <div className="rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-2xs">
-          <div className="mb-2.5 flex items-center gap-2 text-xs font-extrabold text-[#111313] dark:text-[#F5F7F2]">
+        <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 shadow-2xs">
+          <div className="mb-2.5 flex items-center gap-2 text-xs font-extrabold text-ink dark:text-on-ink">
             <Sparkles className="size-4 text-[#179955] dark:text-[#D0FF38]" />
             <span>{t('committee.detail.live.recentEvents')}</span>
           </div>
@@ -158,9 +158,9 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
             {recentWithEvents.slice(0, 4).map((f) => (
               <div
                 key={f.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-3 py-2"
               >
-                <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-ink dark:text-on-ink">
                   {f.home_team?.id != null ? (
                     <Link
                       to={`/teams/${f.home_team.id}`}
@@ -189,7 +189,7 @@ export default function LiveMatchActivity({ load, deps = [], pollMs = 15000, ena
                     <span>{f.away_team?.name}</span>
                   )}
                   {f.mvp?.player && (
-                    <span className="ms-1 inline-flex items-center gap-1 rounded-full bg-[#B8F000]/25 dark:bg-[#D0FF38]/20 px-2 py-0.5 text-[10px] font-bold text-[#111313] dark:text-[#D0FF38]">
+                    <span className="ms-1 inline-flex items-center gap-1 rounded-full bg-lime/25 dark:bg-[#D0FF38]/20 px-2 py-0.5 text-[10px] font-bold text-lime-ink dark:text-[#D0FF38]">
                       <Flame className="size-3" /> MVP:{' '}
                       {f.mvp.player.id ? (
                         <Link to={`/players/${f.mvp.player.id}`} className="hover:underline">

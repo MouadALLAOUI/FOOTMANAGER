@@ -1,14 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Download,
-  FileText,
-  Loader2,
-  MapPin,
-  Share2,
-  Trophy,
-  X,
-} from 'lucide-react'
+import { Download, FileText, Loader2, MapPin, Share2, Trophy, X, CircleDot, RectangleVertical, RefreshCw, ClipboardList, Target, Hand, Ban, TriangleAlert, Pin, Activity, Timer, Tv } from 'lucide-react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { exportMatchCardToBlob, downloadBlob } from '../../lib/cardExportUtils'
@@ -16,6 +8,8 @@ import TeamLogo from '../profile/TeamLogo'
 import { useProfileModal } from '../profile/ProfileModalContext'
 import { logoThumb } from '../../lib/thumb'
 import { formatGroupName } from '../../lib/groupNames'
+import { IconSlot } from '../ui/MatchIcons'
+import { RedCardIcon, YellowCardIcon } from '../ui/MatchIcons'
 
 const TRANSPARENT_PIXEL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAEASTN7V4='
@@ -34,7 +28,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   ) {
     return {
       foulKey: 'foulPenalty',
-      icon: '⚽',
+      icon: CircleDot,
       defaultAr: 'ركلة جزاء',
       defaultEn: 'Penalty Kick',
     }
@@ -44,7 +38,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   if (descText.includes('direct') || descText.includes('مباشرة')) {
     return {
       foulKey: 'foulDirectKick',
-      icon: '🎯',
+      icon: Target,
       defaultAr: 'ركلة حرة مباشرة',
       defaultEn: 'Direct Free Kick',
     }
@@ -54,7 +48,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   if (descText.includes('indirect') || descText.includes('غير مباشرة')) {
     return {
       foulKey: 'foulIndirectKick',
-      icon: '🎯',
+      icon: Target,
       defaultAr: 'ركلة حرة غير مباشرة',
       defaultEn: 'Indirect Free Kick',
     }
@@ -73,7 +67,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   ) {
     return {
       foulKey: 'foulFreeKick',
-      icon: '🎯',
+      icon: Target,
       defaultAr: 'ضربة حرة',
       defaultEn: 'Free Kick',
     }
@@ -83,7 +77,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   if (rawFoulType === 'second_yellow' || rawPunishment === 'second_yellow' || descText.includes('second') || descText.includes('صفراء ثانية')) {
     return {
       foulKey: 'foulSecondYellow',
-      icon: '🟨🟥',
+      icon: RedCardIcon,
       defaultAr: 'صفراء ثانية',
       defaultEn: 'Second Yellow',
     }
@@ -91,7 +85,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   if (rawFoulType === 'red' || rawPunishment === 'red' || descText.includes('red') || descText.includes('حمراء') || descText.includes('طرد')) {
     return {
       foulKey: 'foulRed',
-      icon: '🟥',
+      icon: RedCardIcon,
       defaultAr: 'بطاقة حمراء',
       defaultEn: 'Red Card',
     }
@@ -99,7 +93,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   if (rawFoulType === 'yellow' || rawFoulType === 'card' || rawPunishment === 'yellow' || descText.includes('yellow') || descText.includes('صفراء') || descText.includes('إنذار') || descText.includes('card') || descText.includes('بطاقة')) {
     return {
       foulKey: 'foulYellow',
-      icon: '🟨',
+      icon: YellowCardIcon,
       defaultAr: 'بطاقة صفراء',
       defaultEn: 'Yellow Card',
     }
@@ -109,7 +103,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   if (rawFoulType === 'handball' || descText.includes('hand') || descText.includes('لمسة يد') || descText.includes('يد')) {
     return {
       foulKey: 'foulHandball',
-      icon: '✋',
+      icon: Hand,
       defaultAr: 'لمسة يد',
       defaultEn: 'Handball',
     }
@@ -119,7 +113,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   if (rawFoulType === 'tackle' || descText.includes('tackle') || descText.includes('عرقلة') || descText.includes('تدخل')) {
     return {
       foulKey: 'foulTackle',
-      icon: '🛑',
+      icon: Ban,
       defaultAr: 'عرقلة',
       defaultEn: 'Tackle',
     }
@@ -128,7 +122,7 @@ export function detectFoulDetails(rawPunishment = '', descText = '', rawType = '
   // 8. Simple Foul (default)
   return {
     foulKey: 'foulSimple',
-    icon: '⚠️',
+    icon: TriangleAlert,
     defaultAr: 'خطأ بسيط',
     defaultEn: 'Simple Foul',
   }
@@ -275,7 +269,7 @@ export function groupCategorizedEvents(events = [], homeId, awayId) {
     }
 
     let eventKind = 'other'
-    let otherIcon = '📌'
+    let otherIcon = Pin
     let foulKey = null
     let defaultAr = ''
     let defaultEn = ''
@@ -283,19 +277,19 @@ export function groupCategorizedEvents(events = [], homeId, awayId) {
 
     if (rawType === 'missed_penalty' || rawIcon === 'missed-penalty' || descText.includes('ضائعة') || descText.includes('missed')) {
       eventKind = 'missedPenalty'
-      otherIcon = '❌'
+      otherIcon = X
     } else if (rawType === 'assist' || rawIcon === 'assist') {
       eventKind = 'assist'
-      otherIcon = '🎯'
+      otherIcon = Target
     } else if (rawType === 'injury' || rawIcon === 'injury' || descText.includes('إصابة') || descText.includes('injury')) {
       eventKind = 'injury'
-      otherIcon = '🩹'
+      otherIcon = Activity
     } else if (rawType === 'timeout' || rawIcon === 'timeout') {
       eventKind = 'timeout'
-      otherIcon = '⏱️'
+      otherIcon = Timer
     } else if (rawType === 'var' || rawIcon === 'var') {
       eventKind = 'var'
-      otherIcon = '📺'
+      otherIcon = Tv
     } else if (rawType === 'foul') {
       eventKind = 'foul'
       const fDetails = detectFoulDetails(rawPunishment, descText, rawType, rawFoulType)
@@ -377,7 +371,7 @@ function TeamEventsList({
       {events.goals.length > 0 && (
         <div className="space-y-1.5">
           <p className="flex items-center gap-1.5 text-xs font-black text-amber-300">
-            <span className="text-xs select-none">⚽</span>
+            <span className="text-xs select-none"><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
             <span>{t('public.matchDetail.goals', isRtl ? 'الأهداف' : 'Goals')}</span>
             <span className="text-[10px] font-mono text-amber-300/70 font-bold">({events.goals.length})</span>
           </p>
@@ -407,7 +401,7 @@ function TeamEventsList({
                     </span>
                   )}
                 </div>
-                <span className="shrink-0 text-xs select-none opacity-80" aria-hidden="true">⚽</span>
+                <span className="shrink-0 text-xs select-none opacity-80" aria-hidden="true"><CircleDot className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
               </li>
             ))}
           </ul>
@@ -418,7 +412,7 @@ function TeamEventsList({
       {events.cards.length > 0 && (
         <div className="space-y-1.5">
           <p className="flex items-center gap-1.5 text-xs font-black text-yellow-300">
-            <span className="text-xs select-none">🟨</span>
+            <span className="text-xs select-none"><RectangleVertical className="inline-block size-4 align-text-bottom shrink-0 fill-amber-400 text-amber-500" aria-hidden="true" /></span>
             <span>{t('public.matchDetail.cards', isRtl ? 'البطاقات' : 'Cards')}</span>
             <span className="text-[10px] font-mono text-yellow-300/70 font-bold">({events.cards.length})</span>
           </p>
@@ -442,7 +436,7 @@ function TeamEventsList({
                   )}
                 </div>
                 <span className="shrink-0 text-xs select-none" aria-hidden="true">
-                  {c.cardType === 'red_card' ? '🟥' : c.cardType === 'second_yellow' ? '🟨🟥' : '🟨'}
+                  <IconSlot icon={c.cardType === 'red_card' || c.cardType === 'second_yellow' ? RedCardIcon : YellowCardIcon} />
                 </span>
               </li>
             ))}
@@ -454,7 +448,7 @@ function TeamEventsList({
       {events.subs.length > 0 && (
         <div className="space-y-1.5">
           <p className="flex items-center gap-1.5 text-xs font-black text-sky-300">
-            <span className="text-xs select-none">🔄</span>
+            <span className="text-xs select-none"><RefreshCw className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
             <span>{t('public.matchDetail.subs', isRtl ? 'التبديلات' : 'Substitutions')}</span>
             <span className="text-[10px] font-mono text-sky-300/70 font-bold">({events.subs.length})</span>
           </p>
@@ -476,7 +470,7 @@ function TeamEventsList({
                     {s.outName}
                   </span>
                 </div>
-                <span className="shrink-0 text-xs select-none" aria-hidden="true">🔄</span>
+                <span className="shrink-0 text-xs select-none" aria-hidden="true"><RefreshCw className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
               </li>
             ))}
           </ul>
@@ -487,7 +481,7 @@ function TeamEventsList({
       {events.others.length > 0 && (
         <div className="space-y-1.5">
           <p className="flex items-center gap-1.5 text-xs font-black text-violet-300">
-            <span className="text-xs select-none">📋</span>
+            <span className="text-xs select-none"><ClipboardList className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
             <span>{t('public.matchDetail.otherEvents', isRtl ? 'أحداث أخرى' : 'Other Events')}</span>
             <span className="text-[10px] font-mono text-violet-300/70 font-bold">({events.others.length})</span>
           </p>
@@ -527,7 +521,7 @@ function TeamEventsList({
                     )}
                   </div>
                   <span className="shrink-0 text-xs select-none" aria-hidden="true">
-                    {o.icon}
+                    <IconSlot icon={o.icon} />
                   </span>
                 </li>
               )
@@ -643,7 +637,7 @@ function MatchCardBody({
         <p className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] font-mono">
           {formattedTime}
         </p>
-        <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-emerald-300/70">
+        <p className="text-[10px] sm:text-xs font-bold text-emerald-300/70">
           GMT+1
         </p>
       </div>
@@ -995,9 +989,9 @@ export default function MatchGlassModal({
     setSharingStory(true)
 
     const scoreStr = showScore ? ` (${homeScore} - ${awayScore})` : ''
-    const statusHeader = isFinished ? '🏆 نهاية المباراة' : isLive ? '🔴 مباشر الآن' : '⚽ موعد المباراة'
+    const statusHeader = isFinished ? 'نهاية المباراة' : isLive ? 'مباشر الآن' : 'موعد المباراة'
     const shareUrl = window.location.href
-    const shareText = `${statusHeader}\n${homeTeam?.name || 'الفريق 1'} ${scoreStr} ${awayTeam?.name || 'الفريق 2'}\n${stadiumName ? `📍 ${stadiumName}\n` : ''}${shareUrl}`
+    const shareText = `${statusHeader}\n${homeTeam?.name || 'الفريق 1'} ${scoreStr} ${awayTeam?.name || 'الفريق 2'}\n${stadiumName ? `${stadiumName}\n` : ''}${shareUrl}`
     const shareTitle = `${homeTeam?.name || 'فريق'} vs ${awayTeam?.name || 'فريق'}`
 
     try {
@@ -1198,12 +1192,12 @@ export default function MatchGlassModal({
           <div
             ref={cardRef}
             dir={isRtl ? 'rtl' : 'ltr'}
-            className="relative z-20 m-auto w-full max-w-[440px] sm:max-w-[540px] md:max-w-[640px] lg:max-w-[720px] xl:max-w-[780px] shrink-0 overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-emerald-500/35 bg-gradient-to-b from-[#082618]/95 via-[#04170f]/95 to-[#020b07]/95 p-3.5 sm:p-6 md:p-8 lg:p-9 text-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_50px_rgba(16,185,129,0.22)] backdrop-blur-2xl transition-all"
+            className="relative z-20 m-auto w-full max-w-[440px] sm:max-w-[540px] md:max-w-[640px] lg:max-w-[720px] xl:max-w-[780px] shrink-0 overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-emerald-500/35 bg-gradient-to-b from-[#082618]/95 via-[#04170f]/95 to-[#020b07]/95 p-3.5 sm:p-6 md:p-8 lg:p-9 text-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_50px_rgba(16,185,129,0.22)] backdrop-blur-2xl transition-[color,background-color,border-color,opacity,transform,box-shadow]"
           >
             {/* Ambient stadium lighting and curved neon arcs */}
             <div className="pointer-events-none absolute -top-24 -left-24 size-64 rounded-full bg-emerald-500/15 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-24 -right-24 size-64 rounded-full bg-emerald-500/15 blur-3xl" />
-            <svg
+            <svg aria-hidden="true"
               className="pointer-events-none absolute inset-0 size-full opacity-30"
               viewBox="0 0 400 700"
               fill="none"
@@ -1297,7 +1291,7 @@ export default function MatchGlassModal({
                     type="button"
                     onClick={handleShareStory}
                     disabled={sharingStory}
-                    className="flex w-full items-center justify-between rounded-2xl border border-emerald-400/50 bg-gradient-to-r from-emerald-950/90 via-emerald-900/90 to-emerald-950/90 py-3.5 px-5 text-sm font-black text-white shadow-[0_0_25px_rgba(16,185,129,0.3),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-all hover:scale-[1.01] hover:border-emerald-300 hover:shadow-[0_0_35px_rgba(16,185,129,0.5)] active:scale-[0.99] disabled:opacity-75 disabled:hover:scale-100"
+                    className="flex w-full items-center justify-between rounded-2xl border border-emerald-400/50 bg-gradient-to-r from-emerald-950/90 via-emerald-900/90 to-emerald-950/90 py-3.5 px-5 text-sm font-black text-white shadow-[0_0_25px_rgba(16,185,129,0.3),inset_0_1px_1px_rgba(255,255,255,0.2)] transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:scale-[1.01] hover:border-emerald-300 hover:shadow-[0_0_35px_rgba(16,185,129,0.5)] active:scale-[0.99] disabled:opacity-75 disabled:hover:scale-100"
                   >
                     <div className="grid size-7 place-items-center rounded-full bg-emerald-500/20 text-emerald-400">
                       {sharingStory ? <Loader2 className="size-4 animate-spin" /> : <FontAwesomeIcon icon={faWhatsapp} className="size-4" />}
@@ -1334,7 +1328,7 @@ export default function MatchGlassModal({
                           <button
                             type="button"
                             onClick={onDownloadPdf}
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-700"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-lime px-3 py-1.5 text-[11px] font-bold text-lime-ink transition hover:opacity-90"
                           >
                             <Download className="size-3.5" />
                             {t('public.matchDetail.downloadPdf', 'تحميل')}

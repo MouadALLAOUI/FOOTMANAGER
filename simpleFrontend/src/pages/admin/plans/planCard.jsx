@@ -15,7 +15,7 @@ export default function PlanCard({ plan, isFirst, isLast, onEdit, onToggleStatus
   const subscribers = plan.subscribers_count ?? 0
 
   return (
-    <div className="fade-in flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/60 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl">
+    <div className="fade-in flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_32px_-16px_rgba(15,23,42,0.14)] ring-1 ring-slate-200/60 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-xl">
       <div className={`h-1.5 shrink-0 bg-gradient-to-r ${band}`} />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
@@ -41,7 +41,11 @@ export default function PlanCard({ plan, isFirst, isLast, onEdit, onToggleStatus
               )}
             </div>
             <div className="mt-1 text-[11px] font-semibold text-slate-400">
-              {plan.billing_interval === 'yearly' ? t('admin.plans.yearly') : t('admin.plans.monthly')}
+              {plan.billing_interval === 'yearly'
+                ? t('admin.plans.yearly')
+                : plan.billing_interval === 'per_tournament'
+                  ? t('admin.plans.perTournament', 'لكل بطولة')
+                  : t('admin.plans.monthly')}
             </div>
           </div>
         </div>

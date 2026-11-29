@@ -118,7 +118,7 @@ export default function StepTeam({ initialTeam, presets = [], cities: initialCit
 
             <label
               htmlFor="team-logo-input"
-              className="absolute -bottom-1 -end-1 flex size-8 cursor-pointer items-center justify-center rounded-full bg-emerald-600 text-white shadow-md transition-transform hover:scale-110 active:scale-95"
+              className="absolute -bottom-1 -end-1 flex size-8 cursor-pointer items-center justify-center rounded-full bg-lime text-lime-ink shadow-md transition-transform hover:scale-110 active:scale-95"
               title="تغيير الشعار"
             >
               <Upload className="size-4" />
@@ -155,7 +155,7 @@ export default function StepTeam({ initialTeam, presets = [], cities: initialCit
                     key={p.id}
                     type="button"
                     onClick={() => handleSelectPreset(p)}
-                    className={`relative aspect-square overflow-hidden rounded-xl border-2 p-1 transition-all ${
+                    className={`relative aspect-square overflow-hidden rounded-xl border-2 p-1 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       selected
                         ? 'border-emerald-500 bg-white ring-2 ring-emerald-500/20 scale-105'
                         : 'border-transparent bg-white hover:border-slate-300'
@@ -167,7 +167,7 @@ export default function StepTeam({ initialTeam, presets = [], cities: initialCit
                       className="h-full w-full rounded-lg object-contain"
                     />
                     {selected && (
-                      <div className="absolute top-1 start-1 flex size-4 items-center justify-center rounded-full bg-emerald-500 text-white">
+                      <div className="absolute top-1 start-1 flex size-4 items-center justify-center rounded-full bg-lime text-lime-ink">
                         <Check className="size-2.5" strokeWidth={3} />
                       </div>
                     )}

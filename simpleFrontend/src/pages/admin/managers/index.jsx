@@ -60,7 +60,7 @@ export default function Managers() {
         }
         return (
           <div className="rounded-3xl border border-slate-100 p-5">
-            <p className="mb-4 text-[11px] font-black uppercase tracking-wider text-slate-400">معلومات الفريق</p>
+            <p className="mb-4 text-[11px] font-black text-slate-400">معلومات الفريق</p>
             <div className="flex items-center gap-4">
               <TeamLogo
                 team={team}

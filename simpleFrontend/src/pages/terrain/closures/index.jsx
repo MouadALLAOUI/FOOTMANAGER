@@ -121,7 +121,7 @@ export default function Closures() {
                 key={t.id}
                 type="button"
                 onClick={() => setTerrainId(t.id)}
-                className={`rounded-2xl border px-4 py-2 text-sm font-bold transition-all ${terrainId === t.id ? 'border-red-400 bg-red-50 text-red-700' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'}`}
+                className={`rounded-2xl border px-4 py-2 text-sm font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${terrainId === t.id ? 'border-red-400 bg-red-50 text-red-700' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'}`}
               >
                 {t.name}
               </button>
@@ -160,7 +160,7 @@ export default function Closures() {
                     <div key={c.id} className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50/70 p-3">
                       <div className="flex items-center gap-2.5">
                         <Clock className="size-4 text-slate-400" />
-                        <span className="text-sm font-extrabold text-slate-700" dir="ltr">{c.start_time} — {c.end_time}</span>
+                        <span className="text-sm font-extrabold text-slate-700" dir="ltr">{c.start_time} إلى {c.end_time}</span>
                         {c.reason && <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold text-red-500">{c.reason}</span>}
                       </div>
                       <button

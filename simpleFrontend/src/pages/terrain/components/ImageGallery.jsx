@@ -21,7 +21,7 @@ const summarizeErrors = (errors) => {
       }
     }
   }
-  return list.join(' • ')
+  return list.join('، ')
 }
 
 export default function ImageGallery({ terrainId, images, onChanged }) {
@@ -45,7 +45,7 @@ export default function ImageGallery({ terrainId, images, onChanged }) {
       })
       .filter(Boolean)
     if (issues.length) {
-      toast.error(issues.join(' • '))
+      toast.error(issues.join('، '))
       return
     }
     setBusy(true)

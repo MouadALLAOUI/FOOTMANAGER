@@ -1,27 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  CalendarDays,
-  Camera,
-  CheckCircle2,
-  ChevronLeft,
-  ExternalLink,
-  Pencil,
-  Plus,
-  RotateCcw,
-  Save,
-  Search,
-  ShieldAlert,
-  Star,
-  Table,
-  Trash2,
-  Upload,
-  UserCheck,
-  UserMinus,
-  UserRound,
-  Users,
-  X,
-} from 'lucide-react'
+import { CalendarDays, Camera, CheckCircle2, ChevronLeft, ExternalLink, Pencil, Plus, RotateCcw, Save, Search, ShieldAlert, Star, Table, Trash2, Upload, UserCheck, UserMinus, UserRound, Users, X, Lightbulb } from 'lucide-react'
 import api from '../../../api/client'
 import { useApi } from '../../../hooks/useApi'
 import { Badge, Button, Empty, Modal, Skeleton } from '../../../components/dashboard/ui'
@@ -35,7 +14,7 @@ import TeamDisciplinePreviewModal from '../../../domains/committee/components/Te
 import DisciplineMatchesReviewModal from '../../../domains/committee/components/DisciplineMatchesReviewModal'
 
 const inputClass =
-  'w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1B201D] px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-white outline-none transition-all placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
+  'w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1B201D] px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-white outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
 
 const POSITIONS = [
   { value: 'goalkeeper', label: 'حارس مرمى' },
@@ -61,7 +40,7 @@ function parsePastedPlayerText(rawText) {
 
   for (const line of lines) {
     // 1. Strip leading numbering like "1. ", "1- ", "1) ", or "- "
-    let clean = line.replace(/^\d+[\.\-\)]\s*/, '').replace(/^[-*•]\s*/, '').trim()
+    let clean = line.replace(/^\d+[\.\-\)]\s*/, '').replace(/^[-*، ]\s*/, '').trim()
     if (!clean) continue
 
     let name = clean
@@ -238,7 +217,7 @@ export default function TeamSquadModal({
       return combined.slice(0, 30)
     })
 
-    toast.success(`تم استيراد ${parsed.length} لاعبين من النص المنسوخ بنجاح 📋`)
+    toast.success(`تم استيراد ${parsed.length} لاعبين من النص المنسوخ بنجاح `)
   }
 
   const saveBulk = async () => {
@@ -304,7 +283,7 @@ export default function TeamSquadModal({
         })),
       })
       const count = data?.created_count ?? trimmedRows.length
-      toast.success(`تم حفظ واعتماد ${count} لاعبين بنجاح في تشكيلة البطولة! 🎉`)
+      toast.success(`تم حفظ واعتماد ${count} لاعبين بنجاح في تشكيلة البطولة! `)
       clearBulkRows()
       setActiveTab('roster')
       refetch()
@@ -344,7 +323,7 @@ export default function TeamSquadModal({
   const handleDeletePlayer = async (player) => {
     if (busyActionId) return
     const confirmMsg = `هل أنت متأكد من حذف اللاعب "${player.name}" من قائمة الفريق والبطولة؟`
-    if (!window.confirm(confirmMsg)) return
+    if (!(await appConfirm(confirmMsg))) return
 
     setBusyActionId(`delete-${player.id}`)
     try {
@@ -494,7 +473,7 @@ export default function TeamSquadModal({
       >
         <div className="space-y-4" dir="rtl">
           {/* Header Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F7F8F5] dark:bg-[#252B27] p-3 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-paper dark:bg-[#252B27] p-3 sm:p-4">
             <div className="flex items-center gap-3 min-w-0">
               <TeamAvatar
                 team={team}
@@ -520,7 +499,7 @@ export default function TeamSquadModal({
                   {isFree && <Badge variant="info">فريق حر</Badge>}
                 </div>
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                  {team?.city ? `${team.city} • ` : ''}
+                  {team?.city ? `${team.city}، ` : ''}
                   إجمالي المسجلين: <span className="font-black text-slate-800 dark:text-slate-200 font-mono">{players.length}</span>
                 </p>
               </div>
@@ -540,7 +519,7 @@ export default function TeamSquadModal({
               onClick={() => setActiveTab('roster')}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer ${
                 activeTab === 'roster'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-lime text-lime-ink shadow-xs'
                   : 'bg-white dark:bg-[#1B201D] text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -558,7 +537,7 @@ export default function TeamSquadModal({
               onClick={() => setActiveTab('bulk')}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer ${
                 activeTab === 'bulk'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-lime text-lime-ink shadow-xs'
                   : 'bg-white dark:bg-[#1B201D] text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -707,7 +686,7 @@ export default function TeamSquadModal({
 
               {/* Paste Help Tip Banner */}
               <div className="flex items-start gap-2 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50 dark:bg-sky-950/30 p-2.5 text-xs text-sky-900 dark:text-sky-300">
-                <span className="text-sm">💡</span>
+                <span className="text-sm"><Lightbulb className="inline-block size-4 align-text-bottom shrink-0" aria-hidden="true" /></span>
                 <span className="font-semibold leading-relaxed">
                   <strong>نصيحة للإدخال فائق السرعة:</strong> انسخ قائمة اللاعبين من محادثة واتساب أو ملف إكسيل والصقها مباشرة في أي خانة اسم، وسيقوم النظام تلقائياً بإنشاء الأسطر وفصل أرقام القمصان لكل لاعب!
                 </span>
@@ -723,7 +702,7 @@ export default function TeamSquadModal({
                   onClick={saveBulk}
                   loading={bulkSaving}
                   disabled={bulkSaving || atMax}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow-sm gap-2"
+                  className="bg-lime hover:opacity-90 text-lime-ink font-black shadow-sm gap-2"
                 >
                   <Save className="size-4" />
                   <span>حفظ واعتماد جميع اللاعبين</span>
@@ -777,7 +756,7 @@ export default function TeamSquadModal({
                   title={search ? 'لا توجد نتائج تطابق بحثك' : 'لا يوجد لاعبون مسجلون بعد'}
                   description="اضغط على «إضافة سريعة بالجدول» لإدخال تشكيلة الفريق دفعة واحدة بسهولة وسرعة."
                   action={
-                    <Button size="sm" onClick={() => setActiveTab('bulk')} className="bg-emerald-600 text-white font-bold gap-1.5">
+                    <Button size="sm" onClick={() => setActiveTab('bulk')} className="bg-lime text-lime-ink font-bold gap-1.5">
                       <Table className="size-3.5" />
                       <span>إضافة تشكيلة سريعة بالجدول</span>
                     </Button>
@@ -796,7 +775,7 @@ export default function TeamSquadModal({
                       return (
                         <div
                           key={player.id}
-                          className={`relative flex items-center justify-between gap-3 rounded-2xl border p-3 transition-all ${
+                          className={`relative flex items-center justify-between gap-3 rounded-2xl border p-3 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                             isInSquad
                               ? isSuspended
                                 ? 'border-rose-300 bg-rose-50/40 dark:border-rose-900/60 dark:bg-rose-950/20'
@@ -856,13 +835,13 @@ export default function TeamSquadModal({
 
                                 {isInSquad ? (
                                   isSuspended ? (
-                                    <span className="rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 px-1.5 py-0.5">⛔ موقوف</span>
+                                    <span className="rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 px-1.5 py-0.5">موقوف</span>
                                   ) : isInjured ? (
-                                    <span className="rounded-md bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-1.5 py-0.5">🩹 مصاب</span>
+                                    <span className="rounded-md bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-1.5 py-0.5">مصاب</span>
                                   ) : isUnavailable ? (
-                                    <span className="rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 px-1.5 py-0.5">⚪ غير متاح</span>
+                                    <span className="rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 px-1.5 py-0.5">غير متاح</span>
                                   ) : (
-                                    <span className="rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5">🟢 معتمد</span>
+                                    <span className="rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.5">معتمد</span>
                                   )
                                 ) : (
                                   <span className="rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 px-1.5 py-0.5">غير مدرج</span>
@@ -932,7 +911,7 @@ export default function TeamSquadModal({
             <div className="rounded-2xl border border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/20 p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-black text-emerald-900 dark:text-emerald-300">
-                  <span className="grid size-6 place-items-center rounded-lg bg-emerald-600 text-white">
+                  <span className="grid size-6 place-items-center rounded-lg bg-lime text-lime-ink">
                     <CalendarDays className="size-3.5" />
                   </span>
                   <span>الحجوزات والمواعيد الأسبوعية المعتمدة للفريق ({payload.weekly_subscriptions.length})</span>
@@ -949,7 +928,7 @@ export default function TeamSquadModal({
                 {payload.weekly_subscriptions.map((ws) => (
                   <div key={ws.id} className="flex items-center justify-between rounded-xl bg-white dark:bg-[#1B201D] p-2.5 text-xs shadow-2xs border border-emerald-100 dark:border-emerald-900/60">
                     <div className="font-bold text-slate-800 dark:text-slate-200">
-                      <span className="text-emerald-700 dark:text-[#D0FF38] font-black">{ws.day_name}</span> • {ws.start_time} - {ws.end_time}
+                      <span className="text-emerald-700 dark:text-[#D0FF38] font-black">{ws.day_name}</span>، {ws.start_time} - {ws.end_time}
                     </div>
                     <div className="text-[11px] text-slate-500 font-semibold">{ws.terrain?.name || 'الملعب'}</div>
                   </div>
@@ -970,7 +949,7 @@ export default function TeamSquadModal({
       >
         <form onSubmit={submitPlayerForm} className="space-y-4" dir="rtl">
           {/* Photo upload section (Requirement 3.2) */}
-          <div className="flex items-center gap-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F7F8F5] dark:bg-[#252B27] p-3.5">
+          <div className="flex items-center gap-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-paper dark:bg-[#252B27] p-3.5">
             <div className="relative shrink-0">
               {playerPhotoPreview ? (
                 <img
@@ -1080,16 +1059,16 @@ export default function TeamSquadModal({
             <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">حالة اللاعب في البطولة</label>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[
-                { value: 'active', label: '🟢 متاح', hint: 'جاهز للمشاركة' },
-                { value: 'suspended', label: '⛔ موقوف', hint: 'غير مؤهل' },
-                { value: 'injured', label: '🩹 مصاب', hint: 'تحت العلاج' },
-                { value: 'unavailable', label: '⚪ غير متاح', hint: 'غياب' },
+                { value: 'active', label: 'متاح', hint: 'جاهز للمشاركة' },
+                { value: 'suspended', label: 'موقوف', hint: 'غير مؤهل' },
+                { value: 'injured', label: 'مصاب', hint: 'تحت العلاج' },
+                { value: 'unavailable', label: 'غير متاح', hint: 'غياب' },
               ].map((st) => (
                 <button
                   key={st.value}
                   type="button"
                   onClick={() => setPlayerForm({ ...playerForm, status: st.value })}
-                  className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-all cursor-pointer ${
+                  className={`flex flex-col items-center justify-center rounded-xl border p-2 text-center transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                     playerForm.status === st.value
                       ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 ring-2 ring-emerald-500/20'
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1B201D] text-slate-600 dark:text-slate-400 hover:border-slate-300'
@@ -1104,7 +1083,7 @@ export default function TeamSquadModal({
 
           {/* Essential Toggle & Open Player Profile (Requirement 3.4) */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F7F8F5] dark:bg-[#252B27] p-2.5">
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-paper dark:bg-[#252B27] p-2.5">
               <input
                 type="checkbox"
                 checked={playerForm.is_essential}
@@ -1143,7 +1122,7 @@ export default function TeamSquadModal({
             >
               إلغاء
             </Button>
-            <Button type="submit" size="sm" loading={playerFormSaving} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+            <Button type="submit" size="sm" loading={playerFormSaving} className="bg-lime hover:opacity-90 text-lime-ink font-bold">
               <CheckCircle2 className="size-4" />
               <span>{editingPlayer ? 'حفظ التعديلات' : 'إضافة واعتماد'}</span>
             </Button>

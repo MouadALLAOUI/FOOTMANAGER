@@ -8,7 +8,7 @@ export default function ActivityLockBanner() {
   return (
     <div className="bg-amber-500 px-4 py-3 text-center text-sm font-bold text-white" role="alert">
       <span>تم تقييد نشاط حسابك</span>
-      {reason ? <span className="ms-2 font-normal opacity-90">— {reason}</span> : null}
+      {reason ? <span className="ms-2 font-normal opacity-90">: {reason}</span> : null}
     </div>
   )
 }

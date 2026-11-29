@@ -93,14 +93,14 @@ export default function MatchCard({
           onReviewSubmission={onReviewSubmission ? () => onReviewSubmission(f) : undefined}
         />
         {prevRoundKey && (
-          <div className="overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D]">
+          <div className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D]">
             <button
               type="button"
               onClick={() => {
                 setPrevOpen((v) => !v)
                 if (!prevOpen && !prevData?.loading && !prevData?.fixtures?.length) onOpenPrev()
               }}
-              className="flex w-full items-center justify-between gap-2 px-4 py-2 text-[11px] font-black uppercase tracking-wide text-[#65706A] dark:text-[#B2B9B3] transition-colors hover:text-[#111313] dark:hover:text-[#F5F7F2]"
+              className="flex w-full items-center justify-between gap-2 px-4 py-2 text-[11px] font-black text-muted dark:text-[#B2B9B3] transition-colors hover:text-ink dark:hover:text-on-ink"
             >
               <span className="inline-flex items-center gap-1.5">
                 <History className="size-3.5" />
@@ -109,7 +109,7 @@ export default function MatchCard({
               <ChevronDown className={`size-4 transition-transform ${prevOpen ? 'rotate-180' : ''}`} />
             </button>
             {prevOpen && (
-              <div className="space-y-1.5 border-t border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-4 py-3">
+              <div className="space-y-1.5 border-t border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-4 py-3">
                 {prevData?.loading ? (
                   <Skeleton className="h-10" />
                 ) : (() => {
@@ -119,7 +119,7 @@ export default function MatchCard({
                     return list.length ? (
                       list.map((pf) => <PrevResultRow key={pf.id} f={pf} tournament={tournament} />)
                     ) : (
-                      <p className="py-2 text-center text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                      <p className="py-2 text-center text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
                         {t('committee.detail.prevResultsEmpty')}
                       </p>
                     )
@@ -136,12 +136,12 @@ export default function MatchCard({
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs ${
+      className={`overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs ${
         slotGroupColor ? 'border-s-4' : ''
       }`}
       style={slotGroupColor ? { borderInlineStartColor: slotGroupColor.hex } : undefined}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-[#E1E5DF] dark:border-[#303832] px-4 py-2">
+      <div className="flex items-center justify-between gap-3 border-b border-line dark:border-[#303832] px-4 py-2">
         <div className="flex items-center gap-2 min-w-0">
           {slotGroupColor && (
             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black ${slotGroupColor.badgeCls}`}>
@@ -149,7 +149,7 @@ export default function MatchCard({
               <span>{formatGroupName(f.group.name, { groupId: f.group.id, tournamentId: tournament?.id })}</span>
             </span>
           )}
-          <span className="text-[11px] font-black uppercase tracking-wide text-[#65706A] dark:text-[#B2B9B3]">
+          <span className="text-[11px] font-black text-muted dark:text-[#B2B9B3]">
             {t('committee.detail.matchNumber', { n: number })}
           </span>
         </div>
@@ -182,16 +182,16 @@ export default function MatchCard({
           <TeamSide team={f.home_team} name={homeName} align="start" />
           <div className="flex min-w-[92px] flex-col items-center">
             {showScore ? (
-              <span className="inline-flex items-center gap-1.5 text-xl font-black font-mono tabular-nums tracking-tight text-[#111313] dark:text-[#F5F7F2]">
+              <span className="inline-flex items-center gap-1.5 text-xl font-black font-mono tabular-nums tracking-tight text-ink dark:text-on-ink">
                 <span>{f.match?.home_score ?? 0}</span>
-                <span className="text-[#65706A] font-sans">-</span>
+                <span className="text-muted font-sans">-</span>
                 <span>{f.match?.away_score ?? 0}</span>
               </span>
             ) : (
-              <span className="text-sm font-black text-[#65706A] dark:text-[#B2B9B3]">VS</span>
+              <span className="text-sm font-black text-muted dark:text-[#B2B9B3]">VS</span>
             )}
             {st === 'pending' && (
-              <span className="mt-0.5 text-[10px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+              <span className="mt-0.5 text-[10px] font-semibold text-muted dark:text-[#B2B9B3]">
                 {t('committee.detail.status.pending')}
               </span>
             )}
@@ -200,8 +200,8 @@ export default function MatchCard({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E1E5DF] dark:border-[#303832] px-4 py-2.5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line dark:border-[#303832] px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
           {f.scheduled_at && (
             <span className="inline-flex items-center gap-1">
               <CalendarDays className="size-3.5" />
@@ -297,14 +297,14 @@ function PrevResultRow({ f, tournament }) {
   const points = isFinished ? matchPoints(tournament, f) : null
 
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2">
+    <div className="flex items-center gap-2 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3 py-2">
       <span className="flex min-w-0 flex-1 items-center gap-1.5">
         <TeamAvatar
           team={f.home_team}
           className="size-6"
           onClick={f.home_team?.id != null ? () => openTeam(f.home_team) : undefined}
         />
-        {f.home_team?.id != null ? <button type="button" onClick={() => openTeam(f.home_team)} className="min-w-0 truncate text-start text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2] hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{homeName}</button> : <span className="min-w-0 truncate text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2]">{homeName}</span>}
+        {f.home_team?.id != null ? <button type="button" onClick={() => openTeam(f.home_team)} className="min-w-0 truncate text-start text-[11px] font-bold text-ink dark:text-on-ink hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{homeName}</button> : <span className="min-w-0 truncate text-[11px] font-bold text-ink dark:text-on-ink">{homeName}</span>}
       </span>
       {isFinished && points ? (
         <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1F9D55]/15 px-2.5 py-0.5 text-[11px] font-black font-mono tabular-nums text-[#1F9D55] dark:text-[#30D158]">
@@ -313,12 +313,12 @@ function PrevResultRow({ f, tournament }) {
           <span>{f.match?.away_score ?? 0}</span>
         </span>
       ) : (
-        <span className="shrink-0 rounded-full bg-[#F7F8F5] dark:bg-[#252B27] px-2.5 py-0.5 text-[10px] font-black text-[#65706A] dark:text-[#B2B9B3]">
+        <span className="shrink-0 rounded-full bg-paper dark:bg-[#252B27] px-2.5 py-0.5 text-[10px] font-black text-muted dark:text-[#B2B9B3]">
           {isPostponed ? t('committee.detail.status.postponed') : isCancelled ? t('committee.detail.status.cancelled') : 'VS'}
         </span>
       )}
       <span className="flex min-w-0 flex-1 items-center justify-end gap-1.5">
-        {f.away_team?.id != null ? <button type="button" onClick={() => openTeam(f.away_team)} className="min-w-0 truncate text-end text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2] hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{awayName}</button> : <span className="min-w-0 truncate text-[11px] font-bold text-[#111313] dark:text-[#F5F7F2]">{awayName}</span>}
+        {f.away_team?.id != null ? <button type="button" onClick={() => openTeam(f.away_team)} className="min-w-0 truncate text-end text-[11px] font-bold text-ink dark:text-on-ink hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{awayName}</button> : <span className="min-w-0 truncate text-[11px] font-bold text-ink dark:text-on-ink">{awayName}</span>}
         <TeamAvatar
           team={f.away_team}
           className="size-6"
@@ -346,7 +346,7 @@ function TeamSide({ team, name, align }) {
   return (
     <div className={`flex min-w-0 items-center gap-2 ${align === 'end' ? 'flex-row-reverse' : ''}`}>
       {slot ? (
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#F7F8F5] dark:bg-[#252B27] text-[#65706A]">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-paper dark:bg-[#252B27] text-muted">
           <Clock className="size-4" />
         </span>
       ) : (
@@ -356,12 +356,12 @@ function TeamSide({ team, name, align }) {
         <button
           type="button"
           onClick={() => openTeam(team)}
-          className="min-w-0 truncate text-start text-xs font-bold text-[#111313] dark:text-[#F5F7F2] transition-colors hover:text-[#1F9D55] dark:hover:text-[#D0FF38]"
+          className="min-w-0 truncate text-start text-xs font-bold text-ink dark:text-on-ink transition-colors hover:text-[#1F9D55] dark:hover:text-[#D0FF38]"
         >
           {name}
         </button>
       ) : (
-        <span className={`min-w-0 truncate text-xs font-bold ${slot ? 'text-[#65706A] italic' : 'text-[#111313] dark:text-[#F5F7F2]'}`}>
+        <span className={`min-w-0 truncate text-xs font-bold ${slot ? 'text-muted italic' : 'text-ink dark:text-on-ink'}`}>
           {name}
         </span>
       )}
@@ -381,7 +381,7 @@ function FixtureSlots({ f, isGroup, busy, draft, teamById, onStageSlot, slotErro
   if (isBye) {
     return (
       <div className="px-4 py-4">
-        <div className="mb-2 text-center text-[10px] font-black uppercase tracking-wide text-[#D97706]">
+        <div className="mb-2 text-center text-[10px] font-black text-[#D97706]">
           {t('committee.detail.byeSlotHint')}
         </div>
         <SlotZone
@@ -411,8 +411,8 @@ function FixtureSlots({ f, isGroup, busy, draft, teamById, onStageSlot, slotErro
         t={t}
       />
       <div className="flex flex-col items-center">
-        <span className="text-sm font-black text-[#65706A] dark:text-[#B2B9B3]">VS</span>
-        <span className="mt-0.5 text-[10px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+        <span className="text-sm font-black text-muted dark:text-[#B2B9B3]">VS</span>
+        <span className="mt-0.5 text-[10px] font-semibold text-muted dark:text-[#B2B9B3]">
           {t('committee.detail.status.pending')}
         </span>
       </div>
@@ -434,8 +434,8 @@ function SlotZone({ team, busy, onDropTeam, onClear, t, error }) {
   const [over, setOver] = useState(false)
   const base = error
     ? 'border-[#D92D20] bg-[#D92D20]/10'
-    : 'border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27]'
-  const joined = over ? 'border-[#B8F000] bg-[#B8F000]/15' : base
+    : 'border-line dark:border-[#303832] bg-paper dark:bg-[#252B27]'
+  const joined = over ? 'border-lime bg-lime/15' : base
   const emptyText = team ? null : t('committee.detail.dropTeamHere')
 
   return (
@@ -468,11 +468,11 @@ function SlotZone({ team, busy, onDropTeam, onClear, t, error }) {
             className="size-7"
             onClick={team?.id != null ? (e) => { e?.stopPropagation?.(); openTeam(team) } : undefined}
           />
-          {team?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(team) }} className="min-w-0 truncate text-xs font-bold text-[#111313] dark:text-[#F5F7F2] hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{team.name}</button> : <span className="min-w-0 truncate text-xs font-bold text-[#111313] dark:text-[#F5F7F2]">{team.name}</span>}
+          {team?.id != null ? <button type="button" onClick={(e) => { e.stopPropagation(); openTeam(team) }} className="min-w-0 truncate text-xs font-bold text-ink dark:text-on-ink hover:text-[#1F9D55] dark:hover:text-[#D0FF38] transition-colors cursor-pointer">{team.name}</button> : <span className="min-w-0 truncate text-xs font-bold text-ink dark:text-on-ink">{team.name}</span>}
           <button
             type="button"
             title={t('committee.detail.clearSlot')}
-            className="grid size-6 shrink-0 place-items-center rounded-full text-[#65706A] transition-colors hover:bg-white hover:text-[#D92D20] disabled:opacity-40"
+            className="grid size-6 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-white hover:text-[#D92D20] disabled:opacity-40"
             disabled={busy}
             onClick={(e) => {
               e.stopPropagation()
@@ -483,7 +483,7 @@ function SlotZone({ team, busy, onDropTeam, onClear, t, error }) {
           </button>
         </div>
       ) : (
-        <span className="text-[11px] font-bold text-[#65706A] dark:text-[#B2B9B3]">{emptyText}</span>
+        <span className="text-[11px] font-bold text-muted dark:text-[#B2B9B3]">{emptyText}</span>
       )}
       {error && <div className="mt-1.5 text-center text-[10px] font-bold leading-tight text-[#D92D20]">{error}</div>}
     </div>

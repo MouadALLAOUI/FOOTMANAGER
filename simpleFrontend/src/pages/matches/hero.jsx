@@ -36,7 +36,7 @@ export default function MatchesHero() {
           <button
             type="button"
             onClick={() => scrollTo('create-match')}
-            className="btn-ripple flex h-12 items-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-8 text-sm font-black text-[#111313] hover:brightness-105 shadow-md transition-all active:translate-y-0"
+            className="btn-ripple flex h-12 items-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-8 text-sm font-black text-lime-ink hover:brightness-105 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:translate-y-0"
           >
             <FontAwesomeIcon icon={faPlus} className="size-4" />
             {t('matchesPage.hero.create')}
@@ -44,7 +44,7 @@ export default function MatchesHero() {
           <button
             type="button"
             onClick={() => scrollTo('opponent-teams')}
-            className="flex h-12 items-center gap-2 rounded-lg border-2 border-white/80 px-8 text-sm font-black text-white hover:bg-white/15 transition-all active:translate-y-0"
+            className="flex h-12 items-center gap-2 rounded-lg border-2 border-white/80 px-8 text-sm font-black text-white hover:bg-white/15 transition-[color,background-color,border-color,opacity,transform,box-shadow] active:translate-y-0"
           >
             <FontAwesomeIcon icon={faMagnifyingGlass} className="size-4" />
             {t('matchesPage.hero.search')}

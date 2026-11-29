@@ -28,9 +28,9 @@ export default function AboutHow() {
             const Icon = icons[i % icons.length]
             return (
               <Reveal key={step.title} delay={i * 110}>
-                <article className="group relative h-full rounded-[26px] bg-white p-8 pt-0 text-center shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] hover:ring-green-500">
+                <article className="group relative h-full rounded-[26px] bg-white p-8 pt-0 text-center shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] hover:ring-green-500">
                   <span className="relative z-10 mx-auto grid size-[92px] -translate-y-1/2 place-items-center rounded-[26px] bg-white ring-1 ring-slate-100 shadow-[0_14px_36px_rgba(17,24,39,0.14)] transition-colors duration-300 group-hover:ring-green-200">
-                    <span className="absolute -top-2 start-1/2 flex size-6 -translate-x-1/2 items-center justify-center rounded-full bg-green-500 text-[11px] font-black text-white rtl:translate-x-1/2">
+                    <span className="absolute -top-2 start-1/2 flex size-6 -translate-x-1/2 items-center justify-center rounded-full bg-lime text-[11px] font-black text-lime-ink rtl:translate-x-1/2">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <FontAwesomeIcon

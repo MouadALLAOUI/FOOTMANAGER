@@ -42,7 +42,7 @@ export default function PlayerCard({
           onSelect(player.id)
         }
       }}
-      className={`flex touch-auto items-center gap-2.5 rounded-2xl border bg-white p-2 transition-all ${
+      className={`flex touch-auto items-center gap-2.5 rounded-2xl border bg-white p-2 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
         selected
           ? 'border-emerald-400 ring-2 ring-emerald-300/50'
           : 'border-slate-200 hover:border-emerald-200'
@@ -83,7 +83,7 @@ export default function PlayerCard({
             onPlace(player)
           }}
           aria-label={t('formation.placeOnPitch', { name: player.name })}
-          className="grid size-8 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="grid size-8 shrink-0 place-items-center rounded-xl bg-lime text-lime-ink transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus className="size-4" aria-hidden="true" />
         </button>

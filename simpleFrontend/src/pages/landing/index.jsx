@@ -6,6 +6,7 @@ import PwaTopBanner from './pwaTopBanner'
 import { isStandalone, isBannerDismissed } from './pwaHelper'
 import HeroSection from './hero'
 import StatsBar from './statsBar'
+import CommercialAd from './commercialAd'
 import LiveTournamentCard from './liveTournamentCard'
 import Tournaments from './tournaments'
 import AvailableFields from './availableFields'
@@ -33,7 +34,7 @@ export default function Landing() {
     <div
       dir="rtl"
       lang="ar"
-      className="min-h-[100dvh] w-full max-w-full overflow-x-hidden bg-[#F7F8F5] dark:bg-[#101211] text-[#111313] dark:text-[#F5F7F2]"
+      className="min-h-[100dvh] w-full max-w-full overflow-x-hidden bg-paper dark:bg-[#101211] text-ink dark:text-on-ink"
     >
       {/* 1. SEO Meta Tags in Pure Standard Arabic */}
       <SEO
@@ -64,6 +65,9 @@ export default function Landing() {
 
         {/* 4. Balanced KPI Stats Bar (z-10) */}
         <StatsBar theme={theme} />
+
+        {/* Optional commercial ad (enabled from platform settings) */}
+        <CommercialAd />
 
         {/* 5. Luxury Match Card & Real Results Ticker (Designated Dark Section) */}
         <LiveTournamentCard theme={theme} />

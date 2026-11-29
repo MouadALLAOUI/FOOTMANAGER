@@ -16,7 +16,7 @@ export default function BookingsPanel() {
   )
 
   const cancel = async (b) => {
-    if (!window.confirm(t('ov.bookings.cancelConfirm'))) return
+    if (!(await appConfirm(t('ov.bookings.cancelConfirm')))) return
     try {
       await api.delete(`/manager/bookings/${b.id}`)
       toast.success(t('ov.bookings.cancelled'))
@@ -55,13 +55,13 @@ export default function BookingsPanel() {
                 <p className="truncate text-sm font-extrabold text-slate-900">{b.terrain?.name || t('ov.common.terrain')}</p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-slate-400">
                   <span>{formatDate(b.booking_date)}</span>
-                  <span className="text-slate-300">•</span>
+                  <span className="text-slate-300">،</span>
                   <span>
                     {b.start_time} - {b.end_time}
                   </span>
                   {typeof b.terrain?.city === 'string' && b.terrain.city && (
                     <>
-                      <span className="text-slate-300">•</span>
+                      <span className="text-slate-300">،</span>
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="size-3 text-green-500" />
                         {b.terrain.city}

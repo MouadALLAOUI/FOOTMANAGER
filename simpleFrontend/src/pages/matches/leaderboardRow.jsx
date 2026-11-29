@@ -75,7 +75,7 @@ export default function LeaderboardRow({ row }) {
           : undefined
       }
       className={`${gridClass} ${clickable ? 'cursor-pointer' : ''} transition-colors duration-300 ${
-        top ? `${top.row} ${top.ring} ring-1` : 'hover:bg-[#E9ECE7] dark:hover:bg-[#252B27]'
+        top ? `${top.row} ${top.ring} ring-1` : 'hover:bg-paper-2 dark:hover:bg-[#252B27]'
       }`}
     >
       <div className="relative">
@@ -118,7 +118,7 @@ export default function LeaderboardRow({ row }) {
           </div>
         )}
         <div className="min-w-0">
-          <p className="truncate text-sm font-extrabold text-[#111313] dark:text-[#F5F7F2]">
+          <p className="truncate text-sm font-extrabold text-ink dark:text-on-ink">
             {clickable ? (
               <Link
                 to={`/teams/${row.team_id}`}
@@ -131,25 +131,25 @@ export default function LeaderboardRow({ row }) {
               row.name
             )}
           </p>
-          <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-[#65706A] dark:text-[#B2B9B3] md:hidden">
-            <FontAwesomeIcon icon={faMapPin} className="size-3 shrink-0 text-[#65706A] dark:text-[#B2B9B3]" />
+          <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-muted dark:text-[#B2B9B3] md:hidden">
+            <FontAwesomeIcon icon={faMapPin} className="size-3 shrink-0 text-muted dark:text-[#B2B9B3]" />
             <span className="truncate">{row.city}</span>
           </p>
         </div>
       </div>
 
-      <span className="hidden items-center gap-1.5 text-sm font-semibold text-[#65706A] dark:text-[#B2B9B3] md:flex">
-        <FontAwesomeIcon icon={faMapPin} className="size-3.5 text-[#65706A] dark:text-[#B2B9B3]" />
+      <span className="hidden items-center gap-1.5 text-sm font-semibold text-muted dark:text-[#B2B9B3] md:flex">
+        <FontAwesomeIcon icon={faMapPin} className="size-3.5 text-muted dark:text-[#B2B9B3]" />
         {row.city}
       </span>
 
-      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-[#F5F7F2] md:block">
+      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-on-ink md:block">
         {row.played}
       </span>
-      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-[#F5F7F2] md:block">
+      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-on-ink md:block">
         {row.wins}
       </span>
-      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-[#F5F7F2] md:block">
+      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-on-ink md:block">
         {row.goals}
       </span>
 
@@ -165,8 +165,8 @@ export default function LeaderboardRow({ row }) {
             <Fragment key={key}>
               {i > 0 && <span className="text-[11px] text-slate-300 dark:text-[#303832]">·</span>}
               <span className="flex min-w-0 items-baseline gap-1">
-                <span className="text-[13px] font-black tabular-nums text-[#111313] dark:text-[#D0FF38]">{value}</span>
-                <span className="text-[11px] font-semibold text-[#65706A] dark:text-[#B2B9B3]">
+                <span className="text-[13px] font-black tabular-nums text-ink dark:text-[#D0FF38]">{value}</span>
+                <span className="text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
                   {t(`matchesPage.leaderboard.${key}`)}
                 </span>
               </span>

@@ -64,7 +64,7 @@ function FilterBar({ onApply }) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('dash.searchTeamOrField')}
             aria-label={t('dash.searchTeamOrField2')}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pe-4 ps-10 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pe-4 ps-10 text-sm text-slate-900 outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-slate-400 focus:border-green-500 focus:bg-white focus:ring-4 focus:ring-green-500/10"
           />
           {search && (
             <button
@@ -80,7 +80,7 @@ function FilterBar({ onApply }) {
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-bold transition-all ${
+          className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
             expanded ? 'border-green-500 bg-green-50 text-green-700' : 'border-slate-200 bg-white text-slate-600'
           }`}
         >
@@ -200,7 +200,7 @@ function AcceptModal({ match, onClose, onDone }) {
     <Modal
       open
       onClose={onClose}
-      title={result ? 'تم تأكيد المباراة 🎉' : t('dash.acceptMatch')}
+      title={result ? 'تم تأكيد المباراة ' : t('dash.acceptMatch')}
       subtitle={result ? t('dash.contactTheHostTeamToAgreeOnTheDetails') : t('dash.matchAgainst', { name: match?.host_team?.name })}
     >
       {result ? (
@@ -285,7 +285,7 @@ function AcceptModal({ match, onClose, onDone }) {
               {datetime
                 ? new Intl.DateTimeFormat('ar-MA', { dateStyle: 'full', timeStyle: 'short' }).format(datetime)
                 : '—'}
-              {' • '}
+              {'، '}
               {match?.stadium?.name || match?.custom_terrain_name || t('dash.unspecifiedField')}
             </p>
           </div>

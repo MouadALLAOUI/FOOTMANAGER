@@ -57,7 +57,7 @@ export default function FilterBar({
   return (
     <div className="space-y-3">
       {/* Quick Status Pills (Matches Master Reference Screen 1: الكل | قادمة | جارية | منتهية) */}
-      <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-2xs">
+      <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-2xs">
         {quickStatusTabs.map((tab) => {
           const isActive = activeQuickTab === tab.key
           return (
@@ -65,10 +65,10 @@ export default function FilterBar({
               key={tab.key}
               type="button"
               onClick={() => onFilterChange('status', tab.key)}
-              className={`flex h-9 sm:h-10 items-center justify-center rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+              className={`flex h-9 sm:h-10 items-center justify-center rounded-xl text-xs sm:text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
                 isActive
-                  ? 'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] shadow-2xs'
-                  : 'bg-[#F7F8F5] dark:bg-[#252B27] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#303832]'
+                  ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
+                  : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832]'
               }`}
             >
               {tab.label}
@@ -79,7 +79,7 @@ export default function FilterBar({
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
         <div className="relative flex-1 lg:max-w-md">
-          <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-[#65706A] dark:text-[#B2B9B3]" />
+          <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted dark:text-[#B2B9B3]" />
           <input
             type="search"
             value={search}
@@ -132,7 +132,7 @@ export default function FilterBar({
             <SlidersHorizontal className="size-4 text-slate-500" />
             <span>{t('public.tournaments.filters.title', 'تصفية النتائج')}</span>
             {activeCount > 0 && (
-              <span className="grid size-5 place-items-center rounded-full bg-green-500 text-[10px] font-black text-white">
+              <span className="grid size-5 place-items-center rounded-full bg-lime text-[10px] font-black text-lime-ink">
                 {activeCount}
               </span>
             )}

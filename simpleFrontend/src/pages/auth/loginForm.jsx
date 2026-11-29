@@ -138,7 +138,7 @@ export default function LoginForm() {
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-            className="absolute end-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl text-slate-400 transition-all duration-300 hover:bg-slate-100 hover:text-green-600"
+            className="absolute end-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-xl text-slate-400 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:bg-slate-100 hover:text-green-600"
           >
             <FontAwesomeIcon
               icon={showPassword ? faEyeSlash : faEye}
@@ -156,7 +156,7 @@ export default function LoginForm() {
             onChange={(e) => setRemember(e.target.checked)}
             className="peer sr-only"
           />
-          <span className="grid size-5 place-items-center rounded-md border border-slate-300 bg-white text-transparent transition-all duration-300 group-hover:border-green-400 peer-checked:border-green-500 peer-checked:bg-green-500 peer-checked:text-white">
+          <span className="grid size-5 place-items-center rounded-md border border-slate-300 bg-white text-transparent transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 group-hover:border-green-400 peer-checked:border-green-500 peer-checked:bg-green-500 peer-checked:text-white">
             <FontAwesomeIcon icon={faCheck} className="size-3" />
           </span>
           <span className="text-sm font-semibold text-slate-600 transition-colors group-hover:text-slate-800">
@@ -166,7 +166,7 @@ export default function LoginForm() {
 
         <Link
           to="/forgot-password"
-          className="text-sm font-bold text-green-600 transition-all duration-300 hover:text-green-700 hover:underline hover:underline-offset-4"
+          className="text-sm font-bold text-green-600 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 hover:text-green-700 hover:underline hover:underline-offset-4"
         >
           {t('auth.forgotPassword')}
         </Link>
@@ -175,7 +175,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={busy}
-        className="btn-ripple flex h-[58px] w-full items-center justify-center gap-2.5 rounded-2xl bg-green-500 text-[15px] font-extrabold text-white shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-600 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+        className="btn-ripple flex h-[58px] w-full items-center justify-center gap-2.5 rounded-2xl bg-lime text-[15px] font-extrabold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:opacity-90 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {busy ? (
           <FontAwesomeIcon icon={faSpinner} className="size-5 animate-spin" />

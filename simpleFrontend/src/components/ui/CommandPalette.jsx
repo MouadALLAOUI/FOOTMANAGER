@@ -158,7 +158,7 @@ export default function CommandPalette({ open, onClose, groups = [], placeholder
                         onClick={() => select(item)}
                         className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start transition-colors ${isActive ? 'bg-slate-100' : 'hover:bg-slate-50'}`}
                       >
-                        <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${isActive ? 'bg-green-500 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                        <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${isActive ? 'bg-lime text-lime-ink' : 'bg-slate-100 text-slate-500'}`}>
                           <ItemIcon item={item} className="size-4" />
                         </span>
                         <span className="min-w-0 flex-1 truncate text-sm font-bold text-slate-700">{t(item.label)}</span>

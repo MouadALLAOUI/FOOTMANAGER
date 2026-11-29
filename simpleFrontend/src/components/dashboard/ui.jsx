@@ -46,12 +46,12 @@ export function useDialogA11y(open, panelRef) {
 export function Card({ title, subtitle, action, children, className = '', bodyClassName = '', noPadding = false, pad = true }) {
   const noPad = noPadding || pad === false
   return (
-    <div className={`rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] shadow-xs transition-colors ${className}`}>
+    <div className={`rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink shadow-xs transition-colors ${className}`}>
       {(title || action) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E1E5DF] dark:border-[#303832] px-4 py-3 sm:px-5 sm:py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line dark:border-[#303832] px-4 py-3 sm:px-5 sm:py-3.5">
           <div className="min-w-0 flex-1">
-            {title && <h3 className="break-words text-sm font-extrabold text-[#111313] dark:text-[#F5F7F2]">{title}</h3>}
-            {subtitle && <p className="mt-0.5 break-words text-xs text-[#65706A] dark:text-[#B2B9B3]">{subtitle}</p>}
+            {title && <h3 className="break-words text-sm font-extrabold text-ink dark:text-on-ink">{title}</h3>}
+            {subtitle && <p className="mt-0.5 break-words text-xs text-muted dark:text-[#B2B9B3]">{subtitle}</p>}
           </div>
           {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
         </div>
@@ -81,7 +81,7 @@ export function useCountUp(target, duration = 700) {
 }
 
 const accentChips = {
-  green: 'bg-[#B8F000]/20 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]',
+  green: 'bg-lime/20 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]',
   amber: 'bg-amber-500/15 dark:bg-amber-500/20 text-[#B87500] dark:text-[#FFC857]',
   sky: 'bg-sky-500/15 dark:bg-sky-500/20 text-[#2878C7] dark:text-[#65B5FF]',
   violet: 'bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300',
@@ -93,7 +93,7 @@ export function Stat({ icon: Icon, label, value, delta, accent = 'green', suffix
   const count = useCountUp(typeof value === 'number' ? value : 0)
   const chip = accentChips[accent] || accentChips.green
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-xs transition-colors hover:border-[#B8F000] dark:hover:border-[#D0FF38]">
+    <div className="group relative overflow-hidden rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-5 shadow-xs transition-colors hover:border-lime dark:hover:border-[#D0FF38]">
       <div className={`pointer-events-none absolute -end-8 -top-8 size-28 rounded-full ${chip} opacity-[0.06] blur-2xl`} />
       <div className="flex items-center justify-between">
         <div className={`grid size-10 sm:size-11 shrink-0 place-items-center rounded-lg ${chip}`}>
@@ -121,15 +121,15 @@ export function Stat({ icon: Icon, label, value, delta, accent = 'green', suffix
 
 const buttonVariants = {
   primary:
-    'bg-[#B8F000] dark:bg-[#D0FF38] text-[#111313] dark:text-[#101211] font-black hover:opacity-90 active:scale-[0.98] shadow-xs',
+    'bg-lime dark:bg-[#D0FF38] text-lime-ink dark:text-[#101211] font-black hover:opacity-90 active:scale-[0.98] shadow-xs',
   secondary:
-    'bg-[#111313] dark:bg-[#252B27] text-[#F5F7F2] hover:bg-[#252B27] dark:hover:bg-[#303832] font-bold active:scale-[0.98]',
+    'bg-ink dark:bg-[#252B27] text-on-ink hover:bg-[#252B27] dark:hover:bg-[#303832] font-bold active:scale-[0.98]',
   outline:
-    'border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#111313] dark:text-[#F5F7F2] hover:bg-[#E9ECE7] dark:hover:bg-[#252B27]',
+    'border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#252B27]',
   ghost:
-    'text-[#65706A] dark:text-[#B2B9B3] hover:bg-[#E9ECE7] dark:hover:bg-[#252B27] hover:text-[#111313] dark:hover:text-[#F5F7F2]',
+    'text-muted dark:text-[#B2B9B3] hover:bg-paper-2 dark:hover:bg-[#252B27] hover:text-ink dark:hover:text-on-ink',
   soft:
-    'bg-[#B8F000]/20 dark:bg-[#D0FF38]/15 text-[#111313] dark:text-[#D0FF38] hover:bg-[#B8F000]/30',
+    'bg-lime/20 dark:bg-[#D0FF38]/15 text-lime-ink dark:text-[#D0FF38] hover:bg-lime/30',
   danger:
     'bg-[#D93636] dark:bg-[#FF6868] text-white hover:opacity-90 active:scale-[0.98]',
   dangerSoft:
@@ -148,7 +148,7 @@ export function Button({ children, variant = 'primary', size = 'md', className =
       type={type}
       aria-busy={loading || undefined}
       disabled={loading || disabled}
-      className={`inline-flex items-center justify-center gap-2 font-bold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
@@ -163,7 +163,7 @@ export function IconButton({ icon: Icon, label, className = '', ...props }) {
       type="button"
       aria-label={label}
       title={label}
-      className={`grid size-10 place-items-center rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-[#65706A] dark:text-[#B2B9B3] transition-colors hover:bg-[#E9ECE7] dark:hover:bg-[#252B27] hover:text-[#111313] dark:hover:text-[#F5F7F2] ${className}`}
+      className={`grid size-10 place-items-center rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-muted dark:text-[#B2B9B3] transition-colors hover:bg-paper-2 dark:hover:bg-[#252B27] hover:text-ink dark:hover:text-on-ink ${className}`}
       {...props}
     >
       <ItemIcon icon={Icon} className="size-[18px]" />
@@ -187,10 +187,10 @@ export function Field({ label, hint, required, children }) {
 }
 
 export const inputClass =
-  'h-10 w-full rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3.5 text-sm text-[#111313] dark:text-[#F5F7F2] outline-none transition-all placeholder:text-[#65706A] dark:placeholder:text-[#B2B9B3]/60 focus:border-[#B8F000] dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-[#B8F000]/25'
+  'h-10 w-full rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3.5 text-sm text-ink dark:text-on-ink outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] placeholder:text-muted dark:placeholder:text-[#B2B9B3]/60 focus:border-lime dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-lime/25'
 
 export const selectClass =
-  'h-10 w-full appearance-none rounded-lg border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3.5 pe-9 text-sm text-[#111313] dark:text-[#F5F7F2] outline-none transition-all focus:border-[#B8F000] dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-[#B8F000]/25'
+  'h-10 w-full appearance-none rounded-lg border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-3.5 pe-9 text-sm text-ink dark:text-on-ink outline-none transition-[color,background-color,border-color,opacity,transform,box-shadow] focus:border-lime dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-lime/25'
 
 export function Toggle({ checked, onChange, disabled, label, title }) {
   return (
@@ -203,11 +203,11 @@ export function Toggle({ checked, onChange, disabled, label, title }) {
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300 disabled:opacity-50 ${
-        checked ? 'bg-[#B8F000] dark:bg-[#D0FF38]' : 'bg-[#E9ECE7] dark:bg-[#303832]'
+        checked ? 'bg-lime dark:bg-[#D0FF38]' : 'bg-paper-2 dark:bg-[#303832]'
       }`}
     >
       <span
-        className={`absolute top-1 start-1 size-5 rounded-full bg-[#111313] dark:bg-[#101211] shadow-xs transition-transform duration-150 ${
+        className={`absolute top-1 start-1 size-5 rounded-full bg-ink dark:bg-[#101211] shadow-xs transition-transform duration-150 ${
           checked ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'
         }`}
       />
@@ -256,25 +256,25 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`${closing ? 'pop-out' : 'pop-in'} relative z-[var(--z-modal)] flex flex-col w-full ${widths[size]} max-h-[calc(100dvh-32px)] sm:max-h-[calc(100dvh-48px)] overflow-hidden rounded-t-xl sm:rounded-xl bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] text-[#111313] dark:text-[#F5F7F2] shadow-xl outline-none`}
+        className={`${closing ? 'pop-out' : 'pop-in'} relative z-[var(--z-modal)] flex flex-col w-full ${widths[size]} max-h-[calc(100dvh-32px)] sm:max-h-[calc(100dvh-48px)] overflow-hidden rounded-t-xl sm:rounded-xl bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-ink dark:text-on-ink shadow-xl outline-none`}
       >
-        <div className="shrink-0 flex items-center justify-between gap-3 border-b border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3 sm:px-5">
+        <div className="shrink-0 flex items-center justify-between gap-3 border-b border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] px-4 py-3 sm:px-5">
           <div className="min-w-0 flex-1">
-            <h3 id={titleId} className="break-words text-base font-extrabold text-[#111313] dark:text-[#F5F7F2]">{title}</h3>
-            {subtitle && <p className="mt-0.5 break-words text-xs text-[#65706A] dark:text-[#B2B9B3]">{subtitle}</p>}
+            <h3 id={titleId} className="break-words text-base font-extrabold text-ink dark:text-on-ink">{title}</h3>
+            {subtitle && <p className="mt-0.5 break-words text-xs text-muted dark:text-[#B2B9B3]">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={requestClose}
             aria-label={t('common.close')}
-            className="grid size-11 place-items-center rounded-lg text-[#65706A] dark:text-[#B2B9B3] transition-colors hover:bg-[#E9ECE7] dark:hover:bg-[#252B27] hover:text-[#111313] dark:hover:text-[#F5F7F2] cursor-pointer"
+            className="grid size-11 place-items-center rounded-lg text-muted dark:text-[#B2B9B3] transition-colors hover:bg-paper-2 dark:hover:bg-[#252B27] hover:text-ink dark:hover:text-on-ink cursor-pointer"
           >
             <X className="size-5" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">{children}</div>
         {footer && (
-          <div className="shrink-0 flex flex-wrap justify-end gap-2 border-t border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] px-4 py-3 sm:px-5 sm:rounded-b-xl">
+          <div className="shrink-0 flex flex-wrap justify-end gap-2 border-t border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] px-4 py-3 sm:px-5 sm:rounded-b-xl">
             {footer}
           </div>
         )}
@@ -514,7 +514,7 @@ export function Tabs({ items, value, onChange }) {
           type="button"
           onClick={() => onChange(item.value)}
           aria-pressed={value === item.value}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-bold transition-all duration-200 ${
+          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-200 ${
             value === item.value ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
           }`}
         >

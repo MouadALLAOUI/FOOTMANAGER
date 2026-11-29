@@ -140,14 +140,14 @@ function MobileSummaryBar({ values, cities, onOpen }) {
       onClick={onOpen}
       className="btn-ripple flex w-full items-center gap-3 rounded-[26px] bg-white p-3 text-start shadow-[0_30px_80px_-12px_rgba(0,0,0,0.35)] ring-1 ring-black/5 md:hidden"
     >
-      <span className="grid size-12 shrink-0 place-items-center rounded-[18px] bg-green-500 text-white shadow-md shadow-green-500/30">
+      <span className="grid size-12 shrink-0 place-items-center rounded-[18px] bg-lime text-lime-ink shadow-md shadow-green-500/30">
         <FontAwesomeIcon icon={faMagnifyingGlass} className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
         <span
           className={`block truncate text-sm font-extrabold ${parts.length ? 'text-slate-800' : 'text-slate-400'}`}
         >
-          {parts.length ? parts.join(' • ') : t('fieldsPage.search.mobileSummaryPlaceholder')}
+          {parts.length ? parts.join('، ') : t('fieldsPage.search.mobileSummaryPlaceholder')}
         </span>
       </span>
       <FontAwesomeIcon icon={faChevronDown} className="size-4 shrink-0 text-slate-400" />
@@ -202,7 +202,7 @@ function MobileSearchSheet({ open, onClose, values, onChange, cities, onSearch }
     <>
       <div className="fixed inset-0 z-[var(--z-overlay)] bg-black/60 backdrop-blur-xs" onClick={onClose} />
       <div
-        className={`fixed inset-x-0 bottom-0 z-[var(--z-drawer)] mx-auto flex max-h-[calc(100dvh-32px)] w-full max-w-[1100px] flex-col rounded-t-xl bg-white dark:bg-[#1B201D] border-t border-[#E1E5DF] dark:border-[#303832] p-4 pb-6 shadow-2xl text-[#111313] dark:text-[#F5F7F2] transition-transform duration-[350ms] ease-out ${
+        className={`fixed inset-x-0 bottom-0 z-[var(--z-drawer)] mx-auto flex max-h-[calc(100dvh-32px)] w-full max-w-[1100px] flex-col rounded-t-xl bg-white dark:bg-[#1B201D] border-t border-line dark:border-[#303832] p-4 pb-6 shadow-2xl text-ink dark:text-on-ink transition-transform duration-[350ms] ease-out ${
           dragging ? '!transition-none' : ''
         }`}
         style={dragging ? { transform: `translateY(${dragY}px)` } : undefined}
@@ -215,8 +215,8 @@ function MobileSearchSheet({ open, onClose, values, onChange, cities, onSearch }
         >
           <div className="h-[6px] w-[70px] rounded-full bg-slate-200" />
         </div>
-        <div className="relative flex items-center justify-between border-b border-[#E1E5DF] dark:border-[#303832] pb-4">
-          <h3 className="flex items-center gap-2 text-lg font-extrabold text-[#111313] dark:text-[#F5F7F2]">
+        <div className="relative flex items-center justify-between border-b border-line dark:border-[#303832] pb-4">
+          <h3 className="flex items-center gap-2 text-lg font-extrabold text-ink dark:text-on-ink">
             <FontAwesomeIcon icon={faMagnifyingGlass} className="size-5 text-[#16834A] dark:text-[#D0FF38]" />
             {t('fieldsPage.search.sheetTitle')}
           </h3>
@@ -224,7 +224,7 @@ function MobileSearchSheet({ open, onClose, values, onChange, cities, onSearch }
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="grid size-10 place-items-center rounded-full bg-slate-100 dark:bg-[#252B27] text-[#65706A] dark:text-[#B2B9B3] transition hover:rotate-90 hover:text-[#111313] dark:hover:text-[#F5F7F2] cursor-pointer"
+            className="grid size-10 place-items-center rounded-full bg-slate-100 dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] transition hover:rotate-90 hover:text-ink dark:hover:text-on-ink cursor-pointer"
           >
             <FontAwesomeIcon icon={faXmark} className="size-5" />
           </button>
@@ -259,7 +259,7 @@ function MobileSearchSheet({ open, onClose, values, onChange, cities, onSearch }
         <button
           type="button"
           onClick={submit}
-          className="btn-ripple flex h-14 w-full shrink-0 items-center justify-center gap-2.5 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] text-base font-black text-[#111313] hover:brightness-105 shadow-sm transition active:scale-[0.98]"
+          className="btn-ripple flex h-14 w-full shrink-0 items-center justify-center gap-2.5 rounded-lg bg-lime dark:bg-[#D0FF38] text-base font-black text-lime-ink hover:brightness-105 shadow-sm transition active:scale-[0.98]"
         >
           <FontAwesomeIcon icon={faMagnifyingGlass} className="size-5" />
           {t('fieldsPage.search.button')}
@@ -283,7 +283,7 @@ export default function FieldsSearchPanel({ values, onChange, onSearch, cities }
       <div className="mx-auto w-[90%] max-w-[1400px]">
         <MobileSummaryBar values={values} cities={cities} onOpen={() => setMobileOpen(true)} />
 
-        <div className="hidden grid-cols-1 gap-2 rounded-xl bg-white dark:bg-[#1B201D] border border-[#E1E5DF] dark:border-[#303832] p-2 shadow-sm text-[#111313] dark:text-[#F5F7F2] md:grid md:grid-cols-5 md:gap-0 md:divide-x md:divide-[#E1E5DF] dark:md:divide-[#303832]">
+        <div className="hidden grid-cols-1 gap-2 rounded-xl bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] p-2 shadow-sm text-ink dark:text-on-ink md:grid md:grid-cols-5 md:gap-0 md:divide-x md:divide-line dark:md:divide-[#303832]">
           <SelectColumn
             label={t('fieldsPage.search.location')}
             icon={faLocationDot}
@@ -310,7 +310,7 @@ export default function FieldsSearchPanel({ values, onChange, onSearch, cities }
             <button
               type="button"
               onClick={onSearch}
-              className="btn-ripple group flex h-full w-full items-center justify-center gap-2 rounded-lg bg-[#B8F000] dark:bg-[#D0FF38] px-6 py-3 text-base font-black text-[#111313] hover:brightness-105 shadow-sm transition active:scale-[0.98]"
+              className="btn-ripple group flex h-full w-full items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-6 py-3 text-base font-black text-lime-ink hover:brightness-105 shadow-sm transition active:scale-[0.98]"
             >
               <FontAwesomeIcon icon={faMagnifyingGlass} className="size-5 transition-transform group-hover:scale-110" />
               {t('fieldsPage.search.button')}

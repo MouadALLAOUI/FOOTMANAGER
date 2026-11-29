@@ -175,7 +175,7 @@ export default function ProductionAttentionBanners() {
             return (
               <div
                 key={al.id}
-                className={`relative flex flex-col justify-between rounded-2xl border p-4 transition-all hover:shadow-xs ${colorClasses.card}`}
+                className={`relative flex flex-col justify-between rounded-2xl border p-4 transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:shadow-xs ${colorClasses.card}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">

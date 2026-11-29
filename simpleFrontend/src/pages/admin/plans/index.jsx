@@ -9,6 +9,9 @@ import { toast } from '../../../components/ui/Toast'
 import { toastApiError } from '../../../lib/errors'
 import PlanCard from './planCard'
 import PlanForm from './planForm'
+import SubscriptionSwitch from './subscriptionSwitch'
+import FeatureCatalog from './featureCatalog'
+import { appConfirm } from '../../../components/ui/AppConfirm'
 
 const buildFeatures = (catalog, plan) =>
   catalog.map((feature) => {
@@ -77,7 +80,7 @@ export default function Plans() {
 
   const handleFormChange = (patch) => setForm((prev) => ({ ...prev, ...patch }))
 
-  const handleFeatureChange = (index, patch) => {
+  const handleFeatureChange = async (index, patch) => {
     const current = form.features[index]
     const willDisable = current.enabled && patch.enabled === false
     const limitChanged =
@@ -87,8 +90,8 @@ export default function Plans() {
       patch.value !== current.value &&
       !patch.is_unlimited
 
-    if (willDisable && !window.confirm(t('admin.plans.removeFeatureConfirm'))) return
-    if (limitChanged && !window.confirm(t('admin.plans.limitChangeConfirm'))) return
+    if (willDisable && !(await appConfirm(t('admin.plans.removeFeatureConfirm')))) return
+    if (limitChanged && !(await appConfirm(t('admin.plans.limitChangeConfirm')))) return
 
     setForm((prev) => ({
       ...prev,
@@ -98,7 +101,7 @@ export default function Plans() {
 
   const handleSave = async () => {
     if (!form.name.trim() || !form.slug.trim()) return
-    if (editing && Number(form.price) !== Number(editing.price) && !window.confirm(t('admin.plans.priceChangeConfirm'))) return
+    if (editing && Number(form.price) !== Number(editing.price) && !(await appConfirm(t('admin.plans.priceChangeConfirm')))) return
 
     setBusy(true)
     try {
@@ -155,7 +158,7 @@ export default function Plans() {
   }
 
   const handleToggleStatus = async (plan) => {
-    if (!window.confirm(plan.is_active ? t('admin.plans.deactivateConfirm') : t('admin.plans.activateConfirm'))) return
+    if (!(await appConfirm(plan.is_active ? t('admin.plans.deactivateConfirm') : t('admin.plans.activateConfirm')))) return
     try {
       const res = await api.patch(`/admin/plans/${plan.id}/status`, { is_active: !plan.is_active })
       toast.success(res.data.message || '')
@@ -166,7 +169,7 @@ export default function Plans() {
   }
 
   const handleDelete = async (plan) => {
-    if (!window.confirm(t('admin.plans.deleteConfirm'))) return
+    if (!(await appConfirm(t('admin.plans.deleteConfirm')))) return
     setDeleting(plan.id)
     try {
       const res = await api.delete(`/admin/plans/${plan.id}`)
@@ -207,6 +210,10 @@ export default function Plans() {
           </Button>
         }
       />
+
+      <SubscriptionSwitch enabled={Boolean(data?.subscriptions_enabled)} onChanged={refetch} />
+
+      <FeatureCatalog features={catalog} onChanged={refetch} />
 
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

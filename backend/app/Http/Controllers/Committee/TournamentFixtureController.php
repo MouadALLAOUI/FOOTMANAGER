@@ -52,6 +52,11 @@ class TournamentFixtureController extends Controller
             ->where('season_id', $tournament->season_id)
             ->with(['round', 'group', 'homeTeam', 'awayTeam', 'byeTeam', 'stadium', 'match', 'delegatedToken', 'latestPendingSubmission']);
 
+        // Opt-in: match events (goals, cards) for the committee report export only.
+        if ($request->boolean('with_events')) {
+            $query->with(['match.events.team', 'match.events.player', 'match.events.assistPlayer']);
+        }
+
         $matchday = $request->integer('matchday');
         $roundId = $request->integer('round_id');
         $stage = $request->string('stage')->toString();

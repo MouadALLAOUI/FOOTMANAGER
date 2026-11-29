@@ -28,7 +28,7 @@ export default function LiveMatchCard({ match }) {
   const accentB = accents[(match.id + 3) % accents.length]
 
   return (
-    <article className="group relative h-[260px] w-[min(420px,86vw)] shrink-0 snap-start overflow-hidden rounded-xl border border-[#303832] shadow-md transition-all">
+    <article className="group relative h-[260px] w-[min(420px,86vw)] shrink-0 snap-start overflow-hidden rounded-xl border border-[#303832] shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow]">
       <img
         src={match.image}
         alt=""
@@ -88,7 +88,7 @@ export default function LiveMatchCard({ match }) {
         </h3>
 
         <p key={match.id} className="score-pop mt-1 text-3xl font-black tabular-nums text-white drop-shadow-lg">
-          {match.homeScore} — {match.awayScore}
+          {match.homeScore}:{match.awayScore}
         </p>
       </div>
 
@@ -108,13 +108,13 @@ export default function LiveMatchCard({ match }) {
           </span>
         </div>
 
-        <button
-          type="button"
-          className="flex h-10 shrink-0 items-center gap-2 rounded-[14px] bg-white/10 px-4 text-xs font-bold text-white ring-1 ring-white/20 backdrop-blur-sm transition-all duration-300 ease-out hover:bg-green-500 hover:shadow-[0_12px_30px_rgba(22,163,74,0.5)] hover:ring-green-500"
+        <Link
+          to={`/matches/details/${match.id}`}
+          className="flex h-10 shrink-0 items-center gap-2 rounded-[14px] bg-white/10 px-4 text-xs font-bold text-white ring-1 ring-white/20 backdrop-blur-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:bg-green-500 hover:shadow-[0_12px_30px_rgba(22,163,74,0.5)] hover:ring-green-500"
         >
           <FontAwesomeIcon icon={faEye} className="size-3.5" />
           {t('matchesPage.live.details')}
-        </button>
+        </Link>
       </div>
     </article>
   )

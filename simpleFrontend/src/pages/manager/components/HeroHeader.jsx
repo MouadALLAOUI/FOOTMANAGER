@@ -153,7 +153,7 @@ export default function HeroHeader() {
             key={a.label}
             type="button"
             onClick={a.onClick}
-            className="group flex items-center gap-3 rounded-2xl bg-white/[0.07] p-4 text-start transition-all hover:bg-white/[0.12]"
+            className="group flex items-center gap-3 rounded-2xl bg-white/[0.07] p-4 text-start transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:bg-white/[0.12]"
           >
             <span className={`grid size-10 shrink-0 place-items-center rounded-2xl ${a.tint} text-white shadow-lg`}>
               <a.icon className="size-[18px]" />

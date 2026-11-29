@@ -48,7 +48,7 @@ export default function PlanComparison({ plans }) {
       <table className="w-full min-w-[680px] border-separate border-spacing-0 text-start">
         <thead>
           <tr>
-            <th className="sticky start-0 z-10 bg-white p-3 text-start text-xs font-bold uppercase tracking-widest text-slate-400">
+            <th className="sticky start-0 z-10 bg-white p-3 text-start text-xs font-bold text-slate-400">
               {t('pricing.page.feature')}
             </th>
             {plans.map((plan) => (

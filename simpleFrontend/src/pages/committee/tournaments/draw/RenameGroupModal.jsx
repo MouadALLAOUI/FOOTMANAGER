@@ -88,16 +88,16 @@ export default function RenameGroupModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="rename-group-title"
-        className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-6 shadow-2xl transition-all"
+        className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-6 shadow-2xl transition-[color,background-color,border-color,opacity,transform,box-shadow]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#E1E5DF]/70 dark:border-[#303832]/70 pb-4">
+        <div className="flex items-center justify-between gap-3 border-b border-line/70 dark:border-[#303832]/70 pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-[#B8F000]/30 dark:bg-[#D0FF38]/20 text-[#111313] dark:text-[#D0FF38]">
+            <span className="grid size-9 place-items-center rounded-xl bg-lime/30 dark:bg-[#D0FF38]/20 text-lime-ink dark:text-[#D0FF38]">
               <Pencil className="size-4" />
             </span>
-            <h3 id="rename-group-title" className="text-base font-black text-[#111313] dark:text-[#F5F7F2]">
+            <h3 id="rename-group-title" className="text-base font-black text-ink dark:text-on-ink">
               تغيير اسم المجموعة
             </h3>
           </div>
@@ -106,22 +106,22 @@ export default function RenameGroupModal({
             onClick={onClose}
             disabled={saving}
             aria-label="إغلاق"
-            className="grid size-9 place-items-center rounded-xl text-[#65706A] dark:text-[#B2B9B3] hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer"
+            className="grid size-9 place-items-center rounded-xl text-muted dark:text-[#B2B9B3] hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer"
           >
             <X className="size-4" />
           </button>
         </div>
 
         {/* Current group info badge */}
-        <div className="mt-4 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-[#F7F8F5] dark:bg-[#252B27] p-3 text-xs">
-          <span className="font-semibold text-[#65706A] dark:text-[#B2B9B3]">الاسم الحالي: </span>
-          <span className="font-black text-[#111313] dark:text-[#F5F7F2]">{currentTitle}</span>
+        <div className="mt-4 rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-3 text-xs">
+          <span className="font-semibold text-muted dark:text-[#B2B9B3]">الاسم الحالي: </span>
+          <span className="font-black text-ink dark:text-on-ink">{currentTitle}</span>
         </div>
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label htmlFor="rename-group-input" className="block text-xs font-bold text-[#111313] dark:text-[#F5F7F2] mb-1.5">
+            <label htmlFor="rename-group-input" className="block text-xs font-bold text-ink dark:text-on-ink mb-1.5">
               اسم المجموعة الجديد
             </label>
             <div className="relative">
@@ -136,20 +136,20 @@ export default function RenameGroupModal({
                 }}
                 placeholder="مثال: مجموعة الأطلس أو مجموعة الصقور"
                 maxLength={60}
-                className="w-full h-11 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] pe-3.5 ps-10 text-sm font-bold text-[#111313] dark:text-[#F5F7F2] placeholder-[#65706A]/50 focus:border-[#B8F000] dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-[#B8F000]/25 focus:outline-none transition"
+                className="w-full h-11 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] pe-3.5 ps-10 text-sm font-bold text-ink dark:text-on-ink placeholder-muted/50 focus:border-lime dark:focus:border-[#D0FF38] focus:ring-2 focus:ring-lime/25 focus:outline-none transition"
               />
               {name && !saving && (
                 <button
                   type="button"
                   onClick={() => setName('')}
                   aria-label="مسح النص"
-                  className="absolute start-2.5 top-1/2 -translate-y-1/2 grid size-6 place-items-center rounded-full text-[#65706A] dark:text-[#B2B9B3] hover:bg-[#E9ECE7] dark:hover:bg-[#303832] cursor-pointer"
+                  className="absolute start-2.5 top-1/2 -translate-y-1/2 grid size-6 place-items-center rounded-full text-muted dark:text-[#B2B9B3] hover:bg-paper-2 dark:hover:bg-[#303832] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
               )}
             </div>
-            <p className="mt-1.5 text-[11px] text-[#65706A] dark:text-[#B2B9B3]">
+            <p className="mt-1.5 text-[11px] text-muted dark:text-[#B2B9B3]">
               يتم حفظ الاسم فوراً في قاعدة البيانات وسيظهر في المباريات، الترتيب، وصفحة البطولة.
             </p>
           </div>
@@ -165,7 +165,7 @@ export default function RenameGroupModal({
             <button
               type="submit"
               disabled={saving || !name.trim()}
-              className="flex-1 flex h-11 items-center justify-center gap-2 rounded-xl bg-[#B8F000] dark:bg-[#D0FF38] text-xs sm:text-sm font-black text-[#111313] shadow-xs hover:opacity-95 disabled:opacity-50 transition active:scale-98 cursor-pointer"
+              className="flex-1 flex h-11 items-center justify-center gap-2 rounded-xl bg-lime dark:bg-[#D0FF38] text-xs sm:text-sm font-black text-lime-ink shadow-xs hover:opacity-95 disabled:opacity-50 transition active:scale-98 cursor-pointer"
             >
               {saving ? (
                 <>
@@ -183,7 +183,7 @@ export default function RenameGroupModal({
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="h-11 px-4 rounded-xl border border-[#E1E5DF] dark:border-[#303832] bg-white dark:bg-[#1B201D] text-xs font-bold text-[#65706A] dark:text-[#B2B9B3] hover:bg-[#F7F8F5] dark:hover:bg-[#252B27] transition cursor-pointer"
+              className="h-11 px-4 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-xs font-bold text-muted dark:text-[#B2B9B3] hover:bg-paper dark:hover:bg-[#252B27] transition cursor-pointer"
             >
               إلغاء
             </button>

@@ -15,7 +15,7 @@ export function CarouselDots({ count, active, goTo }) {
           onClick={() => goTo(i)}
           aria-label={t('common.goToSlide', { index: i + 1 })}
           aria-current={active === i ? 'true' : undefined}
-          className={`h-2 rounded-full transition-all duration-300 ${
+          className={`h-2 rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ${
             active === i ? 'w-6 bg-green-500' : 'w-2 bg-slate-300 hover:bg-slate-400'
           }`}
         />

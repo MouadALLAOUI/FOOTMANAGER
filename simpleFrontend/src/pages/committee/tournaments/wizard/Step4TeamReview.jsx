@@ -6,6 +6,7 @@ import { useApi } from '../../../../hooks/useApi'
 import { useToast } from '../../../../components/ui/Toast'
 import { toastApiError } from '../../../../lib/errors'
 import TeamSquadModal from '../teamSquadModal'
+import { appConfirm } from '../../../../components/ui/AppConfirm'
 
 export default function Step4TeamReview({ tournament, refresh }) {
   const { toast } = useToast()
@@ -87,7 +88,7 @@ export default function Step4TeamReview({ tournament, refresh }) {
                       <div className="min-w-0">
                         <p className="text-sm font-black text-slate-900 truncate">{team.name}</p>
                         <p className="text-xs text-slate-500">
-                          {team.city || 'بدون مدينة'} {team.manager?.name ? `• مدرب/مدير: ${team.manager.name}` : ''}
+                          {team.city || 'بدون مدينة'} {team.manager?.name ? `، مدرب/مدير: ${team.manager.name}` : ''}
                         </p>
                       </div>
                     </div>
@@ -106,8 +107,8 @@ export default function Step4TeamReview({ tournament, refresh }) {
                         size="sm"
                         variant="dangerSoft"
                         loading={busy === `respond-${team.id}`}
-                        onClick={() => {
-                          if (window.confirm('هل أنت متأكد من رغبتك في رفض هذا الطلب؟')) {
+                        onClick={async () => {
+                          if ((await appConfirm('هل أنت متأكد من رغبتك في رفض هذا الطلب؟'))) {
                             handleRespond(team.id, 'reject')
                           }
                         }}
@@ -167,7 +168,7 @@ export default function Step4TeamReview({ tournament, refresh }) {
                         type="button"
                         onClick={() => handleTogglePayment(team.id, isPaid)}
                         disabled={busy === `pay-${team.id}`}
-                        className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-bold transition-all ${
+                        className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-bold transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                           isPaid
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
                             : 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'

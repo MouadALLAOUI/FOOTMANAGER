@@ -602,21 +602,21 @@ export default function UserApproval({
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-slate-100 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">الهاتف</p>
+                <p className="text-[11px] font-black text-slate-400">الهاتف</p>
                 <p className="mt-1 text-sm font-bold text-slate-800" dir="ltr">{detailRow?.phone || '—'}</p>
               </div>
               <div className="rounded-2xl border border-slate-100 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">واتساب</p>
+                <p className="text-[11px] font-black text-slate-400">واتساب</p>
                 <p className="mt-1 text-sm font-bold text-slate-800">{detailRow?.is_whatsapp ? 'مفعل' : 'غير مفعل'}</p>
               </div>
               <div className="rounded-2xl border border-slate-100 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">تاريخ التسجيل</p>
+                <p className="text-[11px] font-black text-slate-400">تاريخ التسجيل</p>
                 <p className="mt-1 text-sm font-bold text-slate-800">
                   {detailRow?.created_at ? new Date(detailRow.created_at).toLocaleDateString('ar-MA', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-100 p-4">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">الحالة الحالية</p>
+                <p className="text-[11px] font-black text-slate-400">الحالة الحالية</p>
                 <p className="mt-1"><StatusBadge status={detailRow?.status} /></p>
               </div>
             </div>
@@ -624,7 +624,7 @@ export default function UserApproval({
             {showPlan && (
               <div className="rounded-2xl border border-slate-100 p-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">الخطة الحالية</p>
+                  <p className="text-[11px] font-black text-slate-400">الخطة الحالية</p>
                   <PlanBadge plan={detailRow?.plan_name ? { name: detailRow.plan_name } : null} />
                 </div>
               </div>

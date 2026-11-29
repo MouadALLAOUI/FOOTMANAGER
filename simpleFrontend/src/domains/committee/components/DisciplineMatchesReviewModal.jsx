@@ -69,7 +69,7 @@ export default function DisciplineMatchesReviewModal({
 
   // Reverse decision
   const handleReverse = async () => {
-    if (!window.confirm(`هل أنت متأكد من التراجع عن قرار ${statusLabel} واستعادة وضع الفريق النشط؟`)) {
+    if (!(await appConfirm(`هل أنت متأكد من التراجع عن قرار ${statusLabel} واستعادة وضع الفريق النشط؟`))) {
       return
     }
     setReversing(true)
@@ -194,7 +194,7 @@ export default function DisciplineMatchesReviewModal({
                 return (
                   <div
                     key={m.id}
-                    className={`rounded-2xl border p-3.5 transition-all ${
+                    className={`rounded-2xl border p-3.5 transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                       isAlreadyDefault
                         ? 'border-emerald-200 bg-emerald-50/40'
                         : 'border-slate-200 bg-white hover:border-slate-300'
@@ -277,7 +277,7 @@ export default function DisciplineMatchesReviewModal({
 
                     {isConfirming && (
                       <p className="mt-2.5 pt-2 border-t border-slate-100 text-[11px] font-bold text-amber-800 bg-amber-50/70 p-2 rounded-lg">
-                        ⚠️ سيتم منح الفوز ونقاط المباراة ({pointsForWin} نقاط) لفريق {m.opponent?.name || 'الخصم'} بنتيجة اعتبارية دون إضافة أهداف لحصيلة الأهداف أو فارق الأهداف.
+                        سيتم منح الفوز ونقاط المباراة ({pointsForWin} نقاط) لفريق {m.opponent?.name || 'الخصم'} بنتيجة اعتبارية دون إضافة أهداف لحصيلة الأهداف أو فارق الأهداف.
                       </p>
                     )}
                   </div>

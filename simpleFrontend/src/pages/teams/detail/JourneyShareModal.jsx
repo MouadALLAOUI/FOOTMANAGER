@@ -84,7 +84,19 @@ export default function JourneyShareModal({ open, onClose, journeyData, team }) 
             {summary?.is_champion ? (
               <span className="flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-black text-amber-400 ring-1 ring-amber-400/30">
                 <Crown className="size-3.5" />
-                البطل
+                البطل 🏆
+              </span>
+            ) : summary?.is_runner_up ? (
+              <span className="flex items-center gap-1 rounded-full bg-slate-300/20 px-2.5 py-1 text-xs font-black text-slate-200 ring-1 ring-slate-400/30">
+                🥈 الوصيف
+              </span>
+            ) : summary?.is_third_place ? (
+              <span className="flex items-center gap-1 rounded-full bg-amber-600/20 px-2.5 py-1 text-xs font-black text-amber-300 ring-1 ring-amber-500/30">
+                🥉 المركز الثالث
+              </span>
+            ) : summary?.is_fourth_place ? (
+              <span className="flex items-center gap-1 rounded-full bg-slate-400/20 px-2.5 py-1 text-xs font-black text-slate-300 ring-1 ring-slate-400/30">
+                4️⃣ المركز الرابع
               </span>
             ) : (
               <span className="rounded-full bg-[#179955]/20 px-2.5 py-1 text-xs font-bold text-[#42D889] ring-1 ring-[#179955]/40">
@@ -130,11 +142,18 @@ export default function JourneyShareModal({ open, onClose, journeyData, team }) 
                   <span className="text-[#B2B9B3]">{stg.round_name}</span>
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-white">ضد {stg.opponent?.name || 'TBD'}</span>
-                    {stg.status === 'completed' && stg.won && (
+                    {stg.stage === 'third_place' && stg.status === 'completed' && stg.won ? (
+                      <span className="text-[10px] font-bold text-amber-400">🥉 برونزية</span>
+                    ) : stg.stage === 'third_place' && stg.status === 'completed' && !stg.won ? (
+                      <span className="text-[10px] font-bold text-slate-300">المركز 4</span>
+                    ) : stg.advanced_to_third_place ? (
+                      <span className="text-[10px] font-bold text-amber-400">إلى الترتيب 🥉</span>
+                    ) : stg.status === 'completed' && stg.won ? (
                       <span className="text-[10px] font-bold text-[#42D889]">تأهل ✓</span>
-                    )}
-                    {stg.status === 'eliminated' && (
+                    ) : stg.status === 'eliminated' ? (
                       <span className="text-[10px] font-bold text-red-400">أُقصي ✗</span>
+                    ) : (
+                      <span className="text-[10px] font-bold text-[#42D889]">جارية</span>
                     )}
                   </div>
                 </div>

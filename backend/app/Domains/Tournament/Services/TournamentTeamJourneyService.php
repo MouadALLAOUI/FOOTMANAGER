@@ -14,6 +14,7 @@ class TournamentTeamJourneyService
 {
     public function __construct(
         private readonly TournamentStandingsService $standings,
+        private readonly TournamentBracketService $bracketService,
     ) {}
 
     public function journey(Team $team, ?Tournament $tournament = null): array
@@ -60,6 +61,14 @@ class TournamentTeamJourneyService
                 ->orderByRaw("CASE WHEN status = 'in_progress' THEN 1 WHEN status = 'published' THEN 2 ELSE 3 END")
                 ->orderByDesc('start_date')
                 ->first();
+        }
+
+        if ($tournament && $tournament->competition_id && $tournament->season_id) {
+            try {
+                $this->bracketService->ensureThirdPlaceRound($tournament);
+            } catch (\Throwable) {
+                // Non-blocking in case bracket is not yet generated
+            }
         }
 
         $groupSummary = $this->resolveGroupStage($tournament, $team);
@@ -202,6 +211,7 @@ class TournamentTeamJourneyService
 
         $stages = [];
         $isEliminated = false;
+        $hasThirdPlaceRound = $rounds->contains(fn ($r) => $r->stage === RoundStage::ThirdPlace);
 
         foreach ($rounds as $round) {
             $fixtures = Fixture::query()
@@ -217,6 +227,11 @@ class TournamentTeamJourneyService
             if ($fixtures->isEmpty()) {
                 if (! $isEliminated && ! empty($stages)) {
                     $lastStage = end($stages);
+                    // Semifinal winners do NOT participate in the third-place match!
+                    if ($round->stage === RoundStage::ThirdPlace) {
+                        continue;
+                    }
+
                     if ($lastStage && $lastStage['status'] === 'completed' && ($lastStage['won'] ?? false)) {
                         $stages[] = [
                             'round_id' => $round->id,
@@ -226,6 +241,8 @@ class TournamentTeamJourneyService
                             'opponent' => null,
                             'matches' => [],
                             'won' => null,
+                            'podium_rank' => null,
+                            'advanced_to_third_place' => false,
                             'is_eliminated' => false,
                         ];
                     }
@@ -236,6 +253,8 @@ class TournamentTeamJourneyService
             $matches = [];
             $won = null;
             $stageEliminated = false;
+            $advancedToThirdPlace = false;
+            $podiumRank = null;
             $opponent = null;
             $allFinished = true;
 
@@ -294,17 +313,64 @@ class TournamentTeamJourneyService
                 if ($winnerId === (int) $team->id) {
                     $won = true;
                     $status = 'completed';
+                    if ($round->stage === RoundStage::Final) {
+                        $podiumRank = 1;
+                    } elseif ($round->stage === RoundStage::ThirdPlace) {
+                        $podiumRank = 3;
+                    }
                 } elseif ($winnerId > 0) {
                     $won = false;
-                    $status = 'eliminated';
-                    $stageEliminated = true;
-                    $isEliminated = true;
-                } else {
-                    $won = $teamTotalScore > $oppTotalScore;
-                    $status = $won ? 'completed' : 'eliminated';
-                    if (! $won) {
+                    if ($round->stage === RoundStage::Semifinal && $hasThirdPlaceRound) {
+                        // Semifinal loser qualifies for 3rd-place playoff, NOT eliminated from tournament!
+                        $status = 'completed';
+                        $advancedToThirdPlace = true;
+                        $stageEliminated = false;
+                        $isEliminated = false;
+                    } elseif ($round->stage === RoundStage::ThirdPlace) {
+                        $status = 'completed';
+                        $podiumRank = 4;
+                        $stageEliminated = false;
+                        $isEliminated = false;
+                    } elseif ($round->stage === RoundStage::Final) {
+                        $status = 'completed';
+                        $podiumRank = 2;
+                        $stageEliminated = false;
+                        $isEliminated = false;
+                    } else {
+                        $status = 'eliminated';
                         $stageEliminated = true;
                         $isEliminated = true;
+                    }
+                } else {
+                    $won = $teamTotalScore > $oppTotalScore;
+                    if ($won) {
+                        $status = 'completed';
+                        if ($round->stage === RoundStage::Final) {
+                            $podiumRank = 1;
+                        } elseif ($round->stage === RoundStage::ThirdPlace) {
+                            $podiumRank = 3;
+                        }
+                    } else {
+                        if ($round->stage === RoundStage::Semifinal && $hasThirdPlaceRound) {
+                            $status = 'completed';
+                            $advancedToThirdPlace = true;
+                            $stageEliminated = false;
+                            $isEliminated = false;
+                        } elseif ($round->stage === RoundStage::ThirdPlace) {
+                            $status = 'completed';
+                            $podiumRank = 4;
+                            $stageEliminated = false;
+                            $isEliminated = false;
+                        } elseif ($round->stage === RoundStage::Final) {
+                            $status = 'completed';
+                            $podiumRank = 2;
+                            $stageEliminated = false;
+                            $isEliminated = false;
+                        } else {
+                            $status = 'eliminated';
+                            $stageEliminated = true;
+                            $isEliminated = true;
+                        }
                     }
                 }
             } else {
@@ -324,6 +390,8 @@ class TournamentTeamJourneyService
                 ] : null,
                 'matches' => $matches,
                 'won' => $won,
+                'podium_rank' => $podiumRank,
+                'advanced_to_third_place' => $advancedToThirdPlace,
                 'is_eliminated' => $stageEliminated,
             ];
         }
@@ -346,6 +414,10 @@ class TournamentTeamJourneyService
         }
 
         $isChampion = false;
+        $isRunnerUp = false;
+        $isThirdPlace = false;
+        $isFourthPlace = false;
+        $podiumRank = null;
         $currentStageLabel = 'دور المجموعات';
 
         foreach ($knockout as $stage) {
@@ -366,9 +438,32 @@ class TournamentTeamJourneyService
                 $currentStageLabel = $stage['round_name'];
             } elseif ($stage['status'] === 'eliminated') {
                 $currentStageLabel = 'أُقصي من ' . $stage['round_name'];
-            } elseif ($stage['stage'] === 'final' && ($stage['won'] ?? false)) {
-                $isChampion = true;
-                $currentStageLabel = 'بطل المسابقة';
+            }
+
+            if ($stage['stage'] === 'final') {
+                if ($stage['won'] === true) {
+                    $isChampion = true;
+                    $podiumRank = 1;
+                    $currentStageLabel = 'بطل المسابقة 🏆 (الميدالية الذهبية)';
+                } elseif ($stage['won'] === false && $stage['status'] === 'completed') {
+                    $isRunnerUp = true;
+                    $podiumRank = 2;
+                    $currentStageLabel = 'وصيف البطل 🥈 (الميدالية الفضية)';
+                }
+            } elseif ($stage['stage'] === 'third_place') {
+                if ($stage['won'] === true) {
+                    $isThirdPlace = true;
+                    $podiumRank = 3;
+                    $currentStageLabel = 'المركز الثالث 🥉 (الميدالية البرونزية)';
+                } elseif ($stage['won'] === false && $stage['status'] === 'completed') {
+                    $isFourthPlace = true;
+                    $podiumRank = 4;
+                    $currentStageLabel = 'المركز الرابع 4️⃣ (الترتيب الشرفي)';
+                }
+            } elseif ($stage['stage'] === 'semifinal' && ($stage['advanced_to_third_place'] ?? false)) {
+                if (! $podiumRank) {
+                    $currentStageLabel = 'مباراة الترتيب (المركز 3 و 4) 🥉';
+                }
             }
         }
 
@@ -379,6 +474,10 @@ class TournamentTeamJourneyService
             'total_draws' => $totalDraws,
             'total_losses' => $totalLosses,
             'is_champion' => $isChampion,
+            'is_runner_up' => $isRunnerUp,
+            'is_third_place' => $isThirdPlace,
+            'is_fourth_place' => $isFourthPlace,
+            'podium_rank' => $podiumRank,
         ];
     }
 }

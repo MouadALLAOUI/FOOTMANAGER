@@ -24,6 +24,7 @@ class PlayerMatchStat extends Model
     protected $fillable = [
         'user_id',
         'match_request_id',
+        'football_match_id',
         'team_id',
         'match_date',
         'result',

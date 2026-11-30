@@ -57,9 +57,15 @@ class PlayerPerformanceService
 
                 $result = $match->resultFor((int) $performance->team_id);
 
+                // Friendly matches are keyed by their request; tournament matches have none, so they are keyed by the match.
+                $key = $match->match_request_id
+                    ? ['user_id' => $userId, 'match_request_id' => $match->match_request_id]
+                    : ['user_id' => $userId, 'football_match_id' => $match->id];
+
                 PlayerMatchStat::query()->updateOrCreate(
-                    ['user_id' => $userId, 'match_request_id' => $match->match_request_id],
+                    $key,
                     [
+                        'football_match_id' => $match->id,
                         'team_id' => $performance->team_id,
                         'match_date' => $match->ended_at?->toDateString() ?? $match->started_at?->toDateString() ?? now()->toDateString(),
                         'result' => $this->mapResult($result),

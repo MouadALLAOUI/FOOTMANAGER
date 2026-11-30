@@ -45,7 +45,7 @@ export default function StatsBar() {
     { key: 'live', label: 'مباشر الآن', value: stats.live, live: true },
     { key: 'players', label: 'لاعب ببطولة', value: stats.players },
     { key: 'visitors', label: 'زائر', value: visits?.total ?? 0 },
-  ].filter((item) => item.value > 0)
+  ].filter((item) => item.value > 0 || item.key === 'visitors')
 
   if (items.length === 0) return null
 

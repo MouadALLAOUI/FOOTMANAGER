@@ -77,6 +77,8 @@ export default function TournamentExport({ tournament, onClose }) {
       generated_at: new Date().toISOString(),
       tournament: data.tournament,
       teams: data.teams,
+      squads: data.squads,
+      bracket: data.bracket,
       fixtures: data.fixtures,
       standings: data.standings,
       statistics: data.statistics,

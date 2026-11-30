@@ -444,6 +444,28 @@ export default function TournamentPdfDocument({ data, images, appName }) {
 
   const summary = statistics?.summary || {}
   const standingRows = standings?.groups?.[0]?.rows || []
+  // Every group (or the single league table) gets its own standings table, so nothing is cut off.
+  const standingGroups = (standings?.groups || []).filter((g) => (g.rows || []).length > 0)
+  const standingTable = (rows) => (
+    <Table
+      columns={[
+        { label: 'المركز', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
+        { label: 'الفريق', w: 147, render: (r) => <TeamCell images={images} team={r.team} bold /> },
+        { label: 'لعب', w: 44, key: 'played' },
+        { label: 'فاز', w: 44, key: 'wins' },
+        { label: 'تعادل', w: 44, key: 'draws' },
+        { label: 'خسر', w: 44, key: 'losses' },
+        { label: 'له', w: 44, key: 'goals_for' },
+        { label: 'عليه', w: 44, key: 'goals_against' },
+        { label: 'الفارق', w: 44, render: (r) => <Text style={[styles.tdStrong, { color: Number(r.goal_difference ?? 0) >= 0 ? C.green : C.red }]}>{sgnDiff(r.goal_difference)}</Text> },
+        { label: 'النقاط', w: 46, render: (r) => <Text style={[styles.tdStrong, { color: C.brand, fontSize: 9.5 }]}>{String(r.points ?? 0)}</Text> },
+      ].map((c) => (c.key && !c.render ? { ...c, render: (r) => <Text style={styles.tdText}>{String(r[c.key] ?? 0)}</Text> } : c))}
+      rows={rows}
+      rowKey={(r, i) => r.team_id ?? i}
+      rowStyle={(r, i) => (i === 0 ? styles.trTop : {})}
+      empty="لا تتوفر بيانات ترتيب بعد"
+    />
+  )
   const records = statistics?.records || {}
 
   const finished = fixtures.filter((f) => f.match?.status === 'finished')
@@ -618,26 +640,18 @@ export default function TournamentPdfDocument({ data, images, appName }) {
       <Page size="A4" style={styles.page}>
         <SectionHead
           title={isCompleted ? 'جدول الترتيب النهائي' : 'جدول الترتيب الحالي'}
-          meta={`${standingRows.length} فريقاً`}
+          meta={standingGroups.length > 1 ? `${standingGroups.length} مجموعات` : `${standingRows.length} فريقاً`}
         />
-        <Table
-          columns={[
-            { label: 'المركز', w: 30, render: (_, i) => <Text style={styles.tdStrong}>{String(i + 1)}</Text> },
-            { label: 'الفريق', w: 147, render: (r) => <TeamCell images={images} team={r.team} bold /> },
-            { label: 'لعب', w: 44, key: 'played' },
-            { label: 'فاز', w: 44, key: 'wins' },
-            { label: 'تعادل', w: 44, key: 'draws' },
-            { label: 'خسر', w: 44, key: 'losses' },
-            { label: 'له', w: 44, key: 'goals_for' },
-            { label: 'عليه', w: 44, key: 'goals_against' },
-            { label: 'الفارق', w: 44, render: (r) => <Text style={[styles.tdStrong, { color: Number(r.goal_difference ?? 0) >= 0 ? C.green : C.red }]}>{sgnDiff(r.goal_difference)}</Text> },
-            { label: 'النقاط', w: 46, render: (r) => <Text style={[styles.tdStrong, { color: C.brand, fontSize: 9.5 }]}>{String(r.points ?? 0)}</Text> },
-          ].map((c) => (c.key && !c.render ? { ...c, render: (r) => <Text style={styles.tdText}>{String(r[c.key] ?? 0)}</Text> } : c))}
-          rows={standingRows}
-          rowKey={(r, i) => r.team_id ?? i}
-          rowStyle={(r, i) => (i === 0 ? styles.trTop : {})}
-          empty="لا تتوفر بيانات ترتيب بعد"
-        />
+        {standingGroups.length === 0 ? (
+          <Text style={styles.empty}>لا تتوفر بيانات ترتيب بعد</Text>
+        ) : (
+          standingGroups.map((g, gi) => (
+            <View key={g.id ?? gi} style={styles.block}>
+              {standingGroups.length > 1 ? <Text style={styles.subTitle}>{g.name || `المجموعة ${gi + 1}`}</Text> : null}
+              {standingTable(g.rows)}
+            </View>
+          ))
+        )}
         <Text style={styles.note}>
           الترتيب يُحسب حسب مجموع النقاط، ثم فارق الأهداف، ثم الأهداف المسجلة، وفق لائحة البطولة.
         </Text>

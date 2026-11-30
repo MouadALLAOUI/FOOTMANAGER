@@ -155,6 +155,7 @@ export default function RegistrationSection({ tour }) {
     ? `${avail.registration_fee ?? tour.registration_fee ?? 0} DH`
     : t('public.registration.free')
   const slotsLabel = `${avail?.registered_teams ?? 0} / ${avail?.teams_count ?? tour.teams_count ?? '—'}`
+  const isFull = avail?.availability === 'full' || (Number(avail?.teams_count) > 0 && Number(avail?.registered_teams) >= Number(avail?.teams_count))
   const period = [avail?.registration_start_at, avail?.registration_end_at]
     .filter(Boolean)
     .map((v) => new Date(v).toLocaleDateString())
@@ -207,10 +208,10 @@ export default function RegistrationSection({ tour }) {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
-              <QuickShareCard tournament={tour} type="join" compact={true} />
+            <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:w-auto lg:shrink-0">
+              {!isFull && <QuickShareCard tournament={tour} type="join" compact={true} />}
             {showCTA && (
-              <div className="shrink-0">
+              <div className="w-full sm:w-auto">
                 {me?.eligible === false ? (
                   <p className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-xs font-bold text-slate-500 ring-1 ring-slate-200">
                     <Shield className="size-4 shrink-0 text-amber-500" />

@@ -81,7 +81,7 @@ export default function TournamentCard({ tour, view = 'list' }) {
       <article className="h-full">
         <Link
           to={href}
-          className="group flex h-full flex-col overflow-hidden border border-line bg-surface text-ink transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+          className="group ticket-edge flex h-full flex-col overflow-hidden border border-line bg-surface text-ink transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
         >
           <div className="relative">
             <TournamentThumb tour={tour} className="aspect-[16/9] w-full" />

@@ -42,7 +42,7 @@ export default function SignupPending({ role, label, request }) {
           </p>
         </div>
 
-        <dl className="grid grid-cols-2 gap-px border border-line bg-line dark:border-[#303832] dark:bg-[#303832]">
+        <dl className="receipt-print grid grid-cols-2 gap-px border border-line bg-line">
           <div className="bg-surface p-5">
             <dt className="text-xs font-bold text-muted">رقم الطلب</dt>
             <dd className="mt-2 text-2xl font-black tabular-nums">{requestNo || '—'}</dd>

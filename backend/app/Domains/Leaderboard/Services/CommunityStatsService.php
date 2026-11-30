@@ -3,6 +3,8 @@
 namespace App\Domains\Leaderboard\Services;
 
 use App\Domains\Leaderboard\Queries\StatsQuery;
+use App\Domains\Match\Enums\MatchStatus;
+use App\Domains\Match\Models\FootballMatch;
 use App\Domains\Match\Queries\LiveMatchQuery;
 use App\Domains\Tournament\Models\Tournament;
 use App\Domains\Tournament\Models\TournamentSquadMember;
@@ -25,7 +27,12 @@ class CommunityStatsService
                     ->distinct('player_id')
                     ->count('player_id'),
                 'total_stadiums' => StatsQuery::stadiums()->count(),
-                'total_matches' => StatsQuery::matches()->where('status', 'completed')->count(),
+                // Friendly matches count once via their request; tournament matches count only when they have no request (no double count).
+                'total_matches' => StatsQuery::matches()->where('status', 'completed')->count()
+                    + FootballMatch::query()
+                        ->where('status', MatchStatus::Finished)
+                        ->whereNull('match_request_id')
+                        ->count(),
                 'upcoming_matches' => StatsQuery::matches()
                     ->where('status', 'open')
                     ->where('match_datetime', '>', $now)

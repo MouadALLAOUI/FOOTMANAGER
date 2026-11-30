@@ -31,6 +31,20 @@ export function useTournamentExportData(tournamentId) {
         const unwrap = (res) => res.data?.data ?? res.data ?? []
         const tournament = detailRes.data?.data ?? null
         const fixtures = unwrap(fixturesRes)
+        const teams = unwrap(teamsRes)
+
+        // Each team's squad (only the players registered for this tournament). A failed team gets an empty squad.
+        const [bracket, squads] = await Promise.all([
+          api.get(`/v1/tournaments/${tournamentId}/bracket`).then(unwrap).catch(() => []),
+          Promise.all(
+            teams.map((t) =>
+              api
+                .get(`/committee/tournaments/${tournamentId}/teams/${t.team_id}/squad`)
+                .then((r) => ({ team_id: t.team_id, name: t.team?.name, players: (r.data?.players || []).filter((p) => p.in_squad) }))
+                .catch(() => ({ team_id: t.team_id, name: t.team?.name, players: [] })),
+            ),
+          ),
+        ])
 
         if (cancelled) return
         setState({
@@ -38,7 +52,9 @@ export function useTournamentExportData(tournamentId) {
           error: '',
           data: {
             tournament,
-            teams: unwrap(teamsRes),
+            teams,
+            squads,
+            bracket,
             fixtures,
             standings: unwrap(standingsRes),
             statistics: unwrap(statsRes),

@@ -346,6 +346,12 @@ function teamName(t) {
   return t?.name || t?.team?.name || '—'
 }
 
+// Knockout tie label; an empty slot shows as waiting for a winner.
+function matchupLabel(f) {
+  if (f.bye_team && !f.home_team && !f.away_team) return `${f.bye_team.name} (تأهل مباشر)`
+  return `${f.home_team?.name || 'بانتظار الفائز'} ضد ${f.away_team?.name || 'بانتظار الفائز'}`
+}
+
 function teamLogo(images, t) {
   return img(images, t?.logo_url || t?.team?.logo_url)
 }
@@ -425,6 +431,8 @@ export default function TournamentPdfDocument({ data, images, appName }) {
     statistics = {},
     sponsors = [],
     partners = [],
+    bracket = [],
+    squads = [],
   } = data || {}
   if (!tournament) return null
 
@@ -781,6 +789,66 @@ export default function TournamentPdfDocument({ data, images, appName }) {
               rowKey={(p, i) => p.player_id ?? i}
             />
           </>
+        )}
+
+        <Footer tournamentName={tournament.name} brand={brand} generated={generated} />
+      </Page>
+
+      {/* ============================ 6b. RULES, KNOCKOUT BRACKET, SQUADS ============================ */}
+      <Page size="A4" style={styles.page}>
+        {tournament.rules ? (
+          <>
+            <SectionHead title="قوانين البطولة" />
+            <Text style={{ fontSize: 9, color: C.text, textAlign: 'right', width: CONTENT_W, lineHeight: 1.6 }}>{tournament.rules}</Text>
+          </>
+        ) : null}
+
+        <SectionHead title="شجرة الإقصاء" meta={bracket.length ? `${bracket.length} جولة` : undefined} />
+        {bracket.length === 0 ? (
+          <Text style={styles.empty}>لا توجد مرحلة إقصاء في هذه البطولة</Text>
+        ) : (
+          bracket.map((round) => (
+            <View key={round.round_id}>
+              <Text style={styles.subTitle}>{round.name}</Text>
+              <Table
+                columns={[
+                  { label: 'المواجهة', w: CONTENT_W - 150 - 90, render: (f) => <Text style={styles.tdName}>{matchupLabel(f)}</Text> },
+                  {
+                    label: 'النتيجة',
+                    w: 150,
+                    render: (f) => <Text style={styles.tdStrong}>{f.home_score != null && f.away_score != null ? `${f.home_score} - ${f.away_score}` : '—'}</Text>,
+                  },
+                  { label: 'الحالة', w: 90, render: (f) => <Text style={styles.tdMuted}>{STATUS_LABELS[f.status] || f.status || '—'}</Text> },
+                ]}
+                rows={round.fixtures || []}
+                rowKey={(f) => f.id}
+              />
+            </View>
+          ))
+        )}
+
+        <SectionHead title="تشكيلات الفرق" meta="اللاعبون المسجّلون في البطولة فقط" />
+        {squads.filter((s) => s.players.length > 0).length === 0 ? (
+          <Text style={styles.empty}>لم تُسجَّل تشكيلات بعد</Text>
+        ) : (
+          squads
+            .filter((s) => s.players.length > 0)
+            .map((s) => (
+              <View key={s.team_id}>
+                <Text style={styles.subTitle}>
+                  {s.name || '—'} ({s.players.length} لاعباً)
+                </Text>
+                <Table
+                  columns={[
+                    { label: '#', w: 40, render: (p) => <Text style={styles.tdStrong}>{p.number != null ? String(p.number) : '—'}</Text> },
+                    { label: 'اللاعب', w: CONTENT_W - 40 - 180, render: (p) => <Text style={styles.tdName}>{p.name || '—'}</Text> },
+                    { label: 'المركز', w: 180, render: (p) => <Text style={styles.tdMuted}>{p.position || '—'}</Text> },
+                  ]}
+                  rows={s.players}
+                  rowKey={(p) => p.id}
+                />
+              </View>
+            ))
         )}
 
         <Footer tournamentName={tournament.name} brand={brand} generated={generated} />

@@ -38,7 +38,7 @@ export default function AchievementsSlider() {
     api
       .get('/v1/achievements')
       .then((r) => {
-        if (alive) setItems(r.data?.data || [])
+        if (alive) setItems(Array.isArray(r.data?.data) ? r.data.data : [])
       })
       .catch(() => {})
     return () => {

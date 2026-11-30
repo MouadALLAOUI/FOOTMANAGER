@@ -17,7 +17,11 @@ export default function LocationChip() {
     if (cities.length === 0) {
       api
         .get('/cities/select', { params: { active_only: true } })
-        .then((r) => setCities(r.data?.data || r.data || []))
+        // The endpoint answers { cities: [...] }; keep only a real list so the sheet never maps over an object.
+        .then((r) => {
+          const list = r.data?.cities ?? r.data?.data ?? r.data
+          setCities(Array.isArray(list) ? list : [])
+        })
         .catch(() => {})
     }
   }

@@ -8,6 +8,32 @@ import PlayerStatsGrid from './statsGrid'
 import PlayerActiveTournaments from './activeTournaments'
 import PlayerTeamCard from './teamCard'
 import PlayerShareModal from './shareModal'
+import { parsePlayerParam, playerPath } from '../../../lib/playerPath'
+import ProfileRequestModal from './profileRequestModal'
+import { useAuth } from '../../../context/AuthContext'
+import { Modal } from '../../../components/dashboard/ui'
+
+// Shown instead of the form when the viewer cannot send a correction for this player.
+function UpdateGate({ open, onClose, state }) {
+  return (
+    <Modal open={open} onClose={onClose} title="تحديث بياناتي">
+      <div className="space-y-4 text-center">
+        {state === 'login' ? (
+          <>
+            <p className="text-sm font-bold text-ink dark:text-on-ink">سجّل الدخول بحساب اللاعب لتحديث بياناتك.</p>
+            <Link to="/login" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-lime px-5 text-sm font-black text-lime-ink">
+              تسجيل الدخول
+            </Link>
+          </>
+        ) : (
+          <p className="text-sm font-bold leading-relaxed text-ink dark:text-on-ink">
+            هذا الحساب غير مرتبط بهذا اللاعب، لذلك لا يمكنه تعديل بياناته. تحديث البيانات متاح لصاحب الملف فقط، بعد تأكيد الإدارة لهويته.
+          </p>
+        )}
+      </div>
+    </Modal>
+  )
+}
 
 function PlayerSkeleton() {
   return (
@@ -69,7 +95,8 @@ function PlayerNotFound({ onBack }) {
 }
 
 export default function PublicPlayerDetail() {
-  const { id } = useParams()
+  const { id: rawId } = useParams()
+  const id = parsePlayerParam(rawId)
   const navigate = useNavigate()
 
   const [loading, setLoading] = useState(true)
@@ -78,6 +105,11 @@ export default function PublicPlayerDetail() {
   const [tournaments, setTournaments] = useState([])
   const [notFound, setNotFound] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
+  const [updateOpen, setUpdateOpen] = useState(false)
+  const { user } = useAuth()
+  // Who is asking: a linked account fills the form; a guest is sent to sign in; any other account is told why.
+  const updateState = !user ? 'login' : isOwner ? 'form' : 'notLinked'
 
   useEffect(() => {
     if (!id) return
@@ -95,6 +127,12 @@ export default function PublicPlayerDetail() {
           setPlayer(d.player)
           setStats(d.stats || {})
           setTournaments(d.current_tournaments || [])
+          setIsOwner(Boolean(d.is_owner))
+          // Keep the address bar on the name-based link (the id stays the same, so nothing refetches).
+          const canonical = playerPath(d.player)
+          if (window.location.pathname.startsWith('/players/') && window.location.pathname !== canonical) {
+            navigate(canonical, { replace: true })
+          }
         }
       })
       .catch((err) => {
@@ -161,7 +199,14 @@ export default function PublicPlayerDetail() {
               <PlayerHeader
                 player={player}
                 onShareClick={() => setShareOpen(true)}
+                onUpdateClick={() => setUpdateOpen(true)}
               />
+
+              {updateState === 'form' ? (
+                <ProfileRequestModal open={updateOpen} onClose={() => setUpdateOpen(false)} player={player} />
+              ) : (
+                <UpdateGate open={updateOpen} onClose={() => setUpdateOpen(false)} state={updateState} />
+              )}
 
               {/* Verified Performance Stats Grid */}
               <PlayerStatsGrid stats={stats} />

@@ -52,6 +52,7 @@ class UpdateTournamentRequest extends FormRequest
             'terrain_reservation_mode' => 'sometimes|in:independent,integrated',
             'plan' => 'nullable|array',
             'foul_rules_enabled' => 'sometimes|boolean',
+            'third_place_enabled' => 'sometimes|boolean',
             'player_foul_threshold' => 'nullable|integer|min:2|max:99',
             'player_penalty_minutes' => 'nullable|integer|min:1|max:180',
             'player_foul_repeat' => 'sometimes|boolean',

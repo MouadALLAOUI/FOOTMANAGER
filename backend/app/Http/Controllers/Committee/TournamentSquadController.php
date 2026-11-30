@@ -49,6 +49,7 @@ class TournamentSquadController extends Controller
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
             'is_essential' => 'nullable|boolean',
             'force' => 'sometimes|boolean',
+            'identity_number' => 'nullable|string|min:5|max:20|regex:/^[A-Za-z0-9 \-]+$/',
         ]);
 
         $photo = $request->file('photo');
@@ -60,9 +61,12 @@ class TournamentSquadController extends Controller
             'duplicates' => $result['duplicates'],
             'squad_count' => $result['squad_count'],
             'max' => $result['max'],
-            'message' => $result['created']
-                ? 'تمت إضافة اللاعب إلى قائمة البطولة'
-                : 'يوجد لاعب بنفس الاسم',
+            'matched_existing' => $result['matched_existing'] ?? false,
+            'message' => match (true) {
+                $result['created'] => 'تمت إضافة اللاعب إلى قائمة البطولة',
+                ($result['matched_existing'] ?? false) => 'هذا اللاعب موجود مسبقاً على المنصة، وتمت إضافته من سجله الحالي دون إنشاء نسخة جديدة.',
+                default => 'يوجد لاعب بنفس الاسم',
+            },
         ], $result['created'] ? 201 : 200);
     }
 

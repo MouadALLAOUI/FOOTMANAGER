@@ -66,6 +66,9 @@ export default function SettingsTab({ tournament, refresh }) {
   const [cardAccumulation, setCardAccumulation] = useState(tournament.card_accumulation ?? 'tournament')
   const [reservationMode, setReservationMode] = useState(tournament.terrain_reservation_mode ?? 'independent')
   const [foulEnabled, setFoulEnabled] = useState(Boolean(tournament.foul_rules_enabled))
+  // Placement (third-place) match: on unless the stored value says otherwise.
+  const storedThirdPlace = tournament.third_place_enabled !== false
+  const [thirdPlaceEnabled, setThirdPlaceEnabled] = useState(storedThirdPlace)
   const [playerFoulThreshold, setPlayerFoulThreshold] = useState(tournament.player_foul_threshold ?? '')
   const [playerPenaltyMinutes, setPlayerPenaltyMinutes] = useState(tournament.player_penalty_minutes ?? '')
   const [playerFoulRepeat, setPlayerFoulRepeat] = useState(tournament.player_foul_repeat ?? true)
@@ -123,6 +126,8 @@ export default function SettingsTab({ tournament, refresh }) {
         registration_fee: regFee === '' ? 0 : regFee,
         rules: rules || null,
         foul_rules_enabled: foulEnabled,
+        // Sent only when changed: a refused change must not block unrelated settings.
+        ...(thirdPlaceEnabled !== storedThirdPlace ? { third_place_enabled: thirdPlaceEnabled } : {}),
         player_foul_threshold: playerFoulThreshold === '' || playerFoulThreshold === null ? null : Number(playerFoulThreshold),
         player_penalty_minutes: playerPenaltyMinutes === '' || playerPenaltyMinutes === null ? null : Number(playerPenaltyMinutes),
         player_foul_repeat: playerFoulRepeat,
@@ -580,6 +585,21 @@ export default function SettingsTab({ tournament, refresh }) {
                 : t('committee.detail.reservationMode.independent.desc')}
             </p>
           </Field>
+        </div>
+      </Card>
+
+      <Card>
+        <SectionHeader
+          icon={Trophy}
+          title="مباراة الترتيب (المركز الثالث والرابع)"
+          desc="تُضاف مباراة بين خاسري نصف النهائي بعد الأدوار الإقصائية. عند الإيقاف لا تُنشأ هذه المباراة."
+        />
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 px-4 py-3.5">
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold text-slate-800">تفعيل مباراة الترتيب</p>
+            <p className="text-[11px] font-semibold text-slate-400">تظهر ضمن الأدوار الإقصائية في البرنامج والشجرة</p>
+          </div>
+          <Toggle checked={thirdPlaceEnabled} disabled={!editable} onChange={setThirdPlaceEnabled} title="تفعيل مباراة الترتيب" />
         </div>
       </Card>
 

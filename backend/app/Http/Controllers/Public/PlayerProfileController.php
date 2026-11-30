@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Domains\Competition\Enums\RoundStage;
+use App\Domains\Competition\Models\Fixture;
 use App\Domains\Match\Enums\MatchEventType;
 use App\Domains\Match\Enums\MatchPunishment;
 use App\Domains\Match\Enums\MatchStatus;
@@ -15,12 +17,18 @@ use App\Domains\Tournament\Models\Tournament;
 use App\Domains\Tournament\Models\TournamentSquadMember;
 use App\Domains\Tournament\Models\TournamentTeam;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class PlayerProfileController extends Controller
 {
-    public function show(mixed $player): JsonResponse
+    public function show(Request $request, mixed $player): JsonResponse
     {
+        // Links carry the name after the id ("12-ahmed-ali"); the id is what identifies the player.
+        if (is_string($player) && preg_match('/^(\d+)(?:-|$)/', $player, $matches)) {
+            $player = (int) $matches[1];
+        }
+
         $playerModel = $player instanceof Player
             ? $player
             : (is_numeric($player)
@@ -156,6 +164,24 @@ class PlayerProfileController extends Controller
                 ];
             });
 
+        // Tournaments won: a final played by the player's current team and won by it, counted per tournament.
+        $tournamentsWon = $playerModel->team_id
+            ? Fixture::query()
+                ->whereHas('round', fn ($q) => $q->where('stage', RoundStage::Final->value))
+                ->whereHas('match', fn ($q) => $q
+                    ->where('status', MatchStatus::Finished)
+                    ->where('winner_team_id', $playerModel->team_id))
+                ->distinct()
+                ->pluck('competition_id')
+                ->filter()
+                ->count()
+            : 0;
+
+        $goalsPerMatch = $totalMatchesPlayed > 0 ? round($totalGoals / $totalMatchesPlayed, 2) : 0.0;
+
+        $viewer = $request->user('sanctum');
+        $isOwner = $viewer !== null && $viewer->id === $playerModel->user_id;
+
         $avatarUrl = $playerModel->photo_url ?? $profile?->photo_url ?? $playerModel->user?->avatar_url;
 
         return response()->json([
@@ -191,8 +217,11 @@ class PlayerProfileController extends Controller
                 'assists' => $totalAssists,
                 'yellow_cards' => $yellowCards,
                 'red_cards' => $redCards,
+                'tournaments_won' => $tournamentsWon,
+                'goals_per_match' => $goalsPerMatch,
             ],
             'current_tournaments' => $currentTournaments,
+            'is_owner' => $isOwner,
         ]);
     }
 }

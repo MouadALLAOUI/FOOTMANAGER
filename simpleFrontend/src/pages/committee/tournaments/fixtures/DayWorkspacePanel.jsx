@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AlertCircle,
@@ -1597,7 +1597,18 @@ export default function DayWorkspacePanel({
                   </div>
                 </div>
               ) : (
-                groupedSections.map((sec) => (
+                groupedSections.map((sec, idx, arr) => {
+                  // Group stage first, then knockout rounds: a heading marks each stage change.
+                  const stage = sec.group ? 'group' : 'knockout'
+                  const prevStage = idx > 0 ? (arr[idx - 1].group ? 'group' : 'knockout') : null
+                  return (
+                  <Fragment key={sec.key}>
+                  {stage !== prevStage && (
+                    <div className="flex items-center gap-2 px-1 pt-2 text-xs font-black text-ink dark:text-on-ink">
+                      <span>{stage === 'group' ? 'مرحلة المجموعات' : 'الأدوار الإقصائية'}</span>
+                      <span className="h-px flex-1 bg-line dark:bg-[#303832]" />
+                    </div>
+                  )}
                   <div
                     key={sec.key}
                     className="overflow-hidden rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] shadow-2xs"
@@ -1665,7 +1676,9 @@ export default function DayWorkspacePanel({
                       ))}
                     </div>
                   </div>
-                ))
+                  </Fragment>
+                  )
+                })
               )}
             </div>
           </div>

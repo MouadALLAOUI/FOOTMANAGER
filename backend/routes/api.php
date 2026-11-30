@@ -61,6 +61,8 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\AdminPlayerTeamRequestController;
+use App\Http\Controllers\Admin\AdminPlayerProfileRequestController;
+use App\Http\Controllers\Player\PlayerProfileRequestController;
 use App\Http\Controllers\Admin\ManagerApprovalController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\FeatureController;
@@ -256,6 +258,7 @@ Route::post('/tournaments/{tournament}/join', [TournamentRegistrationController:
     Route::get('/teams/{team}/profile', [PublicTeamProfileController::class, 'show']);
     Route::get('/players/{player}', [PublicPlayerProfileController::class, 'show']);
     Route::get('/players/{player}/profile', [PublicPlayerProfileController::class, 'show']);
+    Route::middleware('auth:sanctum')->post('/players/{player}/profile-requests', [PlayerProfileRequestController::class, 'store']);
     Route::get('/terrain-owners/{id}/profile', [TerrainOwnerProfileController::class, 'show']);
     Route::get('/committee-members/{id}/profile', [CommitteeMemberProfileController::class, 'show']);
     Route::get('/media/proxy', [MediaProxyController::class, 'proxy']);
@@ -789,6 +792,10 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
         Route::middleware('permission:users.manage')->group(function () {
             Route::put('/player-team-requests/{id}/approve', [AdminPlayerTeamRequestController::class, 'approve']);
             Route::put('/player-team-requests/{id}/reject', [AdminPlayerTeamRequestController::class, 'reject']);
+
+            Route::get('/player-profile-requests', [AdminPlayerProfileRequestController::class, 'index']);
+            Route::put('/player-profile-requests/{id}/approve', [AdminPlayerProfileRequestController::class, 'approve']);
+            Route::put('/player-profile-requests/{id}/reject', [AdminPlayerProfileRequestController::class, 'reject']);
         });
 
         Route::middleware('permission:moderation.view')->group(function () {

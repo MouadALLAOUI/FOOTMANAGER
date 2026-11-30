@@ -8,6 +8,7 @@ import { useToast } from '../../../../components/ui/Toast'
 import { toastApiError } from '../../../../lib/errors'
 import { coverThumb } from '../../../../lib/thumb'
 import { ContentFilePicker } from './common'
+import { appConfirm } from '../../../../components/ui/AppConfirm'
 
 const MAX_COVER_KB = 5120
 
@@ -69,7 +70,10 @@ export default function CommitteeNews({ tournament, refresh }) {
     setBusy(true)
     try {
       if (editing) {
-        await api.put(`/committee/tournaments/${tournament.id}/news/${editing.id}`, payload())
+        // Multipart bodies are only read on POST: send the update as POST with a PUT method override.
+        const body = payload()
+        body.append('_method', 'PUT')
+        await api.post(`/committee/tournaments/${tournament.id}/news/${editing.id}`, body)
         toast.success(t('committee.content.news.updated'))
       } else {
         await api.post(`/committee/tournaments/${tournament.id}/news`, payload())

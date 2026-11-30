@@ -61,6 +61,19 @@ class Player extends Model
         'is_locked_from_delegates',
         'added_by_recorder_name',
         'added_by_recorder_phone',
+        'identity_type',
+        'identity_number',
+        'identity_hash',
+    ];
+
+    /**
+     * The identity number and its hash never leave the server through a resource or a JSON response.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'identity_number',
+        'identity_hash',
     ];
 
     protected $appends = [
@@ -120,6 +133,8 @@ class Player extends Model
     {
         return [
             'number' => 'integer',
+            // Encrypted with the application key; decrypted only where the server needs it.
+            'identity_number' => 'encrypted',
             'is_whatsapp' => 'boolean',
             'is_essential' => 'boolean',
             'added_via_link' => 'boolean',

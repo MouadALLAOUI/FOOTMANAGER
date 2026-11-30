@@ -1,4 +1,22 @@
+import { Fragment } from 'react'
 import { Calendar, Plus, Trophy, Unlink } from 'lucide-react'
+
+// A day is a knockout day when it has knockout matches and no group matches.
+const stageOf = (day) => (day.groupDots.length === 0 && day.hasKnockout ? 'knockout' : 'group')
+
+const STAGE_LABEL = {
+  group: 'مرحلة المجموعات',
+  knockout: 'الأدوار الإقصائية',
+}
+
+function StageHeading({ stage }) {
+  return (
+    <span className="flex shrink-0 items-center gap-1.5 self-stretch rounded-xl border border-dashed border-line dark:border-[#303832] bg-paper/60 dark:bg-[#252B27]/50 px-3 text-[11px] font-black text-ink dark:text-on-ink whitespace-nowrap">
+      {stage === 'knockout' ? <Trophy className="size-3 text-amber-500" /> : null}
+      {STAGE_LABEL[stage]}
+    </span>
+  )
+}
 
 export default function DaySelectorBar({
   days = [],
@@ -35,12 +53,15 @@ export default function DaySelectorBar({
         </button>
 
         {/* Chronological Tournament Days with Group Color Dots */}
-        {days.map((day) => {
+        {days.map((day, index) => {
           const active = selectedDayKey === day.dateKey
           const meta = day.meta
+          const stage = stageOf(day)
+          const showHeading = index === 0 || stageOf(days[index - 1]) !== stage
           return (
+            <Fragment key={day.dateKey}>
+            {showHeading && <StageHeading stage={stage} />}
             <button
-              key={day.dateKey}
               type="button"
               onClick={() => onSelectDay?.(day.dateKey)}
               className={`flex min-w-[126px] sm:min-w-[140px] shrink-0 flex-col justify-between gap-1.5 rounded-xl border px-3 py-2 text-start transition cursor-pointer active:scale-[0.98] ${
@@ -101,6 +122,7 @@ export default function DaySelectorBar({
                 )}
               </div>
             </button>
+            </Fragment>
           )
         })}
 

@@ -489,10 +489,9 @@ export default function FixturesTab({ tournament, refresh, refreshKey, onOpenExp
     for (const dk of customDays) dateSet.add(dk)
     const sortedDates = [...dateSet].sort((a, b) => a.localeCompare(b))
 
+    // Open on the whole programme ("الكل"); the admin picks a day or stage explicitly.
     if (selectedDayKey === null) {
-      if (sortedDates.length > 0) setSelectedDayKey(sortedDates[0])
-      else if (hasUnsched) setSelectedDayKey('unscheduled')
-      else setSelectedDayKey('all')
+      setSelectedDayKey('all')
       return
     }
 

@@ -1251,11 +1251,52 @@ class TournamentBracketService
     }
 
     /**
+     * Removes the third-place round when the admin switches the option off. Refused
+     * when that round already has a scheduled or played match, so match data is kept.
+     *
+     * @return string|null an error message when removal is refused, otherwise null
+     */
+    public function removeThirdPlaceRound(Tournament $tournament): ?string
+    {
+        if (! $tournament->competition_id || ! $tournament->season_id) {
+            return null;
+        }
+
+        $round = Round::query()
+            ->where('competition_id', $tournament->competition_id)
+            ->where('season_id', $tournament->season_id)
+            ->where('stage', RoundStage::ThirdPlace)
+            ->first();
+
+        if (! $round) {
+            return null;
+        }
+
+        $fixtures = Fixture::query()->where('round_id', $round->id)->get();
+
+        if ($fixtures->contains(fn (Fixture $fixture) => $fixture->match_id !== null || $fixture->scheduled_at !== null)) {
+            return 'لا يمكن إيقاف مباراة الترتيب لأنها مبرمجة بالفعل. احذف موعدها أولاً.';
+        }
+
+        DB::transaction(function () use ($round, $fixtures) {
+            Fixture::query()->whereIn('id', $fixtures->pluck('id'))->delete();
+            $round->delete();
+        });
+
+        return null;
+    }
+
+    /**
      * Ensure a Third-Place playoff round exists for knockouts with semifinal and final.
      * Auto-wires losers of Semifinal 1 and Semifinal 2 without breaking existing rounds.
      */
     public function ensureThirdPlaceRound(Tournament $tournament): ?Round
     {
+        // The admin can switch the placement match off in the tournament settings.
+        if (! $tournament->third_place_enabled) {
+            return null;
+        }
+
         if (! $tournament->competition_id || ! $tournament->season_id) {
             return null;
         }

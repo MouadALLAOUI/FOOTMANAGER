@@ -1,125 +1,43 @@
-import {
-  CalendarDays,
-  CheckCircle,
-  Flame,
-  Hand,
-  ShieldAlert,
-  ShieldCheck,
-  Trophy,
-} from 'lucide-react'
+// All verified stats of the player, shown as one scoreboard. Values come from the profile API.
+const TILES = (stats) => [
+  { id: 'goals', label: 'الأهداف', value: stats.goals ?? 0, hint: 'أهداف معتمدة في المباريات', accent: true },
+  { id: 'assists', label: 'التمريرات الحاسمة', value: stats.assists ?? 0, hint: 'صناعة أهداف معتمدة' },
+  { id: 'matches', label: 'المباريات الملعوبة', value: stats.matches_played ?? 0, hint: 'ظهور معتمد في التشكيلة' },
+  { id: 'tournaments', label: 'البطولات', value: stats.tournaments_count ?? 0, hint: 'مشاركات رسمية' },
+  { id: 'won', label: 'البطولات المتوجة', value: stats.tournaments_won ?? 0, hint: 'فاز فريقه بنهائي البطولة' },
+  { id: 'power', label: 'القوة التهديفية', value: Number(stats.goals_per_match ?? 0).toFixed(2), hint: 'أهداف لكل مباراة ملعوبة' },
+  { id: 'yellow', label: 'بطاقات صفراء', value: stats.yellow_cards ?? 0, hint: 'من تقارير الحكام' },
+  { id: 'red', label: 'بطاقات حمراء', value: stats.red_cards ?? 0, hint: 'من تقارير الحكام' },
+]
 
 export default function PlayerStatsGrid({ stats }) {
   if (!stats) return null
 
-  const hasCards = (stats.yellow_cards ?? 0) > 0 || (stats.red_cards ?? 0) > 0
-
-  const items = [
-    {
-      id: 'goals',
-      title: 'الأهداف المسجلة',
-      value: stats.goals ?? 0,
-      icon: Flame,
-      color: 'text-emerald-400',
-      bg: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
-      description: 'أهداف رسمية معتمدة في المباريات',
-      highlight: true,
-    },
-    {
-      id: 'assists',
-      title: 'التمريرات الحاسمة',
-      value: stats.assists ?? 0,
-      icon: Hand,
-      color: 'text-teal-400',
-      bg: 'bg-teal-500/10 border-teal-500/20 text-teal-400',
-      description: 'صناعة أهداف مسجلة بتقرير الحكم',
-      highlight: true,
-    },
-    {
-      id: 'matches',
-      title: 'المباريات الملعوبة',
-      value: stats.matches_played ?? 0,
-      icon: CalendarDays,
-      color: 'text-sky-400',
-      bg: 'bg-sky-500/10 border-sky-500/20 text-sky-400',
-      description: 'ظهور معتمد بالتشكيلة والتقارير',
-      highlight: true,
-    },
-    {
-      id: 'tournaments',
-      title: 'البطولات المشارك بها',
-      value: stats.tournaments_count ?? 0,
-      icon: Trophy,
-      color: 'text-amber-400',
-      bg: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
-      description: 'مشاركات رسمية باللوائح والمنافسات',
-      highlight: true,
-    },
-    {
-      id: 'cards',
-      title: 'السجل الانضباطي',
-      value: hasCards
-        ? `${stats.yellow_cards ?? 0} صفراء، ${stats.red_cards ?? 0} حمراء`
-        : 'سجل نظيف (بدون بطاقات)',
-      icon: hasCards ? ShieldAlert : CheckCircle,
-      color: hasCards ? 'text-rose-400' : 'text-emerald-400',
-      bg: hasCards ? 'bg-rose-500/10 border-rose-500/20 text-rose-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
-      description: hasCards ? 'بطاقات مسجلة من طاقم التحكيم' : 'سلوك رياضي منضبط ومثالي',
-      isText: true,
-      highlight: true,
-    },
-  ]
-
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-          <span>الإحصائيات المعتمدة</span>
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400">
-            <ShieldCheck className="size-3.5" />
-            <span>بيانات رسمية موثقة</span>
-          </span>
+    <section aria-labelledby="player-stats-title" className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <h2 id="player-stats-title" className="text-lg font-black text-ink dark:text-on-ink sm:text-xl">
+          الإحصائيات المعتمدة
         </h2>
-        <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
-          مستخرجة مباشرة من تقارير المباريات ولوائح التحكيم
-        </span>
+        <p className="text-xs font-semibold text-muted dark:text-[#B2B9B3]">مستخرجة من تقارير المباريات</p>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-        {items.map((item) => {
-          const Icon = item.icon
-          return (
-            <div
-              key={item.id}
-              className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-gradient-to-b from-[#0F172A] to-[#0A101D] p-4 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] hover:border-slate-700 hover:shadow-lg"
-            >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-bold text-slate-400 truncate">
-                  {item.title}
-                </span>
-                <span className={`grid size-8 place-items-center rounded-xl border ${item.bg}`}>
-                  <Icon className="size-4" />
-                </span>
-              </div>
-
-              <div className="mt-2">
-                <span
-                  className={`${
-                    item.isText
-                      ? 'text-xs sm:text-sm font-extrabold text-white block leading-tight'
-                      : 'text-2xl sm:text-3xl font-black text-white tabular-nums'
-                  }`}
-                >
-                  {item.value}
-                </span>
-              </div>
-
-              <p className="mt-2 text-[10px] font-medium text-slate-400 truncate">
-                {item.description}
-              </p>
-            </div>
-          )
-        })}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {TILES(stats).map((t) => (
+          <article
+            key={t.id}
+            className={`rounded-2xl border p-5 ${
+              t.accent
+                ? 'border-transparent bg-lime text-lime-ink'
+                : 'border-line bg-white text-ink dark:border-[#303832] dark:bg-[#1B201D] dark:text-on-ink'
+            }`}
+          >
+            <p className={`text-sm font-bold ${t.accent ? 'text-lime-ink/80' : 'text-muted dark:text-[#B2B9B3]'}`}>{t.label}</p>
+            <p className="mt-2 text-4xl font-black tabular-nums leading-none sm:text-5xl">{t.value}</p>
+            <p className={`mt-3 text-xs font-semibold ${t.accent ? 'text-lime-ink/75' : 'text-muted dark:text-[#B2B9B3]'}`}>{t.hint}</p>
+          </article>
+        ))}
       </div>
-    </div>
+    </section>
   )
 }

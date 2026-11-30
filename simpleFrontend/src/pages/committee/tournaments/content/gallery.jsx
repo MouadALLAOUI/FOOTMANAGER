@@ -7,6 +7,7 @@ import { Button, Empty, Field, Modal, Skeleton, inputClass } from '../../../../c
 import { useToast } from '../../../../components/ui/Toast'
 import { toastApiError } from '../../../../lib/errors'
 import { ContentFilePicker } from './common'
+import { appConfirm } from '../../../../components/ui/AppConfirm'
 
 export default function CommitteeGallery({ tournament, refresh }) {
   const { t } = useTranslation()
@@ -54,7 +55,9 @@ export default function CommitteeGallery({ tournament, refresh }) {
       fd.append('order_index', String(orderIndex))
       if (file) fd.append('image', file)
       if (editing) {
-        await api.put(`/committee/tournaments/${tournament.id}/gallery/${editing.id}`, fd)
+        // Multipart bodies are only read on POST: send the update as POST with a PUT method override.
+        fd.append('_method', 'PUT')
+        await api.post(`/committee/tournaments/${tournament.id}/gallery/${editing.id}`, fd)
         toast.success(t('committee.content.gallery.updated'))
       } else {
         await api.post(`/committee/tournaments/${tournament.id}/gallery`, fd)

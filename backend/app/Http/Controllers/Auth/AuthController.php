@@ -42,13 +42,6 @@ class AuthController extends Controller
         $data = $request->validated();
 
         $user = DB::transaction(function () use ($data) {
-            if (! empty($data['email'])) {
-                User::onlyTrashed()->where('email', $data['email'])->forceDelete();
-            }
-            if (! empty($data['phone'])) {
-                User::onlyTrashed()->where('phone', $data['phone'])->forceDelete();
-            }
-
             $user = User::create([
                 'name' => $data['name'],
                 'email' => $data['email'] ?? null,
@@ -429,13 +422,6 @@ class AuthController extends Controller
         $validated = $request->validated();
 
         $user = DB::transaction(function () use ($validated) {
-            if (! empty($validated['email'])) {
-                User::onlyTrashed()->where('email', $validated['email'])->forceDelete();
-            }
-            if (! empty($validated['phone'])) {
-                User::onlyTrashed()->where('phone', $validated['phone'])->forceDelete();
-            }
-
             $user = User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'] ?? null,

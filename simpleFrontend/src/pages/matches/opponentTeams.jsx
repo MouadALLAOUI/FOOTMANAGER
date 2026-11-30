@@ -1,34 +1,22 @@
 import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHandshake } from '@fortawesome/free-solid-svg-icons'
 import EmptyState from './emptyState'
 import Reveal from './reveal'
 import TeamCard from './teamCard'
+import SectionHead from './sectionHead'
 
 export default function OpponentTeams({ teams, onEmptyAction, onChallenge }) {
   const { t } = useTranslation()
 
   return (
-    <section id="opponent-teams" className="scroll-mt-24 bg-paper dark:bg-[#101211] text-ink dark:text-on-ink pt-[60px] pb-[70px] lg:pt-[80px] lg:pb-[90px]">
+    <section id="opponent-teams" className="scroll-mt-24 bg-paper pb-20 pt-20 text-ink dark:text-on-ink lg:pb-28 lg:pt-28">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <header className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-green-50 px-4 py-1.5 text-xs font-bold text-green-700">
-              <FontAwesomeIcon icon={faHandshake} className="size-3.5" />
-              {t('matchesPage.teams.sendRequest')}
-            </span>
-            <h2 className="mt-5 text-3xl font-black text-ink dark:text-on-ink lg:text-4xl">
-              {t('matchesPage.teams.title')}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted dark:text-[#B2B9B3] lg:text-base">
-              {t('matchesPage.teams.subtitle')}
-            </p>
-          </header>
+          <SectionHead index="03" title={t('matchesPage.teams.title')} subtitle={t('matchesPage.teams.subtitle')} />
         </Reveal>
 
         <Reveal className="mt-12">
           {teams.length > 0 ? (
-            <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
               {teams.map((team) => (
                 <TeamCard key={team.id} team={team} onChallenge={onChallenge} />
               ))}

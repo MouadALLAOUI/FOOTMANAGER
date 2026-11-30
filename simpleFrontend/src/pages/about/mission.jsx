@@ -1,42 +1,30 @@
 import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBolt, faRocket, faTrophy } from '@fortawesome/free-solid-svg-icons'
 import Reveal from '../matches/reveal'
-
-const icons = [faRocket, faTrophy, faBolt]
 
 export default function AboutMission() {
   const { t } = useTranslation()
-  const items = t('about.mission.items', { returnObjects: true })
+  const items = t('about.mission.items', { returnObjects: true }) || []
 
   return (
-    <section className="bg-[#f6f7fb] py-[100px] lg:py-[120px]">
+    <section className="bg-paper-2 py-20 lg:py-28">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <header className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-black text-slate-900 lg:text-4xl">{t('about.mission.title')}</h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-500 lg:text-base">{t('about.mission.subtitle')}</p>
+          <header className="max-w-3xl">
+            <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-6xl">{t('about.mission.title')}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted lg:text-lg">{t('about.mission.subtitle')}</p>
           </header>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-3">
-          {(items || []).map((item, i) => {
-            const Icon = icons[i % icons.length]
-            return (
-              <Reveal key={item.title} delay={i * 90}>
-                <article className="group h-full rounded-[26px] bg-white p-8 shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] hover:ring-green-500">
-                  <div className="grid size-[62px] place-items-center rounded-2xl bg-green-50 transition-colors duration-300 group-hover:bg-green-100">
-                    <FontAwesomeIcon
-                      icon={Icon}
-                      className="size-7 text-green-600 transition-transform duration-300 ease-out group-hover:scale-110"
-                    />
-                  </div>
-                  <h3 className="mt-6 text-lg font-extrabold text-slate-900">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-500">{item.description}</p>
-                </article>
-              </Reveal>
-            )
-          })}
+        <div className="mt-14 grid grid-cols-1 gap-px bg-line md:grid-cols-3">
+          {items.map((item, i) => (
+            <Reveal key={item.title} delay={i * 90}>
+              <article className="group h-full border-t-[6px] border-transparent bg-paper-2 p-8 transition-colors duration-300 hover:border-lime lg:p-10">
+                <span className="text-6xl font-black tabular-nums text-ink dark:text-lime">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-8 text-2xl font-black text-ink dark:text-on-ink">{item.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-muted">{item.description}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

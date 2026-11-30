@@ -63,6 +63,9 @@ use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\AdminPlayerTeamRequestController;
 use App\Http\Controllers\Admin\AdminPlayerProfileRequestController;
 use App\Http\Controllers\Player\PlayerProfileRequestController;
+use App\Http\Controllers\Public\FeaturedMatchVoteController;
+use App\Http\Controllers\Public\FanQuestionController;
+use App\Http\Controllers\Admin\AdminFanQuestionController;
 use App\Http\Controllers\Admin\ManagerApprovalController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\FeatureController;
@@ -259,6 +262,11 @@ Route::post('/tournaments/{tournament}/join', [TournamentRegistrationController:
     Route::get('/players/{player}', [PublicPlayerProfileController::class, 'show']);
     Route::get('/players/{player}/profile', [PublicPlayerProfileController::class, 'show']);
     Route::middleware('auth:sanctum')->post('/players/{player}/profile-requests', [PlayerProfileRequestController::class, 'store']);
+
+    Route::get('/featured-match', [FeaturedMatchVoteController::class, 'show']);
+    Route::get('/tournaments/{tournament}/questions', [FanQuestionController::class, 'index']);
+    Route::middleware(['auth:sanctum', 'throttle:5,1'])->post('/tournaments/{tournament}/questions', [FanQuestionController::class, 'store']);
+    Route::middleware(['auth:sanctum', 'throttle:30,1'])->post('/matches/{match}/vote', [FeaturedMatchVoteController::class, 'vote']);
     Route::get('/terrain-owners/{id}/profile', [TerrainOwnerProfileController::class, 'show']);
     Route::get('/committee-members/{id}/profile', [CommitteeMemberProfileController::class, 'show']);
     Route::get('/media/proxy', [MediaProxyController::class, 'proxy']);
@@ -796,6 +804,10 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
             Route::get('/player-profile-requests', [AdminPlayerProfileRequestController::class, 'index']);
             Route::put('/player-profile-requests/{id}/approve', [AdminPlayerProfileRequestController::class, 'approve']);
             Route::put('/player-profile-requests/{id}/reject', [AdminPlayerProfileRequestController::class, 'reject']);
+
+            Route::get('/fan-questions', [AdminFanQuestionController::class, 'index']);
+            Route::put('/fan-questions/{id}/approve', [AdminFanQuestionController::class, 'approve']);
+            Route::put('/fan-questions/{id}/reject', [AdminFanQuestionController::class, 'reject']);
         });
 
         Route::middleware('permission:moderation.view')->group(function () {

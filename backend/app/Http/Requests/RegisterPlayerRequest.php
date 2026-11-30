@@ -16,8 +16,9 @@ class RegisterPlayerRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->whereNull('deleted_at')],
-            'phone' => ['required', 'string', 'max:20', Rule::unique('users', 'phone')->whereNull('deleted_at')],
+            // Deleted accounts still hold their email and phone: a new registration may not take them over.
+            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')],
+            'phone' => ['required', 'string', 'max:20', Rule::unique('users', 'phone')],
             'is_whatsapp' => 'boolean',
             'password' => 'required|string|min:8',
             'position' => 'nullable|in:goalkeeper,defender,midfielder,forward',

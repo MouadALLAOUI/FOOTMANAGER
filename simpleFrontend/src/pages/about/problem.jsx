@@ -1,51 +1,33 @@
 import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faCalendarXmark,
-  faCircleExclamation,
-  faMagnifyingGlass,
-  faUsersSlash,
-} from '@fortawesome/free-solid-svg-icons'
 import Reveal from '../matches/reveal'
-
-const icons = [faMagnifyingGlass, faUsersSlash, faCircleExclamation, faCalendarXmark]
 
 export default function AboutProblem() {
   const { t } = useTranslation()
-  const items = t('about.problem.items', { returnObjects: true })
+  const items = t('about.problem.items', { returnObjects: true }) || []
 
   return (
-    <section className="bg-white py-[100px] lg:py-[120px]">
-      <div className="mx-auto max-w-[1400px] px-6">
-        <Reveal>
-          <header className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-1.5 text-xs font-bold text-rose-600">
-              <FontAwesomeIcon icon={faCircleExclamation} className="size-3.5" />
-              {t('about.problem.subtitle')}
-            </span>
-            <h2 className="mt-5 text-3xl font-black text-slate-900 lg:text-4xl">{t('about.problem.title')}</h2>
-          </header>
+    <section className="bg-white py-20 lg:py-28">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-5">
+          <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-6xl">{t('about.problem.title')}</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted lg:text-lg">{t('about.problem.subtitle')}</p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {(items || []).map((item, i) => {
-            const Icon = icons[i % icons.length]
-            return (
-              <Reveal key={item.title} delay={i * 90}>
-                <article className="group h-full rounded-[26px] bg-white p-8 shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] hover:ring-rose-300">
-                  <div className="grid size-[62px] place-items-center rounded-2xl bg-rose-50 transition-colors duration-300 group-hover:bg-rose-100">
-                    <FontAwesomeIcon
-                      icon={Icon}
-                      className="size-7 text-rose-500 transition-transform duration-300 ease-out group-hover:scale-110"
-                    />
-                  </div>
-                  <h3 className="mt-6 text-lg font-extrabold text-slate-900">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-500">{item.description}</p>
-                </article>
-              </Reveal>
-            )
-          })}
-        </div>
+        <ul className="border-t-2 border-ink lg:col-span-7 dark:border-lime">
+          {items.map((item, i) => (
+            <Reveal key={item.title} delay={i * 90} className="group">
+              <li className="flex items-start gap-6 border-b border-line py-6">
+                <span className="w-10 shrink-0 pt-1 text-sm font-black tabular-nums text-muted">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-2xl font-black text-ink dark:text-on-ink">{item.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-muted">{item.description}</p>
+                </div>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   )

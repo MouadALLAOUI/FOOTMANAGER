@@ -2,61 +2,57 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowDown, faUserPlus } from '@fortawesome/free-solid-svg-icons'
+import ImageSlot from '../../components/public/ImageSlot'
 
 export default function AboutHero() {
   const { t } = useTranslation()
+  const features = t('about.benefits.items', { returnObjects: true }) || []
 
   const explore = () => {
     document.getElementById('about-who')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <section className="relative flex flex-col overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-full overflow-hidden rounded-b-[60px] bg-slate-950 sm:rounded-b-[70px] lg:rounded-b-[90px]">
-        <img
-          src="/backgrounds/hero_section_bg.jpeg"
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-          className="size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/65" />
-        <div className="absolute -top-32 start-1/4 size-[30rem] rounded-full bg-green-500/10 blur-[120px]" />
-        <div className="absolute bottom-0 end-[-120px] size-[26rem] rounded-full bg-emerald-400/10 blur-[110px]" />
+    <section className="relative overflow-hidden bg-band text-on-ink">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 pb-20 pt-32 lg:grid-cols-12 lg:items-end lg:pb-28 lg:pt-44">
+        <div className="lg:col-span-7">
+          <p className="text-base font-bold text-lime">{t('about.hero.badge')}</p>
+          <h1 className="mt-5 text-5xl font-black leading-[1.05] sm:text-6xl lg:text-8xl">
+            <span className="block">{t('about.hero.title1')}</span>
+            <span className="mt-3 inline-block bg-lime px-4 pb-1 text-lime-ink">{t('about.hero.title2')}</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-on-ink/80 lg:text-lg">{t('about.hero.subtitle')}</p>
+
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link
+              to="/register"
+              className="flex h-14 items-center justify-center gap-3 rounded-lg bg-lime px-8 text-base font-black text-lime-ink transition-[transform,background-color] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+            >
+              <FontAwesomeIcon icon={faUserPlus} className="size-5" aria-hidden="true" />
+              {t('about.hero.ctaJoin')}
+            </Link>
+            <button
+              type="button"
+              onClick={explore}
+              className="flex h-14 cursor-pointer items-center justify-center gap-3 rounded-lg border-2 border-on-ink/40 px-8 text-base font-black text-on-ink transition-[transform,border-color,color] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:border-lime hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+            >
+              <FontAwesomeIcon icon={faArrowDown} className="size-5" aria-hidden="true" />
+              {t('about.hero.ctaExplore')}
+            </button>
+          </div>
+        </div>
+
+        <ImageSlot className="min-h-[360px] border-on-ink/30 bg-on-ink/5 text-on-ink/70 lg:col-span-5 lg:min-h-[520px] dark:bg-on-ink/5" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-6 pb-24 pt-36 text-center lg:pt-44">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-green-300 ring-1 ring-white/20 backdrop-blur-sm">
-          <FontAwesomeIcon icon={faUserPlus} className="size-3.5" />
-          {t('about.hero.badge')}
-        </span>
-
-        <h1 className="mt-7 text-4xl leading-snug font-black text-white drop-shadow-lg sm:text-5xl md:text-6xl">
-          {t('about.hero.title1')}
-          <br />
-          <span className="text-green-500">{t('about.hero.title2')}</span>
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-          {t('about.hero.subtitle')}
-        </p>
-
-        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
-          <Link
-            to="/register"
-            className="btn-ripple flex h-[56px] items-center gap-2.5 rounded-2xl bg-lime px-8 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0"
-          >
-            <FontAwesomeIcon icon={faUserPlus} className="size-5" />
-            {t('about.hero.ctaJoin')}
-          </Link>
-          <button
-            type="button"
-            onClick={explore}
-            className="flex h-[56px] items-center gap-2.5 rounded-2xl border border-white/25 px-8 text-sm font-bold text-white backdrop-blur-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-green-400 hover:text-green-300 active:translate-y-0"
-          >
-            <FontAwesomeIcon icon={faArrowDown} className="size-5" />
-            {t('about.hero.ctaExplore')}
-          </button>
+      <div className="overflow-hidden border-y border-on-ink/15 py-4" aria-hidden="true">
+        <div className="animate-ticker-marquee gap-10 whitespace-nowrap text-lg font-black text-on-ink/90">
+          {[...features, ...features].map((item, i) => (
+            <span key={i} className="flex items-center gap-10">
+              {item.title}
+              <span className="size-2.5 bg-lime" />
+            </span>
+          ))}
         </div>
       </div>
     </section>

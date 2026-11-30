@@ -11,6 +11,7 @@ import { toast } from '../../../components/ui/Toast'
 import { ConfirmDialog, useConfirm } from '../../../components/ui/ConfirmDialog'
 import { toastApiError } from '../../../lib/errors'
 import PlayerProfileRequestsPanel from '../../../components/admin/PlayerProfileRequestsPanel'
+import FanQuestionsPanel from '../../../components/admin/FanQuestionsPanel'
 
 const statusLabels = {
   get pending() { return i18n.t('dash.underReview') },
@@ -325,6 +326,10 @@ export default function Requests() {
 
       <div className="mb-6">
         <PlayerProfileRequestsPanel />
+      </div>
+
+      <div className="mb-6">
+        <FanQuestionsPanel />
       </div>
 
       <DataTable

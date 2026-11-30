@@ -1,45 +1,68 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faLandmark, faTrophy, faUser, faUsers } from '@fortawesome/free-solid-svg-icons'
 import Reveal from '../matches/reveal'
+import ImageSlot from '../../components/public/ImageSlot'
 
 const roles = [
-  { key: 'players', icon: faUser, soft: 'bg-emerald-50 text-emerald-600', hover: 'group-hover:bg-emerald-100', ring: 'hover:ring-emerald-400' },
-  { key: 'managers', icon: faUsers, soft: 'bg-green-50 text-green-600', hover: 'group-hover:bg-green-100', ring: 'hover:ring-green-400' },
-  { key: 'owners', icon: faLandmark, soft: 'bg-sky-50 text-sky-600', hover: 'group-hover:bg-sky-100', ring: 'hover:ring-sky-400' },
-  { key: 'committees', icon: faTrophy, soft: 'bg-violet-50 text-violet-600', hover: 'group-hover:bg-violet-100', ring: 'hover:ring-violet-400' },
+  { key: 'players', icon: faUser },
+  { key: 'managers', icon: faUsers },
+  { key: 'owners', icon: faLandmark },
+  { key: 'committees', icon: faTrophy },
 ]
 
+// Four roles as tabs: pick a role to read what the platform gives that user.
 export default function AboutAudience() {
   const { t } = useTranslation()
   const data = t('about.audience.roles', { returnObjects: true }) || {}
+  const [active, setActive] = useState('players')
+  const current = data[active] || {}
 
   return (
-    <section className="bg-white py-[100px] lg:py-[120px]">
+    <section className="bg-paper-2 py-20 lg:py-28">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <header className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-black text-slate-900 lg:text-4xl">{t('about.audience.title')}</h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-500 lg:text-base">{t('about.audience.subtitle')}</p>
+          <header className="max-w-3xl">
+            <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-6xl">{t('about.audience.title')}</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted lg:text-lg">{t('about.audience.subtitle')}</p>
           </header>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 xl:grid-cols-4">
-          {roles.map(({ key, icon: Icon, soft, hover, ring }, i) => (
-            <Reveal key={key} delay={i * 90}>
-              <article
-                className={`group h-full rounded-[26px] bg-white p-8 text-center shadow-[0_8px_30px_rgba(17,24,39,0.08)] ring-1 ring-slate-100 transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(17,24,39,0.15)] ${ring}`}
+        <div role="tablist" aria-label={t('about.audience.title')} className="mt-12 grid gap-px bg-band sm:grid-cols-2 lg:grid-cols-4">
+          {roles.map(({ key, icon }) => {
+            const selected = active === key
+            return (
+              <button
+                key={key}
+                id={`role-tab-${key}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="role-panel"
+                onClick={() => setActive(key)}
+                className={`flex cursor-pointer items-center justify-between gap-4 p-6 text-start text-lg font-black transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-lime ${
+                  selected ? 'bg-band text-lime' : 'bg-paper text-ink hover:bg-white dark:text-on-ink'
+                }`}
               >
-                <div className={`mx-auto grid size-[70px] place-items-center rounded-[22px] ${soft} transition-colors duration-300 ${hover}`}>
-                  <FontAwesomeIcon icon={Icon} className="size-8 transition-transform duration-300 ease-out group-hover:scale-110" />
-                </div>
-                <h3 className="mt-6 text-lg font-extrabold text-slate-900">{data[key]?.title}</h3>
-                <p className="mx-auto mt-2.5 max-w-[250px] text-sm leading-relaxed text-slate-500">
-                  {data[key]?.description}
-                </p>
-              </article>
-            </Reveal>
-          ))}
+                {data[key]?.title}
+                <FontAwesomeIcon icon={icon} className="size-6 shrink-0" aria-hidden="true" />
+              </button>
+            )
+          })}
+        </div>
+
+        <div
+          id="role-panel"
+          role="tabpanel"
+          aria-labelledby={`role-tab-${active}`}
+          className="grid gap-10 border-b-[3px] border-ink bg-white p-8 lg:grid-cols-12 lg:items-center lg:p-12 dark:border-lime"
+        >
+          <div className="lg:col-span-6">
+            <h3 className="text-4xl font-black text-ink dark:text-on-ink">{current.title}</h3>
+            <p className="mt-5 text-lg leading-relaxed text-muted">{current.description}</p>
+          </div>
+          <ImageSlot className="aspect-[16/10] lg:col-span-6" />
         </div>
       </div>
     </section>

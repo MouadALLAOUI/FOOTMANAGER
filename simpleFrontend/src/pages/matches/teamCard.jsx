@@ -1,112 +1,66 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faCalendarDays,
-  faClock,
-  faFutbol,
-  faHandshake,
-  faMapPin,
-  faTrophy,
-} from '@fortawesome/free-solid-svg-icons'
+import { faCalendarDays, faClock, faHandshake, faMapPin } from '@fortawesome/free-solid-svg-icons'
 import { matchDay } from '../../lib/adapters'
-
-const accents = [
-  { color: '#059669', soft: 'bg-emerald-50 text-emerald-700' },
-  { color: '#ea580c', soft: 'bg-orange-50 text-orange-700' },
-  { color: '#2563eb', soft: 'bg-blue-50 text-blue-700' },
-  { color: '#7c3aed', soft: 'bg-violet-50 text-violet-700' },
-]
-
-const levelBadges = {
-  beginner: 'bg-slate-100 text-slate-600',
-  intermediate: 'bg-blue-100 text-blue-700',
-  good: 'bg-green-100 text-green-700',
-  veryGood: 'bg-teal-100 text-teal-700',
-  excellent: 'bg-purple-100 text-purple-700',
-}
-
-const levelDots = {
-  beginner: 'bg-slate-400',
-  intermediate: 'bg-blue-500',
-  good: 'bg-green-500',
-  veryGood: 'bg-teal-500',
-  excellent: 'bg-purple-500',
-}
 
 export default function TeamCard({ team, onChallenge }) {
   const { t, i18n } = useTranslation()
-  const accent = accents[team.id % accents.length]
   const clickable = team.teamId != null
 
-  const headerInner = (
+  const header = (
     <>
-      <div
-        className={`mx-auto grid size-[88px] place-items-center rounded-[26px] transition-transform duration-300 ease-out group-hover:scale-110 ${accent.soft}`}
-      >
-        <FontAwesomeIcon icon={faFutbol} style={{ color: accent.color }} className="size-11" />
-      </div>
-
-      <h3 className={`mt-4 text-base font-black text-ink dark:text-on-ink ${clickable ? 'group-hover:underline' : ''}`}>
+      <h3 className={`text-2xl font-black text-ink dark:text-on-ink ${clickable ? 'group-hover:underline underline-offset-4' : ''}`}>
         {team.name}
       </h3>
-
-      <span
-        className={`mt-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${levelBadges[team.level]}`}
-      >
-        <span className={`size-1.5 rounded-full ${levelDots[team.level]}`} />
-        {t(`matchesPage.teams.levels.${team.level}`)}
-      </span>
+      <p className="mt-1 text-sm font-bold text-muted">{t(`matchesPage.teams.levels.${team.level}`)}</p>
     </>
   )
 
   return (
-    <article className="group flex h-full flex-col rounded-xl bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-ink dark:text-on-ink p-5 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow]">
+    <article className="group flex h-full flex-col bg-paper p-6 text-ink transition-colors duration-300 hover:bg-white lg:p-8 dark:text-on-ink dark:hover:bg-on-ink/5">
       {clickable ? (
-        <Link to={`/teams/${team.teamId}`} className="relative block w-full text-center">
-          {headerInner}
+        <Link to={`/teams/${team.teamId}`} className="block focus-visible:outline-2 focus-visible:outline-lime">
+          {header}
         </Link>
       ) : (
-        <div className="relative block w-full text-center">
-          {headerInner}
-        </div>
+        <div className="block">{header}</div>
       )}
 
-      <div className="mt-5 flex flex-col gap-2.5 border-t border-slate-100 pt-5 text-sm">
-        <span className="flex items-center gap-2.5 text-slate-600">
-          <FontAwesomeIcon icon={faMapPin} className="size-4 text-slate-400" />
-          {team.city}
-        </span>
-        <span className="flex items-center gap-2.5 text-slate-600">
-          <FontAwesomeIcon icon={faCalendarDays} className="size-4 text-slate-400" />
-          {matchDay(team.day, i18n.language)}
-        </span>
-        <span className="flex items-center gap-2.5 text-slate-600">
-          <FontAwesomeIcon icon={faClock} className="size-4 text-slate-400" />
-          {team.time}
-        </span>
-      </div>
+      <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
+        <div className="flex items-center gap-3">
+          <dt className="sr-only">{t('matchesPage.leaderboard.city')}</dt>
+          <dd className="flex items-center gap-2.5 font-semibold text-ink dark:text-on-ink">
+            <FontAwesomeIcon icon={faMapPin} className="size-4 text-muted" aria-hidden="true" />
+            {team.city}
+          </dd>
+        </div>
+        <div className="flex items-center gap-3">
+          <dt className="sr-only">{t('matchesPage.leaderboard.played')}</dt>
+          <dd className="flex items-center gap-2.5 font-semibold text-ink dark:text-on-ink">
+            <FontAwesomeIcon icon={faCalendarDays} className="size-4 text-muted" aria-hidden="true" />
+            {matchDay(team.day, i18n.language)}
+          </dd>
+        </div>
+        <div className="flex items-center gap-3">
+          <dt className="sr-only">{t('matchesPage.teams.formats.' + team.format)}</dt>
+          <dd className="flex items-center gap-2.5 font-semibold text-ink dark:text-on-ink">
+            <FontAwesomeIcon icon={faClock} className="size-4 text-muted" aria-hidden="true" />
+            {team.time}
+          </dd>
+        </div>
+      </dl>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1.5 text-[11px] font-bold text-green-700">
-          <FontAwesomeIcon icon={faFutbol} className="size-3.5" />
-          {t(`matchesPage.teams.formats.${team.format}`)}
-        </span>
-        <span className="rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600">
-          {t('matchesPage.teams.chips.friendly')}
-        </span>
-        <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600">
-          <FontAwesomeIcon icon={faTrophy} className="size-3.5 text-slate-400" />
-          {t('matchesPage.teams.chips.stadium')}
-        </span>
-      </div>
+      <p className="mt-4 text-xs font-bold text-muted">
+        {t(`matchesPage.teams.formats.${team.format}`)} · {t('matchesPage.teams.chips.friendly')} · {t('matchesPage.teams.chips.stadium')}
+      </p>
 
       <button
         type="button"
         onClick={() => onChallenge(team)}
-        className="btn-ripple mt-5 flex h-[50px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-green-500 text-sm font-bold text-green-600 transition-colors duration-300 ease-out hover:bg-green-500 hover:text-white"
+        className="mt-6 flex h-12 w-full cursor-pointer items-center justify-center gap-2 bg-band text-sm font-black text-on-ink transition-colors duration-300 hover:bg-lime hover:text-lime-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:bg-lime dark:text-lime-ink dark:hover:bg-white"
       >
-        <FontAwesomeIcon icon={faHandshake} className="size-4" />
+        <FontAwesomeIcon icon={faHandshake} className="size-4" aria-hidden="true" />
         {t('matchesPage.teams.sendRequest')}
       </button>
     </article>

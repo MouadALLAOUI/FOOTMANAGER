@@ -1,32 +1,8 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react'
-import { Button, inputClass, selectClass } from '../../../components/dashboard/ui'
+import { LayoutGrid, List, RotateCcw, Search, X } from 'lucide-react'
+import { selectClass } from '../../../components/dashboard/ui'
 
-function LabeledSelect({ label, value, options, onChange }) {
-  const { t } = useTranslation()
-  return (
-    <label className="block">
-      <span className="mb-1.5 block text-[11px] font-bold text-slate-500">{label}</span>
-      <span className="relative block">
-        <select
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className={`${selectClass} w-full text-xs lg:w-[175px]`}
-        >
-          <option value="all">{t('public.tournaments.filters.all', 'الكل')}</option>
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <ChevronDown className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-      </span>
-    </label>
-  )
-}
-
+// Search, status tabs with live counts, city chips, format and view controls. Works on phone and desktop.
 export default function FilterBar({
   search,
   onSearch,
@@ -37,153 +13,126 @@ export default function FilterBar({
   locationOptions,
   activeCount,
   onReset,
+  statusCounts = {},
+  view = 'grid',
+  onView,
 }) {
   const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
   const hasActive = activeCount > 0 || !!search.trim()
 
-  const quickStatusTabs = [
-    { key: 'all', label: t('public.tournaments.filters.all', 'الكل') },
-    { key: 'upcoming', label: 'قادمة' },
-    { key: 'in_progress', label: 'جارية' },
-    { key: 'completed', label: 'منتهية' },
+  const tabs = [
+    { key: 'all', label: t('public.tournaments.filters.all', 'الكل'), count: statusCounts.all },
+    { key: 'upcoming', label: t('public.tournaments.filters.upcoming', 'قادمة'), count: statusCounts.upcoming },
+    { key: 'in_progress', label: t('public.tournaments.filters.live', 'جارية'), count: statusCounts.in_progress },
+    { key: 'completed', label: t('public.tournaments.filters.finished', 'منتهية'), count: statusCounts.completed },
   ]
-
-  const activeQuickTab =
-    filters.status === 'open_for_registration' || filters.status === 'registration_closed' || filters.status === 'upcoming'
-      ? 'upcoming'
-      : filters.status
+  const activeTab =
+    filters.status === 'open_for_registration' || filters.status === 'registration_closed' ? 'upcoming' : filters.status
 
   return (
-    <div className="space-y-3">
-      {/* Quick Status Pills (Matches Master Reference Screen 1: الكل | قادمة | جارية | منتهية) */}
-      <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-1.5 shadow-2xs">
-        {quickStatusTabs.map((tab) => {
-          const isActive = activeQuickTab === tab.key
+    <div className="space-y-5">
+      {/* Search as a ruled field */}
+      <label className="relative block">
+        <span className="sr-only">{t('public.tournaments.search.placeholder', 'ابحث باسم البطولة أو المدينة…')}</span>
+        <Search className="pointer-events-none absolute start-0 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden="true" />
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => onSearch(e.target.value)}
+          placeholder={t('public.tournaments.search.placeholder', 'ابحث باسم البطولة أو المدينة…')}
+          className="h-14 w-full border-b-2 border-ink bg-transparent ps-9 text-base font-bold text-ink placeholder:text-muted focus:border-lime focus:outline-none dark:border-on-ink"
+        />
+      </label>
+
+      {/* Status tabs with counts: a segmented bar that scrolls on phones */}
+      <div role="tablist" aria-label={t('public.tournaments.filters.status', 'الحالة')} className="-mx-5 flex gap-px overflow-x-auto bg-line px-5 no-scrollbar sm:mx-0 sm:px-0">
+        {tabs.map((tab) => {
+          const selected = activeTab === tab.key
           return (
             <button
               key={tab.key}
               type="button"
-              onClick={() => onFilterChange('status', tab.key)}
-              className={`flex h-9 sm:h-10 items-center justify-center rounded-xl text-xs sm:text-sm font-black transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
-                isActive
-                  ? 'bg-lime dark:bg-[#D0FF38] text-lime-ink shadow-2xs'
-                  : 'bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink hover:bg-paper-2 dark:hover:bg-[#303832]'
+              role="tab"
+              aria-selected={selected}
+              onClick={() => onFilterChange('status', tab.key === 'upcoming' ? 'upcoming' : tab.key)}
+              className={`flex min-w-[6.5rem] flex-1 cursor-pointer flex-col items-start gap-1 px-4 py-3 text-start transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-lime motion-reduce:transition-none ${
+                selected ? 'bg-band text-on-ink' : 'bg-paper text-ink hover:bg-paper-2'
               }`}
             >
-              {tab.label}
+              <span className="text-sm font-black">{tab.label}</span>
+              {tab.count != null && <span className="text-2xl font-black tabular-nums leading-none">{tab.count}</span>}
             </button>
           )
         })}
       </div>
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
-        <div className="relative flex-1 lg:max-w-md">
-          <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted dark:text-[#B2B9B3]" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => onSearch(e.target.value)}
-            placeholder={t('public.tournaments.search.placeholder', 'ابحث باسم البطولة أو المدينة…')}
-            className={`${inputClass} ps-10`}
-            aria-label={t('public.tournaments.search.placeholder', 'ابحث باسم البطولة أو المدينة…')}
-          />
-        </div>
-
-        <div className="hidden items-end gap-2.5 lg:flex">
-          <LabeledSelect
-            label={t('public.tournaments.filters.status', 'الحالة')}
-            value={filters.status}
-            options={statusOptions}
-            onChange={(v) => onFilterChange('status', v)}
-          />
-          <LabeledSelect
-            label={t('public.tournaments.filters.location', 'المدينة')}
-            value={filters.location}
-            options={locationOptions}
-            onChange={(v) => onFilterChange('location', v)}
-          />
-          <LabeledSelect
-            label={t('public.tournaments.filters.format', 'نظام البطولة')}
-            value={filters.format}
-            options={formatOptions}
-            onChange={(v) => onFilterChange('format', v)}
-          />
-          {hasActive && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onReset}
-              className="mb-0.5 gap-1.5 text-rose-600 hover:bg-rose-50 hover:text-rose-700"
-            >
-              <RotateCcw className="size-3.5" />
-              {t('public.tournaments.filters.reset', 'مسح الفلاتر')}
-            </Button>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm transition-colors hover:border-slate-300"
-            aria-expanded={open}
-          >
-            <SlidersHorizontal className="size-4 text-slate-500" />
-            <span>{t('public.tournaments.filters.title', 'تصفية النتائج')}</span>
-            {activeCount > 0 && (
-              <span className="grid size-5 place-items-center rounded-full bg-lime text-[10px] font-black text-lime-ink">
-                {activeCount}
-              </span>
-            )}
-          </button>
-          {hasActive && (
-            <button
-              type="button"
-              onClick={onReset}
-              className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-600 transition-colors hover:bg-rose-100"
-              title={t('public.tournaments.filters.reset', 'مسح الفلاتر')}
-            >
-              <X className="size-4" />
-              <span>{t('public.tournaments.filters.reset', 'مسح')}</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {open && (
-        <div className="grid gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:grid-cols-2 lg:hidden">
-          <LabeledSelect
-            label={t('public.tournaments.filters.status', 'الحالة')}
-            value={filters.status}
-            options={statusOptions}
-            onChange={(v) => onFilterChange('status', v)}
-          />
-          <LabeledSelect
-            label={t('public.tournaments.filters.location', 'المدينة')}
-            value={filters.location}
-            options={locationOptions}
-            onChange={(v) => onFilterChange('location', v)}
-          />
-          <LabeledSelect
-            label={t('public.tournaments.filters.format', 'نظام البطولة')}
-            value={filters.format}
-            options={formatOptions}
-            onChange={(v) => onFilterChange('format', v)}
-          />
-          {hasActive && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={onReset}
-              className="justify-self-start gap-1.5 text-rose-600 hover:bg-rose-50 hover:text-rose-700 sm:justify-self-end sm:self-end"
-            >
-              <RotateCcw className="size-3.5" />
-              {t('public.tournaments.filters.reset', 'مسح الفلاتر')}
-            </Button>
-          )}
+      {/* City chips */}
+      {locationOptions.length > 0 && (
+        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t('public.tournaments.filters.location', 'المدينة')}>
+          {[{ value: 'all', label: t('public.tournaments.filters.allCities', 'كل المدن') }, ...locationOptions].map((c) => {
+            const selected = filters.location === c.value
+            return (
+              <button
+                key={c.value}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => onFilterChange('location', c.value)}
+                className={`shrink-0 cursor-pointer border px-4 py-2 text-sm font-black transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-lime motion-reduce:transition-none ${
+                  selected ? 'border-lime bg-lime text-lime-ink' : 'border-line bg-surface text-ink hover:border-ink'
+                }`}
+              >
+                {c.label}
+              </button>
+            )
+          })}
         </div>
       )}
+
+      {/* Format, reset and view toggle */}
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="relative min-w-[11rem] flex-1 sm:flex-none">
+          <span className="sr-only">{t('public.tournaments.filters.format', 'نظام البطولة')}</span>
+          <select value={filters.format} onChange={(e) => onFilterChange('format', e.target.value)} className={`${selectClass} h-11 w-full text-sm`}>
+            <option value="all">{t('public.tournaments.filters.allFormats', 'كل الأنظمة')}</option>
+            {formatOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        {hasActive && (
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex h-11 cursor-pointer items-center gap-2 border border-ink px-4 text-sm font-black text-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-lime dark:border-on-ink dark:hover:bg-on-ink dark:hover:text-band"
+          >
+            {activeCount > 0 ? <RotateCcw className="size-4" aria-hidden="true" /> : <X className="size-4" aria-hidden="true" />}
+            {t('public.tournaments.filters.reset', 'مسح الفلاتر')}
+          </button>
+        )}
+
+        <div className="ms-auto inline-flex border border-ink dark:border-on-ink" role="group" aria-label={t('public.tournaments.filters.view', 'طريقة العرض')}>
+          {[
+            { key: 'grid', icon: LayoutGrid, label: t('public.tournaments.filters.gridView', 'شبكة') },
+            { key: 'list', icon: List, label: t('public.tournaments.filters.listView', 'قائمة') },
+          ].map(({ key, icon: Icon, label }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={view === key}
+              onClick={() => onView?.(key)}
+              className={`inline-flex h-11 cursor-pointer items-center gap-2 px-4 text-sm font-black transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-lime motion-reduce:transition-none ${
+                view === key ? 'bg-band text-on-ink' : 'text-ink hover:bg-paper-2'
+              }`}
+            >
+              <Icon className="size-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

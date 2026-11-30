@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { LocateFixed, MapPin, X } from 'lucide-react'
 import api from '../../api/client'
 import { detectNearestCity, setVisitorCity, useVisitorCity } from '../../lib/visitorLocation'
@@ -66,7 +67,8 @@ export default function LocationChip() {
         )}
       </button>
 
-      {open && (
+      {/* Rendered into <body>: inside the hero's stacking context the stats strip painted over it. */}
+      {open && createPortal(
         <div role="dialog" aria-modal="true" aria-label="تحديد المدينة" className="fixed inset-0 z-[var(--z-modal)] flex items-end justify-center sm:items-center">
           <button type="button" aria-label="إغلاق" onClick={() => setOpen(false)} className="absolute inset-0 bg-black/60 cursor-pointer" />
           <div className="relative w-full max-w-md space-y-4 rounded-t-3xl bg-white p-5 text-ink shadow-2xl sm:rounded-3xl dark:bg-[#1B201D] dark:text-on-ink">
@@ -119,7 +121,8 @@ export default function LocationChip() {
               </button>
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   )

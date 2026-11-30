@@ -16,6 +16,13 @@ import WhyUs from './whyUs'
 import CommunityBanner from './communityBanner'
 import MascotFaq from './mascotFaq'
 import SearchResultsSheet from './searchResults'
+import NearbyMatches from './nearbyMatches'
+import FeaturedMatchVote from './featuredMatchVote'
+import HomeFaq from './homeFaq'
+import AdvertiseCta from './advertiseCta'
+import FanQuestions from './fanQuestions'
+import RolesPaths from './rolesPaths'
+import Testimonials from './testimonials'
 
 export default function Landing() {
   const [city, setCity] = useState('')
@@ -65,9 +72,15 @@ export default function Landing() {
 
         {/* 4. Balanced KPI Stats Bar (z-10) */}
         <StatsBar theme={theme} />
+        {/* New visitors first: pick your role and start (equal cards, one per role) */}
+        <RolesPaths />
+        <FeaturedMatchVote />
+        <HomeFaq />
+        <FanQuestions />
 
         {/* Optional commercial ad (enabled from platform settings) */}
         <CommercialAd />
+        <NearbyMatches />
 
         {/* 5. Luxury Match Card & Real Results Ticker (Designated Dark Section) */}
         <LiveTournamentCard theme={theme} />
@@ -88,6 +101,8 @@ export default function Landing() {
         <WhyUs theme={theme} />
 
         {/* 11. Join Our Community Banner (Permanent Section: Directly before Mascot FAQ) */}
+        <AdvertiseCta />
+        <Testimonials />
         <CommunityBanner theme={theme} />
 
         {/* 12. Mascot FAQ Accordion (Permanent Section: Last section before footer) */}

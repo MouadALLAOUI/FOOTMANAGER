@@ -5,6 +5,7 @@ import { useApi } from '../../hooks/useApi'
 import { Button, Card, Input, Skeleton } from './ui'
 import { useToast } from '../ui/Toast'
 import { appConfirm } from '../ui/AppConfirm'
+import { shrinkImageForUpload } from '../../pages/committee/tournaments/content/common'
 
 const emptyForm = { title: '', description: '', achieved_on: '', image: null, preview: null }
 
@@ -16,13 +17,15 @@ export default function AchievementsManager() {
   const [busy, setBusy] = useState(false)
   const items = data || []
 
-  const pickImage = (file) => {
+  const pickImage = async (file) => {
     if (!file) return
-    if (file.size > 4 * 1024 * 1024) {
+    // Large phone photos are resized first: the server's upload limit is lower than the 4 MB check.
+    const prepared = await shrinkImageForUpload(file)
+    if (prepared.size > 4 * 1024 * 1024) {
       toast.error('حجم الصورة يجب ألا يتجاوز 4 ميجابايت')
       return
     }
-    setForm((f) => ({ ...f, image: file, preview: URL.createObjectURL(file) }))
+    setForm((f) => ({ ...f, image: prepared, preview: URL.createObjectURL(prepared) }))
   }
 
   const create = async (e) => {

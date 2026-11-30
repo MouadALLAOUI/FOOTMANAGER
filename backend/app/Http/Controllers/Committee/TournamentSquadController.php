@@ -25,6 +25,7 @@ class TournamentSquadController extends Controller
 
     public function index(Tournament $tournament, Team $team): JsonResponse
     {
+        $this->authorize('view', $tournament);
         $this->assertInTournament($tournament, $team);
 
         return response()->json($this->squad->squad($tournament, $team));
@@ -32,6 +33,7 @@ class TournamentSquadController extends Controller
 
     public function toggle(Tournament $tournament, Team $team, int $playerId): JsonResponse
     {
+        $this->authorize('manage', $tournament);
         $this->assertInTournament($tournament, $team);
 
         return response()->json($this->squad->toggle($tournament, $team, $playerId));
@@ -39,6 +41,7 @@ class TournamentSquadController extends Controller
 
     public function store(Request $request, Tournament $tournament, Team $team): JsonResponse
     {
+        $this->authorize('manage', $tournament);
         $this->assertInTournament($tournament, $team);
 
         $validated = $request->validate([
@@ -72,6 +75,7 @@ class TournamentSquadController extends Controller
 
     public function storeBulk(StoreBulkSquadPlayersRequest $request, Tournament $tournament, Team $team): JsonResponse
     {
+        $this->authorize('manage', $tournament);
         $this->assertInTournament($tournament, $team);
 
         $result = $this->squad->storeBulk($tournament, $team, $request->validated('players'));
@@ -83,6 +87,7 @@ class TournamentSquadController extends Controller
 
     public function updatePlayer(UpdateSquadPlayerRequest $request, Tournament $tournament, Team $team, int $playerId): JsonResponse
     {
+        $this->authorize('manage', $tournament);
         $this->assertInTournament($tournament, $team);
 
         $player = Player::query()->findOrFail($playerId);

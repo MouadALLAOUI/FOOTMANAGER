@@ -3,29 +3,16 @@ import Carousel from '../../components/Carousel'
 import LiveMatchCard from './liveMatchCard'
 import EmptyState from './emptyState'
 import Reveal from './reveal'
+import SectionHead from './sectionHead'
 
 export default function LiveMatches({ matches, onEmptyAction }) {
   const { t } = useTranslation()
 
   return (
-    <section id="live-matches" className="scroll-mt-24 bg-paper dark:bg-[#101211] text-ink dark:text-on-ink pt-[60px] lg:pt-[80px]">
+    <section id="live-matches" className="scroll-mt-24 bg-paper px-0 pt-20 text-ink dark:text-on-ink lg:pt-28">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <header className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-1.5 text-xs font-bold text-red-600">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-red-500 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-red-500" />
-              </span>
-              {t('matchesPage.live.badge')}
-            </span>
-            <h2 className="mt-5 text-3xl font-black text-ink dark:text-on-ink lg:text-4xl">
-              {t('matchesPage.live.title')}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted dark:text-[#B2B9B3] lg:text-base">
-              {t('matchesPage.live.subtitle')}
-            </p>
-          </header>
+          <SectionHead index="01" title={t('matchesPage.live.title')} subtitle={t('matchesPage.live.subtitle')} />
         </Reveal>
 
         <Reveal className="mt-12">

@@ -10,7 +10,7 @@ export default function Leaderboard({ rows }) {
   const { t } = useTranslation()
 
   return (
-    <section id="leaderboard" className="scroll-mt-24 bg-paper pb-20 pt-20 text-ink dark:text-on-ink lg:pb-28 lg:pt-28">
+    <section id="leaderboard" className="scroll-mt-24 bg-paper pb-14 pt-14 text-ink dark:text-on-ink lg:pb-14 lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
           <SectionHead index="04" title={t('matchesPage.leaderboard.title')} subtitle={t('matchesPage.leaderboard.subtitle')} />

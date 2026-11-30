@@ -6,10 +6,10 @@ export default function AboutProblem() {
   const items = t('about.problem.items', { returnObjects: true }) || []
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-white py-14 lg:py-14">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-6xl">{t('about.problem.title')}</h2>
+          <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-4xl">{t('about.problem.title')}</h2>
           <p className="mt-4 text-base leading-relaxed text-muted lg:text-lg">{t('about.problem.subtitle')}</p>
         </Reveal>
 

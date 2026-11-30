@@ -14,10 +14,10 @@ export default function AboutHero() {
 
   return (
     <section className="relative overflow-hidden bg-band text-on-ink">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 pb-20 pt-32 lg:grid-cols-12 lg:items-end lg:pb-28 lg:pt-44">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-6 pb-14 pt-32 lg:grid-cols-12 lg:items-end lg:pb-14 lg:pt-44">
         <div className="lg:col-span-7">
           <p className="text-base font-bold text-lime">{t('about.hero.badge')}</p>
-          <h1 className="mt-5 text-5xl font-black leading-[1.05] sm:text-6xl lg:text-8xl">
+          <h1 className="mt-5 text-3xl font-black leading-[1.05] sm:text-4xl lg:text-6xl">
             <span className="block">{t('about.hero.title1')}</span>
             <span className="mt-3 inline-block bg-lime px-4 pb-1 text-lime-ink">{t('about.hero.title2')}</span>
           </h1>

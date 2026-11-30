@@ -12,7 +12,7 @@ export default function EmptyState({ variant, onAction }) {
   const v = variants[variant] ?? variants.teams
 
   return (
-    <div className="flex flex-col items-center justify-center border-2 border-dashed border-ink/25 bg-paper-2 px-6 py-12 text-center md:py-20">
+    <div className="flex flex-col items-center justify-center border-2 border-dashed border-ink/25 bg-paper-2 px-6 py-12 text-center md:py-14">
       <FontAwesomeIcon icon={faFutbol} className="size-12 text-ink/40 dark:text-lime" aria-hidden="true" />
       <h3 className="mt-6 text-3xl font-black text-ink dark:text-on-ink">{t(`matchesPage.${variant}.${v.title}`)}</h3>
       <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">

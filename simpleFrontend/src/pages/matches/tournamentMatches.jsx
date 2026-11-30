@@ -85,7 +85,7 @@ function TournamentMatchCard({ fixture }) {
   return (
     <article
       ref={cardRef}
-      className="group relative flex w-[88%] max-w-[360px] shrink-0 snap-start flex-col justify-between bg-on-ink/5 p-6 text-on-ink"
+      className="group relative flex w-[88%] max-w-[300px] shrink-0 snap-start flex-col justify-between rounded-2xl bg-on-ink/5 p-6 text-on-ink"
     >
       <div>
         <div className="flex items-center justify-between gap-3">
@@ -158,7 +158,7 @@ export default function TournamentMatches() {
   const upcomingMatches = data?.upcoming || (data?.next ? [data.next] : [])
 
   return (
-    <section id="tournament-matches" className="scroll-mt-24 bg-band py-20 text-on-ink lg:py-28">
+    <section id="tournament-matches" className="scroll-mt-24 bg-band py-14 text-on-ink lg:py-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
           <SectionHead

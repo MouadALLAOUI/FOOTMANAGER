@@ -1,23 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  Swords,
-} from 'lucide-react'
+import { ChevronLeft, ChevronRight, MapPin, Swords } from 'lucide-react'
 import api from '../../api/client'
 import TeamLogo from '../../components/profile/TeamLogo'
 import FriendlyChallengeModal from '../../components/matches/FriendlyChallengeModal'
+import Reveal from '../matches/reveal'
+import SectionHead from '../matches/sectionHead'
 
-export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
+// Registered teams open to a friendly challenge. Swipe on phones, arrows and dots on desktop.
+// Shows nothing while loading or when no team is registered.
+export default function RegisteredTeamsChallenge() {
   const [teams, setTeams] = useState([])
   const [loading, setLoading] = useState(true)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [selectedTeam, setSelectedTeam] = useState(null)
   const [challengeModalOpen, setChallengeModalOpen] = useState(false)
 
-  // Touch Swipe Refs for Mobile Horizontal Swiping
+  // Touch swipe refs for mobile
   const touchStartX = useRef(0)
   const touchEndX = useRef(0)
 
@@ -27,8 +26,7 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
       .get('/v1/registered-teams', { params: { per_page: 12 } })
       .then((res) => {
         if (!active) return
-        const list = res.data?.data || []
-        setTeams(list)
+        setTeams(res.data?.data || [])
       })
       .catch(() => {
         if (active) setTeams([])
@@ -36,7 +34,6 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
       .finally(() => {
         if (active) setLoading(false)
       })
-
     return () => {
       active = false
     }
@@ -45,7 +42,6 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
   const total = teams.length
   const currentTeam = teams[currentIndex] || null
 
-  // Mobile Touch Handlers
   const handleTouchStart = (e) => {
     touchStartX.current = e.targetTouches[0].clientX
   }
@@ -60,20 +56,11 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
     const isRtl = document.documentElement.dir === 'rtl'
 
     if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        // Swiped left
-        if (isRtl) {
-          setCurrentIndex((p) => (p > 0 ? p - 1 : total - 1))
-        } else {
-          setCurrentIndex((p) => (p < total - 1 ? p + 1 : 0))
-        }
+      const forward = isRtl ? diff < 0 : diff > 0
+      if (forward) {
+        setCurrentIndex((p) => (p < total - 1 ? p + 1 : 0))
       } else {
-        // Swiped right
-        if (isRtl) {
-          setCurrentIndex((p) => (p < total - 1 ? p + 1 : 0))
-        } else {
-          setCurrentIndex((p) => (p > 0 ? p - 1 : total - 1))
-        }
+        setCurrentIndex((p) => (p > 0 ? p - 1 : total - 1))
       }
     }
     touchStartX.current = 0
@@ -86,268 +73,155 @@ export default function RegisteredTeamsChallenge({ theme = 'dark' }) {
     setChallengeModalOpen(true)
   }
 
-  // Rule: Display section strictly if >= 1 team exists. If 0 teams or loading, hide completely.
-  if (loading || teams.length === 0) {
-    return null
-  }
+  if (loading || teams.length === 0) return null
+
+  const Logo = ({ team }) =>
+    team.logo_url ? (
+      <img src={team.logo_url} alt={team.name} className="size-full object-contain" />
+    ) : (
+      <TeamLogo team={team} size="lg" />
+    )
 
   return (
-    <section aria-labelledby="registered-teams-heading" className="mx-auto w-full max-w-6xl px-4 sm:px-6 my-3 sm:my-4">
-      {/* Outer Card with Stadium Atmosphere & Balanced Athletic Contrast */}
-      <article
-        className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] border border-cyan-500/35 bg-[#0A161E] p-4 sm:p-6 text-white shadow-[0_16px_45px_rgba(6,182,212,0.18)] transition-[color,background-color,border-color,opacity,transform,box-shadow] select-none"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        {/* Cinematic Backdrop Texture & Lighting */}
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat pointer-events-none opacity-30 mix-blend-screen"
-          style={{
-            backgroundImage: 'url(/stadium-cinematic.png)',
-            backgroundPosition: 'center 30%',
-          }}
-          aria-hidden="true"
+    <section aria-labelledby="registered-teams-heading" className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:py-20">
+      <Reveal>
+        <SectionHead
+          index="08"
+          title="الفرق المسجلة على المنصة"
+          subtitle="تحدّ الفرق المعتمدة في مباريات ودية منظمة على ملاعب القرب."
         />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.3) 0%, transparent 55%), radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.25) 0%, transparent 55%)',
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#08131B]/85 via-[#0A1822]/90 to-[#040C12]"
-          aria-hidden="true"
-        />
+      </Reveal>
 
-        {/* Header Row: Title, Subtitle & Crossed Swords Badge */}
-        <div className="relative z-10 flex items-start justify-between gap-3 mb-4 sm:mb-5">
-          <div>
-            <div className="flex items-center gap-1.5 mb-1">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs sm:text-sm font-black text-emerald-400">
-                مباريات ودية وتحديات مباشرة
-              </span>
-            </div>
-            <h2
-              id="registered-teams-heading"
-              className="text-sm sm:text-lg font-black text-white tracking-tight"
-            >
-              الفرق المسجلة على المنصة
-            </h2>
-            <p className="text-[11px] sm:text-xs text-slate-300/80 font-medium mt-0.5">
-              تحدّ الفرق المعتمدة في مباريات ودية منظمة على ملاعب القرب
-            </p>
-          </div>
-
-          <div className="size-11 sm:size-12 shrink-0 rounded-2xl bg-[#0F2D3D] border border-cyan-500/40 grid place-items-center shadow-lg shadow-cyan-950/50">
-            <Swords className="size-5 sm:size-6 text-cyan-300 stroke-[2.2]" />
-          </div>
-        </div>
-
-        {/* Featured Card Content */}
-        {currentTeam && (
-          <div className="relative z-10">
-            <div className="rounded-xl border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] p-4 sm:p-5">
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                {/* Team Info */}
-                <div className="flex items-center gap-3.5 w-full sm:w-auto">
+      <Reveal delay={100}>
+        <article
+          className="mt-10 grid gap-px bg-line lg:grid-cols-12"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          {currentTeam && (
+            <>
+              <div className="flex flex-col gap-6 bg-surface p-6 sm:flex-row sm:items-center lg:col-span-8 lg:p-10">
+                <div className="flex min-w-0 flex-1 items-center gap-5">
                   {currentTeam.id != null ? (
-                    <Link
-                      to={`/teams/${currentTeam.id}`}
-                      aria-label={currentTeam.name}
-                      className="size-14 sm:size-18 shrink-0 rounded-2xl bg-white p-1.5 sm:p-2 shadow-md flex items-center justify-center overflow-hidden ring-1 ring-white/20 transition-transform hover:scale-105"
-                    >
-                      {currentTeam.logo_url ? (
-                        <img
-                          src={currentTeam.logo_url}
-                          alt={currentTeam.name}
-                          className="size-full object-contain"
-                        />
-                      ) : (
-                        <TeamLogo team={currentTeam} size="lg" />
-                      )}
+                    <Link to={`/teams/${currentTeam.id}`} aria-label={currentTeam.name} className="grid size-20 shrink-0 place-items-center bg-band p-2 sm:size-24">
+                      <Logo team={currentTeam} />
                     </Link>
                   ) : (
-                    <div className="size-14 sm:size-18 shrink-0 rounded-2xl bg-white p-1.5 sm:p-2 shadow-md flex items-center justify-center overflow-hidden ring-1 ring-white/20">
-                      {currentTeam.logo_url ? (
-                        <img
-                          src={currentTeam.logo_url}
-                          alt={currentTeam.name}
-                          className="size-full object-contain"
-                        />
-                      ) : (
-                        <TeamLogo team={currentTeam} size="lg" />
-                      )}
+                    <div className="grid size-20 shrink-0 place-items-center bg-band p-2 sm:size-24">
+                      <Logo team={currentTeam} />
                     </div>
                   )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {currentTeam.id != null ? (
-                        <Link
-                          to={`/teams/${currentTeam.id}`}
-                          className="text-sm sm:text-base font-black text-ink dark:text-on-ink whitespace-nowrap hover:text-[#179955] dark:hover:text-[#D0FF38] hover:underline transition-colors"
-                        >
-                          {currentTeam.name}
-                        </Link>
-                      ) : (
-                        <h3 className="text-sm sm:text-base font-black text-ink dark:text-on-ink whitespace-nowrap">
-                          {currentTeam.name}
-                        </h3>
-                      )}
-                      {/* Real Presence Indicator */}
-                      {currentTeam.manager_online ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 px-2.5 py-0.5 text-[10px] font-black text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.3)]">
-                          <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          <span>مسير الفريق متصل الآن</span>
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-800/80 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-slate-400">
-                          <span className="size-1.5 rounded-full bg-slate-500" />
-                          <span>مسير الفريق غير متصل</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-[11px] font-bold text-slate-400 mt-1 flex items-center gap-1.5">
-                      <MapPin className="size-3 text-cyan-400 shrink-0" />
+                  <div className="min-w-0">
+                    {currentTeam.id != null ? (
+                      <Link to={`/teams/${currentTeam.id}`} className="block truncate text-2xl font-black text-ink underline-offset-4 hover:underline dark:text-on-ink lg:text-3xl">
+                        {currentTeam.name}
+                      </Link>
+                    ) : (
+                      <h3 className="truncate text-2xl font-black text-ink dark:text-on-ink lg:text-3xl">{currentTeam.name}</h3>
+                    )}
+                    <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-muted">
+                      <MapPin className="size-4 shrink-0" aria-hidden="true" />
                       <span>{currentTeam.city}</span>
-                      {currentTeam.manager?.name && (
-                        <>
-                          <span className="text-slate-600">،</span>
-                          <span>المسير: {currentTeam.manager.name}</span>
-                        </>
-                      )}
+                      {currentTeam.manager?.name && <span>· المسيّر: {currentTeam.manager.name}</span>}
+                    </p>
+                    <p className="mt-3 inline-flex items-center gap-2 text-sm font-black text-ink dark:text-on-ink">
+                      <span className={`size-2.5 ${currentTeam.manager_online ? 'animate-pulse bg-red-600' : 'bg-muted'}`} aria-hidden="true" />
+                      {currentTeam.manager_online ? 'مسيّر الفريق متصل الآن' : 'مسيّر الفريق غير متصل'}
                     </p>
                   </div>
                 </div>
 
-                {/* Team KPIs */}
-                <div className="flex items-center gap-3 sm:gap-4 shrink-0 bg-white dark:bg-[#101211] border border-line dark:border-[#303832] rounded-lg px-3 py-2 text-center w-full sm:w-auto justify-around">
-                  <div>
-                    <span className="block text-[10px] font-semibold text-slate-400">المباريات</span>
-                    <span className="text-xs sm:text-sm font-black text-ink dark:text-on-ink tabular-nums">{currentTeam.matches_played}</span>
-                  </div>
-                  <div className="w-px h-6 bg-slate-800" />
-                  <div>
-                    <span className="block text-[10px] font-semibold text-slate-400">الانتصارات</span>
-                    <span className="text-xs sm:text-sm font-black text-emerald-400 tabular-nums">{currentTeam.wins}</span>
-                  </div>
-                  <div className="w-px h-6 bg-slate-800" />
-                  <div>
-                    <span className="block text-[10px] font-semibold text-slate-400">الأهداف</span>
-                    <span className="text-xs sm:text-sm font-black text-amber-400 tabular-nums">{currentTeam.goals_for ?? 0}</span>
-                  </div>
-                  {currentTeam.member_count > 0 && (
-                    <>
-                      <div className="w-px h-6 bg-slate-800" />
-                      <div>
-                        <span className="block text-[10px] font-semibold text-slate-400">اللاعبين</span>
-                        <span className="text-xs sm:text-sm font-black text-sky-400 tabular-nums">{currentTeam.member_count}</span>
+                <dl className="grid grid-cols-4 gap-px bg-line text-center sm:w-auto">
+                  {[
+                    { label: 'المباريات', value: currentTeam.matches_played },
+                    { label: 'الانتصارات', value: currentTeam.wins },
+                    { label: 'الأهداف', value: currentTeam.goals_for ?? 0 },
+                    { label: 'اللاعبون', value: currentTeam.member_count },
+                  ]
+                    .filter((k) => k.value != null && (k.label !== 'اللاعبون' || currentTeam.member_count > 0))
+                    .map((k) => (
+                      <div key={k.label} className="bg-paper p-3">
+                        <dt className="text-xs font-bold text-muted">{k.label}</dt>
+                        <dd className="mt-1 text-xl font-black tabular-nums text-ink dark:text-on-ink">{k.value}</dd>
                       </div>
-                    </>
-                  )}
-                </div>
+                    ))}
+                </dl>
               </div>
 
-              {/* Stadium & Location row */}
-              {currentTeam.primary_stadium && (
-                <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="size-3.5 text-emerald-400 shrink-0" />
-                    <span className="font-bold">{currentTeam.primary_stadium.name}</span>
-                    <span className="text-slate-500">({currentTeam.primary_stadium.city})</span>
-                  </div>
-                  {currentTeam.primary_stadium.player_format && (
-                    <span className="rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-300">
-                      {currentTeam.primary_stadium.player_format}
+              <div className="flex flex-col justify-between gap-6 bg-band p-6 text-on-ink lg:col-span-4 lg:p-10">
+                {currentTeam.primary_stadium ? (
+                  <p className="text-base leading-relaxed">
+                    <span className="block text-sm font-bold text-on-ink/70">ملعب المباراة</span>
+                    <span className="mt-1 block text-xl font-black">{currentTeam.primary_stadium.name}</span>
+                    <span className="text-sm text-on-ink/70">{currentTeam.primary_stadium.city}</span>
+                  </p>
+                ) : (
+                  <span />
+                )}
+
+                {currentTeam.manager_online ? (
+                  <button
+                    type="button"
+                    onClick={() => handleChallengeClick(currentTeam)}
+                    className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 bg-lime px-5 text-base font-black text-lime-ink transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Swords className="size-5" aria-hidden="true" />
+                      تحدِّ في مباراة ودية
                     </span>
-                  )}
-                </div>
-              )}
-            </div>
+                    <ChevronLeft className="size-5 rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    title="مسيّر الفريق غير متصل حالياً"
+                    className="flex min-h-14 w-full cursor-not-allowed items-center justify-center border-2 border-on-ink/30 px-5 text-sm font-bold text-on-ink/60"
+                  >
+                    التحدي متاح عند اتصال المسيّر
+                  </button>
+                )}
 
-            {/* Action CTA Button */}
-            <div className="mt-3.5 sm:mt-4">
-              {currentTeam.manager_online ? (
-                <button
-                  type="button"
-                  onClick={() => handleChallengeClick(currentTeam)}
-                  className="w-full flex items-center justify-between py-3 px-5 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 text-lime-ink font-black text-xs sm:text-sm shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98 cursor-pointer"
-                >
-                  <div className="size-7 sm:size-8 opacity-0" aria-hidden="true" />
-                  <div className="flex items-center gap-2">
-                    <Swords className="size-4" />
-                    <span>تحدي في مباراة ودية</span>
-                  </div>
-                  <span className="size-7 sm:size-8 rounded-md bg-black/10 grid place-items-center text-ink shrink-0">
-                    <ChevronLeft className="size-4 rtl:rotate-0 ltr:rotate-180" />
-                  </span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-paper-2 dark:bg-[#252B27] border border-line dark:border-[#303832] text-muted dark:text-[#B2B9B3] font-bold text-xs sm:text-sm cursor-not-allowed"
-                  title="مسير الفريق غير متصل حالياً"
-                >
-                  <span>مسير الفريق غير متصل حالياً</span>
-                  <span className="text-[10px] text-slate-500">(التحدي متاح عند اتصال المسير)</span>
-                </button>
-              )}
-            </div>
-
-            {/* Carousel Controls */}
-            {total > 1 && (
-              <div className="mt-4 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCurrentIndex((p) => (p > 0 ? p - 1 : total - 1))}
-                  className="grid size-8 place-items-center rounded-lg bg-white dark:bg-[#252B27] border border-line dark:border-[#303832] text-ink dark:text-on-ink hover:bg-paper-2 transition-colors cursor-pointer"
-                  aria-label="الفريق السابق"
-                >
-                  <ChevronRight className="size-4" />
-                </button>
-
-                {/* Pagination Dots */}
-                <div className="flex items-center justify-center gap-1.5">
-                  {teams.slice(0, 10).map((_, idx) => (
+                {total > 1 && (
+                  <div className="flex items-center justify-between gap-3">
                     <button
-                      key={idx}
                       type="button"
-                      onClick={() => setCurrentIndex(idx)}
-                      className={`h-1.5 rounded-full transition-[color,background-color,border-color,opacity,transform,box-shadow] cursor-pointer ${
-                        currentIndex === idx
-                          ? 'w-6 bg-lime dark:bg-[#D0FF38]'
-                          : 'w-1.5 bg-slate-700 hover:bg-slate-500'
-                      }`}
-                      aria-label={`فريق ${idx + 1}`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setCurrentIndex((p) => (p < total - 1 ? p + 1 : 0))}
-                  className="grid size-8 place-items-center rounded-lg bg-white dark:bg-[#252B27] border border-line dark:border-[#303832] text-ink dark:text-on-ink hover:bg-paper-2 transition-colors cursor-pointer"
-                  aria-label="الفريق التالي"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
+                      onClick={() => setCurrentIndex((p) => (p > 0 ? p - 1 : total - 1))}
+                      className="grid size-11 cursor-pointer place-items-center border-2 border-on-ink/40 transition-colors hover:border-lime hover:text-lime focus-visible:outline-2 focus-visible:outline-lime"
+                      aria-label="الفريق السابق"
+                    >
+                      <ChevronRight className="size-5" aria-hidden="true" />
+                    </button>
+                    <div className="flex items-center gap-2">
+                      {teams.slice(0, 10).map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setCurrentIndex(idx)}
+                          aria-label={`فريق ${idx + 1}`}
+                          aria-current={currentIndex === idx}
+                          className={`h-2 cursor-pointer transition-colors duration-300 motion-reduce:transition-none ${currentIndex === idx ? 'w-7 bg-lime' : 'w-2 bg-on-ink/40 hover:bg-on-ink/70'}`}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setCurrentIndex((p) => (p < total - 1 ? p + 1 : 0))}
+                      className="grid size-11 cursor-pointer place-items-center border-2 border-on-ink/40 transition-colors hover:border-lime hover:text-lime focus-visible:outline-2 focus-visible:outline-lime"
+                      aria-label="الفريق التالي"
+                    >
+                      <ChevronLeft className="size-5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        )}
-      </article>
+            </>
+          )}
+        </article>
+      </Reveal>
 
-      {/* Friendly Match Challenge Modal */}
-      <FriendlyChallengeModal
-        open={challengeModalOpen}
-        onClose={() => setChallengeModalOpen(false)}
-        targetTeam={selectedTeam}
-      />
+      <FriendlyChallengeModal open={challengeModalOpen} onClose={() => setChallengeModalOpen(false)} targetTeam={selectedTeam} />
     </section>
   )
 }

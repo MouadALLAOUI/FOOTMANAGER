@@ -13,30 +13,30 @@ export default function CommercialAd() {
 
   const body = (
     <>
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-lime text-lime-ink">
+      <span className="grid size-10 shrink-0 place-items-center bg-band text-lime">
         <Megaphone className="size-4" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1 text-start">
-        <span className="block text-[10px] font-bold text-muted dark:text-[#B2B9B3]">إعلان</span>
-        <span className="block truncate text-sm font-black text-ink dark:text-on-ink">{text}</span>
+        <span className="block text-xs font-bold text-muted">إعلان</span>
+        <span className="block truncate text-base font-black text-ink dark:text-on-ink">{text}</span>
       </span>
-      {url && <ExternalLink className="size-4 shrink-0 text-muted dark:text-[#B2B9B3]" aria-hidden="true" />}
+      {url && <ExternalLink className="size-4 shrink-0 text-muted" aria-hidden="true" />}
     </>
   )
 
   return (
-    <aside aria-label="إعلان" className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+    <aside aria-label="إعلان" className="mx-auto w-full max-w-[1400px] px-5 py-6 sm:px-8">
       {url ? (
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer sponsored"
-          className="flex min-h-14 items-center gap-3 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3 transition-colors hover:bg-paper dark:hover:bg-[#252B27]"
+          className="flex min-h-16 items-center gap-4 border border-line p-4 transition-colors duration-300 hover:bg-lime/15 focus-visible:outline-2 focus-visible:outline-lime"
         >
           {body}
         </a>
       ) : (
-        <div className="flex min-h-14 items-center gap-3 rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-3">{body}</div>
+        <div className="flex min-h-16 items-center gap-4 border border-line p-4">{body}</div>
       )}
     </aside>
   )

@@ -8,12 +8,12 @@ export default function AboutCta() {
   const { t } = useTranslation()
 
   return (
-    <section className="bg-paper pb-24 pt-20 lg:pb-32 lg:pt-28">
+    <section className="bg-paper pb-16 pt-14 lg:pb-32 lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <div className="grid gap-10 bg-lime p-8 text-lime-ink lg:grid-cols-12 lg:items-end lg:p-16">
+          <div className="grid gap-10 bg-lime p-6 text-lime-ink lg:grid-cols-12 lg:items-end lg:p-7">
             <div className="lg:col-span-7">
-              <h2 className="text-4xl font-black leading-[1.2] lg:text-6xl">{t('about.cta.title')}</h2>
+              <h2 className="text-4xl font-black leading-[1.2] lg:text-4xl">{t('about.cta.title')}</h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed lg:text-lg">{t('about.cta.subtitle')}</p>
             </div>
 

@@ -15,7 +15,7 @@ export default function Testimonials() {
           <h2 id="testimonials-heading" className="text-3xl font-black leading-tight text-ink dark:text-on-ink lg:text-4xl">
             {t('landing.testimonials.title', 'آراء من الميدان')}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted dark:text-[#B2B9B3] lg:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-muted lg:text-base">
             {t('landing.testimonials.subtitle', 'تقييمات حقيقية من اللاعبين والمسيّرين ولجان البطولات.')}
           </p>
         </div>
@@ -30,11 +30,11 @@ export default function Testimonials() {
         </a>
       </header>
 
-      <div className="mt-10 flex min-h-[180px] flex-col items-center justify-center gap-2 border-2 border-dashed border-ink/25 bg-paper-2 p-8 text-center dark:border-[#303832]">
+      <div className="mt-10 flex min-h-[180px] flex-col items-center justify-center gap-2 border-2 border-dashed border-ink/25 bg-paper-2 p-8 text-center">
         <p className="text-base font-black text-ink dark:text-on-ink">
           {t('landing.testimonials.emptyTitle', 'ستظهر هنا آراء المشاركين فور نشرها')}
         </p>
-        <p className="max-w-md text-sm leading-relaxed text-muted dark:text-[#B2B9B3]">
+        <p className="max-w-md text-sm leading-relaxed text-muted">
           {t('landing.testimonials.emptyDesc', 'لا نعرض أي تقييم قبل أن يكون حقيقياً ومعتمداً من صاحبه.')}
         </p>
       </div>

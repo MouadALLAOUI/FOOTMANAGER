@@ -16,13 +16,13 @@ export default function CommunityStats() {
   const { data } = useApi(() => api.get('/v1/stats').then((r) => r.data))
 
   return (
-    <section className="bg-paper py-16 lg:py-20">
+    <section className="bg-paper py-16 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
           {items.map(({ key, field }, i) => (
-            <div key={key} className="h-full bg-white p-6 lg:p-10">
+            <div key={key} className="h-full bg-white p-6 lg:p-7">
               <dt className="text-sm font-bold text-muted">{t(`matchesPage.stats.${key}.label`)}</dt>
-              <dd className="mt-4 text-5xl font-black text-ink lg:text-6xl dark:text-lime">
+              <dd className="mt-4 text-3xl font-black text-ink lg:text-4xl dark:text-lime">
                 <CountUp value={data?.[field]} lang={i18n.language} />
               </dd>
             </div>

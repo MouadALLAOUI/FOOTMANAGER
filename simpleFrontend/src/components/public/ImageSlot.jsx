@@ -1,23 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faImage } from '@fortawesome/free-solid-svg-icons'
+import AnimeArt from './AnimeArt'
 
-// A marked place for a picture the owner has not supplied yet. Replace it with a real <img> later.
-export default function ImageSlot({ label, className = '' }) {
+// A picture place. Until a real photo is supplied, it shows a simple anime-style illustration in the site colours.
+export default function ImageSlot({ label, variant = 'stadium', className = '' }) {
   const { t } = useTranslation()
-  const text = label ?? t('common.imagePlaceholder', { defaultValue: 'مكان الصورة' })
-
-  // A caller's own background wins; otherwise the slot uses the light paper tone.
-  const hasBg = /(^|\s)bg-/.test(className)
+  const text = label ?? t('common.imagePlaceholder', { defaultValue: 'صورة توضيحية' })
 
   return (
-    <div
-      role="img"
-      aria-label={text}
-      className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed border-ink/25 text-muted ${hasBg ? '' : 'bg-paper-2'} ${className}`}
-    >
-      <FontAwesomeIcon icon={faImage} className="size-8" aria-hidden="true" />
-      <span className="text-sm font-bold">{text}</span>
+    <div role="img" aria-label={text} className={`relative overflow-hidden rounded-2xl border border-line bg-paper-2 ${className}`}>
+      <AnimeArt variant={variant} />
     </div>
   )
 }

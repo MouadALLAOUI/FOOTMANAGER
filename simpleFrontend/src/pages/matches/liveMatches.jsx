@@ -9,7 +9,7 @@ export default function LiveMatches({ matches, onEmptyAction }) {
   const { t } = useTranslation()
 
   return (
-    <section id="live-matches" className="scroll-mt-24 bg-paper px-0 pt-20 text-ink dark:text-on-ink lg:pt-28">
+    <section id="live-matches" className="scroll-mt-24 bg-paper px-0 pt-14 text-ink dark:text-on-ink lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
           <SectionHead index="01" title={t('matchesPage.live.title')} subtitle={t('matchesPage.live.subtitle')} />

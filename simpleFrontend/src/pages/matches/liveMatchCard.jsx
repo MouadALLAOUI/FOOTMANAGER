@@ -25,7 +25,7 @@ export default function LiveMatchCard({ match }) {
   const { t } = useTranslation()
 
   return (
-    <article className="group relative h-[300px] w-[min(420px,86vw)] shrink-0 snap-start overflow-hidden bg-band text-on-ink">
+    <article className="group relative h-[250px] w-[min(340px,80vw)] shrink-0 snap-start overflow-hidden rounded-2xl bg-band text-on-ink">
       <img
         src={match.image}
         alt=""
@@ -66,7 +66,7 @@ export default function LiveMatchCard({ match }) {
           <TeamName id={match.awayId} name={match.away} />
         </h3>
 
-        <p key={match.id} className="score-pop mt-1 text-6xl font-black tabular-nums text-lime">
+        <p key={match.id} className="score-pop mt-1 text-4xl font-black tabular-nums text-lime">
           {match.homeScore}:{match.awayScore}
         </p>
       </div>

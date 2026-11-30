@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import useSeo from '../../hooks/useSeo'
 import AboutHero from './hero'
 import AboutStats from './stats'
+import AchievementsSlider from '../landing/achievementsSlider'
 import AboutWho from './who'
 import AboutMission from './mission'
 import AboutProblem from './problem'
@@ -28,6 +29,7 @@ export default function About() {
     <main id="main-content">
       <AboutHero />
       <AboutStats />
+      <AchievementsSlider />
       <AboutWho />
       <AboutMission />
       <AboutProblem />

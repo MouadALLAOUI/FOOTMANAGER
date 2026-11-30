@@ -1,29 +1,32 @@
 import { Link } from 'react-router-dom'
-import { Megaphone, ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Megaphone } from 'lucide-react'
+import Reveal from '../matches/reveal'
 
 // A visible door for sponsors and advertisers. Leads to the contact page.
 export default function AdvertiseCta() {
   return (
-    <section aria-labelledby="advertise-title" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <Link
-        to="/contact"
-        className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-white p-6 transition-colors hover:bg-paper dark:border-[#303832] dark:bg-[#1B201D] dark:hover:bg-[#252B27]"
-      >
-        <span className="flex items-center gap-4">
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-lime text-lime-ink">
-            <Megaphone className="size-5" aria-hidden="true" />
-          </span>
-          <span>
-            <span id="advertise-title" className="block text-base font-black text-ink dark:text-on-ink">
-              أعلن معنا
+    <section aria-labelledby="advertise-title" className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:py-16">
+      <Reveal>
+        <Link
+          to="/contact"
+          className="group flex flex-wrap items-center justify-between gap-6 border-y-[3px] border-ink py-8 text-ink transition-colors duration-300 hover:bg-lime/15 focus-visible:outline-2 focus-visible:outline-lime motion-reduce:transition-none dark:border-lime dark:text-on-ink"
+        >
+          <span className="flex items-center gap-5">
+            <span className="grid size-14 shrink-0 place-items-center bg-band text-lime">
+              <Megaphone className="size-6" aria-hidden="true" />
             </span>
-            <span className="mt-1 block text-sm text-muted dark:text-[#B2B9B3]">
-              وصّل علامتك التجارية إلى جمهور المباريات والبطولات في المغرب.
+            <span>
+              <span id="advertise-title" className="block text-2xl font-black lg:text-3xl">
+                أعلن معنا
+              </span>
+              <span className="mt-1 block text-base text-muted">
+                وصّل علامتك التجارية إلى جمهور المباريات والبطولات في المغرب.
+              </span>
             </span>
           </span>
-        </span>
-        <ArrowLeft className="size-5 text-ink rtl:rotate-180 dark:text-on-ink" aria-hidden="true" />
-      </Link>
+          <ArrowLeft className="size-7 transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+        </Link>
+      </Reveal>
     </section>
   )
 }

@@ -8,17 +8,17 @@ export default function AboutWho() {
   const { t } = useTranslation()
 
   return (
-    <section id="about-who" className="scroll-mt-[110px] bg-white py-20 lg:py-28">
+    <section id="about-who" className="scroll-mt-[110px] bg-white py-14 lg:py-14">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <h2 className="text-5xl font-black leading-[1.1] text-ink dark:text-on-ink lg:text-7xl">{t('about.who.title')}</h2>
+          <h2 className="text-3xl font-black leading-[1.1] text-ink dark:text-on-ink lg:text-5xl">{t('about.who.title')}</h2>
           <p className="mt-4 text-xl font-bold text-ink dark:text-on-ink">{t('about.who.subtitle')}</p>
           <p className="mt-6 text-base leading-[1.9] text-muted lg:text-lg">{t('about.who.p1')}</p>
           <p className="mt-4 text-base leading-[1.9] text-muted lg:text-lg">{t('about.who.p2')}</p>
         </Reveal>
 
         <Reveal delay={120} className="lg:col-span-7">
-          <ImageSlot className="aspect-[16/10] w-full" />
+          <ImageSlot variant="team" className="aspect-[16/10] w-full" />
           <h3 className="mt-10 text-2xl font-black text-ink dark:text-on-ink">{t('about.who.valuesTitle')}</h3>
           <ol className="mt-4 border-t-2 border-ink dark:border-lime">
             {values.map((key, i) => (

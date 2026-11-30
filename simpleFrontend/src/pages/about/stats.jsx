@@ -16,18 +16,18 @@ export default function AboutStats() {
   ]
 
   return (
-    <section className="border-b-[3px] border-ink bg-paper py-20 dark:border-lime lg:py-28">
+    <section className="border-b-[3px] border-ink bg-paper py-14 dark:border-lime lg:py-14">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-12">
         <header className="lg:col-span-4">
-          <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-5xl">{t('about.stats.title')}</h2>
+          <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-3xl">{t('about.stats.title')}</h2>
           <p className="mt-4 text-sm leading-relaxed text-muted lg:text-base">{t('about.stats.subtitle')}</p>
         </header>
 
         <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:col-span-8">
           {rows.map(({ key, label }) => (
-            <div key={key} className="bg-paper p-6 lg:p-10">
+            <div key={key} className="bg-paper p-6 lg:p-7">
               <dt className="text-sm font-bold text-muted">{label}</dt>
-              <dd className="mt-3 text-5xl font-black text-ink dark:text-on-ink lg:text-7xl">
+              <dd className="mt-3 text-3xl font-black text-ink dark:text-on-ink lg:text-5xl">
                 <CountUp value={values[key]} lang={i18n.language} />
               </dd>
             </div>

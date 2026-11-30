@@ -1,20 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  Activity,
-  CheckCircle2,
-  ChevronLeft,
-  Crown,
-  Flame,
-  MapPin,
-  Star,
-  Target,
-  Trophy,
-} from 'lucide-react'
+import { ArrowLeft, MapPin } from 'lucide-react'
 import api from '../../api/client'
 import { formatPlayerPosition } from '../../lib/adapters'
+import Reveal from '../matches/reveal'
+import SectionHead from '../matches/sectionHead'
 
-export default function PlayerOfTheWeek({ theme = 'dark' }) {
+// The player the committee picked for the week, with verified stats. Hidden when none is selected.
+export default function PlayerOfTheWeek() {
   const [topPlayer, setTopPlayer] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -30,16 +23,12 @@ export default function PlayerOfTheWeek({ theme = 'dark' }) {
       .finally(() => {
         if (active) setLoading(false)
       })
-
     return () => {
       active = false
     }
   }, [])
 
-  // Hide entirely if no player selected by committee or still loading
-  if (!topPlayer || loading) {
-    return null
-  }
+  if (!topPlayer || loading) return null
 
   const profile = topPlayer?.profile || topPlayer || {}
   const playerId = profile.id || topPlayer.id || topPlayer.user_id
@@ -49,154 +38,71 @@ export default function PlayerOfTheWeek({ theme = 'dark' }) {
   const position = formatPlayerPosition(profile.position) || 'لاعب وسط'
   const photoUrl = profile.photo_url || profile.avatar_url || '/player-star.png'
 
-  const goals = profile.goals ?? 0
-  const assists = profile.assists ?? 0
-  const matches = profile.matches_played ?? 0
+  const stats = [
+    { label: 'الأهداف', value: profile.goals ?? 0 },
+    { label: 'التمريرات الحاسمة', value: profile.assists ?? 0 },
+    { label: 'المباريات', value: profile.matches_played ?? 0 },
+    {
+      label: 'التقييم',
+      value: profile.rating
+        ? Number(profile.rating).toFixed(1)
+        : profile.avg_rating
+        ? Number(profile.avg_rating).toFixed(1)
+        : '—',
+    },
+  ]
 
-
-  const rating = profile.rating
-    ? Number(profile.rating).toFixed(1)
-    : profile.avg_rating
-    ? Number(profile.avg_rating).toFixed(1)
-    : '—'
+  const to = playerId ? `/players/${playerId}` : '/matches'
 
   return (
-    <section aria-labelledby="player-of-the-week-heading" className="mx-auto w-full max-w-6xl px-4 sm:px-6 my-3 sm:my-4">
-      {/* Light Mint / Crisp White Container matching reference mockup */}
-      <article className="relative overflow-hidden rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-4 sm:p-6 text-ink dark:text-on-ink shadow-sm select-none">
-        {/* Subtle Ambient Radial Highlight */}
-        <div
-          className="pointer-events-none absolute -top-12 -start-12 size-48 rounded-full blur-3xl opacity-35 bg-emerald-300"
-          aria-hidden="true"
-        />
+    <section aria-labelledby="player-of-the-week-heading" className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:py-20">
+      <Reveal>
+        <SectionHead index="07" title="نجم الأسبوع" subtitle="أفضل أداء بين جميع اللاعبين خلال آخر سبعة أيام." />
+      </Reveal>
 
-        {/* 1. Header Row: Amber Crown, Title, Subtitle & Mint Badge */}
-        <div className="flex items-start justify-between gap-3 mb-4 sm:mb-5">
-          <div>
-            <div className="flex items-center gap-1.5 text-amber-700 mb-0.5">
-              <Crown className="size-4 fill-amber-500 text-amber-500" />
-              <span className="text-xs font-black">
-                نجم الأسبوع
-              </span>
-            </div>
-            <h2
-              id="player-of-the-week-heading"
-              className="text-sm sm:text-lg font-black text-ink dark:text-on-ink tracking-tight"
-            >
-              أفضل أداء في آخر 7 أيام
-            </h2>
-            <p className="text-[11px] sm:text-xs text-slate-600 font-medium mt-0.5">
-              أفضل أداء بين جميع اللاعبين
-            </p>
-          </div>
-
-          {/* Mint/Emerald First Rank Pill Badge */}
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-lime/20 dark:bg-[#D0FF38]/20 border border-lime/40 px-3 py-1 text-xs font-black text-lime-ink dark:text-[#D0FF38] shrink-0">
-            <Flame className="size-3.5 fill-emerald-500 text-emerald-500" />
-            <span>المرتبة الأولى</span>
-          </span>
-        </div>
-
-        {/* 2. Middle Player Info Row */}
-        <div className="flex items-center justify-between gap-2 sm:gap-4 py-2.5 border-y border-line dark:border-[#303832]">
-          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-            {/* Player Avatar with native #1 Golden Badge */}
-            <div className="relative size-16 sm:size-20 shrink-0 rounded-2xl bg-paper-2 dark:bg-[#252B27] border-2 border-lime dark:border-[#D0FF38] shadow-md overflow-hidden flex items-center justify-center">
-              <img
-                src={photoUrl}
-                alt={playerName}
-                className="size-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.src = '/player-star.png'
-                }}
-              />
-            </div>
-
-            {/* Name, Position, Team & Venue */}
+      <Reveal delay={100}>
+        <article className="mt-10 grid gap-px bg-line lg:grid-cols-12">
+          <div className="flex items-center gap-6 bg-surface p-6 lg:col-span-7 lg:p-10">
+            <img
+              src={photoUrl}
+              alt={playerName}
+              className="size-28 shrink-0 object-cover sm:size-36"
+              onError={(e) => {
+                e.currentTarget.src = '/player-star.png'
+              }}
+            />
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <h3 className="text-xs sm:text-base font-black text-ink dark:text-on-ink whitespace-nowrap">
-                  {playerName}
-                </h3>
-                <CheckCircle2 className="size-4 text-emerald-600 fill-emerald-500/20 shrink-0" />
-              </div>
-              <p className="text-[11px] sm:text-xs font-bold text-emerald-700 mt-0.5 whitespace-nowrap">
-                <span>{position}</span>، <span className="text-slate-600">{teamName}</span>
+              <p className="text-sm font-black text-muted">المرتبة الأولى</p>
+              <h3 id="player-of-the-week-heading" className="mt-1 truncate text-3xl font-black text-ink dark:text-on-ink lg:text-4xl">
+                {playerName}
+              </h3>
+              <p className="mt-2 text-base font-bold text-ink dark:text-on-ink">
+                {position}، <span className="text-muted">{teamName}</span>
               </p>
-              <p className="text-[11px] sm:text-xs font-medium text-slate-600 mt-0.5 flex items-center gap-1 truncate">
-                <MapPin className="size-3.5 text-rose-500 shrink-0" />
+              <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-muted">
+                <MapPin className="size-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">{venueOrCity}</span>
               </p>
+              <Link
+                to={to}
+                className="mt-6 inline-flex min-h-12 items-center gap-2 bg-lime px-6 text-sm font-black text-lime-ink transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+              >
+                تتبع إحصائياته
+                <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
-          {/* Action Navigation and Track Stats Button */}
-          <div className="flex flex-col items-end gap-2 shrink-0">
-            <Link
-              to={playerId ? `/players/${playerId}` : '/matches'}
-              className="size-7 sm:size-8 rounded-lg bg-paper dark:bg-[#252B27] border border-line dark:border-[#303832] grid place-items-center text-ink dark:text-on-ink hover:bg-paper-2 transition-colors"
-              aria-label="عرض تفاصيل اللاعب"
-            >
-              <ChevronLeft className="size-4 rtl:rotate-0 ltr:rotate-180" />
-            </Link>
-
-            <Link
-              to={playerId ? `/players/${playerId}` : '/matches'}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 text-lime-ink px-3 py-1 text-[11px] sm:text-xs font-black shadow-xs transition-colors"
-            >
-              <Trophy className="size-3 sm:size-3.5 text-emerald-700" />
-              <span className="whitespace-nowrap">تتبع إحصائيات اللاعبين</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* 3. Bottom 4 Stats Cards in Row */}
-        <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-3.5 sm:mt-4 text-center">
-          {/* Goals */}
-          <div className="rounded-lg bg-paper dark:bg-[#252B27] p-2 sm:p-2.5 border border-line dark:border-[#303832] shadow-xs flex flex-col items-center justify-center">
-            <span className="text-base sm:text-xl font-black text-ink dark:text-on-ink tabular-nums">
-              {goals}
-            </span>
-            <div className="flex items-center gap-1 mt-0.5 text-slate-600">
-              <Flame className="size-3 text-emerald-600" />
-              <span className="text-[10px] sm:text-[11px] font-bold">الأهداف</span>
-            </div>
-          </div>
-
-          {/* Assists */}
-          <div className="rounded-lg bg-paper dark:bg-[#252B27] p-2 sm:p-2.5 border border-line dark:border-[#303832] shadow-xs flex flex-col items-center justify-center">
-            <span className="text-base sm:text-xl font-black text-ink dark:text-on-ink tabular-nums">
-              {assists}
-            </span>
-            <div className="flex items-center gap-1 mt-0.5 text-slate-600">
-              <Target className="size-3 text-emerald-600" />
-              <span className="text-[10px] sm:text-[11px] font-bold truncate">التمريرات الحاسمة</span>
-            </div>
-          </div>
-
-          {/* Matches */}
-          <div className="rounded-lg bg-paper dark:bg-[#252B27] p-2 sm:p-2.5 border border-line dark:border-[#303832] shadow-xs flex flex-col items-center justify-center">
-            <span className="text-base sm:text-xl font-black text-ink dark:text-on-ink tabular-nums">
-              {matches}
-            </span>
-            <div className="flex items-center gap-1 mt-0.5 text-slate-600">
-              <Activity className="size-3 text-emerald-600" />
-              <span className="text-[10px] sm:text-[11px] font-bold">المباريات</span>
-            </div>
-          </div>
-
-          {/* Rating */}
-          <div className="rounded-lg bg-paper dark:bg-[#252B27] p-2 sm:p-2.5 border border-line dark:border-[#303832] shadow-xs flex flex-col items-center justify-center">
-            <span className="text-base sm:text-xl font-black text-ink dark:text-on-ink tabular-nums">
-              {rating}
-            </span>
-            <div className="flex items-center gap-1 mt-0.5 text-slate-600">
-              <Star className="size-3 text-amber-500 fill-amber-500" />
-              <span className="text-[10px] sm:text-[11px] font-bold">التقييم</span>
-            </div>
-          </div>
-        </div>
-      </article>
+          <dl className="grid grid-cols-2 gap-px bg-line lg:col-span-5">
+            {stats.map((s) => (
+              <div key={s.label} className="bg-band p-6 text-on-ink lg:p-8">
+                <dt className="text-sm font-bold text-on-ink/70">{s.label}</dt>
+                <dd className="mt-2 text-4xl font-black tabular-nums lg:text-5xl">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      </Reveal>
     </section>
   )
 }

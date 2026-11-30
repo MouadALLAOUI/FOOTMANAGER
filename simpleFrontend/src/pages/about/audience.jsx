@@ -20,11 +20,11 @@ export default function AboutAudience() {
   const current = data[active] || {}
 
   return (
-    <section className="bg-paper-2 py-20 lg:py-28">
+    <section className="bg-paper-2 py-14 lg:py-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
           <header className="max-w-3xl">
-            <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-6xl">{t('about.audience.title')}</h2>
+            <h2 className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-4xl">{t('about.audience.title')}</h2>
             <p className="mt-4 text-base leading-relaxed text-muted lg:text-lg">{t('about.audience.subtitle')}</p>
           </header>
         </Reveal>
@@ -56,13 +56,13 @@ export default function AboutAudience() {
           id="role-panel"
           role="tabpanel"
           aria-labelledby={`role-tab-${active}`}
-          className="grid gap-10 border-b-[3px] border-ink bg-white p-8 lg:grid-cols-12 lg:items-center lg:p-12 dark:border-lime"
+          className="grid gap-10 border-b-[3px] border-ink bg-white p-6 lg:grid-cols-12 lg:items-center lg:p-6 dark:border-lime"
         >
           <div className="lg:col-span-6">
             <h3 className="text-4xl font-black text-ink dark:text-on-ink">{current.title}</h3>
             <p className="mt-5 text-lg leading-relaxed text-muted">{current.description}</p>
           </div>
-          <ImageSlot className="aspect-[16/10] lg:col-span-6" />
+          <ImageSlot variant="fans" className="aspect-[16/10] lg:col-span-6" />
         </div>
       </div>
     </section>

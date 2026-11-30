@@ -6,7 +6,7 @@ export default function SectionHead({ index, title, subtitle, action = null, ton
     <header className={`grid items-end gap-6 border-t-[3px] pt-6 lg:grid-cols-12 ${dark ? 'border-lime' : 'border-ink dark:border-lime'}`}>
       <div className="lg:col-span-8">
         <span className={`text-sm font-black tabular-nums ${dark ? 'text-lime' : 'text-muted'}`}>{index}</span>
-        <h2 className={`mt-2 text-4xl font-black leading-tight lg:text-6xl ${dark ? 'text-white' : 'text-ink dark:text-on-ink'}`}>
+        <h2 className={`mt-2 text-2xl font-black leading-tight sm:text-4xl lg:text-3xl ${dark ? 'text-white' : 'text-ink dark:text-on-ink'}`}>
           {title}
         </h2>
         {subtitle && (

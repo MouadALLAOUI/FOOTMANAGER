@@ -18,7 +18,7 @@ export default function TeamCard({ team, onChallenge }) {
   )
 
   return (
-    <article className="group flex h-full flex-col bg-paper p-6 text-ink transition-colors duration-300 hover:bg-white lg:p-8 dark:text-on-ink dark:hover:bg-on-ink/5">
+    <article className="group flex h-full flex-col bg-paper p-6 text-ink transition-colors duration-300 hover:bg-white lg:p-6 dark:text-on-ink dark:hover:bg-on-ink/5">
       {clickable ? (
         <Link to={`/teams/${team.teamId}`} className="block focus-visible:outline-2 focus-visible:outline-lime">
           {header}

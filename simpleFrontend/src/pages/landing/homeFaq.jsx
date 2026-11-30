@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import Reveal from '../matches/reveal'
+import SectionHead from '../matches/sectionHead'
 
 const QUESTIONS = [
   {
@@ -18,21 +20,26 @@ const QUESTIONS = [
 // Three questions a newcomer asks first, answered in place.
 export default function HomeFaq() {
   return (
-    <section aria-labelledby="home-faq-title" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 id="home-faq-title" className="text-xl font-black text-ink dark:text-on-ink sm:text-2xl">
-          أسئلة سريعة
-        </h2>
-        <Link to="/faq" className="text-sm font-black text-ink underline underline-offset-4 dark:text-on-ink">
-          كل الأسئلة
-        </Link>
-      </div>
-      <dl className="mt-5 grid gap-3 md:grid-cols-3">
-        {QUESTIONS.map((item) => (
-          <div key={item.q} className="rounded-2xl border border-line bg-white p-5 dark:border-[#303832] dark:bg-[#1B201D]">
-            <dt className="text-sm font-black text-ink dark:text-on-ink">{item.q}</dt>
-            <dd className="mt-2 text-sm leading-relaxed text-muted dark:text-[#B2B9B3]">{item.a}</dd>
-          </div>
+    <section aria-labelledby="home-faq-title" className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:py-20">
+      <Reveal>
+        <SectionHead
+          index="03"
+          title="أسئلة سريعة"
+          action={
+            <Link to="/faq" className="text-base font-black text-ink underline underline-offset-4 dark:text-on-ink">
+              كل الأسئلة
+            </Link>
+          }
+        />
+      </Reveal>
+      <dl className="mt-10 grid gap-px bg-line md:grid-cols-3">
+        {QUESTIONS.map((item, i) => (
+          <Reveal key={item.q} delay={i * 80} className="h-full">
+            <div className="h-full bg-surface p-7">
+              <dt className="text-lg font-black leading-snug text-ink dark:text-on-ink">{item.q}</dt>
+              <dd className="mt-3 text-base leading-relaxed text-muted">{item.a}</dd>
+            </div>
+          </Reveal>
         ))}
       </dl>
     </section>

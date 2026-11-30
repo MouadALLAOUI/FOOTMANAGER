@@ -14,7 +14,6 @@ import api from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
 import { formatPlayerPosition } from '../../lib/adapters'
 import MainHeader from './header'
-import AchievementsSlider from './achievementsSlider'
 import LocationChip from './locationChip'
 
 export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTheme }) {
@@ -184,7 +183,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
       </picture>
 
       <div
-        className="absolute inset-0 pointer-events-none z-1 bg-gradient-to-b from-black/25 via-black/55 to-black/85 dark:from-[#101211]/45 dark:via-[#101211]/75 dark:to-[#101211]/95 rounded-b-[24px]"
+        className="absolute inset-0 pointer-events-none z-1 bg-band/80 rounded-b-none"
         aria-hidden="true"
       />
 
@@ -208,14 +207,11 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
           </div>
         )}
 
-        <h1
-          style={{ textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}
-          className="leading-tight sm:leading-snug max-w-3xl tracking-tight text-white"
-        >
-          <span className="block text-[23px] xs:text-3xl sm:text-5xl md:text-6xl font-black">
+        <h1 className="max-w-3xl text-white">
+          <span className="block text-[2.4rem] font-black leading-[1.05] sm:text-6xl lg:text-8xl">
             الكرة تجمعنا...
           </span>
-          <span className="block mt-1 sm:mt-3 text-lg xs:text-2xl sm:text-4xl md:text-5xl font-black">
+          <span className="mt-3 inline-block bg-lime px-3 pb-1 text-lg font-black leading-snug text-lime-ink sm:text-3xl lg:text-4xl">
             مباريات محلية بنكهة احترافية.
           </span>
         </h1>
@@ -233,14 +229,14 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
         <div className="mt-4 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 w-full max-w-md">
           <Link
             to="/stadiums"
-            className="flex-1 min-w-[130px] h-11 sm:h-12 flex items-center justify-center rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-5 sm:px-6 text-xs sm:text-base font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98"
+            className="flex-1 min-w-[130px] h-12 sm:h-14 flex items-center justify-center bg-lime px-5 sm:px-8 text-sm sm:text-base font-black text-lime-ink transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
           >
             احجز ملعبك
           </Link>
 
           <Link
             to={organizeTournamentLink}
-            className="flex-1 min-w-[130px] h-11 sm:h-12 flex items-center justify-center rounded-lg border-2 border-white text-white bg-transparent hover:bg-white/15 active:bg-white/20 font-black text-xs sm:text-base transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98 shadow-md shadow-black/20"
+            className="flex-1 min-w-[130px] h-12 sm:h-14 flex items-center justify-center border-2 border-white/70 text-white bg-transparent hover:border-lime hover:text-lime font-black text-sm sm:text-base transition-[transform,border-color,color] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
           >
             نظّم بطولة
           </Link>
@@ -248,7 +244,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
 
         <div ref={searchContainerRef} className="relative z-30 mt-3.5 sm:mt-6 w-full max-w-lg mx-auto">
           <form onSubmit={handleSearch} role="search">
-            <div className="relative flex h-12 sm:h-13 w-full items-center rounded-xl bg-white dark:bg-[#1B201D] ps-3.5 sm:ps-4 pe-20 sm:pe-24 border border-line dark:border-[#303832] shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] focus-within:border-lime focus-within:ring-2 focus-within:ring-lime/30">
+            <div className="relative flex h-12 sm:h-13 w-full items-center rounded-xl bg-white ps-3.5 sm:ps-4 pe-20 sm:pe-24 border border-line shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] focus-within:border-lime focus-within:ring-2 focus-within:ring-lime/30">
               <input
                 ref={inputRef}
                 type="text"
@@ -271,7 +267,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck="false"
-                className="h-full w-full bg-transparent text-[16px] sm:text-sm font-bold text-ink dark:text-on-ink placeholder:text-muted dark:placeholder:text-[#B2B9B3] outline-none text-start"
+                className="h-full w-full bg-transparent text-[16px] sm:text-sm font-bold text-ink dark:text-on-ink placeholder:text-muted outline-none text-start"
               />
 
               {suggestLoading ? (
@@ -296,7 +292,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
               <button
                 type="submit"
                 aria-label="بدء البحث"
-                className="absolute end-1.5 sm:end-2 grid size-9 sm:size-10 place-items-center rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 text-lime-ink shadow-xs transition-transform active:scale-95 cursor-pointer"
+                className="absolute end-1.5 sm:end-2 grid size-9 sm:size-10 place-items-center rounded-lg bg-lime hover:brightness-105 text-lime-ink shadow-xs transition-transform active:scale-95 cursor-pointer"
               >
                 <Search className="size-4 sm:size-4.5" />
               </button>
@@ -307,7 +303,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
             <div
               id="search-suggestions-popover"
               role="listbox"
-              className="absolute top-full inset-x-0 mt-2 z-40 rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] text-ink dark:text-on-ink shadow-xl overflow-hidden text-start animate-in fade-in duration-150"
+              className="absolute top-full inset-x-0 mt-2 z-40 rounded-xl border border-line bg-white text-ink dark:text-on-ink shadow-xl overflow-hidden text-start animate-in fade-in duration-150"
             >
               {suggestLoading && !hasSuggestions ? (
                 <div className="flex items-center justify-center gap-2 py-6 text-xs font-bold text-slate-500">
@@ -319,7 +315,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                   لا توجد نتائج مطابقة لـ "{searchTerm}"
                 </div>
               ) : (
-                <div className="max-h-[min(52dvh,340px)] overflow-y-auto overscroll-contain divide-y divide-line dark:divide-[#303832] p-2 text-start">
+                <div className="max-h-[min(52dvh,340px)] overflow-y-auto overscroll-contain divide-y divide-line p-2 text-start">
                   {/* قسم اللاعبين */}
                   {suggestions.players && suggestions.players.length > 0 && (
                     <div className="py-1.5">
@@ -332,7 +328,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                           key={`pl-${pl.id}`}
                           type="button"
                           onClick={() => handleSelectSuggestion('player', pl)}
-                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 dark:hover:bg-[#252B27] transition-colors cursor-pointer"
+                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="relative size-10 sm:size-11 shrink-0 overflow-hidden rounded-full border border-slate-200/80 bg-slate-100 grid place-items-center shadow-xs">
@@ -357,7 +353,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                             </div>
 
                             <div className="min-w-0 flex flex-col">
-                              <span className="text-sm font-black text-ink dark:text-on-ink group-hover:text-[#16834A] dark:group-hover:text-[#42D889] transition-colors truncate">
+                              <span className="text-sm font-black text-ink dark:text-on-ink group-hover:text-ink transition-colors truncate">
                                 {pl.name}
                               </span>
                               <span className="text-xs font-semibold text-slate-500 truncate mt-0.5">
@@ -388,7 +384,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                           key={`tm-${tm.id}`}
                           type="button"
                           onClick={() => handleSelectSuggestion('team', tm)}
-                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 dark:hover:bg-[#252B27] transition-colors cursor-pointer"
+                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="grid size-10 sm:size-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-sky-700 border border-sky-100 shadow-xs overflow-hidden">
@@ -430,7 +426,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                           key={`tour-${tour.id}`}
                           type="button"
                           onClick={() => handleSelectSuggestion('tournament', tour)}
-                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 dark:hover:bg-[#252B27] transition-colors cursor-pointer"
+                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="grid size-10 sm:size-11 shrink-0 place-items-center rounded-2xl bg-amber-50 text-amber-700 border border-amber-100 shadow-xs">
@@ -463,7 +459,7 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                           key={`std-${std.id}`}
                           type="button"
                           onClick={() => handleSelectSuggestion('stadium', std)}
-                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 dark:hover:bg-[#252B27] transition-colors cursor-pointer"
+                          className="group flex w-full items-center justify-between gap-3 rounded-lg p-2.5 sm:p-3 text-start hover:bg-paper-2 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="grid size-10 sm:size-11 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal-700 border border-teal-100 shadow-xs">
@@ -485,11 +481,11 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
                   )}
 
                   {/* تذييل زر البحث الكامل */}
-                  <div className="pt-2 pb-1 px-2 border-t border-line dark:border-[#303832]">
+                  <div className="pt-2 pb-1 px-2 border-t border-line">
                     <button
                       type="button"
                       onClick={handleSearch}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-ink dark:bg-[#252B27] hover:brightness-110 text-white py-2.5 text-xs font-black transition-colors cursor-pointer"
+                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-ink hover:brightness-110 text-white py-2.5 text-xs font-black transition-colors cursor-pointer"
                     >
                       <Search className="size-3.5" />
                       <span>عرض جميع النتائج لـ "{searchTerm}"</span>
@@ -501,7 +497,6 @@ export default function HeroSection({ theme = 'dark', onSearchSubmit, onToggleTh
           )}
         </div>
         <LocationChip />
-        <AchievementsSlider />
       </div>
     </section>
   )

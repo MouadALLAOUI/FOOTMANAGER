@@ -12,9 +12,9 @@ export default function MatchesHero() {
 
   return (
     <section className="relative overflow-hidden bg-band text-on-ink">
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 pb-16 pt-28 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-36">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 pb-16 pt-28 lg:grid-cols-12 lg:items-end lg:pb-16 lg:pt-36">
         <div className="lg:col-span-7">
-          <h1 className="text-5xl font-black leading-[1.05] sm:text-6xl lg:text-8xl">{t('matchesPage.hero.title')}</h1>
+          <h1 className="text-3xl font-black leading-[1.05] sm:text-4xl lg:text-6xl">{t('matchesPage.hero.title')}</h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-on-ink/80 lg:text-lg">{t('matchesPage.hero.subtitle')}</p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -37,7 +37,7 @@ export default function MatchesHero() {
           </div>
         </div>
 
-        <ImageSlot className="min-h-[300px] border-on-ink/30 bg-on-ink/5 text-on-ink/70 lg:col-span-5 lg:min-h-[420px] dark:bg-on-ink/5" />
+        <ImageSlot variant="kick" className="min-h-[300px] border-on-ink/30 bg-on-ink/5 text-on-ink/70 lg:col-span-5 lg:min-h-[420px] dark:bg-on-ink/5" />
       </div>
     </section>
   )

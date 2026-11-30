@@ -7,11 +7,11 @@ export default function AboutBenefits() {
   const items = t('about.benefits.items', { returnObjects: true }) || []
 
   return (
-    <section className="bg-band py-20 text-on-ink lg:py-28">
+    <section className="bg-band py-14 text-on-ink lg:py-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
           <header className="max-w-3xl">
-            <h2 className="text-4xl font-black leading-tight lg:text-6xl">{t('about.benefits.title')}</h2>
+            <h2 className="text-4xl font-black leading-tight lg:text-4xl">{t('about.benefits.title')}</h2>
             <p className="mt-4 text-base leading-relaxed text-on-ink/75 lg:text-lg">{t('about.benefits.subtitle')}</p>
           </header>
         </Reveal>
@@ -19,7 +19,7 @@ export default function AboutBenefits() {
         <div className="mt-14 grid gap-px bg-paper/15 md:grid-cols-2">
           {items.map((item, i) => (
             <Reveal key={item.title} delay={i * 90}>
-              <article className="group h-full bg-band p-8 transition-colors duration-300 hover:bg-lime hover:text-lime-ink lg:p-12">
+              <article className="group h-full bg-band p-6 transition-colors duration-300 hover:bg-lime hover:text-lime-ink lg:p-6">
                 <span className="text-sm font-black tabular-nums opacity-70">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-6 text-3xl font-black">{item.title}</h3>
                 <p className="mt-4 text-base leading-relaxed opacity-80">{item.description}</p>

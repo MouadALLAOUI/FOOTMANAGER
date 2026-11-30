@@ -8,7 +8,7 @@ export default function OpponentTeams({ teams, onEmptyAction, onChallenge }) {
   const { t } = useTranslation()
 
   return (
-    <section id="opponent-teams" className="scroll-mt-24 bg-paper pb-20 pt-20 text-ink dark:text-on-ink lg:pb-28 lg:pt-28">
+    <section id="opponent-teams" className="scroll-mt-24 bg-paper pb-14 pt-14 text-ink dark:text-on-ink lg:pb-14 lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
           <SectionHead index="03" title={t('matchesPage.teams.title')} subtitle={t('matchesPage.teams.subtitle')} />

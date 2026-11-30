@@ -5,6 +5,8 @@ import { useApi } from '../../hooks/useApi'
 import { useAuth } from '../../context/AuthContext'
 import { toast } from '../../components/ui/Toast/toastStore'
 import { toastApiError } from '../../lib/errors'
+import Reveal from '../matches/reveal'
+import SectionHead from '../matches/sectionHead'
 
 // Fans ask the featured tournament a question. Only questions an admin has approved are shown.
 export default function FanQuestions() {
@@ -45,56 +47,53 @@ export default function FanQuestions() {
   }
 
   return (
-    <section aria-labelledby="fan-questions-title" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <h2 id="fan-questions-title" className="text-xl font-black text-ink dark:text-on-ink sm:text-2xl">
-        اسأل عن {tournament.name}
-      </h2>
-      <p className="mt-1 text-sm text-muted dark:text-[#B2B9B3]">الأسئلة تُنشر بعد مراجعة الإدارة.</p>
+    <section aria-labelledby="fan-questions-title" className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:py-20">
+      <Reveal>
+        <SectionHead index="04" title={`اسأل عن ${tournament.name}`} subtitle="الأسئلة تُنشر بعد مراجعة الإدارة." />
+      </Reveal>
 
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <ul className="space-y-2">
+      <div className="mt-10 grid gap-px bg-line lg:grid-cols-12">
+        <ul className="bg-surface lg:col-span-7">
           {(questions || []).length === 0 ? (
-            <li className="rounded-2xl border border-line bg-white p-5 text-sm text-muted dark:border-[#303832] dark:bg-[#1B201D] dark:text-[#B2B9B3]">
-              لا توجد أسئلة منشورة بعد. كن أول من يسأل.
-            </li>
+            <li className="p-7 text-base text-muted">لا توجد أسئلة منشورة بعد. كن أول من يسأل.</li>
           ) : (
             questions.map((q) => (
-              <li key={q.id} className="rounded-2xl border border-line bg-white p-4 text-sm font-bold text-ink dark:border-[#303832] dark:bg-[#1B201D] dark:text-on-ink">
+              <li key={q.id} className="border-b border-line p-6 text-lg font-black leading-snug text-ink last:border-b-0 dark:text-on-ink">
                 {q.question}
               </li>
             ))
           )}
         </ul>
 
-        <div className="rounded-2xl border border-line bg-white p-5 dark:border-[#303832] dark:bg-[#1B201D]">
+        <div className="bg-band p-7 text-on-ink lg:col-span-5 lg:p-9">
           {user ? (
-            <form onSubmit={submit} className="space-y-3">
-              <label htmlFor="fan-question" className="block text-sm font-black text-ink dark:text-on-ink">
+            <form onSubmit={submit} className="space-y-4">
+              <label htmlFor="fan-question" className="block text-lg font-black">
                 سؤالك
               </label>
               <textarea
                 id="fan-question"
-                rows={3}
+                rows={4}
                 maxLength={300}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="مثال: متى تبدأ مباراة الدور الثاني؟"
-                className="w-full rounded-xl border border-line bg-white p-3 text-sm text-ink focus:border-ink focus:outline-none dark:border-[#303832] dark:bg-[#252B27] dark:text-on-ink"
+                className="w-full border-b-2 border-on-ink/50 bg-transparent p-2 text-base text-on-ink placeholder:text-on-ink/50 focus:border-lime focus:outline-none"
               />
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-muted dark:text-[#B2B9B3]">{text.length}/300</span>
+                <span className="text-sm font-bold tabular-nums text-on-ink/70">{text.length}/300</span>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-11 cursor-pointer rounded-xl bg-lime px-5 text-sm font-black text-lime-ink disabled:opacity-60"
+                  className="min-h-12 cursor-pointer bg-lime px-6 text-base font-black text-lime-ink transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-60 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
                 >
                   {busy ? 'جارٍ الإرسال…' : 'إرسال السؤال'}
                 </button>
               </div>
             </form>
           ) : (
-            <p className="text-sm font-bold text-muted dark:text-[#B2B9B3]">
-              <Link to="/login" className="font-black text-ink underline underline-offset-4 dark:text-on-ink">
+            <p className="text-base font-bold text-on-ink/85">
+              <Link to="/login" className="font-black text-lime underline underline-offset-4">
                 سجّل الدخول
               </Link>{' '}
               لترسل سؤالاً عن البطولة.

@@ -43,12 +43,12 @@ export default function RolesPaths() {
         <h2 id="roles-heading" className="text-3xl font-black leading-tight text-ink dark:text-on-ink lg:text-4xl">
           {t('landing.roles.title', 'ابدأ من دورك')}
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted dark:text-[#B2B9B3] lg:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-muted lg:text-base">
           {t('landing.roles.subtitle', 'كل طرف يجد مكانه وأدواته، واختر الدور الذي يناسبك.')}
         </p>
       </header>
 
-      <ul className="mt-10 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4 dark:border-[#303832] dark:bg-[#303832]">
+      <ul className="mt-10 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {ROLES.map(({ key, icon: Icon, to, title, description }) => (
           <li key={key} className="bg-surface">
             <Link
@@ -59,7 +59,7 @@ export default function RolesPaths() {
                 <Icon className="size-6" aria-hidden="true" />
               </span>
               <span className="text-xl font-black">{t(`landing.roles.${key}.title`, title)}</span>
-              <span className="text-sm leading-relaxed text-muted dark:text-[#B2B9B3]">
+              <span className="text-sm leading-relaxed text-muted">
                 {t(`landing.roles.${key}.description`, description)}
               </span>
               <span className="mt-auto text-sm font-black underline-offset-4 group-hover:underline">

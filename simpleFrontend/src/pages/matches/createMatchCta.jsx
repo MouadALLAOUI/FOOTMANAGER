@@ -8,12 +8,12 @@ export default function CreateMatchCta({ onCreate, onExplore }) {
   const { t } = useTranslation()
 
   return (
-    <section id="create-match" className="scroll-mt-24 bg-white pb-24 pt-20 lg:pb-32 lg:pt-28">
+    <section id="create-match" className="scroll-mt-24 bg-white pb-16 pt-14 lg:pb-32 lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <div className="grid gap-10 bg-band p-8 text-on-ink lg:grid-cols-12 lg:items-center lg:gap-14 lg:p-16">
+          <div className="grid gap-10 bg-band p-6 text-on-ink lg:grid-cols-12 lg:items-center lg:gap-14 lg:p-7">
             <div className="lg:col-span-6">
-              <h2 className="text-4xl font-black leading-[1.15] lg:text-6xl">{t('matchesPage.cta.title')}</h2>
+              <h2 className="text-4xl font-black leading-[1.15] lg:text-4xl">{t('matchesPage.cta.title')}</h2>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-on-ink/75 lg:text-lg">{t('matchesPage.cta.description')}</p>
 
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -36,7 +36,7 @@ export default function CreateMatchCta({ onCreate, onExplore }) {
               </div>
             </div>
 
-            <ImageSlot className="aspect-[4/3] border-on-ink/30 bg-on-ink/5 text-on-ink/70 lg:col-span-6 dark:bg-on-ink/5" />
+            <ImageSlot variant="trophy" className="aspect-[4/3] border-on-ink/30 bg-on-ink/5 text-on-ink/70 lg:col-span-6 dark:bg-on-ink/5" />
           </div>
         </Reveal>
       </div>

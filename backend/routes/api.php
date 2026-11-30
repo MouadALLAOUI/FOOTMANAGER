@@ -138,6 +138,7 @@ use App\Http\Controllers\Admin\AchievementController as AdminAchievementControll
 use App\Http\Controllers\Public\MediaProxyController;
 use App\Http\Controllers\Public\PlayerOfTheWeekController;
 use App\Http\Controllers\Public\VisitorLocationController;
+use App\Http\Controllers\Public\SiteVisitController;
 use App\Http\Controllers\StadiumController;
 use App\Http\Controllers\Terrain\BookingController;
 use App\Http\Controllers\Terrain\DirectBookingController;
@@ -273,6 +274,8 @@ Route::post('/tournaments/{tournament}/join', [TournamentRegistrationController:
     Route::get('/achievements', [PublicAchievementController::class, 'index']);
     Route::get('/player-of-the-week', [PlayerOfTheWeekController::class, 'show']);
     Route::get('/location/nearest', [VisitorLocationController::class, 'nearest'])->middleware('throttle:60,1');
+    Route::post('/visits', [SiteVisitController::class, 'store'])->middleware('throttle:30,1');
+    Route::get('/visits/summary', [SiteVisitController::class, 'summary'])->middleware('throttle:60,1');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/devices', [DeviceController::class, 'index']);

@@ -6,7 +6,7 @@ use App\Domains\Match\Enums\MatchStatus;
 use App\Domains\Match\Models\FootballMatch;
 use App\Domains\Match\Models\MatchEvent;
 use App\Domains\Player\Models\Player;
-use App\Domains\Player\Models\PlayerStatistic;
+use App\Domains\Player\Services\PlayerCareerTotals;
 use App\Domains\Shared\Base\Controller;
 use Illuminate\Http\JsonResponse;
 
@@ -63,17 +63,17 @@ class PlayerOfTheWeekController extends Controller
         }
 
         // Selection uses the last 7 days; the numbers shown are career totals, the same ones on the player profile.
-        $totals = PlayerStatistic::query()->where('user_id', $player->user_id)->first();
+        $totals = PlayerCareerTotals::for($player);
 
         return response()->json(['data' => [
             'id' => $player->id,
             'name' => $player->name,
-            'matches_played' => (int) ($totals->matches_played ?? 0),
+            'matches_played' => $totals['matches_played'],
             'position' => $player->position,
             'photo_url' => $player->photo_url,
             'team' => $player->team ? ['id' => $player->team->id, 'name' => $player->team->name, 'logo_url' => $player->team->logo_url] : null,
-            'goals' => (int) ($totals->goals ?? 0),
-            'assists' => (int) ($totals->assists ?? 0),
+            'goals' => $totals['goals'],
+            'assists' => $totals['assists'],
             'score' => $scores[$topId],
             'window_days' => self::WINDOW_DAYS,
         ]]);

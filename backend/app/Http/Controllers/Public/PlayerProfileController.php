@@ -11,6 +11,7 @@ use App\Domains\Match\Models\FootballMatch;
 use App\Domains\Match\Models\MatchEvent;
 use App\Domains\Match\Models\MatchLineup;
 use App\Domains\Player\Models\Player;
+use App\Domains\Player\Services\PlayerCareerTotals;
 use App\Domains\Shared\Base\Controller;
 use App\Domains\Team\Models\TeamMatchPlayer;
 use App\Domains\Tournament\Models\Tournament;
@@ -44,38 +45,11 @@ class PlayerProfileController extends Controller
         $playerModel->load(['team', 'user', 'playerProfile']);
         $profile = $playerModel->playerProfile;
 
-        // 1. Total Goals (verified from MatchEvent & TeamMatchPlayer)
-        $tournamentGoals = MatchEvent::query()
-            ->where('player_id', $playerModel->id)
-            ->whereIn('type', [MatchEventType::Goal, MatchEventType::PenaltyGoal])
-            ->whereHas('match', fn ($q) => $q->whereNotIn('status', [MatchStatus::Cancelled]))
-            ->count();
-
-        $friendlyGoals = (int) TeamMatchPlayer::query()
-            ->where('player_id', $playerModel->id)
-            ->whereHas('matchRequest', fn ($q) => $q->whereNotIn('status', ['cancelled', 'rejected']))
-            ->sum('goals');
-
-        $totalGoals = $tournamentGoals + $friendlyGoals;
-
-        // 2. Total Assists
-        $tournamentAssists = MatchEvent::query()
-            ->where(function ($q) use ($playerModel) {
-                $q->where('assist_player_id', $playerModel->id)
-                    ->orWhere(function ($sq) use ($playerModel) {
-                        $sq->where('player_id', $playerModel->id)
-                            ->where('type', MatchEventType::Assist);
-                    });
-            })
-            ->whereHas('match', fn ($q) => $q->whereNotIn('status', [MatchStatus::Cancelled]))
-            ->count();
-
-        $friendlyAssists = (int) TeamMatchPlayer::query()
-            ->where('player_id', $playerModel->id)
-            ->whereHas('matchRequest', fn ($q) => $q->whereNotIn('status', ['cancelled', 'rejected']))
-            ->sum('assists');
-
-        $totalAssists = $tournamentAssists + $friendlyAssists;
+        // Goals, assists and matches: shared with the star of the week so both show the same career numbers.
+        $career = PlayerCareerTotals::for($playerModel);
+        $totalGoals = $career["goals"];
+        $totalAssists = $career["assists"];
+        $totalMatchesPlayed = $career["matches_played"];
 
         // 3. Disciplinary Cards
         $yellowCards = MatchEvent::query()
@@ -95,30 +69,6 @@ class PlayerProfileController extends Controller
             })
             ->whereHas('match', fn ($q) => $q->whereNotIn('status', [MatchStatus::Cancelled]))
             ->count();
-
-        // 4. Total Matches Played
-        $tournamentMatchesFromLineup = MatchLineup::query()
-            ->where('player_id', $playerModel->id)
-            ->whereHas('match', fn ($q) => $q->whereNotIn('status', [MatchStatus::Cancelled]))
-            ->pluck('match_id')
-            ->filter();
-
-        $tournamentMatchesFromEvents = MatchEvent::query()
-            ->where('player_id', $playerModel->id)
-            ->whereHas('match', fn ($q) => $q->whereNotIn('status', [MatchStatus::Cancelled]))
-            ->pluck('match_id')
-            ->filter();
-
-        $uniqueTournamentMatchesCount = $tournamentMatchesFromLineup->merge($tournamentMatchesFromEvents)->unique()->count();
-
-        $friendlyMatchesCount = TeamMatchPlayer::query()
-            ->where('player_id', $playerModel->id)
-            ->where('played', true)
-            ->whereHas('matchRequest', fn ($q) => $q->whereNotIn('status', ['cancelled', 'rejected']))
-            ->distinct('match_request_id')
-            ->count('match_request_id');
-
-        $totalMatchesPlayed = $uniqueTournamentMatchesCount + $friendlyMatchesCount;
 
         // 5. Tournaments Participation & Active Tournaments
         $squadTournamentIds = TournamentSquadMember::query()

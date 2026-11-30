@@ -29,6 +29,7 @@
   --safe-top-offset: env(safe-area-inset-top, 0px);
   /* Approved Design System v1.0 — Light Mode Tokens */
   --bg-main: #F7F8F5;
+  --band-ink: #111313;
   --bg-card: #FFFFFF;
   --bg-secondary: #E9ECE7;
   --text-main: #111313;
@@ -68,14 +69,15 @@
 
 .dark {
   /* Approved Design System v1.0 — Dark Mode Tokens */
-  --bg-main: #101211;
-  --bg-card: #1B201D;
-  --bg-secondary: #252B27;
-  --text-main: #F5F7F2;
-  --text-muted: #B2B9B3;
-  --border-main: #303832;
-  --border-card: #303832;
-  --brand-lime: #D0FF38;
+  --bg-main: #141C17;
+  --band-ink: #22302A;
+  --bg-card: #1E2822;
+  --bg-secondary: #2A362F;
+  --text-main: #EEF4EC;
+  --text-muted: #AEBBB2;
+  --border-main: #3A4A40;
+  --border-card: #3A4A40;
+  --brand-lime: #C8F23A;
   --brand-lime-text: #101211;
   --btn-secondary-bg: #252B27;
   --btn-secondary-text: #F5F7F2;
@@ -104,6 +106,7 @@
   --color-muted: var(--text-muted);
   --color-line: var(--border-main);
   --color-on-ink: var(--btn-secondary-text);
+  --color-band: var(--band-ink);
   --color-paper: var(--bg-main);
   --color-paper-2: var(--bg-secondary);
 }

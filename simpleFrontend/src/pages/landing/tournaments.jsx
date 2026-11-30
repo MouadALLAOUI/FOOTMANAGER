@@ -3,30 +3,19 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import api from '../../api/client'
 import { useApi } from '../../hooks/useApi'
-import TournamentCard from '../../components/tournaments/TournamentCard'
+import TournamentCard from '../tournaments/list/tournamentCard'
 import { useSnapCarousel } from '../../hooks/useSnapCarousel'
 import { CarouselDots } from '../../components/Carousel'
 import { useVisitorCity } from '../../lib/visitorLocation'
+import Reveal from '../matches/reveal'
+import SectionHead from '../matches/sectionHead'
 
-function SkeletonCard() {
-  return (
-    <div className="h-full w-[82%] max-w-[320px] shrink-0 snap-start animate-pulse overflow-hidden rounded-3xl bg-slate-800/40 border border-slate-700/50 p-4 md:w-auto">
-      <div className="h-[170px] rounded-2xl bg-slate-700/50" />
-      <div className="space-y-3 p-3 pt-5">
-        <div className="h-5 w-3/4 rounded-full bg-slate-700/50" />
-        <div className="h-3 w-full rounded-full bg-slate-700/50" />
-        <div className="h-3 w-2/3 rounded-full bg-slate-700/50" />
-        <div className="h-10 w-full rounded-2xl bg-slate-700/50" />
-      </div>
-    </div>
-  )
-}
-
-export default function Tournaments({ theme = 'dark' }) {
+// Featured tournaments: open or ongoing ones only. The whole section is hidden when there are none.
+export default function Tournaments() {
   const { t } = useTranslation()
   // Shows the tournaments of the visitor's city when they chose one.
   const city = useVisitorCity()
-  const { data, loading } = useApi(
+  const { data } = useApi(
     () =>
       api
         .get('/v1/tournaments', { params: { per_page: 6, ...(city ? { city_id: city.id } : {}) } })
@@ -34,70 +23,53 @@ export default function Tournaments({ theme = 'dark' }) {
     [city?.id ?? null],
   )
 
-  // Only open or ongoing active tournaments
-  const tournaments = (data?.data || []).filter((tour) =>
-    ['open', 'ongoing', 'in_progress', 'registration_open'].includes(tour.status) ||
-    (!['completed', 'cancelled', 'draft'].includes(tour.status) && tour.status)
+  const tournaments = (data?.data || []).filter(
+    (tour) =>
+      ['open', 'ongoing', 'in_progress', 'registration_open'].includes(tour.status) ||
+      (!['completed', 'cancelled', 'draft'].includes(tour.status) && tour.status),
   )
 
   const { ref, count, active, goTo } = useSnapCarousel(tournaments)
-  const isDark = theme === 'dark' || document.documentElement.classList.contains('dark')
 
-  // Rule: If loading or no open/ongoing tournaments, hide section entirely (title, description, and space)
-  const hasTournaments = tournaments.length > 0
+  if (tournaments.length === 0) return null
 
   return (
-    <div id="tournaments-wrapper">
+    <section id="tournaments" aria-labelledby="featured-tournaments-heading" className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:py-20">
+      <Reveal>
+        <SectionHead
+          index="05"
+          title="بطولات مميزة"
+          subtitle="استكشف أحدث دوريات كرة القدم المحلية وسجّل فريقك للمنافسة على الألقاب الرسمية."
+          action={
+            <Link
+              to="/tournaments"
+              className="group inline-flex items-center gap-2 text-base font-black text-ink underline-offset-4 hover:underline dark:text-on-ink"
+            >
+              {t('landing.tournaments.all', 'عرض كافة البطولات')}
+              <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+            </Link>
+          }
+        />
+      </Reveal>
 
-
-      {/* Featured Tournaments Section: Disappears completely if 0 active tournaments */}
-      {hasTournaments && (
-        <section id="tournaments" aria-labelledby="featured-tournaments-heading" className="py-8 sm:py-12">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <header className="flex flex-wrap items-end justify-between gap-4 border-b pb-4 mb-6 border-line dark:border-[#303832]">
-              <div>
-                <h2
-                  id="featured-tournaments-heading"
-                  className="text-2xl sm:text-3xl font-black tracking-tight text-ink dark:text-on-ink"
-                >
-                  بطولات مميزة
-                </h2>
-                <p className="mt-1 text-xs sm:text-sm font-semibold text-muted dark:text-[#B2B9B3]">
-                  استكشف أحدث دوريات كرة القدم المحلية وسجّل فريقك للمنافسة على الألقاب الرسمية
-                </p>
-              </div>
-
-              <Link
-                to="/tournaments"
-                className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-black text-[#16834A] hover:text-ink dark:text-[#D0FF38] dark:hover:text-lime transition-colors"
-              >
-                <span>عرض كافة البطولات</span>
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
-              </Link>
-            </header>
-
-            {/* Tournaments Grid / Carousel */}
-            <div>
-              <div
-                ref={ref}
-                className="flex snap-x gap-6 overflow-x-auto no-scrollbar scroll-ps-2 px-2 pb-4 md:grid md:grid-cols-2 md:gap-7 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
-              >
-                {tournaments.map((tour) => (
-                  <div key={tour.id} className="h-full w-[82%] max-w-[320px] shrink-0 snap-start md:w-auto">
-                    <TournamentCard tournament={tour} />
-                  </div>
-                ))}
-              </div>
-
-              {count > 1 && (
-                <div className="mt-4 flex justify-center md:hidden">
-                  <CarouselDots count={count} active={active} onSelect={goTo} />
-                </div>
-              )}
+      <div className="mt-10">
+        <div
+          ref={ref}
+          className="flex snap-x gap-6 overflow-x-auto no-scrollbar scroll-ps-2 pb-4 md:grid md:grid-cols-2 md:gap-7 md:overflow-visible md:pb-0 lg:grid-cols-3"
+        >
+          {tournaments.map((tour) => (
+            <div key={tour.id} className="h-full w-[82%] max-w-[320px] shrink-0 snap-start md:w-auto">
+              <TournamentCard tour={tour} view="grid" />
             </div>
+          ))}
+        </div>
+
+        {count > 1 && (
+          <div className="mt-4 flex justify-center md:hidden">
+            <CarouselDots count={count} active={active} onSelect={goTo} />
           </div>
-        </section>
-      )}
-    </div>
+        )}
+      </div>
+    </section>
   )
 }

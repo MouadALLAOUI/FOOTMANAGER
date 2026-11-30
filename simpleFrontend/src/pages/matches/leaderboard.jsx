@@ -1,38 +1,24 @@
 import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChartLine } from '@fortawesome/free-solid-svg-icons'
 import LeaderboardRow from './leaderboardRow'
 import Reveal from './reveal'
+import SectionHead from './sectionHead'
 
 const gridClass =
-  'grid grid-cols-[auto_1fr_auto] items-center gap-3 px-5 md:grid-cols-[64px_minmax(0,1.3fr)_minmax(0,1fr)_88px_88px_88px_96px] md:gap-4 md:px-8'
+  'grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 md:grid-cols-[64px_minmax(0,1.3fr)_minmax(0,1fr)_88px_88px_88px_96px] md:gap-4 md:px-6'
 
 export default function Leaderboard({ rows }) {
   const { t } = useTranslation()
 
   return (
-    <section id="leaderboard" className="scroll-mt-24 bg-paper dark:bg-[#101211] text-ink dark:text-on-ink pt-[60px] pb-[70px] lg:pt-[80px] lg:pb-[90px]">
+    <section id="leaderboard" className="scroll-mt-24 bg-paper pb-14 pt-14 text-ink dark:text-on-ink lg:pb-14 lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <header className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-green-50 px-4 py-1.5 text-xs font-bold text-green-700">
-              <FontAwesomeIcon icon={faChartLine} className="size-3.5" />
-              {t('matchesPage.leaderboard.subtitle')}
-            </span>
-            <h2 className="mt-5 text-3xl font-black text-ink dark:text-on-ink lg:text-4xl">
-              {t('matchesPage.leaderboard.title')}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-500 lg:text-base">
-              {t('matchesPage.leaderboard.subtitle')}
-            </p>
-          </header>
+          <SectionHead index="04" title={t('matchesPage.leaderboard.title')} subtitle={t('matchesPage.leaderboard.subtitle')} />
         </Reveal>
 
         <Reveal className="mt-12">
-          <div className="overflow-hidden rounded-xl bg-white dark:bg-[#1B201D] border border-line dark:border-[#303832] text-ink dark:text-on-ink shadow-sm">
-            <div
-              className={`${gridClass} border-b border-line dark:border-[#303832] py-4 text-xs font-bold text-muted dark:text-[#B2B9B3]`}
-            >
+          <div className="overflow-hidden border border-line bg-white text-ink dark:text-on-ink">
+            <div className={`${gridClass} border-b-2 border-ink py-4 text-xs font-black text-muted dark:border-lime`}>
               <span>{t('matchesPage.leaderboard.rank')}</span>
               <span>{t('matchesPage.leaderboard.team')}</span>
               <span className="hidden md:block">{t('matchesPage.leaderboard.city')}</span>

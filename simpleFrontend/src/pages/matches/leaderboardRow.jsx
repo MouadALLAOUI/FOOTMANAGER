@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -6,51 +5,23 @@ import { faCrown, faFutbol, faMapPin, faMedal } from '@fortawesome/free-solid-sv
 import { useProfileModal } from '../../components/profile/ProfileModalContext'
 import TeamLogo from '../../components/profile/TeamLogo'
 
+// The top three rows get a flat tint and a rank badge; no gradients.
 const podium = {
-  1: {
-    badge: 'from-amber-300 to-amber-500',
-    ring: 'ring-amber-300',
-    row: 'bg-gradient-to-r from-amber-50 via-white to-emerald-50 shadow-[inset_0_0_0_1px_rgba(245,158,11,0.35)]',
-    text: 'text-amber-600',
-    medal: faCrown,
-  },
-  2: {
-    badge: 'from-slate-200 to-slate-400',
-    ring: 'ring-slate-300',
-    row: 'bg-gradient-to-r from-slate-50 via-white to-emerald-50 shadow-[inset_0_0_0_1px_rgba(148,163,184,0.45)]',
-    text: 'text-slate-500',
-    medal: faMedal,
-  },
-  3: {
-    badge: 'from-orange-300 to-orange-500',
-    ring: 'ring-orange-300',
-    row: 'bg-gradient-to-r from-orange-50 via-white to-emerald-50 shadow-[inset_0_0_0_1px_rgba(251,146,60,0.4)]',
-    text: 'text-orange-600',
-    medal: faMedal,
-  },
+  1: { badge: 'bg-lime text-lime-ink', row: 'bg-lime/15', medal: faCrown, text: 'text-ink dark:text-lime' },
+  2: { badge: 'bg-band text-on-ink', row: 'bg-paper-2', medal: faMedal, text: 'text-ink dark:text-on-ink' },
+  3: { badge: 'bg-band/70 text-on-ink', row: 'bg-paper-2/60', medal: faMedal, text: 'text-ink dark:text-on-ink' },
 }
 
-const accents = [
-  { color: '#059669', soft: 'bg-emerald-50 text-emerald-700' },
-  { color: '#ea580c', soft: 'bg-orange-50 text-orange-700' },
-  { color: '#2563eb', soft: 'bg-blue-50 text-blue-700' },
-  { color: '#7c3aed', soft: 'bg-violet-50 text-violet-700' },
-  { color: '#0284c7', soft: 'bg-sky-50 text-sky-700' },
-  { color: '#db2777', soft: 'bg-pink-50 text-pink-700' },
-]
-
 const gridClass =
-  'grid grid-cols-[auto_1fr_auto] items-center gap-3 px-5 py-4 md:grid-cols-[64px_minmax(0,1.3fr)_minmax(0,1fr)_88px_88px_88px_96px] md:gap-4 md:px-8'
+  'grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-4 md:grid-cols-[64px_minmax(0,1.3fr)_minmax(0,1fr)_88px_88px_88px_96px] md:gap-4 md:px-6'
 
 export default function LeaderboardRow({ row }) {
   const { t } = useTranslation()
   const { openTeam } = useProfileModal()
-  const accent = accents[row.id % accents.length]
   const top = podium[row.id]
   const clickable = row.team_id != null
 
-  const openThisTeam = () =>
-    openTeam({ id: row.team_id, name: row.name, city: row.city, logo_url: row.logo_url })
+  const openThisTeam = () => openTeam({ id: row.team_id, name: row.name, city: row.city, logo_url: row.logo_url })
 
   return (
     <div
@@ -74,22 +45,15 @@ export default function LeaderboardRow({ row }) {
             }
           : undefined
       }
-      className={`${gridClass} ${clickable ? 'cursor-pointer' : ''} transition-colors duration-300 ${
-        top ? `${top.row} ${top.ring} ring-1` : 'hover:bg-paper-2 dark:hover:bg-[#252B27]'
-      }`}
+      className={`${gridClass} border-b border-line transition-colors duration-300 last:border-b-0 ${
+        clickable ? 'cursor-pointer' : ''
+      } ${top ? top.row : 'hover:bg-paper-2'}`}
     >
       <div className="relative">
-        <span
-          className={`grid size-11 place-items-center rounded-lg bg-gradient-to-br text-sm font-black text-white shadow-md ${top ? top.badge : 'bg-slate-100 text-slate-500'}`}
-        >
+        <span className={`grid size-11 place-items-center text-sm font-black tabular-nums ${top ? top.badge : 'bg-paper-2 text-muted'}`}>
           {row.id}
         </span>
-        {top && (
-          <FontAwesomeIcon
-            icon={top.medal}
-            className={`absolute -top-2 -end-2 size-5 ${top.text}`}
-          />
-        )}
+        {top && <FontAwesomeIcon icon={top.medal} className={`absolute -top-2 -end-2 size-4 ${top.text}`} aria-hidden="true" />}
       </div>
 
       <div className="flex min-w-0 items-center gap-3">
@@ -106,24 +70,22 @@ export default function LeaderboardRow({ row }) {
             to={`/teams/${row.team_id}`}
             onClick={(e) => e.stopPropagation()}
             aria-label={row.name}
-            className={`grid size-11 shrink-0 place-items-center rounded-2xl transition-transform duration-300 ease-out hover:scale-110 ${accent.soft}`}
+            className="grid size-11 shrink-0 place-items-center border-2 border-ink text-ink focus-visible:outline-2 focus-visible:outline-lime dark:border-lime dark:text-lime"
           >
-            <FontAwesomeIcon icon={faFutbol} style={{ color: accent.color }} className="size-6" />
+            <FontAwesomeIcon icon={faFutbol} className="size-5" aria-hidden="true" />
           </Link>
         ) : (
-          <div
-            className={`grid size-11 shrink-0 place-items-center rounded-2xl transition-transform duration-300 ease-out hover:scale-110 ${accent.soft}`}
-          >
-            <FontAwesomeIcon icon={faFutbol} style={{ color: accent.color }} className="size-6" />
+          <div className="grid size-11 shrink-0 place-items-center border-2 border-ink text-ink dark:border-lime dark:text-lime">
+            <FontAwesomeIcon icon={faFutbol} className="size-5" aria-hidden="true" />
           </div>
         )}
         <div className="min-w-0">
-          <p className="truncate text-sm font-extrabold text-ink dark:text-on-ink">
+          <p className="truncate text-base font-black text-ink dark:text-on-ink">
             {clickable ? (
               <Link
                 to={`/teams/${row.team_id}`}
                 onClick={(e) => e.stopPropagation()}
-                className="hover:text-emerald-600 dark:hover:text-[#D0FF38] hover:underline transition-colors"
+                className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-lime"
               >
                 {row.name}
               </Link>
@@ -131,49 +93,36 @@ export default function LeaderboardRow({ row }) {
               row.name
             )}
           </p>
-          <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-muted dark:text-[#B2B9B3] md:hidden">
-            <FontAwesomeIcon icon={faMapPin} className="size-3 shrink-0 text-muted dark:text-[#B2B9B3]" />
+          <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted md:hidden">
+            <FontAwesomeIcon icon={faMapPin} className="size-3 shrink-0" aria-hidden="true" />
             <span className="truncate">{row.city}</span>
           </p>
         </div>
       </div>
 
-      <span className="hidden items-center gap-1.5 text-sm font-semibold text-muted dark:text-[#B2B9B3] md:flex">
-        <FontAwesomeIcon icon={faMapPin} className="size-3.5 text-muted dark:text-[#B2B9B3]" />
+      <span className="hidden items-center gap-2 text-sm font-semibold text-muted md:flex">
+        <FontAwesomeIcon icon={faMapPin} className="size-3.5" aria-hidden="true" />
         {row.city}
       </span>
 
-      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-on-ink md:block">
-        {row.played}
-      </span>
-      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-on-ink md:block">
-        {row.wins}
-      </span>
-      <span className="hidden text-center text-sm font-semibold tabular-nums text-slate-600 dark:text-on-ink md:block">
-        {row.goals}
-      </span>
+      <span className="hidden text-center text-sm font-semibold tabular-nums text-ink md:block dark:text-on-ink">{row.played}</span>
+      <span className="hidden text-center text-sm font-semibold tabular-nums text-ink md:block dark:text-on-ink">{row.wins}</span>
+      <span className="hidden text-center text-sm font-semibold tabular-nums text-ink md:block dark:text-on-ink">{row.goals}</span>
 
-      <span className="text-center text-base font-black tabular-nums text-green-600 dark:text-[#D0FF38]">{row.points}</span>
+      <span className="text-center text-xl font-black tabular-nums text-ink dark:text-lime">{row.points}</span>
 
-      <div className="col-span-3 mt-2.5 md:hidden">
-        <div className="flex items-center gap-3 rounded-2xl bg-slate-50 dark:bg-[#252B27] px-3 py-2 ring-1 ring-slate-100 dark:ring-[#303832]">
-          {[
-            { key: 'played', value: row.played },
-            { key: 'wins', value: row.wins },
-            { key: 'goals', value: row.goals },
-          ].map(({ key, value }, i) => (
-            <Fragment key={key}>
-              {i > 0 && <span className="text-[11px] text-slate-300 dark:text-[#303832]">·</span>}
-              <span className="flex min-w-0 items-baseline gap-1">
-                <span className="text-[13px] font-black tabular-nums text-ink dark:text-[#D0FF38]">{value}</span>
-                <span className="text-[11px] font-semibold text-muted dark:text-[#B2B9B3]">
-                  {t(`matchesPage.leaderboard.${key}`)}
-                </span>
-              </span>
-            </Fragment>
-          ))}
-        </div>
-      </div>
+      <dl className="col-span-3 mt-3 grid grid-cols-3 gap-2 md:hidden">
+        {[
+          { key: 'played', value: row.played },
+          { key: 'wins', value: row.wins },
+          { key: 'goals', value: row.goals },
+        ].map(({ key, value }) => (
+          <div key={key} className="bg-paper-2 px-3 py-2">
+            <dt className="text-xs font-semibold text-muted">{t(`matchesPage.leaderboard.${key}`)}</dt>
+            <dd className="text-base font-black tabular-nums text-ink dark:text-on-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }

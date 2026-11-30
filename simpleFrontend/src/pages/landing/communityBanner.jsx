@@ -1,70 +1,52 @@
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faFutbol } from '@fortawesome/free-solid-svg-icons'
 import { faFacebook, faInstagram } from '@fortawesome/free-brands-svg-icons'
 import { useSocialLinks } from '../../lib/socialLinks'
+import Reveal from '../matches/reveal'
 
-export default function CommunityBanner({ theme = 'dark' }) {
+export default function CommunityBanner() {
   const { t } = useTranslation()
   const socialLinks = useSocialLinks()
 
   return (
-    <section
-      aria-labelledby="community-banner-heading"
-      className="mx-auto w-full max-w-6xl px-4 sm:px-6 my-8 sm:my-12"
-    >
-      <div className="relative overflow-hidden rounded-xl bg-[#101211] border border-[#303832] px-6 py-8 sm:px-10 sm:py-10 shadow-xl">
-        {/* Subtle Decorative Soccer Ball Background Shapes */}
-        <FontAwesomeIcon
-          icon={faFutbol}
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-6 end-8 size-28 text-white/5"
-        />
-        <FontAwesomeIcon
-          icon={faFutbol}
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-8 start-10 size-20 text-white/5"
-        />
-
-        <div className="relative z-10 flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-start">
-          <div className="max-w-xl">
-            <h2
-              id="community-banner-heading"
-              className="text-xl sm:text-2xl lg:text-3xl font-black leading-[1.3] text-white"
-            >
+    <section aria-labelledby="community-banner-heading" className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:py-20">
+      <Reveal>
+        <div className="grid gap-8 border-t-[3px] border-ink pt-10 lg:grid-cols-12 lg:items-end dark:border-lime">
+          <div className="lg:col-span-7">
+            <h2 id="community-banner-heading" className="text-4xl font-black leading-tight text-ink dark:text-on-ink lg:text-6xl">
               {t('landing.footer.banner.title')}
             </h2>
-            <p className="mt-2 text-xs sm:text-sm lg:text-base leading-relaxed text-slate-200 font-medium">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted lg:text-lg">
               {t('landing.footer.banner.subtitle')}
             </p>
           </div>
 
-          <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
             {socialLinks.facebook && (
-            <a
-              href={socialLinks.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-12 sm:h-13 w-full sm:w-auto justify-center items-center gap-2.5 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-7 text-xs sm:text-sm font-black text-lime-ink shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98"
-            >
-              <FontAwesomeIcon icon={faFacebook} className="size-4" />
-              <span>{t('landing.footer.banner.facebook')}</span>
-            </a>
+              <a
+                href={socialLinks.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 items-center justify-center gap-3 bg-lime px-8 text-base font-black text-lime-ink transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+              >
+                <FontAwesomeIcon icon={faFacebook} className="size-5" aria-hidden="true" />
+                <span>{t('landing.footer.banner.facebook')}</span>
+              </a>
             )}
             {socialLinks.instagram && (
-            <a
-              href={socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-12 sm:h-13 w-full sm:w-auto justify-center items-center gap-2.5 rounded-lg border-2 border-white/30 hover:bg-white/10 px-7 text-xs sm:text-sm font-black text-white transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-98"
-            >
-              <FontAwesomeIcon icon={faInstagram} className="size-4" />
-              <span>{t('landing.footer.banner.instagram')}</span>
-            </a>
+              <a
+                href={socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 items-center justify-center gap-3 border-2 border-ink px-8 text-base font-black text-ink transition-colors duration-300 hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:border-on-ink dark:text-on-ink dark:hover:bg-on-ink dark:hover:text-band motion-reduce:transition-none"
+              >
+                <FontAwesomeIcon icon={faInstagram} className="size-5" aria-hidden="true" />
+                <span>{t('landing.footer.banner.instagram')}</span>
+              </a>
             )}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

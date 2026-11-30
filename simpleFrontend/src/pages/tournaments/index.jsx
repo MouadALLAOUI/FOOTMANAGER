@@ -6,6 +6,8 @@ import { useApi } from '../../hooks/useApi'
 import useSeo from '../../hooks/useSeo'
 import { Button, Empty, Pagination } from '../../components/dashboard/ui'
 import { matchesArabicSearch } from '../../lib/searchUtils'
+import SectionHead from '../matches/sectionHead'
+import Reveal from '../matches/reveal'
 import TournamentsHero from './list/hero'
 import FeaturedTournaments from './list/upcoming'
 import FilterBar from './list/filterBar'
@@ -50,6 +52,7 @@ export default function TournamentsIndex() {
   const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
+  const [view, setView] = useState('grid')
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -87,6 +90,17 @@ export default function TournamentsIndex() {
             open: tournaments.filter((x) => x.registration_open || x.status === 'open_for_registration').length,
           }
         : null,
+    [tournaments],
+  )
+
+  // Live counts for the status tabs, so the visitor sees how many tournaments sit behind each one.
+  const statusCounts = useMemo(
+    () => ({
+      all: tournaments.length,
+      upcoming: tournaments.filter((x) => x.status === 'open_for_registration' || x.status === 'registration_closed').length,
+      in_progress: tournaments.filter((x) => x.status === 'in_progress').length,
+      completed: tournaments.filter((x) => x.status === 'completed').length,
+    }),
     [tournaments],
   )
 
@@ -142,69 +156,55 @@ export default function TournamentsIndex() {
     setPage(1)
   }
 
+  const tickerNames = useMemo(() => tournaments.slice(0, 12).map((x) => x.name).filter(Boolean), [tournaments])
+
   return (
     <>
-      {/* SECTION 1 — HERO */}
-      <TournamentsHero stats={stats} />
+      <TournamentsHero stats={stats} names={tickerNames} />
 
-      <main id="main-content">
-        <div className="mx-auto mb-28 w-full max-w-[1400px] space-y-12 px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:space-y-16">
-          {/* SECTION 2 — FEATURED TOURNAMENTS (Auto-hidden if none qualify) */}
-          {!loading && !error && (
-            <FeaturedTournaments tournaments={featuredTournaments} />
-          )}
+      <main id="main-content" className="bg-paper">
+        <div className="mx-auto mb-24 w-full max-w-[1400px] space-y-20 px-5 py-16 sm:px-8 lg:space-y-28 lg:py-24">
+          {!loading && !error && <FeaturedTournaments tournaments={featuredTournaments} />}
 
-          {/* SECTION 3 — COMPLETE TOURNAMENTS DIRECTORY */}
           <section id="tournaments-directory" className="scroll-mt-24" aria-labelledby="directory-heading">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-black text-green-600">
-                  {t('public.tournaments.directoryEyebrow', 'دليل المسابقات')}
-                </p>
-                <h2 id="directory-heading" className="mt-1 text-2xl font-black text-slate-900 md:text-3xl">
-                  {t('public.tournaments.listTitle', 'دليل البطولات الكامل')}
-                </h2>
-                <p className="mt-1 text-xs font-semibold text-slate-500 sm:text-sm">
-                  {t('public.tournaments.subtitle', 'تابع البطولات الرسمية والنتائج والترتيبات')}
-                </p>
-              </div>
-              {!loading && !error && tournaments.length > 0 && (
-                <span className="rounded-full bg-green-50 px-3.5 py-1.5 text-xs font-black text-green-700 ring-1 ring-green-100">
-                  {t('public.tournaments.filters.results', { count: filtered.length })}
-                </span>
-              )}
-            </div>
+            <Reveal>
+              <SectionHead
+                index="02"
+                title={t('public.tournaments.listTitle', 'دليل البطولات الكامل')}
+                subtitle={t('public.tournaments.subtitle', 'تابع البطولات الرسمية والنتائج والترتيبات')}
+              />
+            </Reveal>
 
-            {loading ? (
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <CardSkeleton key={i} />
-                ))}
-              </div>
-            ) : error ? (
-              <div className="rounded-[24px] border border-dashed border-rose-200 bg-white p-8 text-center sm:p-12">
-                <Empty
-                  icon={SearchX}
-                  title={t('public.tournaments.loadError', 'تعذر تحميل البطولات')}
-                  description={t('public.tournaments.loadErrorDesc', 'تحقق من اتصالك ثم أعد المحاولة.')}
-                  action={
-                    <Button variant="primary" onClick={() => refetch()}>
-                      {t('common.retry', 'إعادة المحاولة')}
-                    </Button>
-                  }
-                />
-              </div>
-            ) : tournaments.length === 0 ? (
-              <div className="rounded-[24px] border border-dashed border-slate-200 bg-white p-8 text-center sm:p-12">
-                <Empty
-                  icon={Trophy}
-                  title={t('public.tournaments.empty', 'لا توجد بطولات منشورة بعد')}
-                  description={t('public.tournaments.emptyDesc', 'ستظهر البطولات العامة هنا بمجرد نشرها من اللجان المنظمة.')}
-                />
-              </div>
-            ) : (
-              <>
-                <div className="mb-6">
+            <div className="mt-8">
+              {loading ? (
+                <div className={view === 'grid' ? 'grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3' : ''}>
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <CardSkeleton key={i} view={view} />
+                  ))}
+                </div>
+              ) : error ? (
+                <div className="border border-dashed border-ink/25 p-8 text-center sm:p-12">
+                  <Empty
+                    icon={SearchX}
+                    title={t('public.tournaments.loadError', 'تعذر تحميل البطولات')}
+                    description={t('public.tournaments.loadErrorDesc', 'تحقق من اتصالك ثم أعد المحاولة.')}
+                    action={
+                      <Button variant="primary" onClick={() => refetch()}>
+                        {t('common.retry', 'إعادة المحاولة')}
+                      </Button>
+                    }
+                  />
+                </div>
+              ) : tournaments.length === 0 ? (
+                <div className="border border-dashed border-ink/25 p-8 text-center sm:p-12">
+                  <Empty
+                    icon={Trophy}
+                    title={t('public.tournaments.empty', 'لا توجد بطولات منشورة بعد')}
+                    description={t('public.tournaments.emptyDesc', 'ستظهر البطولات العامة هنا بمجرد نشرها من اللجان المنظمة.')}
+                  />
+                </div>
+              ) : (
+                <>
                   <FilterBar
                     search={searchInput}
                     onSearch={setSearchInput}
@@ -215,51 +215,60 @@ export default function TournamentsIndex() {
                     locationOptions={locationOptions}
                     activeCount={activeCount}
                     onReset={resetFilters}
+                    statusCounts={statusCounts}
+                    view={view}
+                    onView={setView}
                   />
-                </div>
 
-                {filtered.length === 0 ? (
-                  <div className="rounded-[24px] border border-dashed border-slate-200 bg-white p-8 text-center sm:p-12">
-                    <Empty
-                      icon={SearchX}
-                      title={t('public.tournaments.noResults', 'لا توجد بطولات تطابق بحثك')}
-                      description={t('public.tournaments.noResultsDesc', 'جرّب تعديل البحث أو مسح بعض الفلاتر.')}
-                      action={
-                        <Button variant="outline" onClick={resetFilters}>
-                          {t('public.tournaments.filters.reset', 'مسح الفلاتر')}
-                        </Button>
-                      }
-                    />
-                  </div>
-                ) : (
-                  <>
-                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                  <p className="mt-8 text-sm font-black text-muted" aria-live="polite">
+                    {t('public.tournaments.filters.results', { count: filtered.length })}
+                  </p>
+
+                  {filtered.length === 0 ? (
+                    <div className="mt-6 border border-dashed border-ink/25 p-8 text-center sm:p-12">
+                      <Empty
+                        icon={SearchX}
+                        title={t('public.tournaments.noResults', 'لا توجد بطولات تطابق بحثك')}
+                        description={t('public.tournaments.noResultsDesc', 'جرّب تعديل البحث أو مسح بعض الفلاتر.')}
+                        action={
+                          <Button variant="outline" onClick={resetFilters}>
+                            {t('public.tournaments.filters.reset', 'مسح الفلاتر')}
+                          </Button>
+                        }
+                      />
+                    </div>
+                  ) : view === 'grid' ? (
+                    <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                       {pageItems.map((tour) => (
-                        <TournamentCard key={tour.id} tour={tour} />
+                        <TournamentCard key={tour.id} tour={tour} view="grid" />
                       ))}
                     </div>
-                    {filtered.length > PER_PAGE && (
-                      <div className="mt-8">
-                        <Pagination
-                          bare
-                          page={safePage}
-                          lastPage={lastPage}
-                          total={filtered.length}
-                          perPage={PER_PAGE}
-                          onChange={setPage}
-                        />
-                      </div>
-                    )}
-                  </>
-                )}
-              </>
-            )}
+                  ) : (
+                    <div className="mt-4 border-t-2 border-ink dark:border-on-ink">
+                      {pageItems.map((tour) => (
+                        <TournamentCard key={tour.id} tour={tour} view="list" />
+                      ))}
+                    </div>
+                  )}
+
+                  {filtered.length > PER_PAGE && (
+                    <div className="mt-10">
+                      <Pagination
+                        bare
+                        page={safePage}
+                        lastPage={lastPage}
+                        total={filtered.length}
+                        perPage={PER_PAGE}
+                        onChange={setPage}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           </section>
 
-          {/* SECTION 4 — ORGANIZER / ASSOCIATION MARKETING */}
           <OrganizerSection />
-
-          {/* SECTION 5 — FINAL CALL TO ACTION */}
           <FinalCta />
         </div>
       </main>

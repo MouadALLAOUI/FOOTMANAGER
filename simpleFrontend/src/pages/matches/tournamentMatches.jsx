@@ -5,21 +5,19 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowLeft,
   faCalendarDays,
-  faCheck,
   faClock,
   faMapPin,
   faShareNodes,
   faSpinner,
-  faTrophy,
 } from '@fortawesome/free-solid-svg-icons'
 import { shareOrDownloadMatchCard } from '../../lib/cardExportUtils'
 import api from '../../api/client'
 import { useApi } from '../../hooks/useApi'
 import { matchDay, formatTime } from '../../lib/adapters'
 import TeamLogo from '../../components/profile/TeamLogo'
-import { useToast } from '../../components/ui/Toast'
 import Carousel from '../../components/Carousel'
 import Reveal from './reveal'
+import SectionHead from './sectionHead'
 
 function ShareButton({ cardRef, title, text, t }) {
   const [sharing, setSharing] = useState(false)
@@ -30,7 +28,7 @@ function ShareButton({ cardRef, title, text, t }) {
     const shareUrl = window.location.href
     const cleanName = (title || 'tournament-match')
       .toLowerCase()
-      .replace(/[^a-z0-9\u0600-\u06FF]/gi, '-')
+      .replace(/[^a-z0-9؀-ۿ]/gi, '-')
       .replace(/-+/g, '-')
 
     try {
@@ -52,14 +50,28 @@ function ShareButton({ cardRef, title, text, t }) {
       type="button"
       onClick={handleShare}
       disabled={sharing}
-      className="no-share-capture mx-auto inline-flex items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-5 py-2 text-xs font-black text-lime-ink hover:brightness-105 shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-95 disabled:opacity-75 cursor-pointer"
+      className="no-share-capture inline-flex cursor-pointer items-center justify-center gap-2 bg-lime px-5 py-2.5 text-xs font-black text-lime-ink transition-transform duration-300 active:scale-95 disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
     >
-      <FontAwesomeIcon
-        icon={sharing ? faSpinner : faShareNodes}
-        className={`size-3.5 ${sharing ? 'animate-spin' : ''}`}
-      />
+      <FontAwesomeIcon icon={sharing ? faSpinner : faShareNodes} className={`size-3.5 ${sharing ? 'animate-spin' : ''}`} aria-hidden="true" />
       <span>{sharing ? t('landing.liveNext.sharing') : t('landing.liveNext.share')}</span>
     </button>
+  )
+}
+
+function Side({ id, name, team }) {
+  const body = (
+    <>
+      <div className="grid size-20 place-items-center rounded-full border-2 border-lime bg-paper p-2 transition-transform duration-300">
+        <TeamLogo team={team} name={name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
+      </div>
+      <span className="bidi-plaintext max-w-[130px] truncate text-center text-sm font-black text-on-ink">{name || '—'}</span>
+    </>
+  )
+  if (id == null) return <div className="flex flex-col items-center gap-3 text-center">{body}</div>
+  return (
+    <Link to={`/teams/${id}`} className="flex flex-col items-center gap-3 text-center focus-visible:outline-2 focus-visible:outline-lime">
+      {body}
+    </Link>
   )
 }
 
@@ -73,86 +85,23 @@ function TournamentMatchCard({ fixture }) {
   return (
     <article
       ref={cardRef}
-      className="group relative flex w-[88%] max-w-[360px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-[#303832] bg-[#101211] p-5 text-white shadow-xl transition-[color,background-color,border-color,opacity,transform,box-shadow]"
+      className="group relative flex w-[88%] max-w-[300px] shrink-0 snap-start flex-col justify-between rounded-2xl bg-on-ink/5 p-6 text-on-ink"
     >
       <div>
-        {/* Top Header */}
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/10 px-3.5 py-1 text-[11px] font-black text-amber-400 ring-1 ring-amber-400/25">
-            <span>{t('landing.liveNext.upNext')}</span>
+          <span className="bg-lime px-3 py-1 text-xs font-black text-lime-ink">{t('landing.liveNext.upNext')}</span>
+          <span className="truncate text-end text-xs font-bold text-on-ink/70 bidi-plaintext">
+            {t('landing.liveNext.tournament')}: {tournament?.name || '—'}
           </span>
-          <div className="flex min-w-0 items-center gap-1.5 text-end text-[11px] font-extrabold text-slate-300">
-            <FontAwesomeIcon icon={faTrophy} className="size-3 shrink-0 text-amber-400" />
-            <span className="truncate bidi-plaintext">
-              {t('landing.liveNext.tournament')}: {tournament?.name || '—'}
-            </span>
-          </div>
         </div>
 
-        {/* Divider */}
-        <div className="my-5 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-
-        {/* Teams Matchup Section */}
-        <div className="relative grid grid-cols-2 items-center gap-4 py-2">
-          {/* Vertical Divider with VS Badge in Middle */}
-          <div className="pointer-events-none absolute inset-y-0 start-1/2 -translate-x-1/2 flex flex-col items-center justify-center">
-            <div className="h-full w-px bg-white/10" />
-            <span className="absolute z-10 rounded-xl bg-[#142320] px-3 py-1.5 text-xs font-black text-amber-400 shadow-xl ring-1 ring-white/15">
-              VS
-            </span>
-          </div>
-
-          {/* Home Team */}
-          {home?.id != null ? (
-            <Link
-              to={`/teams/${home.id}`}
-              className="flex flex-col items-center gap-3 pe-5 text-center hover:underline"
-            >
-              <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
-                <TeamLogo team={home} name={home?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
-              </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
-                {home?.name || '—'}
-              </span>
-            </Link>
-          ) : (
-            <div className="flex flex-col items-center gap-3 pe-5 text-center">
-              <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
-                <TeamLogo team={home} name={home?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
-              </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
-                {home?.name || '—'}
-              </span>
-            </div>
-          )}
-
-          {/* Away Team */}
-          {away?.id != null ? (
-            <Link
-              to={`/teams/${away.id}`}
-              className="flex flex-col items-center gap-3 ps-5 text-center hover:underline"
-            >
-              <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
-                <TeamLogo team={away} name={away?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
-              </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
-                {away?.name || '—'}
-              </span>
-            </Link>
-          ) : (
-            <div className="flex flex-col items-center gap-3 ps-5 text-center">
-              <div className="grid size-20 place-items-center rounded-full bg-white p-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] ring-2 ring-emerald-500/40 transition-transform duration-300 group-hover:scale-105">
-                <TeamLogo team={away} name={away?.name} className="size-16" rounded="rounded-full" fontSize="text-lg" />
-              </div>
-              <span className="bidi-plaintext max-w-[130px] truncate text-center text-xs font-extrabold text-white">
-                {away?.name || '—'}
-              </span>
-            </div>
-          )}
+        <div className="my-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-y border-on-ink/15 py-6">
+          <Side id={home?.id} name={home?.name} team={home} />
+          <span className="text-2xl font-black text-lime">VS</span>
+          <Side id={away?.id} name={away?.name} team={away} />
         </div>
 
-        {/* Glowing Share Button */}
-        <div className="mt-5 flex justify-center">
+        <div className="flex justify-center">
           <ShareButton
             cardRef={cardRef}
             title={`${tournament?.name || 'Match'}: ${home?.name || ''} vs ${away?.name || ''}`}
@@ -162,42 +111,36 @@ function TournamentMatchCard({ fixture }) {
         </div>
       </div>
 
-      {/* Match Details Box */}
-      <div className="mt-5">
-        <div className="rounded-xl border border-white/10 bg-black/50 p-3">
-          <p className="mb-2 text-center text-[10px] font-extrabold text-slate-400">
-            {t('landing.liveNext.matchDetails')}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-300">
-            {fixture.scheduled_at && (
-              <>
-                <span className="flex items-center gap-1.5">
-                  <FontAwesomeIcon icon={faCalendarDays} className="size-3.5 text-slate-400" />
-                  <span className="">{matchDay(fixture.scheduled_at, i18n.language)}</span>
-                </span>
-                <span className="flex items-center gap-1.5 tabular-nums">
-                  <FontAwesomeIcon icon={faClock} className="size-3.5 text-slate-400" />
-                  <span>{formatTime(fixture.scheduled_at)}</span>
-                </span>
-              </>
-            )}
-            {fixture.stadium && (
-              <span className="flex min-w-0 items-center gap-1.5">
-                <FontAwesomeIcon icon={faMapPin} className="size-3.5 shrink-0 text-slate-400" />
-                <span className="bidi-plaintext truncate">
-                  {t('landing.liveNext.venue')}: {fixture.stadium.name}
-                </span>
+      <div className="mt-6 space-y-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-on-ink/80">
+          {fixture.scheduled_at && (
+            <>
+              <span className="flex items-center gap-2">
+                <FontAwesomeIcon icon={faCalendarDays} className="size-3.5 text-lime" aria-hidden="true" />
+                {matchDay(fixture.scheduled_at, i18n.language)}
               </span>
-            )}
-          </div>
+              <span className="flex items-center gap-2 tabular-nums">
+                <FontAwesomeIcon icon={faClock} className="size-3.5 text-lime" aria-hidden="true" />
+                {formatTime(fixture.scheduled_at)}
+              </span>
+            </>
+          )}
+          {fixture.stadium && (
+            <span className="flex min-w-0 items-center gap-2">
+              <FontAwesomeIcon icon={faMapPin} className="size-3.5 shrink-0 text-lime" aria-hidden="true" />
+              <span className="bidi-plaintext truncate">
+                {t('landing.liveNext.venue')}: {fixture.stadium.name}
+              </span>
+            </span>
+          )}
         </div>
 
         <Link
           to={`/tournaments/${tournament?.slug || tournament?.id || ''}`}
-          className="no-share-capture mt-3 flex items-center justify-center gap-2 py-1.5 text-xs font-bold text-emerald-400 transition-colors hover:text-emerald-300"
+          className="no-share-capture flex items-center justify-center gap-2 py-1.5 text-xs font-black text-lime underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-lime"
         >
           <span>{t('landing.liveNext.viewTournament')}</span>
-          <FontAwesomeIcon icon={faArrowLeft} className="size-3 ltr:rotate-180" />
+          <FontAwesomeIcon icon={faArrowLeft} className="size-3 ltr:rotate-180" aria-hidden="true" />
         </Link>
       </div>
     </article>
@@ -205,35 +148,25 @@ function TournamentMatchCard({ fixture }) {
 }
 
 function SkeletonCard() {
-  return (
-    <div className="h-[380px] w-[88%] max-w-[360px] shrink-0 snap-start animate-pulse rounded-[32px] border border-white/10 bg-[#0c1815]/60 shadow-lg" />
-  )
+  return <div className="h-[380px] w-[88%] max-w-[360px] shrink-0 snap-start animate-pulse bg-on-ink/5" />
 }
 
 export default function TournamentMatches() {
   const { t } = useTranslation()
-  const { data, loading } = useApi(() =>
-    api.get('/v1/live-tournament-matches').then((r) => r.data?.data)
-  )
+  const { data, loading } = useApi(() => api.get('/v1/live-tournament-matches').then((r) => r.data?.data))
 
   const upcomingMatches = data?.upcoming || (data?.next ? [data.next] : [])
 
   return (
-    <section id="tournament-matches" className="scroll-mt-24 bg-[#0a1513] py-[100px] lg:py-[120px] text-white">
+    <section id="tournament-matches" className="scroll-mt-24 bg-band py-14 text-on-ink lg:py-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <header className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 px-4 py-1.5 text-xs font-bold text-emerald-400 ring-1 ring-emerald-500/30">
-              <FontAwesomeIcon icon={faTrophy} className="size-3.5 text-amber-400" />
-              {t('matchesPage.tournamentMatches.badge')}
-            </span>
-            <h2 className="mt-5 text-3xl font-black text-ink dark:text-on-ink lg:text-4xl">
-              {t('matchesPage.tournamentMatches.title')}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400 lg:text-base">
-              {t('matchesPage.tournamentMatches.subtitle')}
-            </p>
-          </header>
+          <SectionHead
+            tone="dark"
+            index="02"
+            title={t('matchesPage.tournamentMatches.title')}
+            subtitle={t('matchesPage.tournamentMatches.subtitle')}
+          />
         </Reveal>
 
         <Reveal className="mt-12">
@@ -250,14 +183,9 @@ export default function TournamentMatches() {
               ))}
             </Carousel>
           ) : (
-            <div className="flex flex-col items-center rounded-3xl border border-dashed border-white/10 bg-black/30 px-6 py-16 text-center">
-              <span className="grid size-16 place-items-center rounded-3xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
-                <FontAwesomeIcon icon={faTrophy} className="size-7 text-amber-400" />
-              </span>
-              <p className="mt-4 text-base font-bold text-slate-200">
-                {t('matchesPage.tournamentMatches.emptyTitle')}
-              </p>
-              <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-400">
+            <div className="flex flex-col items-center border border-dashed border-on-ink/25 px-6 py-16 text-center">
+              <p className="text-xl font-black">{t('matchesPage.tournamentMatches.emptyTitle')}</p>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-on-ink/70">
                 {t('matchesPage.tournamentMatches.emptyDescription')}
               </p>
             </div>

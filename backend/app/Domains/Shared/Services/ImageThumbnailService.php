@@ -47,14 +47,9 @@ class ImageThumbnailService
         ?int $width = null,
         ?int $height = null
     ): ?array {
-        if (preg_match('/^data:image\/(\w+);base64,/', $base64Data, $type)) {
+        // The client's MIME label is never trusted: it is only stripped. The file type comes from the bytes.
+        if (preg_match('/^data:[^,;]*;base64,/', $base64Data)) {
             $base64Data = substr($base64Data, strpos($base64Data, ',') + 1);
-            $extension = strtolower($type[1]);
-            if ($extension === 'jpeg') {
-                $extension = 'jpg';
-            }
-        } else {
-            $extension = 'jpg';
         }
 
         $decoded = base64_decode($base64Data, true);
@@ -62,6 +57,13 @@ class ImageThumbnailService
             return null;
         }
 
+        $detected = @getimagesizefromstring($decoded);
+        $allowed = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
+        if ($detected === false || ! isset($allowed[$detected[2]])) {
+            return null;
+        }
+
+        $extension = $allowed[$detected[2]];
         $name = uniqid('img_', true) . '.' . $extension;
         $path = $directory . '/' . $name;
 

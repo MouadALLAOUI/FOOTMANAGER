@@ -1,144 +1,42 @@
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faFutbol, faMagnifyingGlass, faPlus } from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass, faPlus } from '@fortawesome/free-solid-svg-icons'
+import ImageSlot from '../../components/public/ImageSlot'
 import Reveal from './reveal'
-
-function KickoffIllustration() {
-  return (
-    <svg
-      viewBox="0 0 560 340"
-      fill="none"
-      aria-hidden="true"
-      className="w-full drop-shadow-[0_30px_70px_rgba(2,6,23,0.5)]"
-    >
-      <defs>
-        <linearGradient id="kickoffPitch" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#065f46" />
-          <stop offset="100%" stopColor="#022c22" />
-        </linearGradient>
-        <linearGradient id="kickoffStripe" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.01" />
-        </linearGradient>
-        <radialGradient id="kickoffGlow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0%" stopColor="#4ade80" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#4ade80" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="280" cy="320" rx="250" ry="22" fill="#000000" opacity="0.45" />
-      <ellipse cx="280" cy="316" rx="180" ry="13" fill="#000000" opacity="0.3" />
-
-      <ellipse cx="280" cy="250" rx="290" ry="150" fill="url(#kickoffGlow)" />
-
-      <path d="M70,120 L490,120 L560,330 L0,330 Z" fill="url(#kickoffPitch)" />
-      <path d="M70,120 L490,120 L560,330 L0,330 Z" stroke="#ffffff" strokeWidth="2.5" opacity="0.6" />
-
-      <g stroke="#ffffff" strokeWidth="2.5" opacity="0.45">
-        <path d="M280,120 L280,330" />
-        <ellipse cx="280" cy="230" rx="92" ry="30" />
-        <path d="M130,120 L130,170 L430,170 L430,120" />
-        <path d="M195,330 L195,280 L365,280 L365,330" />
-      </g>
-
-      <g opacity="0.35">
-        <rect x="-40" y="170" width="640" height="46" fill="url(#kickoffStripe)" />
-        <rect x="-40" y="270" width="640" height="46" fill="url(#kickoffStripe)" />
-      </g>
-
-      <g fill="#0b1220">
-        <g transform="translate(178,196)">
-          <circle cx="0" cy="-52" r="15" />
-          <path d="M-17,-36 C-19,-12 -12,-4 -4,-4 L4,-4 C12,-4 19,-12 17,-36 L10,-38 C8,-16 2,-10 0,-10 C-2,-10 -8,-16 -10,-38 Z" />
-          <path d="M-10,0 L-14,38 L-4,34 L0,10 L4,34 L14,38 L10,0 Z" />
-          <path d="M-4,-4 L0,-10 L4,-4 Z" />
-        </g>
-
-        <g transform="translate(382,196) scale(-1,1)">
-          <circle cx="0" cy="-52" r="15" />
-          <path d="M-17,-36 C-19,-12 -12,-4 -4,-4 L4,-4 C12,-4 19,-12 17,-36 L10,-38 C8,-16 2,-10 0,-10 C-2,-10 -8,-16 -10,-38 Z" />
-          <path d="M-10,0 L-14,38 L-4,34 L0,10 L4,34 L14,38 L10,0 Z" />
-          <path d="M-4,-4 L0,-10 L4,-4 Z" />
-        </g>
-      </g>
-
-      <g transform="translate(280,272)">
-        <circle r="11" fill="#ffffff" />
-        <path d="M-3,-6 L3,-6 L0,5 Z" fill="#0b1220" />
-        <path d="M-9,2 L-2,-2 L-6,8 Z" fill="#0b1220" />
-        <path d="M9,2 L2,-2 L6,8 Z" fill="#0b1220" />
-      </g>
-    </svg>
-  )
-}
 
 export default function CreateMatchCta({ onCreate, onExplore }) {
   const { t } = useTranslation()
 
   return (
-    <section id="create-match" className="scroll-mt-24 bg-white pb-48 pt-[40px] lg:pb-40">
+    <section id="create-match" className="scroll-mt-24 bg-white pb-16 pt-14 lg:pb-32 lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-xl bg-[#101211] border border-[#303832] px-8 py-10 shadow-xl lg:px-[60px] lg:py-[50px]">
-            <div
-              aria-hidden="true"
-              className="animate-gradient-move pointer-events-none absolute -inset-24 bg-[radial-gradient(55%_70%_at_15%_20%,rgba(34,197,94,0.22),transparent_60%),radial-gradient(45%_60%_at_90%_85%,rgba(16,185,129,0.18),transparent_60%)]"
-            />
-            <svg
-              className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05]"
-              viewBox="0 0 1440 400"
-              preserveAspectRatio="xMidYMid slice"
-              fill="none"
-              aria-hidden="true"
-            >
-              <g stroke="#ffffff" strokeWidth="2">
-                <line x1="0" y1="200" x2="1440" y2="200" />
-                <line x1="720" y1="0" x2="720" y2="400" />
-                <circle cx="720" cy="200" r="120" />
-                <rect x="140" y="70" width="220" height="260" />
-                <rect x="1080" y="70" width="220" height="260" />
-              </g>
-            </svg>
+          <div className="grid gap-10 bg-band p-6 text-on-ink lg:grid-cols-12 lg:items-center lg:gap-14 lg:p-7">
+            <div className="lg:col-span-6">
+              <h2 className="text-4xl font-black leading-[1.15] lg:text-4xl">{t('matchesPage.cta.title')}</h2>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-on-ink/75 lg:text-lg">{t('matchesPage.cta.description')}</p>
 
-            <div className="relative flex flex-col items-center gap-12 lg:flex-row">
-              <div className="w-full text-center lg:w-[55%] lg:text-start">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-green-300 ring-1 ring-white/15">
-                  <FontAwesomeIcon icon={faFutbol} className="size-3.5" />
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={onCreate}
+                  className="flex h-14 cursor-pointer items-center justify-center gap-3 bg-lime px-8 text-base font-black text-lime-ink transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                >
+                  <FontAwesomeIcon icon={faPlus} className="size-5" aria-hidden="true" />
+                  {t('matchesPage.cta.create')}
+                </button>
+                <button
+                  type="button"
+                  onClick={onExplore}
+                  className="flex h-14 cursor-pointer items-center justify-center gap-3 border-2 border-on-ink/40 px-8 text-base font-black text-on-ink transition-[transform,border-color,color] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:border-lime hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                >
+                  <FontAwesomeIcon icon={faMagnifyingGlass} className="size-5" aria-hidden="true" />
                   {t('matchesPage.cta.explore')}
-                </span>
-                <h2 className="mt-5 text-3xl font-black leading-[1.25] text-white lg:text-[42px]">
-                  {t('matchesPage.cta.title')}
-                </h2>
-                <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-300 lg:text-base">
-                  {t('matchesPage.cta.description')}
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                  <button
-                    type="button"
-                    onClick={onCreate}
-                    className="btn-ripple flex h-[54px] items-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-8 text-sm font-black text-lime-ink hover:brightness-105 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:translate-y-0"
-                  >
-                    <FontAwesomeIcon icon={faPlus} className="size-4" />
-                    {t('matchesPage.cta.create')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onExplore}
-                    className="flex h-[54px] items-center gap-2 rounded-lg border-2 border-white/40 px-8 text-sm font-black text-white hover:bg-white/10 transition-[color,background-color,border-color,opacity,transform,box-shadow] active:translate-y-0"
-                  >
-                    <FontAwesomeIcon icon={faMagnifyingGlass} className="size-4" />
-                    {t('matchesPage.cta.explore')}
-                  </button>
-                </div>
-              </div>
-
-              <div className="w-full lg:w-[45%]">
-                <div className="animate-float mx-auto w-full max-w-[520px]">
-                  <KickoffIllustration />
-                </div>
+                </button>
               </div>
             </div>
+
+            <ImageSlot variant="trophy" className="aspect-[4/3] border-on-ink/30 bg-on-ink/5 text-on-ink/70 lg:col-span-6 dark:bg-on-ink/5" />
           </div>
         </Reveal>
       </div>

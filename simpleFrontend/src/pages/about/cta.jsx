@@ -8,44 +8,30 @@ export default function AboutCta() {
   const { t } = useTranslation()
 
   return (
-    <section className="bg-[#f6f7fb] pb-[140px] pt-[100px] lg:pb-[160px] lg:pt-[120px]">
+    <section className="bg-paper pb-16 pt-14 lg:pb-32 lg:pt-14">
       <div className="mx-auto max-w-[1400px] px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-l from-green-600/50 via-[#134e2e] to-slate-900 px-8 py-14 text-center shadow-[0_45px_100px_rgba(2,6,23,0.5),0_25px_70px_rgba(22,163,74,0.2)] ring-1 ring-white/15 lg:p-[60px]">
-            <FontAwesomeIcon
-              icon={faFutbol}
-              aria-hidden="true"
-              className="animate-float pointer-events-none absolute -top-6 end-10 size-24 text-white/10"
-            />
-            <FontAwesomeIcon
-              icon={faFutbol}
-              aria-hidden="true"
-              className="animate-float pointer-events-none absolute -bottom-8 start-12 size-16 text-white/10"
-              style={{ animationDelay: '1.6s' }}
-            />
+          <div className="grid gap-10 bg-lime p-6 text-lime-ink lg:grid-cols-12 lg:items-end lg:p-7">
+            <div className="lg:col-span-7">
+              <h2 className="text-4xl font-black leading-[1.2] lg:text-4xl">{t('about.cta.title')}</h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed lg:text-lg">{t('about.cta.subtitle')}</p>
+            </div>
 
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="text-3xl font-black leading-[1.3] text-white lg:text-[38px]">
-                {t('about.cta.title')}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300 lg:text-base">{t('about.cta.subtitle')}</p>
-
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link
-                  to="/register"
-                  className="btn-ripple flex h-[54px] items-center gap-2.5 rounded-2xl bg-lime px-8 text-sm font-bold text-lime-ink shadow-[0_16px_40px_rgba(22,163,74,0.45)] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-400 hover:shadow-[0_22px_55px_rgba(22,163,74,0.6)] active:translate-y-0"
-                >
-                  <FontAwesomeIcon icon={faUserPlus} className="size-5" />
-                  {t('about.cta.primary')}
-                </Link>
-                <Link
-                  to="/fields"
-                  className="flex h-[54px] items-center gap-2.5 rounded-2xl border border-white/25 px-8 text-sm font-bold text-white backdrop-blur-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-green-400 hover:text-green-300 active:translate-y-0"
-                >
-                  <FontAwesomeIcon icon={faFutbol} className="size-5" />
-                  {t('about.cta.secondary')}
-                </Link>
-              </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+              <Link
+                to="/register"
+                className="flex h-14 items-center justify-center gap-3 rounded-lg bg-band px-8 text-base font-black text-on-ink transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <FontAwesomeIcon icon={faUserPlus} className="size-5" aria-hidden="true" />
+                {t('about.cta.primary')}
+              </Link>
+              <Link
+                to="/fields"
+                className="flex h-14 items-center justify-center gap-3 rounded-lg border-2 border-ink px-8 text-base font-black text-ink transition-colors duration-300 hover:bg-band hover:text-on-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <FontAwesomeIcon icon={faFutbol} className="size-5" aria-hidden="true" />
+                {t('about.cta.secondary')}
+              </Link>
             </div>
           </div>
         </Reveal>

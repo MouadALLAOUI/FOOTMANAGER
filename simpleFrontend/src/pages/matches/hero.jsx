@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass, faPlus } from '@fortawesome/free-solid-svg-icons'
-import { hideBrokenImage } from '../../lib/imageErrors'
+import ImageSlot from '../../components/public/ImageSlot'
 
 export default function MatchesHero() {
   const { t } = useTranslation()
@@ -11,45 +11,33 @@ export default function MatchesHero() {
   }
 
   return (
-    <section className="relative h-[260px] overflow-hidden">
-      <img
-        src="/backgrounds/hero_section_bg.jpeg"
-        alt=""
-        fetchPriority="high"
-        decoding="async"
-        onError={hideBrokenImage}
-        className="absolute inset-0 size-full object-cover object-[50%_30%] md:object-center"
-      />
-      <div className="absolute inset-0 bg-black/60" />
-      <div className="absolute inset-0 bg-black/20 md:hidden" />
-      <div className="absolute inset-0 bg-[radial-gradient(60%_140%_at_50%_0%,rgba(22,163,74,0.28),transparent_60%)]" />
+    <section className="relative overflow-hidden bg-band text-on-ink">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-6 pb-16 pt-28 lg:grid-cols-12 lg:items-end lg:pb-16 lg:pt-36">
+        <div className="lg:col-span-7">
+          <h1 className="text-3xl font-black leading-[1.05] sm:text-4xl lg:text-6xl">{t('matchesPage.hero.title')}</h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-on-ink/80 lg:text-lg">{t('matchesPage.hero.subtitle')}</p>
 
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-16 text-center">
-        <h1 className="text-4xl font-black text-white drop-shadow-lg md:text-5xl">
-          {t('matchesPage.hero.title')}
-        </h1>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/85 md:text-base">
-          {t('matchesPage.hero.subtitle')}
-        </p>
-
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => scrollTo('create-match')}
-            className="btn-ripple flex h-12 items-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] px-8 text-sm font-black text-lime-ink hover:brightness-105 shadow-md transition-[color,background-color,border-color,opacity,transform,box-shadow] active:translate-y-0"
-          >
-            <FontAwesomeIcon icon={faPlus} className="size-4" />
-            {t('matchesPage.hero.create')}
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollTo('opponent-teams')}
-            className="flex h-12 items-center gap-2 rounded-lg border-2 border-white/80 px-8 text-sm font-black text-white hover:bg-white/15 transition-[color,background-color,border-color,opacity,transform,box-shadow] active:translate-y-0"
-          >
-            <FontAwesomeIcon icon={faMagnifyingGlass} className="size-4" />
-            {t('matchesPage.hero.search')}
-          </button>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => scrollTo('create-match')}
+              className="flex h-14 cursor-pointer items-center justify-center gap-3 rounded-lg bg-lime px-8 text-base font-black text-lime-ink transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+            >
+              <FontAwesomeIcon icon={faPlus} className="size-5" aria-hidden="true" />
+              {t('matchesPage.hero.create')}
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTo('opponent-teams')}
+              className="flex h-14 cursor-pointer items-center justify-center gap-3 rounded-lg border-2 border-on-ink/40 px-8 text-base font-black text-on-ink transition-[transform,border-color,color] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:border-lime hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+            >
+              <FontAwesomeIcon icon={faMagnifyingGlass} className="size-5" aria-hidden="true" />
+              {t('matchesPage.hero.search')}
+            </button>
+          </div>
         </div>
+
+        <ImageSlot variant="kick" className="min-h-[300px] border-on-ink/30 bg-on-ink/5 text-on-ink/70 lg:col-span-5 lg:min-h-[420px] dark:bg-on-ink/5" />
       </div>
     </section>
   )

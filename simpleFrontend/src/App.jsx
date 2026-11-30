@@ -39,6 +39,7 @@ const PublicTeamDetail = lazy(() => import('./pages/teams/detail'))
 const Login = lazy(() => import('./pages/auth/login'))
 const Register = lazy(() => import('./pages/auth/register'))
 const RegisterPlayer = lazy(() => import('./pages/player/register'))
+const SignupPage = lazy(() => import('./pages/signup'))
 const Pending = lazy(() => import('./pages/auth/pending'))
 const Onboarding = lazy(() => import('./pages/onboarding'))
 const ForgotPassword = lazy(() => import('./pages/auth/forgot-password'))
@@ -117,6 +118,7 @@ function App() {
               <Route path="/login" element={<GuestRoute><PageMaintenanceGate><Login /></PageMaintenanceGate></GuestRoute>} />
               <Route path="/register" element={<GuestRoute><PageMaintenanceGate><Register /></PageMaintenanceGate></GuestRoute>} />
               <Route path="/register-player" element={<GuestRoute><PageMaintenanceGate><RegisterPlayer /></PageMaintenanceGate></GuestRoute>} />
+              <Route path="/signup/:role" element={<GuestRoute><PageMaintenanceGate><SignupPage /></PageMaintenanceGate></GuestRoute>} />
               <Route path="/forgot-password" element={<GuestRoute><PageMaintenanceGate><ForgotPassword /></PageMaintenanceGate></GuestRoute>} />
               <Route path="/reset-password" element={<GuestRoute><PageMaintenanceGate><ResetPassword /></PageMaintenanceGate></GuestRoute>} />
               <Route path="/pending" element={<PageMaintenanceGate><Pending /></PageMaintenanceGate>} />

@@ -4,6 +4,7 @@ import api from '../../api/client'
 import { useApi } from '../../hooks/useApi'
 import { toLiveMatchCard, toTeamCard, toLeaderboardRow } from '../../lib/adapters'
 import MatchRequestModal from '../../components/public/MatchRequestModal'
+import MatchWizard from '../../components/public/MatchWizard'
 import { usePublicActions } from '../../components/public/usePublicActions'
 import MatchesHero from './hero'
 import LiveMatches from './liveMatches'
@@ -18,6 +19,7 @@ import SEO from '../../components/system/SEO'
 export default function Matches() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [challenge, setChallenge] = useState(null)
+  const [wizardOpen, setWizardOpen] = useState(false)
   const live = useApi(() => api.get('/v1/live-matches').then((r) => r.data))
   const teams = useApi(() => api.get('/v1/matches', { params: { per_page: 8 } }).then((r) => r.data))
   const board = useApi(() => api.get('/v1/leaderboard', { params: { per_page: 10 } }).then((r) => r.data))
@@ -72,17 +74,17 @@ export default function Matches() {
         <LoadingState />
         ) : (
           <>
-            <LiveMatches matches={liveMatches} onEmptyAction={() => scrollTo('create-match')} />
+            <LiveMatches matches={liveMatches} onEmptyAction={() => setWizardOpen(true)} />
             <TournamentMatches />
             <OpponentTeams
               teams={opponentTeams}
-              onEmptyAction={() => scrollTo('create-match')}
+              onEmptyAction={() => setWizardOpen(true)}
               onChallenge={openChallenge}
             />
             <Leaderboard rows={leaderboard} />
             <CommunityStats />
             <CreateMatchCta
-              onCreate={() => scrollTo('opponent-teams')}
+              onCreate={() => setWizardOpen(true)}
               onExplore={() => scrollTo('opponent-teams')}
             />
           </>
@@ -90,6 +92,7 @@ export default function Matches() {
       </main>
 
       <MatchRequestModal open={Boolean(challenge)} onClose={() => setChallenge(null)} team={challenge} />
+      <MatchWizard open={wizardOpen} onClose={() => setWizardOpen(false)} teams={opponentTeams} />
     </>
   )
 }

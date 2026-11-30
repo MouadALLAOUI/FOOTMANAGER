@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Activity, Eye, Landmark, Trophy, Users, UserRound, Zap } from 'lucide-react'
 import api from '../../api/client'
+import CountUp from '../../components/public/CountUp'
+import Reveal from '../matches/reveal'
+import useSiteVisits from '../../hooks/useSiteVisits'
 
-export default function StatsBar({ theme = 'dark' }) {
-  const [stats, setStats] = useState({
-    teams: 0,
-    tournaments: 0,
-    stadiums: 0,
-  })
+const ICONS = { teams: Users, stadiums: Landmark, tournaments: Trophy, matches: Activity, live: Zap, visitors: Eye, players: UserRound }
+
+// Real counters in one joined block: two rows of three on a phone, one row of six on a computer. No sideways scrolling.
+export default function StatsBar() {
+  const { i18n } = useTranslation()
+  const visits = useSiteVisits()
+  const [stats, setStats] = useState({ teams: 0, tournaments: 0, stadiums: 0, matches: 0, live: 0, players: 0 })
 
   useEffect(() => {
     let active = true
@@ -15,69 +21,55 @@ export default function StatsBar({ theme = 'dark' }) {
       api.get('/v1/tournaments', { params: { per_page: 1 } }).then((r) => r.data),
     ]).then(([statsRes, toursRes]) => {
       if (!active) return
-
-      const sData = statsRes.status === 'fulfilled' ? statsRes.value : {}
-      const tData = toursRes.status === 'fulfilled' ? toursRes.value : {}
-
-      const realTeams = sData.teams ?? sData.total_teams ?? 0
-      const realStadiums = sData.stadiums ?? sData.total_stadiums ?? 0
-      const realTournaments =
-        sData.tournaments ??
-        sData.total_tournaments ??
-        tData.meta?.total ??
-        (Array.isArray(tData.data) ? tData.data.length : 0)
-
+      const s = statsRes.status === 'fulfilled' ? statsRes.value : {}
+      const t = toursRes.status === 'fulfilled' ? toursRes.value : {}
       setStats({
-        teams: Number(realTeams) || 0,
-        tournaments: Number(realTournaments) || 0,
-        stadiums: Number(realStadiums) || 0,
+        teams: Number(s.teams ?? s.total_teams) || 0,
+        tournaments: Number(s.tournaments ?? s.total_tournaments ?? t.meta?.total) || 0,
+        stadiums: Number(s.stadiums ?? s.total_stadiums) || 0,
+        matches: Number(s.matches) || 0,
+        live: Number(s.live_matches) || 0,
+        players: Number(s.tournament_players) || 0,
       })
     })
-
     return () => {
       active = false
     }
   }, [])
 
-  // Filter out any stat equal to 0
-  const activeItems = [
-    { key: 'teams', label: 'فرق', value: stats.teams },
-    { key: 'tournaments', label: 'بطولات', value: stats.tournaments },
-    { key: 'stadiums', label: 'ملاعب', value: stats.stadiums },
+  const items = [
+    { key: 'teams', label: 'فريق', value: stats.teams },
+    { key: 'stadiums', label: 'ملعب', value: stats.stadiums },
+    { key: 'tournaments', label: 'بطولة', value: stats.tournaments },
+    { key: 'matches', label: 'مباراة', value: stats.matches },
+    { key: 'live', label: 'مباشر الآن', value: stats.live, live: true },
+    { key: 'players', label: 'لاعب ببطولة', value: stats.players },
+    { key: 'visitors', label: 'زائر', value: visits?.total ?? 0 },
   ].filter((item) => item.value > 0)
 
-  // If all three numbers are 0: completely hide the bar (no gaps/empty space)
-  if (activeItems.length === 0) {
-    return null
-  }
-
-  const gridColsClass =
-    activeItems.length === 3
-      ? 'grid-cols-3'
-      : activeItems.length === 2
-      ? 'grid-cols-2'
-      : 'grid-cols-1 max-w-xs'
+  if (items.length === 0) return null
 
   return (
-    <section aria-label="إحصائيات المنصة" className="relative z-0 mx-auto w-full max-w-4xl px-4 sm:px-6 -mt-6 mb-4 sm:mb-6">
-      <div
-        className={`grid ${gridColsClass} divide-x divide-x-reverse rounded-2xl border p-3 sm:p-5 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-sm bg-white dark:bg-[#1B201D] border-line dark:border-[#303832] divide-line dark:divide-[#303832] text-ink dark:text-on-ink`}
-      >
-        {activeItems.map((item) => (
-          <div key={item.key} className="flex flex-col items-center justify-center text-center px-2">
-            <span
-              className="text-2xl sm:text-3xl md:text-4xl font-black font-mono tabular-nums text-ink dark:text-on-ink"
-            >
-              {item.value}
-            </span>
-            <span
-              className="mt-1 text-xs sm:text-sm font-black whitespace-nowrap text-[#16834A] dark:text-[#D0FF38]"
-            >
-              {item.label}
-            </span>
-          </div>
-        ))}
-      </div>
+    <section aria-label="إحصائيات المنصة" className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-8 sm:py-10">
+      <dl className="grid grid-cols-3 gap-px border border-line bg-line shadow-sm lg:[grid-template-columns:repeat(var(--stat-count),minmax(0,1fr))]" style={{ "--stat-count": items.length }}>
+        {items.map((item, i) => {
+          const Icon = ICONS[item.key]
+          return (
+            <Reveal key={item.key} delay={i * 90} className="h-full">
+              <div className="group flex h-full flex-col items-center justify-center gap-1.5 bg-surface px-2 py-4 text-center transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:py-5">
+                <span className="flex items-center gap-1.5">
+                  <Icon className="size-4 text-ink transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none dark:text-lime" aria-hidden="true" />
+                  {item.live && <span className="size-2 animate-pulse rounded-full bg-red-600" aria-hidden="true" />}
+                </span>
+                <dt className="text-[11px] font-bold text-muted sm:text-xs">{item.label}</dt>
+                <dd className="text-xl font-black leading-none tabular-nums text-ink sm:text-3xl dark:text-on-ink">
+                  <CountUp value={item.value} lang={i18n.language} />
+                </dd>
+              </div>
+            </Reveal>
+          )
+        })}
+      </dl>
     </section>
   )
 }

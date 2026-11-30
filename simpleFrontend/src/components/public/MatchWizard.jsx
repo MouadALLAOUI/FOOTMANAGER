@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../ui/Toast'
 import { Modal, Button, inputClass } from '../dashboard/ui'
 import { getApiErrorMessage } from '../../lib/errors'
+import HoldToConfirm from './HoldToConfirm'
 
 const STEPS = ['المنافس', 'الموعد', 'الملعب', 'تأكيد']
 
@@ -229,9 +230,16 @@ export default function MatchWizard({ open, onClose, teams = [] }) {
                 التالي
               </Button>
             ) : (
-              <Button loading={busy} disabled={busy || !when || !opponent} onClick={submit}>
-                أرسل طلب المباراة
-              </Button>
+              <div className="flex flex-col items-end gap-1">
+                <HoldToConfirm
+                  label={t('matches.wizard.hold', 'أرسل طلب المباراة')}
+                  hint={t('matches.wizard.holdHint', 'اضغط مطولاً للتأكيد')}
+                  onConfirm={submit}
+                  busy={busy}
+                  disabled={!when || !opponent}
+                />
+                <span className="text-xs font-bold text-muted">{t('matches.wizard.holdHint', 'اضغط مطولاً للتأكيد')}</span>
+              </div>
             )}
           </div>
         </div>

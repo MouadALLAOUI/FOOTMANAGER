@@ -297,7 +297,7 @@ export default function PublicTournamentDetail() {
         <Hero tour={tourWithViews} embedded />
 
         <nav aria-label={t('public.detail.ariaTabs')} className="p-2 sm:p-2.5 bg-white dark:bg-[#1B201D]">
-          <div role="tablist" className={`grid gap-1 sm:gap-1.5 ${primaryTabs.length === 5 ? 'grid-cols-5' : 'grid-cols-4'}`}>
+          <div role="tablist" className={`grid grid-cols-4 gap-1.5 ${primaryTabs.length === 5 ? "sm:grid-cols-5" : "sm:grid-cols-4"}`}>
             {primaryTabs.map(({ key, icon: Icon, label }) => {
               const isActive =
                 active === key ||
@@ -327,7 +327,7 @@ export default function PublicTournamentDetail() {
           </div>
 
           {secondarySections.length > 0 && (
-            <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-line/70 dark:border-[#303832]/70 pt-2">
+            <div className="mt-1.5 grid grid-cols-4 gap-1.5">
               {secondarySections.map(({ key, icon: Icon, label }) => {
                 const isActive = active === key
                 return (
@@ -335,14 +335,14 @@ export default function PublicTournamentDetail() {
                     key={key}
                     type="button"
                     onClick={() => handleSection(key)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex flex-col items-center justify-center gap-1 rounded-2xl py-2 sm:py-2.5 px-1 text-center cursor-pointer ${
                       isActive
-                        ? 'bg-ink dark:bg-[#D0FF38] text-white dark:text-ink'
-                        : 'bg-paper dark:bg-[#252B27] text-muted dark:text-[#B2B9B3] hover:text-ink dark:hover:text-on-ink'
+                        ? 'bg-lime text-lime-ink'
+                        : 'bg-paper text-ink hover:bg-paper-2'
                     }`}
                   >
-                    <Icon className="size-3.5" />
-                    <span>{t(label)}</span>
+                    <Icon className="size-4 stroke-[2.3]" />
+                    <span className="text-[10px] sm:text-xs font-black leading-tight">{t(label)}</span>
                   </button>
                 )
               })}

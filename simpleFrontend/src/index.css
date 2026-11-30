@@ -900,3 +900,33 @@ body.sheet-open {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Ticket edge: semicircle notches cut into the left and right sides at mid height. */
+.ticket-edge {
+  -webkit-mask:
+    radial-gradient(circle 12px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 12px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* Receipt print: the slip is revealed from the top, as if it were coming out of a printer. */
+@keyframes receipt-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.receipt-print {
+  animation: receipt-print 0.9s steps(12, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt-print {
+    animation: none;
+  }
+}

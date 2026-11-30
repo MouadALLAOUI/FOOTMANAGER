@@ -117,105 +117,52 @@ function QuickInfoStrip({ tour, stats }) {
   const progress = totalMatches > 0 ? Math.min(100, Math.round((played / totalMatches) * 100)) : 0
   const views = tour?.views_count ?? tour?.stats?.views_count ?? 0
 
-  // SVG circle parameters
+  // Only the figures that have a real value are shown. A zero is never displayed.
+  const items = []
+  if (teams > 0) items.push({ key: 'teams', icon: Users, value: Number(teams).toLocaleString('ar-MA'), label: 'فريقاً' })
+  if (totalMatches > 0) items.push({ key: 'matches', icon: Swords, value: Number(totalMatches).toLocaleString('ar-MA'), label: 'مباراة' })
+  if (played > 0) items.push({ key: 'played', icon: CheckCircle2, value: Number(played).toLocaleString('ar-MA'), label: 'منجزة' })
+  if (totalMatches > 0) items.push({ key: 'progress', ring: true, value: `${progress}%`, label: 'التقدم', progress })
+  if (views > 0) items.push({ key: 'views', icon: Eye, value: Number(views).toLocaleString('ar-MA'), label: 'مشاهدة' })
+
+  if (items.length === 0) return null
+
   const size = 30
   const strokeWidth = 3
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
-  const dashOffset = circumference - (progress / 100) * circumference
 
   return (
-    <div className="rounded-2xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] py-3 px-2 sm:px-4 sm:py-3.5 shadow-2xs overflow-x-auto no-scrollbar">
-      <div className="grid grid-cols-5 divide-x divide-x-reverse divide-line dark:divide-[#303832] items-center min-w-[340px] sm:min-w-0">
-        {/* 1. Teams Count */}
-        <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
-          <Users className="size-4 sm:size-5 shrink-0 text-ink dark:text-[#D0FF38]" strokeWidth={2} />
-          <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
-              {Number(teams).toLocaleString('ar-MA')}
-            </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
-              فريقاً
-            </p>
+    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-sm sm:gap-x-10 sm:px-6 sm:py-4">
+      {items.map((item) => (
+        <div key={item.key} className="flex items-center gap-2">
+          {item.ring ? (
+            <div className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
+              <svg aria-hidden="true" width={size} height={size} className="-rotate-90">
+                <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="currentColor" strokeWidth={strokeWidth} className="text-paper-2" />
+                <circle
+                  cx={size / 2}
+                  cy={size / 2}
+                  r={radius}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={strokeWidth}
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={circumference - (item.progress / 100) * circumference}
+                  className="text-ink transition-[stroke-dashoffset] duration-700 motion-reduce:transition-none"
+                />
+              </svg>
+            </div>
+          ) : (
+            <item.icon className="size-4 shrink-0 text-ink sm:size-5" strokeWidth={2} aria-hidden="true" />
+          )}
+          <div className="min-w-0 text-start">
+            <p className="text-base font-black leading-none tabular-nums text-ink sm:text-xl">{item.value}</p>
+            <p className="mt-1 text-[11px] font-bold text-muted sm:text-xs">{item.label}</p>
           </div>
         </div>
-
-        {/* 2. Total Matches */}
-        <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
-          <Swords className="size-4 sm:size-5 shrink-0 text-ink dark:text-[#D0FF38]" strokeWidth={2} />
-          <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
-              {Number(totalMatches).toLocaleString('ar-MA')}
-            </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
-              مباراة
-            </p>
-          </div>
-        </div>
-
-        {/* 3. Completed Matches */}
-        <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
-          <CheckCircle2 className="size-4 sm:size-5 shrink-0 text-[#179955] dark:text-[#42D889]" strokeWidth={2.2} />
-          <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
-              {Number(played).toLocaleString('ar-MA')}
-            </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
-              <span className="hidden sm:inline">مباراة </span>منجزة
-            </p>
-          </div>
-        </div>
-
-        {/* 4. Progress Ring + Percentage */}
-        <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
-          <div className="relative shrink-0 grid place-items-center" style={{ width: size, height: size }}>
-            <svg aria-hidden="true" width={size} height={size} className="-rotate-90">
-              <circle
-                cx={size / 2}
-                cy={size / 2}
-                r={radius}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={strokeWidth}
-                className="text-paper-2 dark:text-[#252B27]"
-              />
-              <circle
-                cx={size / 2}
-                cy={size / 2}
-                r={radius}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={strokeWidth}
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={dashOffset}
-                className="text-lime dark:text-[#D0FF38] transition-[color,background-color,border-color,opacity,transform,box-shadow] duration-500"
-              />
-            </svg>
-          </div>
-          <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
-              {progress}%
-            </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
-              <span className="hidden sm:inline">نسبة </span>التقدم
-            </p>
-          </div>
-        </div>
-
-        {/* 5. Real Views Counter */}
-        <div className="flex items-center justify-center gap-1 sm:gap-2 px-1 sm:px-3">
-          <Eye className="size-4 sm:size-5 shrink-0 text-[#179955] dark:text-[#42D889]" strokeWidth={2} />
-          <div className="text-center sm:text-start min-w-0">
-            <p className="text-xs sm:text-lg font-black leading-none text-ink dark:text-on-ink tabular-nums">
-              {Number(views).toLocaleString('ar-MA')}
-            </p>
-            <p className="mt-0.5 text-[9px] sm:text-xs font-bold text-muted dark:text-[#B2B9B3] truncate">
-              مشاهدة
-            </p>
-          </div>
-        </div>
-      </div>
+      ))}
     </div>
   )
 }

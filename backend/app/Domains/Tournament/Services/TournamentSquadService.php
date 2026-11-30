@@ -4,6 +4,7 @@ namespace App\Domains\Tournament\Services;
 
 use App\Domains\Match\Models\FootballMatch;
 use App\Domains\Player\Models\Player;
+use App\Domains\Player\Services\PlayerIdentityService;
 use App\Domains\Shared\Exceptions\DomainException;
 use App\Domains\Shared\Services\ImageThumbnailService;
 use App\Domains\Shared\Support\ArabicPlural;
@@ -149,6 +150,34 @@ class TournamentSquadService
     public function addPlayer(Tournament $tournament, Team $team, array $data, ?UploadedFile $photo = null): array
     {
         $name = trim((string) ($data['name'] ?? ''));
+        $identityNumber = trim((string) ($data['identity_number'] ?? '')) ?: null;
+
+        // The identity number decides whether this is somebody already on the platform.
+        // The name never does: a typo must not attach the player to someone else.
+        if ($identityNumber !== null) {
+            $existing = app(PlayerIdentityService::class)->findByNumber($identityNumber);
+
+            if ($existing) {
+                $this->assertUnderMax($tournament, $team);
+
+                TournamentSquadMember::query()->firstOrCreate([
+                    'tournament_id' => $tournament->id,
+                    'team_id' => $team->id,
+                    'player_id' => $existing->id,
+                ]);
+
+                TeamCache::flushTeam($team->id);
+
+                return [
+                    'created' => false,
+                    'matched_existing' => true,
+                    'player' => $this->serializePlayer($existing, true),
+                    'duplicates' => collect(),
+                    'squad_count' => $this->squadCount($tournament, $team),
+                    'max' => $this->maxPlayers($tournament),
+                ];
+            }
+        }
 
         $duplicates = Player::query()
             ->where('team_id', $team->id)
@@ -174,6 +203,12 @@ class TournamentSquadService
             $photoData['photo_thumbnail_path'] = $stored['thumbnail_path'];
         }
 
+        $identityData = $identityNumber === null ? [] : [
+            'identity_type' => PlayerIdentityService::TYPE_CIN,
+            'identity_number' => $identityNumber,
+            'identity_hash' => PlayerIdentityService::hashFor($identityNumber),
+        ];
+
         $player = Player::query()->create(array_merge([
             'team_id' => $team->id,
             'name' => $name,
@@ -181,7 +216,7 @@ class TournamentSquadService
             'position' => $data['position'] ?? null,
             'status' => $data['status'] ?? Player::STATUS_ACTIVE,
             'is_essential' => ! empty($data['is_essential']),
-        ], $photoData));
+        ], $photoData, $identityData));
 
         TournamentSquadMember::query()->create([
             'tournament_id' => $tournament->id,

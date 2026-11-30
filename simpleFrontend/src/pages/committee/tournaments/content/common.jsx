@@ -1,5 +1,30 @@
 import { ImagePlus } from 'lucide-react'
 
+// The server rejects or silently drops uploads above its PHP limit (2 MB here), so large
+// photos are resized and re-encoded in the browser first. Small files pass through unchanged.
+const MAX_UPLOAD_BYTES = 1.5 * 1024 * 1024
+const MAX_SIDE_PX = 1600
+
+export async function shrinkImageForUpload(file) {
+  if (!file || !file.type.startsWith('image/') || file.type === 'image/gif' || file.size <= MAX_UPLOAD_BYTES) {
+    return file
+  }
+  try {
+    const bitmap = await createImageBitmap(file)
+    const scale = Math.min(1, MAX_SIDE_PX / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.round(bitmap.width * scale)
+    canvas.height = Math.round(bitmap.height * scale)
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    bitmap.close?.()
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.85))
+    if (!blob) return file
+    return new File([blob], `${file.name.replace(/\.[^.]+$/, '')}.webp`, { type: 'image/webp' })
+  } catch {
+    return file
+  }
+}
+
 export function ContentFilePicker({ file, setFile, currentUrl, label, hint, previewClass = 'size-16' }) {
   return (
     <div>
@@ -16,7 +41,16 @@ export function ContentFilePicker({ file, setFile, currentUrl, label, hint, prev
           <span className="block truncate text-xs font-bold text-slate-700">{file ? file.name : label}</span>
           {hint && <span className="mt-0.5 block text-[10px] font-semibold text-slate-400">{hint}</span>}
         </span>
-        <input type="file" accept="image/*" className="hidden" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+        <input
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={async (e) => {
+            const picked = e.target.files?.[0]
+            e.target.value = ''
+            setFile(picked ? await shrinkImageForUpload(picked) : null)
+          }}
+        />
       </label>
     </div>
   )

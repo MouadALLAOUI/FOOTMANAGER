@@ -10,6 +10,7 @@ import Drawer from '../../../components/dashboard/Drawer'
 import { toast } from '../../../components/ui/Toast'
 import { ConfirmDialog, useConfirm } from '../../../components/ui/ConfirmDialog'
 import { toastApiError } from '../../../lib/errors'
+import PlayerProfileRequestsPanel from '../../../components/admin/PlayerProfileRequestsPanel'
 
 const statusLabels = {
   get pending() { return i18n.t('dash.underReview') },
@@ -321,6 +322,10 @@ export default function Requests() {
         title={t('dash.playerRequests')}
         subtitle={t('dash.managePlayersRequestsToJoinTeams')}
       />
+
+      <div className="mb-6">
+        <PlayerProfileRequestsPanel />
+      </div>
 
       <DataTable
         rows={rows}

@@ -550,7 +550,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                 <div
                   key={p.id}
                   onClick={() => !selectMode && p.team && !isDeleted && setSquadTeam(p)}
-                  className={`flex items-start gap-4 rounded-3xl border p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
+                  className={`flex flex-col gap-3 rounded-3xl border p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-[color,background-color,border-color,opacity,transform,box-shadow] ${
                     selectMode && checked
                       ? 'border-green-400 bg-green-50/70 dark:bg-green-950/30'
                       : selectMode
@@ -560,6 +560,7 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                           : 'cursor-pointer border-slate-200/70 dark:border-slate-800 bg-white dark:bg-[#1B201D] hover:border-green-300 hover:shadow-md'
                   }`}
                 >
+                  <div className="flex items-start gap-3.5">
                   {selectMode ? (
                     <button
                       type="button"
@@ -639,8 +640,9 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                       )}
                     </div>
                   </div>
+                  </div>
                   {!selectMode && (
-                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
                       {!isDeleted && p.team && (
                         <button
                           type="button"
@@ -689,11 +691,12 @@ export default function TeamsTab({ tournament, refresh, refreshKey }) {
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); setEditFreeTeam(p.team) }}
-                          className="grid size-9 place-items-center rounded-xl text-slate-500 transition-colors hover:bg-green-50 hover:text-green-700 cursor-pointer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-slate-50 px-3 text-xs font-bold text-slate-700 ring-1 ring-slate-200 transition-colors hover:bg-green-50 hover:text-green-700 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 cursor-pointer"
                           aria-label={t('committee.detail.editFreeTeam')}
                           title={t('committee.detail.editFreeTeam')}
                         >
                           <Pencil className="size-4" />
+                          <span>تعديل</span>
                         </button>
                       )}
                       <button

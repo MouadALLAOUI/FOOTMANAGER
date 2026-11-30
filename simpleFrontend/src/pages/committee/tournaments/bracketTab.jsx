@@ -156,7 +156,8 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
 
     const sf = rounds.find((r) => r.stage === 'semifinal')
     const fin = rounds.find((r) => r.stage === 'final')
-    if (sf && fin) {
+    // The placement match is shown only when the tournament keeps it switched on.
+    if (sf && fin && tournament?.third_place_enabled !== false) {
       const homeTeam = semifinalLosers.loser1
       const awayTeam = semifinalLosers.loser2
 
@@ -187,7 +188,7 @@ export default function BracketTab({ tournament, refresh, refreshKey, setActive 
     }
 
     return rounds
-  }, [rounds, semifinalLosers])
+  }, [rounds, semifinalLosers, tournament?.third_place_enabled])
 
   const effectiveThirdPlaceRound = useMemo(() => {
     if (thirdPlaceRound) return thirdPlaceRound

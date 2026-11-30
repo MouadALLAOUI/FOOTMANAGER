@@ -1,17 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  Activity,
-  Calendar,
-  CheckCircle2,
-  Footprints,
-  Ruler,
-  Share2,
-  Shield,
-  Star,
-  UserCheck,
-  Weight,
-} from 'lucide-react'
+import { Share2, ShieldCheck } from 'lucide-react'
 import TeamLogo from '../../../components/profile/TeamLogo'
 
 export const formatPositionArabic = (pos) => {
@@ -45,183 +34,154 @@ export const formatFootArabic = (foot) => {
 export const formatStatusArabic = (status) => {
   if (!status) return null
   const s = status.toLowerCase()
-  if (s === 'active') return { label: 'نشط وجاهز', color: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' }
-  if (s === 'suspended') return { label: 'موقوف إدارياً', color: 'bg-rose-500/15 text-rose-300 border-rose-500/30' }
-  if (s === 'injured') return { label: 'إصابة رياضية', color: 'bg-amber-500/15 text-amber-300 border-amber-500/30' }
-  if (s === 'unavailable') return { label: 'غير متاح', color: 'bg-slate-700/40 text-slate-300 border-slate-600/40' }
+  if (s === 'active') return { label: 'نشط وجاهز', tone: 'ok' }
+  if (s === 'suspended') return { label: 'موقوف إدارياً', tone: 'bad' }
+  if (s === 'injured') return { label: 'إصابة رياضية', tone: 'warn' }
+  if (s === 'unavailable') return { label: 'غير متاح', tone: 'muted' }
   return null
 }
 
-export default function PlayerHeader({ player, onShareClick }) {
+const STATUS_TONE = {
+  ok: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200',
+  bad: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200',
+  warn: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200',
+  muted: 'bg-paper text-muted dark:bg-[#252B27] dark:text-[#B2B9B3]',
+}
+
+function Detail({ label, value }) {
+  return (
+    <div className="rounded-2xl border border-line bg-paper px-4 py-3 dark:border-[#303832] dark:bg-[#252B27]">
+      <dt className="text-xs font-semibold text-muted dark:text-[#B2B9B3]">{label}</dt>
+      <dd className="mt-0.5 break-words text-base font-black text-ink dark:text-on-ink">{value}</dd>
+    </div>
+  )
+}
+
+export default function PlayerHeader({ player, onShareClick, onUpdateClick }) {
   const [imgError, setImgError] = useState(false)
 
   if (!player) return null
 
   const initials = player.name
-    ? player.name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((w) => w[0])
-        .join('')
+    ? player.name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('')
     : 'ل'
-
   const hasPhoto = Boolean(player.avatar_url) && !imgError
-  const statusMeta = formatStatusArabic(player.status)
+  const status = formatStatusArabic(player.status)
+
+  const details = [
+    player.preferred_foot && { label: 'القدم المفضلة', value: formatFootArabic(player.preferred_foot) },
+    player.height_cm && { label: 'الطول', value: `${player.height_cm} سم` },
+    player.weight_kg && { label: 'الوزن', value: `${player.weight_kg} كغ` },
+    player.age && { label: 'العمر', value: `${player.age} سنة` },
+  ].filter(Boolean)
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-line dark:border-[#303832] bg-white dark:bg-[#1B201D] p-5 sm:p-7 text-ink dark:text-on-ink shadow-sm">
-      <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6">
-        {/* Avatar Frame with Glowing Shield/Circle Effect */}
-        <div className="relative shrink-0">
-          <div className="relative size-28 sm:size-32 rounded-3xl p-1 bg-gradient-to-tr from-emerald-500 via-emerald-400 to-amber-400 shadow-xl shadow-emerald-950/50">
-            <div className="size-full overflow-hidden rounded-[22px] bg-slate-900 grid place-items-center">
-              {hasPhoto ? (
-                <img
-                  src={player.avatar_url}
-                  alt={player.name}
-                  onError={() => setImgError(true)}
-                  className="size-full object-cover object-top"
-                />
-              ) : (
-                <div className="flex size-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-emerald-400 select-none">
-                  <span className="text-3xl font-black">{initials}</span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Shirt Number Badge */}
-          {player.number != null && (
-            <div
-              className="absolute -bottom-2 -end-2 grid size-9 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-sm shadow-lg border-2 border-[#0F172A]"
-              title={`رقم القميص: ${player.number}`}
-            >
-              #{player.number}
+    <section
+      aria-labelledby="player-name"
+      className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 rounded-3xl border border-line bg-white p-5 shadow-sm dark:border-[#303832] dark:bg-[#1B201D] sm:p-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center"
+    >
+      {/* Portrait: the player's photo, or initials, with the shirt number */}
+      <div className="relative mx-auto w-44 shrink-0 sm:w-52 md:w-56">
+        <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-paper ring-4 ring-lime dark:bg-[#252B27]">
+          {hasPhoto ? (
+            <img
+              src={player.avatar_url}
+              alt={player.name}
+              onError={() => setImgError(true)}
+              className="size-full object-cover object-top"
+            />
+          ) : (
+            <div className="grid size-full place-items-center text-5xl font-black text-ink dark:text-on-ink">
+              {initials}
             </div>
           )}
         </div>
+        {player.number != null && (
+          <span
+            className="absolute -bottom-3 -end-3 grid size-14 place-items-center rounded-2xl bg-ink text-xl font-black text-on-ink shadow-lg dark:bg-lime dark:text-lime-ink"
+            title={`رقم القميص ${player.number}`}
+          >
+            {player.number}
+          </span>
+        )}
+      </div>
 
-        {/* Player Details & Badges */}
-        <div className="flex-1 text-center md:text-start min-w-0">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
-            {/* Position Badge */}
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 text-xs font-black text-emerald-300">
-              <Shield className="size-3.5 text-emerald-400" />
-              <span>{formatPositionArabic(player.position)}</span>
+      <div className="min-w-0 text-center md:text-start">
+        <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
+          <span className="rounded-full bg-lime px-3 py-1 text-xs font-black text-lime-ink">
+            {formatPositionArabic(player.position)}
+          </span>
+          {formatRoleArabic(player.role) && (
+            <span className="rounded-full border border-line px-3 py-1 text-xs font-bold text-muted dark:border-[#303832] dark:text-[#B2B9B3]">
+              {formatRoleArabic(player.role)}
             </span>
-
-            {/* Essential Star Badge */}
-            {player.is_essential && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-1 text-xs font-black text-amber-300">
-                <Star className="size-3 text-amber-400 fill-amber-400" />
-                <span>عنصر أساسي</span>
-              </span>
-            )}
-
-            {/* Role Badge */}
-            {player.role && (
-              <span className="inline-flex items-center rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-bold text-slate-300">
-                {formatRoleArabic(player.role)}
-              </span>
-            )}
-
-            {/* Status Badge */}
-            {statusMeta && (
-              <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${statusMeta.color}`}>
-                <Activity className="size-3 shrink-0" />
-                <span>{statusMeta.label}</span>
-              </span>
-            )}
-          </div>
-
-          {/* Player Name */}
-          <div className="flex items-center justify-center md:justify-start gap-2">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-ink dark:text-on-ink tracking-tight">
-              {player.name}
-            </h1>
-            <CheckCircle2 className="size-5 sm:size-6 text-emerald-400 fill-emerald-500/20 shrink-0" title="لاعب موثق رسمياً" />
-          </div>
-
-          {/* Team / Free Agent Status */}
-          <div className="mt-3 flex flex-wrap items-center justify-center md:justify-start gap-3">
-            {player.team ? (
-              player.team.id != null ? (
-                <Link
-                  to={`/teams/${player.team.id}`}
-                  className="group inline-flex items-center gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-800/70 hover:bg-slate-800 hover:border-emerald-500/50 px-3.5 py-1.5 text-xs font-bold text-slate-200 transition-[color,background-color,border-color,opacity,transform,box-shadow] shadow-sm"
-                >
-                  <TeamLogo team={player.team} className="size-6 rounded-lg" />
-                  <span className="group-hover:text-emerald-300 transition-colors">
-                    {player.team.name}
-                  </span>
-                  {player.team.city && (
-                    <span className="text-[11px] font-medium text-slate-400">
-                      ({player.team.city})
-                    </span>
-                  )}
-                </Link>
-              ) : (
-                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-800/70 px-3.5 py-1.5 text-xs font-bold text-slate-200 shadow-sm">
-                  <TeamLogo team={player.team} className="size-6 rounded-lg" />
-                  <span>{player.team.name}</span>
-                  {player.team.city && (
-                    <span className="text-[11px] font-medium text-slate-400">
-                      ({player.team.city})
-                    </span>
-                  )}
-                </div>
-              )
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-2xl border border-sky-500/30 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300">
-                <UserCheck className="size-4 text-sky-400" />
-                <span>لاعب حر (بدون فريق حالي)</span>
-              </span>
-            )}
-          </div>
-
-          {/* Secondary Physical Attributes (Foot, Height, Weight, Age) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold text-slate-400 border-t border-line dark:border-[#303832] pt-3">
-            {player.preferred_foot && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
-                <Footprints className="size-3.5 text-emerald-400" />
-                <span>القدم: <strong className="text-ink dark:text-on-ink">{formatFootArabic(player.preferred_foot)}</strong></span>
-              </div>
-            )}
-            {player.height_cm && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
-                <Ruler className="size-3.5 text-amber-400" />
-                <span>الطول: <strong className="text-ink dark:text-on-ink">{player.height_cm} سم</strong></span>
-              </div>
-            )}
-            {player.weight_kg && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
-                <Weight className="size-3.5 text-sky-400" />
-                <span>الوزن: <strong className="text-ink dark:text-on-ink">{player.weight_kg} كغ</strong></span>
-              </div>
-            )}
-            {player.age && (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line dark:border-[#303832] bg-paper dark:bg-[#252B27] text-ink dark:text-on-ink px-2.5 py-1">
-                <Calendar className="size-3.5 text-teal-400" />
-                <span>العمر: <strong className="text-ink dark:text-on-ink">{player.age} سنة</strong></span>
-              </div>
-            )}
-          </div>
+          )}
+          {status && (
+            <span className={`rounded-full px-3 py-1 text-xs font-bold ${STATUS_TONE[status.tone]}`}>{status.label}</span>
+          )}
         </div>
 
-        {/* Share Profile CTA */}
-        <div className="shrink-0 w-full md:w-auto">
+        <h1
+          id="player-name"
+          className="mt-4 break-words text-3xl font-black leading-tight text-ink dark:text-on-ink sm:text-4xl"
+        >
+          {player.name}
+        </h1>
+        <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#16834A] dark:text-[#D0FF38]">
+          <ShieldCheck className="size-4" aria-hidden="true" />
+          لاعب موثّق على المنصة
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+          {player.team ? (
+            player.team.id != null ? (
+              <Link
+                to={`/teams/${player.team.id}`}
+                className="inline-flex min-h-11 items-center gap-2.5 rounded-2xl border border-line px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-paper dark:border-[#303832] dark:text-on-ink dark:hover:bg-[#252B27]"
+              >
+                <TeamLogo team={player.team} className="size-7 rounded-lg" />
+                <span>{player.team.name}</span>
+                {player.team.city && <span className="text-xs font-semibold text-muted dark:text-[#B2B9B3]">{player.team.city}</span>}
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-2.5 rounded-2xl border border-line px-4 py-2 text-sm font-bold text-ink dark:border-[#303832] dark:text-on-ink">
+                <TeamLogo team={player.team} className="size-7 rounded-lg" />
+                {player.team.name}
+              </span>
+            )
+          ) : (
+            <span className="rounded-2xl bg-paper px-4 py-2 text-sm font-bold text-muted dark:bg-[#252B27] dark:text-[#B2B9B3]">
+              لاعب حر، بدون فريق حالي
+            </span>
+          )}
           <button
             type="button"
             onClick={onShareClick}
             aria-label="مشاركة بطاقة اللاعب"
-            className="flex w-full md:w-auto items-center justify-center gap-2 rounded-lg bg-lime dark:bg-[#D0FF38] hover:brightness-105 px-5 py-2.5 text-sm font-black text-lime-ink shadow-sm transition-[color,background-color,border-color,opacity,transform,box-shadow] active:scale-[0.98] cursor-pointer"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl bg-lime px-5 text-sm font-black text-lime-ink transition-[transform,filter] duration-200 hover:brightness-105 active:scale-[0.98]"
           >
-            <Share2 className="size-4" />
+            <Share2 className="size-4" aria-hidden="true" />
             <span>مشاركة بطاقة اللاعب</span>
           </button>
+          {onUpdateClick && (
+            <button
+              type="button"
+              onClick={onUpdateClick}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border border-line px-5 text-sm font-bold text-ink transition-colors hover:bg-paper dark:border-[#303832] dark:text-on-ink dark:hover:bg-[#252B27]"
+            >
+              <span>تحديث بياناتي</span>
+            </button>
+          )}
         </div>
+
+        {details.length > 0 && (
+          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {details.map((d) => (
+              <Detail key={d.label} label={d.label} value={d.value} />
+            ))}
+          </dl>
+        )}
       </div>
-    </div>
+    </section>
   )
 }

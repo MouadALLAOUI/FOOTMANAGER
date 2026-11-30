@@ -8,6 +8,7 @@ import { useToast } from '../../../../components/ui/Toast'
 import { toastApiError } from '../../../../lib/errors'
 import { logoThumb } from '../../../../lib/thumb'
 import { ContentFilePicker } from './common'
+import { appConfirm } from '../../../../components/ui/AppConfirm'
 
 export default function CommitteePartners({ tournament, refresh }) {
   const { t } = useTranslation()
@@ -54,7 +55,9 @@ export default function CommitteePartners({ tournament, refresh }) {
       fd.append('order_index', String(form.order_index))
       if (file) fd.append('logo', file)
       if (editing) {
-        await api.put(`/committee/tournaments/${tournament.id}/partners/${editing.id}`, fd)
+        // Multipart bodies are only read on POST: send the update as POST with a PUT method override.
+        fd.append('_method', 'PUT')
+        await api.post(`/committee/tournaments/${tournament.id}/partners/${editing.id}`, fd)
         toast.success(t('committee.content.partners.updated'))
       } else {
         await api.post(`/committee/tournaments/${tournament.id}/partners`, fd)

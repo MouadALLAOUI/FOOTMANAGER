@@ -343,6 +343,7 @@ export default function TeamSquadModal({
     setEditingPlayer(null)
     setPlayerForm({
       name: '',
+      identity_number: '',
       number: '',
       position: '',
       status: 'active',
@@ -359,6 +360,7 @@ export default function TeamSquadModal({
     setEditingPlayer(player)
     setPlayerForm({
       name: player.name || '',
+      identity_number: '',
       number: player.number != null ? String(player.number) : '',
       position: player.position || '',
       status: player.status || 'active',
@@ -405,6 +407,10 @@ export default function TeamSquadModal({
       const formData = new FormData()
       formData.append('name', trimmedName)
       if (playerForm.number !== '') formData.append('number', playerForm.number)
+      // Identity number: only when adding; it is encrypted on the server and never shown back.
+      if (!editingPlayer && playerForm.identity_number?.trim()) {
+        formData.append('identity_number', playerForm.identity_number.trim())
+      }
       if (playerForm.position) formData.append('position', playerForm.position)
       if (playerForm.status) formData.append('status', playerForm.status)
       formData.append('is_essential', playerForm.is_essential ? '1' : '0')
@@ -1018,6 +1024,26 @@ export default function TeamSquadModal({
               <p className="mt-1 text-xs font-bold text-rose-600">{playerFormErrors.name[0]}</p>
             )}
           </div>
+
+          {!editingPlayer && (
+            <div>
+              <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">
+                رقم بطاقة التعريف (اختياري)
+              </label>
+              <input
+                type="text"
+                inputMode="text"
+                autoComplete="off"
+                value={playerForm.identity_number}
+                onChange={(e) => setPlayerForm({ ...playerForm, identity_number: e.target.value })}
+                placeholder="مثال: AB123456"
+                className={inputClass}
+              />
+              <p className="mt-1 text-[11px] font-semibold text-slate-400">
+                يُستعمل لتمييز اللاعب ومنع تكرار سجله. يُحفظ مشفّراً ولا يظهر لأحد.
+              </p>
+            </div>
+          )}
 
           {/* Number & Position (Requirement 3.3) */}
           <div className="grid grid-cols-2 gap-3">

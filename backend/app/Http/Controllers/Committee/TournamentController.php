@@ -10,6 +10,7 @@ use App\Domains\Subscription\Services\SubscriptionService;
 use App\Domains\Tournament\Models\Tournament;
 use App\Domains\Tournament\Resources\TournamentDetailResource;
 use App\Domains\Tournament\Resources\TournamentResource;
+use App\Domains\Tournament\Services\TournamentBracketService;
 use App\Domains\Tournament\Services\TournamentSetupService;
 use App\Domains\Tournament\Services\TournamentTerrainBookingService;
 use App\Domains\Tournament\Services\TerrainReservationService;
@@ -27,6 +28,7 @@ class TournamentController extends Controller
 
     public function __construct(
         private readonly TournamentSetupService $setup,
+        private readonly TournamentBracketService $bracket,
         private readonly SubscriptionService $subscription,
         private readonly TournamentTerrainBookingService $bookings,
         private readonly TerrainReservationService $reservations,
@@ -171,6 +173,13 @@ class TournamentController extends Controller
 
         if (! $onlyPlanUpdate && $tournament->hasSettledResult()) {
             throw new DomainException('لا يمكن تعديل البطولة بعد تسجيل أول نتيجة');
+        }
+
+        if (array_key_exists('third_place_enabled', $data) && ! $data['third_place_enabled']) {
+            $refusal = $this->bracket->removeThirdPlaceRound($tournament);
+            if ($refusal !== null) {
+                throw new DomainException($refusal);
+            }
         }
 
         $structural = [

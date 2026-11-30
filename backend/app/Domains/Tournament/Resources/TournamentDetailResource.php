@@ -90,6 +90,7 @@ class TournamentDetailResource extends JsonResource
             'points_for_draw' => $this->points_for_draw,
             'points_for_loss' => $this->points_for_loss,
             'foul_rules_enabled' => $this->foul_rules_enabled,
+            'third_place_enabled' => (bool) $this->third_place_enabled,
             'player_foul_threshold' => $this->player_foul_threshold,
             'player_penalty_minutes' => $this->player_penalty_minutes,
             'player_foul_repeat' => $this->player_foul_repeat,

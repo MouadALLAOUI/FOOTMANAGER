@@ -1,7 +1,9 @@
 import React from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
-import { Bell, ChevronLeft } from 'lucide-react-native';
+import { Bell, ChevronLeft } from '@/components/icons';
 
 import { useNotifications } from '@/api/notifications';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -96,7 +98,17 @@ export function ManagerPageTitle({
 
   return (
     <View style={styles.titleSectionRow}>
-      {/* Left side: Back button or custom action */}
+      {/* Title first; the action sits at the end */}
+      <View style={styles.titleTextCol}>
+        <View style={styles.titleHeadingRow}>
+          {icon ? <View style={[styles.greenIconBadge, { backgroundColor: colors.primary }]}>{icon}</View> : null}
+          <Text style={[styles.screenTitleText, { color: colors.text }]}>{title}</Text>
+        </View>
+        {subtitle ? (
+          <Text style={[styles.screenSubtitleText, { color: colors.textMuted }]}>{subtitle}</Text>
+        ) : null}
+      </View>
+
       <View style={styles.leftSlot}>
         {showBack ? (
           <TouchableOpacity
@@ -111,17 +123,6 @@ export function ManagerPageTitle({
         ) : (
           leftAction
         )}
-      </View>
-
-      {/* Right side (RTL): Screen Title & Icon */}
-      <View style={styles.titleTextCol}>
-        <View style={styles.titleHeadingRow}>
-          <Text style={[styles.screenTitleText, { color: colors.text }]}>{title}</Text>
-          {icon ? <View style={[styles.greenIconBadge, { backgroundColor: colors.primary }]}>{icon}</View> : null}
-        </View>
-        {subtitle ? (
-          <Text style={[styles.screenSubtitleText, { color: colors.textMuted }]}>{subtitle}</Text>
-        ) : null}
       </View>
     </View>
   );
@@ -232,10 +233,10 @@ const styles = StyleSheet.create({
   },
   titleTextCol: {
     flex: 1,
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
   },
   titleHeadingRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   screenTitleText: {
-    fontSize: 26,
+    fontSize: 20,
     fontWeight: '900',
   },
   screenSubtitleText: {

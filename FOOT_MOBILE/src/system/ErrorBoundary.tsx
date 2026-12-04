@@ -1,5 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Props {

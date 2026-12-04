@@ -3,16 +3,15 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  ImageBackground,
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Calendar,
   Check,
@@ -25,7 +24,7 @@ import {
   Trophy,
   Users,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import {
   useAcceptMatchRequest,
@@ -35,8 +34,7 @@ import {
   useRespondToChallenge,
   type ManagerMatchRequest,
 } from '@/api/managerMatches';
-import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
-import { ManagerFloatingHeader, ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
+import { ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
 import { getApiErrorMessage } from '@/api/errors';
 import { resolveImageUrl } from '@/utils/image';
 
@@ -54,12 +52,12 @@ function getStatusBadge(status?: string | null): StatusBadgeInfo {
   switch (status) {
     case 'live':
     case 'in_progress':
-      return { label: 'مباشر الآن 🔴', bg: '#FEE2E2', fg: '#DC2626', border: '#FCA5A5' };
+      return { label: 'مباشر الآن', bg: '#FEE2E2', fg: '#DC2626', border: '#FCA5A5' };
     case 'accepted':
     case 'matched':
-      return { label: 'مؤكدة ✓', bg: '#DCFCE7', fg: '#101418', border: '#86EFAC' };
+      return { label: 'مؤكدة', bg: '#DCFCE7', fg: '#101418', border: '#86EFAC' };
     case 'open':
-      return { label: 'تنتظر الخصم ⏳', bg: '#FEF3C7', fg: '#D97706', border: '#FDE68A' };
+      return { label: 'تنتظر الخصم', bg: '#FEF3C7', fg: '#D97706', border: '#FDE68A' };
     case 'completed':
       return { label: 'منتهية', bg: '#EAF7FF', fg: '#0284C7', border: '#BAE6FD' };
     case 'cancelled':
@@ -92,7 +90,6 @@ function formatArabicDateTime(datetime?: string | null): { date: string; time: s
 
 export default function MatchesListScreen(): React.JSX.Element {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
 
   const [activeTab, setActiveTab] = useState<TopSectionTab>('my_matches');
   const [filter, setFilter] = useState<MyMatchesFilter>('all');
@@ -105,18 +102,19 @@ export default function MatchesListScreen(): React.JSX.Element {
   const acceptFeedMutation = useAcceptMatchRequest();
   const respondChallengeMutation = useRespondToChallenge();
 
-  const myMatchesAll = useMemo(
-    () => myMatchesQuery.data?.match_requests ?? [],
-    [myMatchesQuery.data],
-  );
-  const openFeedMatches = useMemo(
-    () => feedQuery.data?.matches ?? [],
-    [feedQuery.data],
-  );
-  const receivedChallenges = useMemo(
-    () => challengesQuery.data?.challenges ?? [],
-    [challengesQuery.data],
-  );
+  // Guard with Array.isArray: a non-array payload would otherwise crash .filter/.map.
+  const myMatchesAll = useMemo(() => {
+    const list = myMatchesQuery.data?.match_requests;
+    return Array.isArray(list) ? list : [];
+  }, [myMatchesQuery.data]);
+  const openFeedMatches = useMemo(() => {
+    const list = feedQuery.data?.matches;
+    return Array.isArray(list) ? list : [];
+  }, [feedQuery.data]);
+  const receivedChallenges = useMemo(() => {
+    const list = challengesQuery.data?.challenges;
+    return Array.isArray(list) ? list : [];
+  }, [challengesQuery.data]);
 
   const filteredMyMatches = useMemo(() => {
     switch (filter) {
@@ -143,7 +141,7 @@ export default function MatchesListScreen(): React.JSX.Element {
   }, [myMatchesQuery, feedQuery, challengesQuery]);
 
   const handleAcceptOpenMatch = (match: ManagerMatchRequest) => {
-    const hostName = match.hostTeam?.name ?? 'الفريق المنظم';
+    const hostName = match.host_team?.name ?? 'الفريق المنظم';
     Alert.alert(
       'قبول التحدي ⚽',
       `هل تريد قبول مواجهة فريق "${hostName}" في هذا التوقيت؟`,
@@ -170,7 +168,7 @@ export default function MatchesListScreen(): React.JSX.Element {
   };
 
   const handleRespondToChallenge = (match: ManagerMatchRequest, action: 'accept' | 'decline') => {
-    const hostName = match.hostTeam?.name ?? 'الفريق المتحدي';
+    const hostName = match.host_team?.name ?? 'الفريق المتحدي';
     const title = action === 'accept' ? 'قبول التحدي المباشر' : 'رفض التحدي';
     const msg =
       action === 'accept'
@@ -199,16 +197,16 @@ export default function MatchesListScreen(): React.JSX.Element {
 
   const renderMatchCard = (item: ManagerMatchRequest, mode: TopSectionTab) => {
     const badge = getStatusBadge(item.status);
-    const hostName = item.hostTeam?.name ?? 'فريق مستضيف';
+    const hostName = item.host_team?.name ?? 'فريق مستضيف';
     const oppName =
-      item.opponentTeam?.name ??
+      item.opponent_team?.name ??
       item.guest_team_name ??
-      item.targetTeam?.name ??
+      item.target_team?.name ??
       null;
-    const hostLogo = resolveImageUrl(item.hostTeam?.logo_url);
-    const oppLogo = resolveImageUrl(item.opponentTeam?.logo_url ?? item.targetTeam?.logo_url);
+    const hostLogo = resolveImageUrl(item.host_team?.logo_url);
+    const oppLogo = resolveImageUrl(item.opponent_team?.logo_url ?? item.target_team?.logo_url);
     const stadiumName = item.stadium?.name ?? item.custom_terrain_name ?? 'ملعب محلي';
-    const city = item.stadium?.city ?? item.hostTeam?.city ?? '';
+    const city = item.stadium?.city ?? item.host_team?.city ?? '';
     const { date, time } = formatArabicDateTime(item.match_datetime);
     const hasScore = item.host_score != null && item.opponent_score != null;
 
@@ -388,14 +386,9 @@ export default function MatchesListScreen(): React.JSX.Element {
     (activeTab === 'received_challenges' && challengesQuery.isLoading);
 
   return (
-    <ImageBackground
-      source={require('../../assets/role-selection-bg.png')}
-      style={styles.screenBg}
-      resizeMode="cover"
-    >
-      <View style={[styles.safeContainer, { paddingTop: insets.top }]}>
+    <View style={styles.screenBg}>
+      <View style={styles.safeContainer}>
         {/* Floating AJI NQSSRO Header */}
-        <ManagerFloatingHeader />
 
         <ScrollView
           style={styles.scrollView}
@@ -414,7 +407,7 @@ export default function MatchesListScreen(): React.JSX.Element {
           <ManagerPageTitle
             title="المباريات والتحديات"
             subtitle="نظم مباريات فريقك الودية واقبل تحديات الفرق"
-            icon={<Swords size={20} color="#FFFFFF" />}
+            icon={<Swords size={20} color="#101418" />}
             leftAction={
               <TouchableOpacity
                 style={styles.createHeaderBtn}
@@ -562,14 +555,14 @@ export default function MatchesListScreen(): React.JSX.Element {
         </ScrollView>
 
         {/* Bottom Navigation Bar */}
-        <AjiNqssroTabBar mode="manager" />
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screenBg: {
+    backgroundColor: '#F2F4F5',
     flex: 1,
     width: '100%',
     height: '100%',
@@ -589,7 +582,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 16,
@@ -605,7 +598,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   modeTabsCard: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 5,
@@ -637,7 +630,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   subFilterRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     gap: 8,
     marginBottom: 14,
   },
@@ -650,13 +643,13 @@ const styles = StyleSheet.create({
     borderColor: '#CBD5E1',
   },
   subFilterPillActive: {
-    backgroundColor: '#062F36',
-    borderColor: '#062F36',
+    backgroundColor: '#101418',
+    borderColor: '#101418',
   },
   subFilterPillText: {
     fontSize: 13,
     fontWeight: '800',
-    color: '#062F36',
+    color: '#101418',
   },
   subFilterPillTextActive: {
     color: '#FFFFFF',
@@ -668,7 +661,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderRadius: 22,
     borderWidth: 2,
-    borderColor: '#16A34A',
+    borderColor: '#E2E8F0',
     overflow: 'hidden',
     elevation: 4,
     shadowColor: '#000',
@@ -713,7 +706,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   vsRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
@@ -741,7 +734,7 @@ const styles = StyleSheet.create({
   teamNameText: {
     fontSize: 16,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     textAlign: 'center',
   },
   waitingOpponentText: {
@@ -775,7 +768,7 @@ const styles = StyleSheet.create({
     color: '#0284C7',
   },
   scorePill: {
-    backgroundColor: '#062F36',
+    backgroundColor: '#101418',
     paddingHorizontal: 14,
     paddingVertical: 6,
     borderRadius: 14,
@@ -824,7 +817,7 @@ const styles = StyleSheet.create({
     color: '#1E293B',
   },
   recruitmentNotice: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
     backgroundColor: '#EAF7FF',
@@ -845,11 +838,11 @@ const styles = StyleSheet.create({
     borderTopColor: '#E2E8F0',
   },
   acceptChallengeBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 12,
     borderRadius: 14,
   },
@@ -869,7 +862,7 @@ const styles = StyleSheet.create({
   },
   declineBtn: {
     flex: 1,
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
@@ -886,11 +879,11 @@ const styles = StyleSheet.create({
   },
   acceptDirectBtn: {
     flex: 2,
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 11,
     borderRadius: 14,
   },
@@ -920,7 +913,7 @@ const styles = StyleSheet.create({
   stateTitle: {
     fontSize: 18,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     textAlign: 'center',
     marginTop: 6,
   },
@@ -933,11 +926,11 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   emptyActionBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingHorizontal: 20,
     paddingVertical: 13,
     borderRadius: 16,

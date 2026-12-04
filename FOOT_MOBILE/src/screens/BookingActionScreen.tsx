@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   User,
   Users,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import { type OwnerBooking, useOwnerCalendar, useOwnerManageBooking } from '@/api/ownerBookings';
@@ -22,7 +22,6 @@ import { Card } from '@/components/ui/Card';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -89,8 +88,7 @@ export default function BookingActionScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('booking.detail', 'Booking details')} showBack />
-        <View style={styles.content}>
+                <View style={styles.content}>
           <Skeleton height={140} radiusValue={16} />
           <Skeleton height={160} radiusValue={16} />
           <Skeleton height={80} radiusValue={16} />
@@ -102,8 +100,7 @@ export default function BookingActionScreen(): React.JSX.Element {
   if (!booking) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('booking.detail', 'Booking details')} showBack />
-        <ErrorState
+                <ErrorState
           message={calendarQuery.error ? getApiErrorMessage(calendarQuery.error, t('bookings.loadFailed', 'Could not load booking')) : t('booking.notFound', 'Booking not found')}
           onRetry={() => void calendarQuery.refetch()}
         />
@@ -123,22 +120,20 @@ export default function BookingActionScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('booking.detail', 'Booking details')} showBack />
-
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+            <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Card>
           <AppText variant="h3" style={styles.cardTitle}>
             {customerLabel}
           </AppText>
-          <InfoRow icon={<User size={sizes.iconMd} color={colors.primary} />} label={customerLabel} value={customerName} />
+          <InfoRow icon={<User size={sizes.iconMd} color={colors.text} />} label={customerLabel} value={customerName} />
           {booking.team?.name ? (
-            <InfoRow icon={<Users size={sizes.iconMd} color={colors.primary} />} label={t('bookings.team', 'Team')} value={booking.team.name} />
+            <InfoRow icon={<Users size={sizes.iconMd} color={colors.text} />} label={t('bookings.team', 'Team')} value={booking.team.name} />
           ) : null}
           {contact ? (
-            <InfoRow icon={<Phone size={sizes.iconMd} color={colors.primary} />} label={t('bookings.contact', 'Contact')} value={contact} />
+            <InfoRow icon={<Phone size={sizes.iconMd} color={colors.text} />} label={t('bookings.contact', 'Contact')} value={contact} />
           ) : null}
           {email ? (
-            <InfoRow icon={<Mail size={sizes.iconMd} color={colors.primary} />} label={t('bookings.email', 'Email')} value={email} />
+            <InfoRow icon={<Mail size={sizes.iconMd} color={colors.text} />} label={t('bookings.email', 'Email')} value={email} />
           ) : null}
         </Card>
 
@@ -147,22 +142,22 @@ export default function BookingActionScreen(): React.JSX.Element {
             {t('bookings.details', 'Booking details')}
           </AppText>
           <InfoRow
-            icon={<CalendarDays size={sizes.iconMd} color={colors.primary} />}
+            icon={<CalendarDays size={sizes.iconMd} color={colors.text} />}
             label={t('bookings.date', 'Date')}
             value={booking.booking_date ? formatDate(booking.booking_date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '—'}
           />
           <InfoRow
-            icon={<Clock size={sizes.iconMd} color={colors.primary} />}
+            icon={<Clock size={sizes.iconMd} color={colors.text} />}
             label={t('bookings.hours', 'Reserved hours')}
             value={`${booking.start_time ?? ''} – ${booking.end_time ?? ''}`}
           />
           <InfoRow
-            icon={<ShieldCheck size={sizes.iconMd} color={colors.primary} />}
+            icon={<ShieldCheck size={sizes.iconMd} color={colors.text} />}
             label={t('bookings.type', 'Match type')}
             value={booking.booking_type ? t(`bookings.type.${booking.booking_type}`, booking.booking_type) : '—'}
           />
           <InfoRow
-            icon={<Ban size={sizes.iconMd} color={colors.primary} />}
+            icon={<Ban size={sizes.iconMd} color={colors.text} />}
             label={t('bookings.reservationType', 'Reservation')}
             value={booking.reservation_type
               ? t(`bookings.reservation.${booking.reservation_type}`, booking.reservation_type)

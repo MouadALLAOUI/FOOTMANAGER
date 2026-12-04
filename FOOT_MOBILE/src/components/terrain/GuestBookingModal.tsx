@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { UserPlus } from 'lucide-react-native';
+import { UserPlus } from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import { type GuestBookingPayload, useCreateGuestBooking } from '@/api/ownerBookings';
@@ -165,7 +165,7 @@ export function GuestBookingModal({
     <Modal visible={visible} onClose={onClose} title={t('bookings.guestTitle', 'Add guest booking')}>
       <ScrollView showsVerticalScrollIndicator={false} style={styles.body}>
         <View style={styles.row}>
-          <UserPlus size={sizes.iconMd} color={colors.primary} />
+          <UserPlus size={sizes.iconMd} color={colors.text} />
           <AppText variant="caption" muted>
             {t('bookings.guest.hint', 'Record a walk-in or offline booking directly on the calendar.')}
           </AppText>

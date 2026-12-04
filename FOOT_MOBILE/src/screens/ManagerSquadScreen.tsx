@@ -8,31 +8,21 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
-import {
-  Bell,
-  Check,
-  ChevronLeft,
-  Clock,
-  Filter,
-  Mail,
-  MoreVertical,
-  Shield,
-  UserPlus,
-  Users,
-  X,
-} from 'lucide-react-native';
+import { Filter, MoreVertical, Shield, UserPlus, Users, X, Shirt, CircleDot, Goal, Search } from '@/components/icons';
 
 import { useAuth } from '@/auth/AuthProvider';
-import { useTeamMembers, useTeamProfile } from '@/api/managerTeam';
-import { useUnreadNotificationCount } from '@/api/notifications';
+import { useAssignCaptain, useTeamMembers, useTeamProfile } from '@/api/managerTeam';
+import { Avatar } from '@/components/ui/Avatar';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { Loading } from '@/components/ui/Loading';
 import { persistentStorage } from '@/services/storage/persistent-storage';
 
 // ── Preset Team Logos Map ──────────────────────────────────────────
@@ -43,15 +33,6 @@ const PRESET_LOGOS: Record<number, ImageSourcePropType> = {
   4: require('../../assets/preset-team-logo-4.png'),
   5: require('../../assets/preset-team-logo-5.png'),
   6: require('../../assets/preset-team-logo-6.png'),
-};
-
-// ── Fallback Reference Avatars ──────────────────────────────────────
-const REF_AVATARS: Record<number, ImageSourcePropType> = {
-  1: require('../../assets/ref-player-avatar-1.png'),
-  2: require('../../assets/ref-player-avatar-2.png'),
-  3: require('../../assets/ref-player-avatar-3.png'),
-  4: require('../../assets/ref-player-avatar-4.png'),
-  5: require('../../assets/ref-player-avatar-5.png'),
 };
 
 // ── Football Jersey SVG Badge ──────────────────────────────────────
@@ -90,20 +71,32 @@ function JerseyBadge({
   );
 }
 
-// ── Position Pill Component ─────────────────────────────────────────
-function PositionPill({ position }: { position?: string | null }) {
-  const norm = (position || '').toLowerCase();
+// ── Position ─────────────────────────────────────────────────────────
+type PosKey = 'gk' | 'def' | 'mid' | 'fwd';
 
-  if (norm.includes('gk') || norm.includes('حارس') || norm.includes('goal')) {
+function posKey(position?: string | null): PosKey | null {
+  const norm = (position || '').toLowerCase();
+  if (/gk|goal|حارس/.test(norm)) return 'gk';
+  if (/def|مدافع|^(cb|lb|rb)$/.test(norm)) return 'def';
+  if (/mid|وسط|^(cm|cdm|cam)$/.test(norm)) return 'mid';
+  if (/forward|fwd|مهاجم|^(st|w)$/.test(norm)) return 'fwd';
+  return null;
+}
+
+function PositionPill({ position }: { position?: string | null }) {
+  const key = posKey(position);
+  if (!key) return null;
+
+  if (key === 'gk') {
     return (
       <View style={[styles.positionPill, styles.posPillGk]}>
-        <Text style={styles.posPillIcon}>🧤</Text>
+        <Shirt size={12} color="#B45309" />
         <Text style={[styles.posPillText, styles.posTextGk]}>حارس مرمى</Text>
       </View>
     );
   }
 
-  if (norm.includes('def') || norm.includes('مدافع') || norm.includes('cb') || norm.includes('lb') || norm.includes('rb')) {
+  if (key === 'def') {
     return (
       <View style={[styles.positionPill, styles.posPillDef]}>
         <Shield size={12} color="#0369A1" />
@@ -112,19 +105,18 @@ function PositionPill({ position }: { position?: string | null }) {
     );
   }
 
-  if (norm.includes('mid') || norm.includes('وسط') || norm.includes('cm') || norm.includes('cdm') || norm.includes('cam')) {
+  if (key === 'mid') {
     return (
       <View style={[styles.positionPill, styles.posPillMid]}>
-        <Text style={styles.posPillIcon}>🥅</Text>
+        <CircleDot size={12} color="#4B5563" />
         <Text style={[styles.posPillText, styles.posTextMid]}>وسط</Text>
       </View>
     );
   }
 
-  // Default: Forward / مهاجم
   return (
     <View style={[styles.positionPill, styles.posPillFwd]}>
-      <Text style={styles.posPillIcon}>⚽</Text>
+      <Goal size={12} color="#15803D" />
       <Text style={[styles.posPillText, styles.posTextFwd]}>مهاجم</Text>
     </View>
   );
@@ -132,16 +124,14 @@ function PositionPill({ position }: { position?: string | null }) {
 
 export default function ManagerSquadScreen(): React.JSX.Element {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { user, refreshUser } = useAuth();
 
   // Queries
   const { data: teamData, refetch: refetchProfile } = useTeamProfile();
-  const { data: squadData, refetch: refetchMembers } = useTeamMembers();
-  const { data: notifData } = useUnreadNotificationCount();
+  const { data: squadData, isLoading, isError, error, refetch: refetchMembers } = useTeamMembers();
+  const assignCaptain = useAssignCaptain();
 
   // Local UI State
-  const [activeTab, setActiveTab] = useState<'squad' | 'pending' | 'invitations'>('squad');
   const [searchQuery, setSearchQuery] = useState('');
   const [filterPosition, setFilterPosition] = useState<string | null>(null);
   const [showFilterModal, setShowFilterModal] = useState(false);
@@ -191,7 +181,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
     if (teamData?.team?.name) return teamData.team.name;
     if (step1Data.name?.trim()) return step1Data.name.trim();
     if (typeof user?.team?.name === 'string') return user.team.name;
-    return 'نجوم زاكورة';
+    return 'فريقي';
   }, [teamData, step1Data, user]);
 
   const teamCategory: string = useMemo(() => {
@@ -211,82 +201,11 @@ export default function ManagerSquadScreen(): React.JSX.Element {
     return PRESET_LOGOS[pid] ?? PRESET_LOGOS[1];
   }, [teamData, step1Data]);
 
-  const unreadCount = notifData?.unread_count ?? 3;
 
-  // Reference Player List (Approved Benchmark)
-  const referencePlayers = useMemo(
-    () => [
-      {
-        id: 1,
-        name: 'محمد أمين الإدريسي',
-        number: 9,
-        position: 'مهاجم',
-        isGoalkeeper: false,
-        status: 'نشط',
-        avatarSource: REF_AVATARS[1],
-      },
-      {
-        id: 2,
-        name: 'سفيان الوردي',
-        number: 10,
-        position: 'وسط',
-        isGoalkeeper: false,
-        status: 'نشط',
-        avatarSource: REF_AVATARS[2],
-      },
-      {
-        id: 3,
-        name: 'ياسين بنعلي',
-        number: 4,
-        position: 'مدافع',
-        isGoalkeeper: false,
-        status: 'نشط',
-        avatarSource: REF_AVATARS[3],
-      },
-      {
-        id: 4,
-        name: 'أيوب القاسمي',
-        number: 1,
-        position: 'حارس مرمى',
-        isGoalkeeper: true,
-        status: 'نشط',
-        avatarSource: REF_AVATARS[4],
-      },
-      {
-        id: 5,
-        name: 'عمر الزهراوي',
-        number: 8,
-        position: 'وسط',
-        isGoalkeeper: false,
-        status: 'نشط',
-        avatarSource: REF_AVATARS[5],
-      },
-    ],
-    []
+  const playersList = useMemo(
+    () => (squadData?.players ?? []).map((p) => ({ ...p, pos: posKey(p.position || p.preferred_position) })),
+    [squadData],
   );
-
-  // Active Players List
-  const playersList = useMemo(() => {
-    const apiPlayers = squadData?.players;
-    if (apiPlayers && apiPlayers.length > 0) {
-      return apiPlayers.map((p, index) => {
-        const pos = p.position || p.preferred_position || 'مهاجم';
-        const isGk = pos.toLowerCase().includes('gk') || pos.toLowerCase().includes('حارس');
-        return {
-          id: p.id,
-          name: p.name,
-          number: p.number ?? index + 1,
-          position: pos,
-          isGoalkeeper: isGk,
-          status: 'نشط',
-          avatarSource: p.avatar_url
-            ? { uri: p.avatar_url }
-            : REF_AVATARS[(index % 5) + 1],
-        };
-      });
-    }
-    return referencePlayers;
-  }, [squadData, referencePlayers]);
 
   // Filtered Players
   const filteredPlayers = useMemo(() => {
@@ -294,34 +213,33 @@ export default function ManagerSquadScreen(): React.JSX.Element {
       const matchesSearch =
         searchQuery.trim() === '' ||
         p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        String(p.number).includes(searchQuery);
+        String(p.number ?? '').includes(searchQuery);
 
-      const matchesFilter =
-        !filterPosition ||
-        (filterPosition === 'gk' && p.isGoalkeeper) ||
-        (filterPosition === 'fwd' && p.position.includes('مهاجم')) ||
-        (filterPosition === 'mid' && p.position.includes('وسط')) ||
-        (filterPosition === 'def' && p.position.includes('مدافع'));
+      const matchesFilter = !filterPosition || p.pos === filterPosition;
 
       return matchesSearch && matchesFilter;
     });
   }, [playersList, searchQuery, filterPosition]);
 
-  const totalPlayersCount = playersList.length;
+  const totalPlayersCount = squadData ? playersList.length : '—';
 
   // More Actions Handler
-  const handlePlayerActions = (playerName: string) => {
+  const handlePlayerActions = (playerId: number, playerName: string) => {
     Alert.alert(
       `إجراءات اللاعب: ${playerName}`,
       'اختر الإجراء المطلوب:',
       [
         {
           text: 'عرض الملف الشخصي',
-          onPress: () => router.push('/(manager)/team/add-player'),
+          onPress: () => router.push(`/(manager)/team/${playerId}`),
         },
         {
           text: 'تعيين كقائد الفريق',
-          onPress: () => Alert.alert('تم التعيين', `تم تعيين ${playerName} قائداً للفريق.`),
+          onPress: () =>
+            assignCaptain.mutate(playerId, {
+              onSuccess: () => Alert.alert('تم التعيين', `تم تعيين ${playerName} قائداً للفريق.`),
+              onError: (e) => Alert.alert('تعذر التعيين', (e as { message?: string }).message ?? 'حاول مرة أخرى.'),
+            }),
         },
         { text: 'إلغاء', style: 'cancel' },
       ],
@@ -333,77 +251,18 @@ export default function ManagerSquadScreen(): React.JSX.Element {
     <View style={styles.root}>
       <StatusBar style="dark" />
 
-      {/* Background Stadium Atmosphere */}
-      <Image
-        source={require('../../assets/role-selection-bg.png')}
-        style={styles.bgImage}
-        resizeMode="cover"
-      />
-
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingTop: insets.top + 6, paddingBottom: 96 },
+          { paddingTop: 6, paddingBottom: 96 },
         ]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#101418']} />
         }
       >
-        {/* ─── A. Header ─── */}
-        <View style={styles.headerRow}>
-          {/* Left: Notification Bell with Badge */}
-          <Pressable
-            onPress={() => router.push('/(manager)/notifications')}
-            style={({ pressed }) => [styles.notificationBtn, pressed && styles.btnPressed]}
-          >
-            <Bell size={22} color="#0B192C" />
-            {unreadCount > 0 && (
-              <View style={styles.notifBadge}>
-                <Text style={styles.notifBadgeText}>{unreadCount}</Text>
-              </View>
-            )}
-          </Pressable>
-
-          {/* Center: Brand Logo */}
-          <View style={styles.brandCenter}>
-            <Image
-              source={require('../../assets/role-header-logo.png')}
-              style={styles.brandLogo}
-              resizeMode="contain"
-            />
-            <Text style={styles.brandTitle}>AJI NQSSRO</Text>
-          </View>
-
-          {/* Right: Greeting & Manager Avatar */}
-          <Pressable
-            onPress={() => router.push('/(manager)/profile')}
-            style={({ pressed }) => [styles.managerProfileRow, pressed && styles.btnPressed]}
-          >
-            <View style={styles.managerGreetingTexts}>
-              <Text style={styles.greetingTitle}>مرحبا بك</Text>
-              <Text style={styles.managerRoleTitle}>مسيّر الفريق</Text>
-            </View>
-            <View style={styles.coachAvatarWrap}>
-              <Image
-                source={require('../../assets/dashboard-coach-avatar.png')}
-                style={styles.coachAvatarImg}
-                resizeMode="cover"
-              />
-            </View>
-          </Pressable>
-        </View>
-
         {/* ─── B. Screen Title Block ─── */}
         <View style={styles.screenTitleRow}>
-          {/* Circular Back Button */}
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backBtnCircle, pressed && styles.btnPressed]}
-          >
-            <ChevronLeft size={22} color="#0B192C" strokeWidth={2.5} />
-          </Pressable>
-
           {/* Title & Subtitle */}
           <View style={styles.screenTitleTexts}>
             <View style={styles.titleWithIcon}>
@@ -420,7 +279,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
           <View style={styles.teamCardMain}>
             <Image source={teamLogoSource} style={styles.teamLogoImg} resizeMode="contain" />
             <View style={styles.teamTextsWrap}>
-              <Text style={styles.teamNameTitle} numberOfLines={1}>
+              <Text style={styles.teamNameTitle} numberOfLines={2}>
                 {teamName}
               </Text>
               <Text style={styles.teamCategorySubtitle}>{teamCategory}</Text>
@@ -433,63 +292,6 @@ export default function ManagerSquadScreen(): React.JSX.Element {
             <Text style={styles.countCellLabel}>عدد اللاعبين</Text>
             <Text style={styles.countCellValue}>{totalPlayersCount}</Text>
           </View>
-        </View>
-
-        {/* ─── D. Player Management Tabs (3 Tabs) ─── */}
-        <View style={styles.tabsRow}>
-          {/* Tab 3: دعوات الانضمام (Left) */}
-          <Pressable
-            onPress={() => setActiveTab('invitations')}
-            style={[styles.tabBtn, activeTab === 'invitations' && styles.tabBtnActive]}
-          >
-            <View style={styles.redBadgeNumber}>
-              <Text style={styles.redBadgeText}>2</Text>
-            </View>
-            <Mail size={16} color={activeTab === 'invitations' ? '#FFFFFF' : '#64748B'} />
-            <Text
-              style={[
-                styles.tabBtnText,
-                activeTab === 'invitations' && styles.tabBtnTextActive,
-              ]}
-            >
-              دعوات الانضمام
-            </Text>
-          </Pressable>
-
-          {/* Tab 2: طلبات معلقة (Center) */}
-          <Pressable
-            onPress={() => setActiveTab('pending')}
-            style={[styles.tabBtn, activeTab === 'pending' && styles.tabBtnActive]}
-          >
-            <View style={styles.amberBadgeNumber}>
-              <Text style={styles.amberBadgeText}>1</Text>
-            </View>
-            <Clock size={16} color={activeTab === 'pending' ? '#FFFFFF' : '#64748B'} />
-            <Text
-              style={[
-                styles.tabBtnText,
-                activeTab === 'pending' && styles.tabBtnTextActive,
-              ]}
-            >
-              طلبات معلقة
-            </Text>
-          </Pressable>
-
-          {/* Tab 1: قائمة اللاعبين (Right - Active) */}
-          <Pressable
-            onPress={() => setActiveTab('squad')}
-            style={[styles.tabBtn, activeTab === 'squad' && styles.tabBtnActive]}
-          >
-            <Users size={17} color={activeTab === 'squad' ? '#FFFFFF' : '#64748B'} />
-            <Text
-              style={[
-                styles.tabBtnText,
-                activeTab === 'squad' && styles.tabBtnTextActive,
-              ]}
-            >
-              قائمة اللاعبين
-            </Text>
-          </Pressable>
         </View>
 
         {/* ─── E. Search and Filter Bar ─── */}
@@ -516,57 +318,38 @@ export default function ManagerSquadScreen(): React.JSX.Element {
               onChangeText={setSearchQuery}
               textAlign="right"
             />
-            <Text style={styles.searchIconEmoji}>🔍</Text>
+            <Search size={18} color="#94A3B8" />
           </View>
         </View>
 
         {/* ─── F. Player List ─── */}
-        {activeTab === 'squad' && (
           <View style={styles.playersListWrap}>
-            {filteredPlayers.length > 0 ? (
+            {isLoading ? (
+              <Loading variant="inline" />
+            ) : isError && !squadData ? (
+              <ErrorState error={error} onRetry={() => void refetchMembers()} />
+            ) : filteredPlayers.length > 0 ? (
               filteredPlayers.map((player) => (
                 <View key={player.id} style={styles.playerCard}>
-                  {/* Left: Actions menu & Status Badge */}
-                  <View style={styles.playerCardLeft}>
-                    <Pressable
-                      onPress={() => handlePlayerActions(player.name)}
-                      style={styles.moreActionsBtn}
-                    >
-                      <MoreVertical size={18} color="#64748B" />
-                    </Pressable>
-
-                    <View style={styles.activeStatusPill}>
-                      <View style={styles.activeCheckCircle}>
-                        <Check size={9} color="#101418" strokeWidth={3} />
-                      </View>
-                      <Text style={styles.activeStatusText}>نشط</Text>
-                    </View>
-                  </View>
-
-                  {/* Center: Position Pill */}
-                  <View style={styles.playerPositionCell}>
-                    <PositionPill position={player.position} />
-                  </View>
-
-                  {/* Right: Player Name, Jersey Badge, Avatar, Navigation Arrow */}
                   <Pressable
                     onPress={() => router.push(`/(manager)/team/${player.id}`)}
                     style={styles.playerCardRight}
                   >
-                    <Text style={styles.playerNameTitle}>{player.name}</Text>
-
-                    <JerseyBadge
-                      number={player.number}
-                      isGoalkeeper={player.isGoalkeeper}
-                    />
-
-                    <Image
-                      source={player.avatarSource}
-                      style={styles.playerAvatarImg}
-                      resizeMode="cover"
-                    />
-
-                    <ChevronLeft size={18} color="#94A3B8" strokeWidth={2.5} />
+                    <Avatar uri={player.avatar_url} name={player.name} size="md" />
+                    <View style={styles.playerInfoCol}>
+                      <Text style={styles.playerNameTitle} numberOfLines={1}>{player.name}</Text>
+                      <PositionPill position={player.pos} />
+                    </View>
+                    <JerseyBadge number={player.number ?? '—'} isGoalkeeper={player.pos === 'gk'} />
+                  </Pressable>
+                  <Pressable
+                    onPress={() => handlePlayerActions(player.id, player.name)}
+                    style={styles.moreActionsBtn}
+                    accessibilityRole="button"
+                    accessibilityLabel={`إجراءات ${player.name}`}
+                    hitSlop={8}
+                  >
+                    <MoreVertical size={18} color="#64748B" />
                   </Pressable>
                 </View>
               ))
@@ -584,29 +367,6 @@ export default function ManagerSquadScreen(): React.JSX.Element {
               </View>
             )}
           </View>
-        )}
-
-        {/* Pending Requests Tab View */}
-        {activeTab === 'pending' && (
-          <View style={styles.emptySquadCard}>
-            <Clock size={36} color="#F59E0B" />
-            <Text style={styles.emptySquadTitle}>طلب معلق واحد (1) في انتظار الموافقة</Text>
-            <Text style={styles.emptySquadSubtitle}>
-              اللاعب: كمال السعدي - مركز وسط - تم التقديم منذ يومين
-            </Text>
-          </View>
-        )}
-
-        {/* Invitations Tab View */}
-        {activeTab === 'invitations' && (
-          <View style={styles.emptySquadCard}>
-            <Mail size={36} color="#101418" />
-            <Text style={styles.emptySquadTitle}>دعوتا انضمام مرسلتان (2)</Text>
-            <Text style={styles.emptySquadSubtitle}>
-              تم إرسال دعوات عبر رمز الفريق ورابط الانضمام السريع
-            </Text>
-          </View>
-        )}
 
         {/* ─── G. Add Player Big Button ─── */}
         <Pressable
@@ -666,7 +426,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'fwd' && styles.filterOptionTextActive,
                   ]}
                 >
-                  ⚽ خط الهجوم (مهاجم)
+                  خط الهجوم (مهاجم)
                 </Text>
               </Pressable>
 
@@ -686,7 +446,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'mid' && styles.filterOptionTextActive,
                   ]}
                 >
-                  🥅 خط الوسط
+                  خط الوسط
                 </Text>
               </Pressable>
 
@@ -706,7 +466,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'def' && styles.filterOptionTextActive,
                   ]}
                 >
-                  🛡️ خط الدفاع
+                  خط الدفاع
                 </Text>
               </Pressable>
 
@@ -726,7 +486,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'gk' && styles.filterOptionTextActive,
                   ]}
                 >
-                  🧤 حراسة المرمى
+                  حراسة المرمى
                 </Text>
               </Pressable>
             </View>
@@ -743,110 +503,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F2F4F5',
   },
-  bgImage: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    width: '100%',
-    height: '100%',
-    opacity: 0.25,
-  },
   scrollContent: {
     paddingHorizontal: 16,
   },
 
   // ── A. Header ──
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 6,
-    marginBottom: 8,
-  },
-  notificationBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  notifBadge: {
-    position: 'absolute',
-    top: 6,
-    right: 6,
-    backgroundColor: '#EF4444',
-    borderRadius: 8,
-    minWidth: 16,
-    height: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 3,
-  },
-  notifBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 9,
-    fontWeight: '800',
-  },
-  brandCenter: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  brandLogo: {
-    width: 32,
-    height: 32,
-  },
-  brandTitle: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#0B192C',
-    marginTop: 2,
-    letterSpacing: 0.5,
-  },
-  managerProfileRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  managerGreetingTexts: {
-    alignItems: 'flex-end',
-  },
-  greetingTitle: {
-    fontSize: 11,
-    fontWeight: '500',
-    color: '#64748B',
-    textAlign: 'right',
-  },
-  managerRoleTitle: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#0B192C',
-    textAlign: 'right',
-  },
-  coachAvatarWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 2,
-    borderColor: '#A8FF24',
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  coachAvatarImg: {
-    width: '100%',
-    height: '100%',
-  },
 
   // ── B. Screen Title ──
   screenTitleRow: {
@@ -854,21 +515,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 12,
-  },
-  backBtnCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
   },
   screenTitleTexts: {
     alignItems: 'flex-end',
@@ -924,7 +570,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   teamNameTitle: {
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: '900',
     color: '#0B192C',
     textAlign: 'left',
@@ -958,69 +604,6 @@ const styles = StyleSheet.create({
   },
 
   // ── D. Player Management Tabs ──
-  tabsRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: 12,
-  },
-  tabBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    paddingVertical: 11,
-    paddingHorizontal: 8,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    gap: 6,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 2,
-    elevation: 1,
-    position: 'relative',
-  },
-  tabBtnActive: {
-    backgroundColor: '#101418',
-    borderColor: '#101418',
-  },
-  tabBtnText: {
-    fontSize: 11.5,
-    fontWeight: '700',
-    color: '#0B192C',
-  },
-  tabBtnTextActive: {
-    color: '#A8FF24',
-    fontWeight: '900',
-  },
-  amberBadgeNumber: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    backgroundColor: '#F59E0B',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  amberBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 10,
-    fontWeight: '800',
-  },
-  redBadgeNumber: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    backgroundColor: '#EF4444',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  redBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 10,
-    fontWeight: '800',
-  },
 
   // ── E. Search and Filter Bar ──
   searchFilterRow: {
@@ -1071,9 +654,6 @@ const styles = StyleSheet.create({
     color: '#0B192C',
     paddingRight: 8,
   },
-  searchIconEmoji: {
-    fontSize: 16,
-  },
 
   // ── F. Player List ──
   playersListWrap: {
@@ -1096,39 +676,8 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
     elevation: 1,
   },
-  playerCardLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
   moreActionsBtn: {
     padding: 4,
-  },
-  activeStatusPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: '#00875A',
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-  },
-  activeCheckCircle: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  activeStatusText: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    color: '#FFFFFF',
-  },
-  playerPositionCell: {
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   positionPill: {
     flexDirection: 'row-reverse',
@@ -1170,17 +719,22 @@ const styles = StyleSheet.create({
   posTextGk: {
     color: '#92400E',
   },
-  posPillIcon: {
-    fontSize: 12,
-  },
   posPillText: {
     fontSize: 11,
     fontWeight: '800',
   },
   playerCardRight: {
-    flexDirection: 'row-reverse',
+    flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
+  },
+  playerInfoCol: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: 'flex-start',
+    gap: 4,
   },
   playerNameTitle: {
     fontSize: 13.5,
@@ -1201,13 +755,6 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '900',
     textAlign: 'center',
-  },
-  playerAvatarImg: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 1.5,
-    borderColor: '#00875A',
   },
 
   // ── G. Add Player Big Button ──

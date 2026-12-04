@@ -3,19 +3,18 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  ImageBackground,
   Modal as RNModal,
   Pressable,
   ScrollView,
   Share,
   StyleSheet,
-  Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Linking from 'expo-linking';
 import {
   AlertTriangle,
@@ -35,7 +34,7 @@ import {
   UserCheck,
   Users,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import {
   useAcceptMatchRequest,
@@ -54,9 +53,8 @@ import {
 } from '@/api/managerMatches';
 import { getApiErrorMessage } from '@/api/errors';
 import { useAuth } from '@/auth/AuthProvider';
-import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
-import { ManagerFloatingHeader, ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
+import { ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
 import { useToast } from '@/components/ui/Toast';
 import { resolveImageUrl } from '@/utils/image';
 
@@ -64,12 +62,12 @@ function getStatusBanner(status?: string | null): { label: string; bg: string; f
   switch (status) {
     case 'live':
     case 'in_progress':
-      return { label: 'مباشر الآن 🔴', bg: '#FEE2E2', fg: '#DC2626' };
+      return { label: 'مباشر الآن', bg: '#FEE2E2', fg: '#DC2626' };
     case 'accepted':
     case 'matched':
-      return { label: 'مباراة مؤكدة ✓', bg: '#DCFCE7', fg: '#101418' };
+      return { label: 'مباراة مؤكدة', bg: '#DCFCE7', fg: '#101418' };
     case 'open':
-      return { label: 'تنتظر الخصم ⏳', bg: '#FEF3C7', fg: '#D97706' };
+      return { label: 'تنتظر الخصم', bg: '#FEF3C7', fg: '#D97706' };
     case 'completed':
       return { label: 'مباراة منتهية', bg: '#EAF7FF', fg: '#0284C7' };
     case 'cancelled':
@@ -83,7 +81,6 @@ function getStatusBanner(status?: string | null): { label: string; bg: string; f
 export default function ManagerMatchDetailScreen(): React.JSX.Element {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const toast = useToast();
   const { user } = useAuth();
 
@@ -160,7 +157,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
     if (!match) return;
     const tokenOrId = match.invitation_token || match.id;
     const url = `https://ajn9essro.com/challenge/${tokenOrId}`;
-    const hostName = match.hostTeam?.name ?? 'فريقنا';
+    const hostName = match.host_team?.name ?? 'فريقنا';
     const venueName = match.stadium?.name ?? match.custom_terrain_name ?? 'ملعب كرة القدم';
     const message = `⚽🔥 تحدي مباراة ودية من فريق "${hostName}" على منصة أجي نقصرو!\n🏟️ الملعب: ${venueName}\nاقبل التحدي من هنا:\n${url}`;
 
@@ -330,30 +327,24 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
       })
     : '--:--';
 
-  const hostName = match?.hostTeam?.name ?? 'الفريق المنظم';
+  const hostName = match?.host_team?.name ?? 'الفريق المنظم';
   const awayName =
-    match?.opponentTeam?.name ??
+    match?.opponent_team?.name ??
     match?.guest_team_name ??
-    match?.targetTeam?.name ??
+    match?.target_team?.name ??
     'بانتظار الخصم';
-  const hostLogo = resolveImageUrl(match?.hostTeam?.logo_url);
+  const hostLogo = resolveImageUrl(match?.host_team?.logo_url);
   const awayLogo = resolveImageUrl(
-    match?.opponentTeam?.logo_url ?? match?.targetTeam?.logo_url,
+    match?.opponent_team?.logo_url ?? match?.target_team?.logo_url,
   );
   const venue = match?.stadium?.name ?? match?.custom_terrain_name ?? 'ملعب محلي';
-  const city = match?.stadium?.city ?? match?.hostTeam?.city ?? '';
+  const city = match?.stadium?.city ?? match?.host_team?.city ?? '';
   const statusInfo = getStatusBanner(status);
 
   return (
-    <ImageBackground
-      source={require('../../assets/role-selection-bg.png')}
-      style={styles.screenBg}
-      resizeMode="cover"
-    >
-      <View style={[styles.safeContainer, { paddingTop: insets.top }]}>
-        <ManagerFloatingHeader />
-
-        <ScrollView
+    <View style={styles.screenBg}>
+      <View style={[styles.safeContainer]}>
+                <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
@@ -361,8 +352,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
           <ManagerPageTitle
             title="تفاصيل المباراة"
             subtitle="إدارة المواجهة، النتيجة، وطلبات اللاعبين"
-            icon={<Trophy size={20} color="#FFFFFF" />}
-            showBack
+            icon={<Trophy size={20} color="#101418" />}
           />
 
           {isLoading ? (
@@ -517,38 +507,38 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
               <View style={styles.sectionCard}>
                 <View style={styles.sectionBanner}>
                   <Text style={styles.sectionBannerTitle}>معلومات المباراة</Text>
-                  <Info size={20} color="#FFFFFF" />
+                  <Info size={20} color="#101418" />
                 </View>
 
                 <View style={styles.infoGrid}>
                   <View style={styles.infoRow}>
+                    <View style={styles.infoLabelWrap}>
+                      <MapPin size={18} color="#101418" />
+                      <Text style={styles.infoLabelText}>الملعب</Text>
+                    </View>
                     <Text style={styles.infoValueText}>
                       {[venue, city].filter(Boolean).join(' • ')}
                     </Text>
-                    <View style={styles.infoLabelWrap}>
-                      <Text style={styles.infoLabelText}>الملعب</Text>
-                      <MapPin size={18} color="#101418" />
-                    </View>
                   </View>
 
                   <View style={styles.infoDivider} />
 
                   <View style={styles.infoRow}>
-                    <Text style={styles.infoValueText}>{formattedDate}</Text>
                     <View style={styles.infoLabelWrap}>
-                      <Text style={styles.infoLabelText}>التاريخ</Text>
                       <Calendar size={18} color="#101418" />
+                      <Text style={styles.infoLabelText}>التاريخ</Text>
                     </View>
+                    <Text style={styles.infoValueText}>{formattedDate}</Text>
                   </View>
 
                   <View style={styles.infoDivider} />
 
                   <View style={styles.infoRow}>
-                    <Text style={styles.infoValueText}>{formattedTime}</Text>
                     <View style={styles.infoLabelWrap}>
-                      <Text style={styles.infoLabelText}>التوقيت</Text>
                       <Clock size={18} color="#101418" />
+                      <Text style={styles.infoLabelText}>التوقيت</Text>
                     </View>
+                    <Text style={styles.infoValueText}>{formattedTime}</Text>
                   </View>
 
                   {match.notes ? (
@@ -619,7 +609,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                 <View style={styles.sectionCard}>
                   <View style={styles.sectionBanner}>
                     <Text style={styles.sectionBannerTitle}>إدارة حالة المباراة والنتيجة</Text>
-                    <Trophy size={20} color="#FFFFFF" />
+                    <Trophy size={20} color="#101418" />
                   </View>
 
                   <View style={styles.sectionBody}>
@@ -655,7 +645,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                                 style={styles.confirmScoreBtn}
                                 onPress={() => setConfirmScoreOpen(true)}
                               >
-                                <Check size={16} color="#FFFFFF" />
+                                <Check size={16} color="#101418" />
                                 <Text style={styles.confirmScoreBtnText}>تأكيد النتيجة</Text>
                               </TouchableOpacity>
                             </View>
@@ -699,7 +689,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                   <Text style={styles.sectionBannerTitle}>
                     طلبات انضمام اللاعبين ({pendingApplicants.length})
                   </Text>
-                  <Users size={20} color="#FFFFFF" />
+                  <Users size={20} color="#101418" />
                 </View>
 
                 <View style={styles.sectionBody}>
@@ -764,7 +754,6 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
           )}
         </ScrollView>
 
-        <AjiNqssroTabBar mode="manager" />
 
         {/* ─── Score Input Modal ─── */}
         <RNModal
@@ -899,12 +888,13 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
           onCancel={() => setDisputeScoreOpen(false)}
         />
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screenBg: {
+    backgroundColor: '#F2F4F5',
     flex: 1,
     width: '100%',
     height: '100%',
@@ -922,16 +912,11 @@ const styles = StyleSheet.create({
   },
   heroCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 24,
-    borderWidth: 2,
-    borderColor: '#16A34A',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     overflow: 'hidden',
     marginBottom: 16,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
   },
   heroTopStrip: {
     flexDirection: 'row',
@@ -969,7 +954,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   vsMatchupRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
@@ -997,7 +982,7 @@ const styles = StyleSheet.create({
   teamNameText: {
     fontSize: 17,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     textAlign: 'center',
   },
   teamRoleText: {
@@ -1027,7 +1012,7 @@ const styles = StyleSheet.create({
     color: '#0284C7',
   },
   scoreBoardBox: {
-    backgroundColor: '#062F36',
+    backgroundColor: '#101418',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 16,
@@ -1058,7 +1043,7 @@ const styles = StyleSheet.create({
   },
   declineChallengeBtn: {
     flex: 1,
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
@@ -1073,20 +1058,20 @@ const styles = StyleSheet.create({
   },
   acceptChallengeBtn: {
     flex: 2,
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 12,
     borderRadius: 14,
   },
   acceptChallengeBtnFull: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 14,
     borderRadius: 16,
   },
@@ -1100,7 +1085,7 @@ const styles = StyleSheet.create({
     paddingBottom: 14,
   },
   whatsAppShareBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
@@ -1115,26 +1100,26 @@ const styles = StyleSheet.create({
   },
   sectionCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: '#16A34A',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     overflow: 'hidden',
     marginBottom: 16,
-    elevation: 3,
   },
   sectionBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end',
     gap: 8,
-    backgroundColor: '#A8FF24',
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E2E8F0',
     paddingHorizontal: 16,
     paddingVertical: 11,
   },
   sectionBannerTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#101418',
   },
   sectionBody: {
     padding: 16,
@@ -1162,7 +1147,7 @@ const styles = StyleSheet.create({
   infoValueText: {
     fontSize: 15,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     flex: 1,
     textAlign: 'left',
   },
@@ -1198,14 +1183,14 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   proposalHeaderRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   proposalTeamName: {
     fontSize: 16,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   phoneBadge: {
     flexDirection: 'row',
@@ -1228,11 +1213,11 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   confirmProposalBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 10,
     borderRadius: 12,
   },
@@ -1242,11 +1227,11 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   startMatchBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 14,
     borderRadius: 16,
   },
@@ -1278,7 +1263,7 @@ const styles = StyleSheet.create({
   },
   disputeBtn: {
     flex: 1,
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
@@ -1293,7 +1278,7 @@ const styles = StyleSheet.create({
   },
   confirmScoreBtn: {
     flex: 2,
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
@@ -1304,10 +1289,10 @@ const styles = StyleSheet.create({
   confirmScoreBtnText: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#FFFFFF',
+    color: '#101418',
   },
   submitScoreBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
@@ -1321,7 +1306,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   cancelMatchBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
@@ -1359,7 +1344,7 @@ const styles = StyleSheet.create({
   applicantName: {
     fontSize: 15,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   applicantPosition: {
     fontSize: 12,
@@ -1381,10 +1366,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   appAcceptBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 12,
@@ -1404,7 +1389,7 @@ const styles = StyleSheet.create({
   joinedRosterTitle: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     textAlign: 'right',
   },
   joinedPlayerRow: {
@@ -1424,7 +1409,7 @@ const styles = StyleSheet.create({
   joinedPlayerName: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   joinedPlayerPos: {
     fontSize: 12,
@@ -1443,7 +1428,7 @@ const styles = StyleSheet.create({
   stateTitle: {
     fontSize: 18,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     textAlign: 'center',
   },
   stateSubtitle: {
@@ -1460,7 +1445,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   retryBtnText: {
-    color: '#FFFFFF',
+    color: '#101418',
     fontSize: 14,
     fontWeight: '900',
   },
@@ -1486,10 +1471,10 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 18,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   scoreInputsRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
     marginVertical: 16,
@@ -1502,7 +1487,7 @@ const styles = StyleSheet.create({
   scoreTeamLabel: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   scoreNumberInput: {
     width: 76,
@@ -1513,7 +1498,7 @@ const styles = StyleSheet.create({
     borderColor: '#A8FF24',
     fontSize: 26,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   scoreDash: {
     fontSize: 28,
@@ -1522,7 +1507,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
   },
   modalPrimaryBtn: {
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 14,
     borderRadius: 16,
     alignItems: 'center',
@@ -1547,6 +1532,6 @@ const styles = StyleSheet.create({
     padding: 12,
     fontSize: 14,
     fontWeight: '700',
-    color: '#062F36',
+    color: '#101418',
   },
 });

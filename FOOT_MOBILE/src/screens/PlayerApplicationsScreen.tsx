@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View, type ListRenderItem } from 'react-native';
-import { Inbox } from 'lucide-react-native';
+import { Inbox } from '@/components/icons';
 
 import {
   useApplications,
@@ -14,7 +14,6 @@ import { AppText } from '@/components/ui/AppText';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -141,17 +140,14 @@ export default function PlayerApplicationsScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('applications.title', 'طلباتي')} showBack />
-        <ApplicationsSkeleton />
+                <ApplicationsSkeleton />
       </Screen>
     );
   }
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('applications.title', 'طلباتي')} showBack />
-
-      <List
+            <List
         data={rows}
         renderItem={renderItem}
         keyExtractor={(item, index) =>

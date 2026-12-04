@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import * as ImagePicker from 'expo-image-picker';
 
 import { removeAvatar, uploadAvatar } from '@/api/profile';
@@ -9,7 +11,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { useToast } from '@/components/ui/Toast';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useI18n } from '@/i18n/I18nProvider';
-import { Camera, Trash2 } from 'lucide-react-native';
+import { Camera, Trash2 } from '@/components/icons';
 import { compressSquareImage } from '@/utils/image';
 
 interface Props {
@@ -114,8 +116,8 @@ export function AvatarPicker({ editable = true }: Props): React.JSX.Element {
             accessibilityRole="button"
             accessibilityLabel={isRTL ? 'تغيير الصورة' : 'Change avatar'}
           >
-            <Camera size={16} color="#fff" />
-            <Text style={styles.camText}>{isRTL ? 'تغيير' : 'Change'}</Text>
+            <Camera size={16} color={colors.textOnPrimary} />
+            <Text style={[styles.camText, { color: colors.textOnPrimary }]}>{isRTL ? 'تغيير' : 'Change'}</Text>
           </Pressable>
           {hasAvatar ? (
             <Pressable

@@ -6,11 +6,12 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -22,7 +23,7 @@ import {
   Shirt,
   Trophy,
   Users,
-} from 'lucide-react-native';
+} from '@/components/icons';
 import { StatusBar } from 'expo-status-bar';
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
@@ -203,23 +204,13 @@ export default function TeamManagerOnboardingScreen(): React.JSX.Element {
         style={[
           styles.topBar,
           {
-            paddingTop: insets.top + 6,
+            paddingTop: 6,
             direction: isRTL ? 'rtl' : 'ltr',
           },
         ]}
       >
         {/* Invisible placeholder for symmetrical centering */}
         <View style={styles.topSideSlot} />
-
-        {/* Center AJI NQSSRO Brand Emblem & Name */}
-        <View style={styles.brandCenter}>
-          <Image
-            source={require('../../assets/role-header-logo.png')}
-            style={styles.brandLogo}
-            resizeMode="contain"
-          />
-          <Text style={styles.brandName}>AJI NQSSRO</Text>
-        </View>
 
         {/* Skip Action */}
         <Pressable

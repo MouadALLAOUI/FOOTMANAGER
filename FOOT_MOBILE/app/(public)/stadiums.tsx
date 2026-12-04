@@ -1,262 +1,352 @@
 import React, { useState } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  ArrowUpDown,
-  ChevronDown,
-  ChevronLeft,
-  Map,
-  MapPin,
-  Search,
-  SlidersHorizontal,
-} from 'lucide-react-native';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Map as MapIcon, List as ListIcon, Search, X } from '@/components/icons';
 
-import { AjiNqssroHeader } from '@/components/ui/AjiNqssroHeader';
-import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
-import { StadiumCard, StadiumData } from '@/components/stadium/StadiumCard';
-import { usePublicStadiums } from '@/api/stadiums';
-import { resolveImageUrl } from '@/utils/image';
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
+import { useTheme } from '@/theme/ThemeProvider';
+import { PitchCard } from '@/components/stadium/PitchCard';
+import { PitchMap } from '@/components/stadium/PitchMap';
+import { stadiumTypeLabel, type StadiumData } from '@/components/stadium/StadiumCard';
+import { usePublicStadiums, type PitchListParams, type StadiumApiItem } from '@/api/stadiums';
 
+type ViewMode = 'list' | 'map';
+
+// Filter values are the API's own: city names, types and player formats come from meta.filters.
 export default function StadiumsScreen(): React.JSX.Element {
-  const router = useRouter();
-  const insets = useSafeAreaInsets();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFilter, setSelectedFilter] = useState<'closest' | 'all'>('closest');
+  const { colors } = useTheme();
+  const [searchText, setSearchText] = useState('');
+  const [city, setCity] = useState<string | null>(null);
+  const [type, setType] = useState<string | null>(null);
+  const [playerFormat, setPlayerFormat] = useState<string | null>(null);
+  const [coverage, setCoverage] = useState<'covered' | 'outdoor' | null>(null);
+  const [mode, setMode] = useState<ViewMode>('list');
 
-  // Query live stadiums from backend
-  const { data: stadiumsResponse, isLoading } = usePublicStadiums({
-    search: searchQuery.trim() || undefined,
-  });
+  const params: PitchListParams = {
+    q: searchText.trim() || undefined,
+    city: city ?? undefined,
+    type: type ?? undefined,
+    player_format: playerFormat ?? undefined,
+    coverage: coverage ?? undefined,
+  };
 
-  const stadiumsList: StadiumData[] = (stadiumsResponse?.data || []).map((s) => ({
-    id: s.id,
-    name: s.name,
-    location: [s.city, s.address].filter(Boolean).join(' - ') || 'تنغير - الجنوب الشرقي',
-    distanceKm: s.distance ? `${s.distance} كم` : undefined,
-    rating: s.rating ?? 4.8,
-    reviewsCount: s.reviews_count ?? 12,
-    type: s.type || (s.is_covered ? 'ملعب مغطى' : 'ملعب مفتوح'),
-    turfType: s.player_format || 'عشب صناعي',
-    image: resolveImageUrl(s.cover_image_url) || 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=800&q=80',
-    amenities: s.facilities,
+  const { data: response, isLoading, isError, refetch } = usePublicStadiums(params as never);
+  const apiItems: StadiumApiItem[] = Array.isArray(response?.data) ? response.data : [];
+  const filters = response?.meta?.filters;
+
+  const pitches: StadiumData[] = apiItems.map((s) => ({
+        id: s.id,
+        name: s.name,
+        city: s.city,
+        address: s.address,
+        type: s.type,
+        playerFormat: s.player_format,
+        pricePerHour: s.price_per_team ?? s.total_price,
+        rating: s.rating,
+        reviewsCount: s.reviews_count,
+        image: s.cover_image_url,
+        facilities: s.facilities,
+        distanceKm: s.distance,
+        isAvailable: s.is_available,
+        capacity: s.capacity,
+    isCovered: s.is_covered,
   }));
 
-  const filteredStadiums = stadiumsList;
+  const coordinates: Record<string, { latitude: number; longitude: number }> = {};
+  for (const s of apiItems) {
+    if (s.latitude != null && s.longitude != null) {
+      coordinates[String(s.id)] = { latitude: s.latitude, longitude: s.longitude };
+    }
+  }
+  const hasActiveFilter = !!(city || type || playerFormat || coverage || searchText.trim());
+
+  const clearAll = () => {
+    setSearchText('');
+    setCity(null);
+    setType(null);
+    setPlayerFormat(null);
+    setCoverage(null);
+  };
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-
-      {/* Header with Title & Logo */}
-      <AjiNqssroHeader
-        showBack
-        title="حجز ملعب"
-        subtitle="اختر الملعب المناسب لك"
-        showAuthButtons
-      />
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* Search Bar */}
-        <View style={styles.searchContainer}>
-          <View style={styles.searchBar}>
-            <TextInput
-              style={styles.searchInput}
-              placeholder="أبحث عن ملعب..."
-              placeholderTextColor="#94A3B8"
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              textAlign="right"
-            />
-            <Search size={18} color="#64748B" />
-          </View>
+    <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      {/* Search */}
+      <View style={styles.searchWrap}>
+        <View style={[styles.searchBar, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <Search size={20} color={colors.textMuted} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text, fontFamily: fontFamily.semibold }]}
+            placeholder="ابحث عن ملعب بالاسم"
+            placeholderTextColor={colors.textMuted}
+            value={searchText}
+            onChangeText={setSearchText}
+            textAlign="right"
+            returnKeyType="search"
+            accessibilityLabel="ابحث عن ملعب بالاسم"
+          />
+          {searchText ? (
+            <Pressable onPress={() => setSearchText('')} accessibilityRole="button" accessibilityLabel="مسح البحث" hitSlop={8}>
+              <X size={18} color={colors.textMuted} />
+            </Pressable>
+          ) : null}
         </View>
+      </View>
 
-        {/* Filter Chips Row */}
-        <View style={styles.filtersRow}>
-          {/* Closest filter */}
-          <TouchableOpacity
-            style={[styles.filterChip, styles.filterChipActive]}
-            activeOpacity={0.8}
-          >
-            <ArrowUpDown size={14} color="#00875A" />
-            <Text style={[styles.filterChipText, styles.filterChipTextActive]}>
-              الأقرب إليك
-            </Text>
-            <ChevronDown size={14} color="#00875A" />
-          </TouchableOpacity>
+      {/* City (the API lists the cities it has pitches in) */}
+      {filters?.cities && filters.cities.length > 0 ? (
+        <ChipRow
+          items={filters.cities}
+          selected={city}
+          onSelect={setCity}
+          allLabel="كل المدن"
+        />
+      ) : null}
 
-          {/* Types filter */}
-          <TouchableOpacity style={styles.filterChip} activeOpacity={0.8}>
-            <SlidersHorizontal size={14} color="#64748B" />
-            <Text style={styles.filterChipText}>جميع الأنواع</Text>
-            <ChevronDown size={14} color="#64748B" />
-          </TouchableOpacity>
-
-          {/* Areas filter */}
-          <TouchableOpacity style={styles.filterChip} activeOpacity={0.8}>
-            <MapPin size={14} color="#64748B" />
-            <Text style={styles.filterChipText}>جميع المناطق</Text>
-            <ChevronDown size={14} color="#64748B" />
-          </TouchableOpacity>
-        </View>
-
-        {/* Section Counter: جميع الملاعب (12) */}
-        <View style={styles.counterRow}>
-          <View style={styles.countBadge}>
-            <Text style={styles.countBadgeText}>{filteredStadiums.length || 12}</Text>
-          </View>
-          <Text style={styles.counterTitle}>جميع الملاعب</Text>
-        </View>
-
-        {/* Stadium Cards List */}
-        <View style={styles.stadiumsList}>
-          {filteredStadiums.map((stadium) => (
-            <StadiumCard
-              key={stadium.id}
-              stadium={stadium}
-              onPressTimes={(s) => router.push(`/(public)/stadiums/${s.id}` as any)}
-            />
-          ))}
-        </View>
-
-        {/* Nearby Map CTA Banner */}
-        <TouchableOpacity
-          style={styles.mapBannerBtn}
-          activeOpacity={0.88}
-          onPress={() => router.push('/(public)/stadiums' as any)}
-        >
-          <ChevronLeft size={18} color="#00875A" />
-          <View style={styles.mapBannerRight}>
-            <Text style={styles.mapBannerText}>الملاعب القريبة مني</Text>
-            <Map size={18} color="#00875A" />
-          </View>
-        </TouchableOpacity>
+      {/* Compact filters: only the options the API supports */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.filterRow}>
+        {filters?.types?.map((t) => (
+          <FilterChip
+            key={`type-${t}`}
+            label={stadiumTypeLabel(t) ?? t}
+            active={type === t}
+            onPress={() => setType(type === t ? null : t)}
+          />
+        ))}
+        {filters?.player_formats?.map((f) => (
+          <FilterChip
+            key={`format-${f}`}
+            label={f}
+            active={playerFormat === f}
+            onPress={() => setPlayerFormat(playerFormat === f ? null : f)}
+          />
+        ))}
+        <FilterChip label="مغطى" active={coverage === 'covered'} onPress={() => setCoverage(coverage === 'covered' ? null : 'covered')} />
+        <FilterChip label="في الهواء" active={coverage === 'outdoor'} onPress={() => setCoverage(coverage === 'outdoor' ? null : 'outdoor')} />
       </ScrollView>
 
-      {/* Bottom Tab Bar */}
-      <AjiNqssroTabBar mode="public" activeTab="stadiums" />
+      {/* List / Map switch */}
+      <View style={[styles.switchWrap, { backgroundColor: colors.bgMuted }]}>
+        <SwitchButton
+          label="قائمة"
+          icon={<ListIcon size={16} color={mode === 'list' ? colors.charcoal : colors.textMuted} />}
+          active={mode === 'list'}
+          onPress={() => setMode('list')}
+        />
+        <SwitchButton
+          label="خريطة"
+          icon={<MapIcon size={16} color={mode === 'map' ? colors.charcoal : colors.textMuted} />}
+          active={mode === 'map'}
+          onPress={() => setMode('map')}
+        />
+      </View>
+
+      {/* Results */}
+      <View style={styles.results}>
+        {isLoading ? (
+          <View style={styles.center}>
+            <ActivityIndicator color={colors.primary} />
+          </View>
+        ) : isError ? (
+          <View style={styles.center}>
+            <Text style={[styles.message, { color: colors.textMuted }]}>تعذّر تحميل الملاعب</Text>
+            <Pressable onPress={() => void refetch()} accessibilityRole="button" style={styles.retryBtn}>
+              <Text style={[styles.retryText, { color: colors.text }]}>إعادة المحاولة</Text>
+            </Pressable>
+          </View>
+        ) : pitches.length === 0 ? (
+          <View style={styles.center}>
+            <Text style={[styles.message, { color: colors.textMuted }]}>
+              {hasActiveFilter ? 'لا توجد ملاعب تطابق بحثك' : 'لا توجد ملاعب معروضة حالياً'}
+            </Text>
+            {hasActiveFilter ? (
+              <Pressable onPress={clearAll} accessibilityRole="button" style={styles.retryBtn}>
+                <Text style={[styles.retryText, { color: colors.text }]}>مسح الفلاتر</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : mode === 'list' ? (
+          <FlatList
+            data={pitches}
+            keyExtractor={(item) => String(item.id)}
+            renderItem={({ item }) => <PitchCard pitch={item} />}
+            ItemSeparatorComponent={() => <View style={styles.separator} />}
+            contentContainerStyle={styles.listContent}
+            showsVerticalScrollIndicator={false}
+          />
+        ) : (
+          <View style={styles.mapWrap}>
+            <PitchMap pitches={pitches} coordinates={coordinates} />
+          </View>
+        )}
+      </View>
     </View>
+  );
+}
+
+function ChipRow({
+  items,
+  selected,
+  onSelect,
+  allLabel,
+}: {
+  items: string[];
+  selected: string | null;
+  onSelect: (value: string | null) => void;
+  allLabel: string;
+}): React.JSX.Element {
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.filterRow}>
+      <FilterChip label={allLabel} active={selected === null} onPress={() => onSelect(null)} />
+      {items.map((item) => (
+        <FilterChip key={item} label={item} active={selected === item} onPress={() => onSelect(selected === item ? null : item)} />
+      ))}
+    </ScrollView>
+  );
+}
+
+function FilterChip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }): React.JSX.Element {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      style={[
+        styles.chip,
+        { borderColor: active ? colors.charcoal : colors.border, backgroundColor: active ? colors.charcoal : colors.surface },
+      ]}
+    >
+      <Text style={[styles.chipText, { color: active ? colors.primary : colors.text }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+function SwitchButton({
+  label,
+  icon,
+  active,
+  onPress,
+}: {
+  label: string;
+  icon: React.ReactNode;
+  active: boolean;
+  onPress: () => void;
+}): React.JSX.Element {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: active }}
+      style={[styles.switchBtn, { backgroundColor: active ? colors.primary : 'transparent' }]}
+    >
+      {icon}
+      <Text style={[styles.switchText, { color: active ? colors.charcoal : colors.textMuted }]}>{label}</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
   },
-  scrollContent: {
-    paddingBottom: 24,
-  },
-  searchContainer: {
+  searchWrap: {
     paddingHorizontal: 16,
-    marginTop: 12,
+    paddingTop: 12,
   },
   searchBar: {
+    minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    gap: 10,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderRadius: 16,
     paddingHorizontal: 14,
-    height: 48,
-    gap: 8,
   },
   searchInput: {
     flex: 1,
-    fontSize: 14,
-    color: '#0F172A',
-    fontWeight: '600',
+    fontSize: 15,
+    paddingVertical: 12,
   },
-  filtersRow: {
-    flexDirection: 'row-reverse',
-    paddingHorizontal: 16,
-    marginTop: 12,
-    gap: 8,
+  // Chip rows take only their own height; otherwise the scroll view grows and stretches the chips.
+  chipScroll: {
+    flexGrow: 0,
+    flexShrink: 0,
   },
-  filterChip: {
+  filterRow: {
     flexDirection: 'row-reverse',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  chip: {
+    minHeight: 40,
+    justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderRadius: 999,
+    paddingHorizontal: 14,
   },
-  filterChipActive: {
-    borderColor: '#00875A',
-    backgroundColor: '#F0FDF4',
+  chipText: {
+    fontSize: 13,
+    fontFamily: fontFamily.bold,
   },
-  filterChipText: {
-    fontSize: 12,
-    color: '#64748B',
-    fontWeight: '600',
-  },
-  filterChipTextActive: {
-    color: '#00875A',
-    fontWeight: '700',
-  },
-  counterRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: 8,
-    paddingHorizontal: 16,
-    marginTop: 18,
-    marginBottom: 8,
-  },
-  counterTitle: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#0F172A',
-  },
-  countBadge: {
-    backgroundColor: '#00875A',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 10,
-  },
-  countBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '800',
-  },
-  stadiumsList: {
-    paddingHorizontal: 16,
-  },
-  mapBannerBtn: {
+  switchWrap: {
+    flexDirection: 'row',
     marginHorizontal: 16,
-    marginTop: 8,
-    backgroundColor: '#F0FDF4',
-    borderWidth: 1.5,
-    borderColor: '#86EFAC',
-    borderRadius: 16,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
+    borderRadius: 14,
+    padding: 4,
+    gap: 4,
+  },
+  switchBtn: {
+    flex: 1,
+    minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
+    gap: 6,
+    borderRadius: 11,
   },
-  mapBannerRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  mapBannerText: {
+  switchText: {
     fontSize: 14,
-    fontWeight: '800',
-    color: '#00875A',
+    fontFamily: fontFamily.bold,
+  },
+  results: {
+    flex: 1,
+    marginTop: 12,
+  },
+  listContent: {
+    paddingHorizontal: 16,
+    paddingBottom: 24,
+  },
+  separator: {
+    height: 14,
+  },
+  mapWrap: {
+    flex: 1,
+    marginHorizontal: 16,
+    marginBottom: 16,
+  },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    gap: 12,
+  },
+  message: {
+    fontSize: 14,
+    fontFamily: fontFamily.semibold,
+    textAlign: 'center',
+  },
+  retryBtn: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  retryText: {
+    fontSize: 14,
+    fontFamily: fontFamily.bold,
+    textDecorationLine: 'underline',
   },
 });

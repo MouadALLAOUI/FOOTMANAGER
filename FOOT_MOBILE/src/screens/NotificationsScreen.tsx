@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View, type ListRenderItem } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Bell, CalendarCheck, CheckCheck, Heart, Swords, Trophy, UserPlus, Users } from 'lucide-react-native';
+import { Bell, CalendarCheck, CheckCheck, Heart, Swords, Trophy, UserPlus, Users } from '@/components/icons';
 
 import {
   notificationTarget,
@@ -15,7 +15,6 @@ import { useAuth } from '@/auth/AuthProvider';
 import { AppText } from '@/components/ui/AppText';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { palette, type ThemeColors } from '@/theme/colors';
@@ -129,7 +128,7 @@ export default function NotificationsScreen(): React.JSX.Element {
           </View>
           {!item.is_read ? (
             <View style={styles.rowAction}>
-              <CheckCheck size={16} color={colors.primary} />
+              <CheckCheck size={16} color={colors.text} />
             </View>
           ) : null}
         </Pressable>
@@ -140,16 +139,15 @@ export default function NotificationsScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false} scroll={false}>
-      <ScreenHeader title={t('notifications.title', 'الإشعارات')} />
-      {unreadCount > 0 ? (
+            {unreadCount > 0 ? (
         <Pressable
           onPress={handleMarkAllRead}
           accessibilityRole="button"
           accessibilityLabel={t('notifications.markAllRead', 'تحديد الكل كمقروء')}
           style={({ pressed }) => [styles.markAll, { opacity: pressed ? 0.8 : 1 }]}
         >
-          <CheckCheck size={14} color={colors.primary} />
-          <AppText variant="captionBold" style={{ color: colors.primary }}>
+          <CheckCheck size={14} color={colors.text} />
+          <AppText variant="captionBold" style={{ color: colors.text }}>
             {t('notifications.markAllRead', 'تحديد الكل كمقروء')}
           </AppText>
         </Pressable>
@@ -164,7 +162,7 @@ export default function NotificationsScreen(): React.JSX.Element {
         onRetry={() => void refetch()}
         onRefresh={handleRefresh}
         refreshing={refreshing}
-        emptyIcon="🔔"
+        emptyIcon="nav.notifications"
         emptyTitle={t('notifications.empty', 'لا توجد إشعارات')}
         emptyDescription={t('notifications.emptyDesc', 'ستظهر إشعاراتك هنا عندما تصل.')}
       />

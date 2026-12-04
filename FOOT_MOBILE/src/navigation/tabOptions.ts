@@ -13,7 +13,7 @@ export function baseTabScreenOptions(colors: ThemeColors, activeColor?: string) 
       borderTopWidth: StyleSheet.hairlineWidth,
       paddingTop: 6,
       paddingBottom: 8,
-      height: 64,
+      height: 70,
     },
     tabBarLabelStyle: { fontSize: 12, fontWeight: '700' as const },
   };

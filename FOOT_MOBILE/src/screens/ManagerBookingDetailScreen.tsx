@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { CalendarDays, Clock, MapPin, Trophy, Wallet } from 'lucide-react-native';
+import { CalendarDays, Clock, MapPin, Trophy, Wallet } from '@/components/icons';
 
 import {
   useConvertBookingToMatch,
@@ -17,7 +17,6 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -123,8 +122,7 @@ export default function ManagerBookingDetailScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('booking.detail', 'تفاصيل الحجز')} showBack />
-        <View style={styles.content}>
+                <View style={styles.content}>
           <Skeleton height={150} radiusValue={radius.lg} />
           <Skeleton height={160} radiusValue={radius.lg} />
           <Skeleton height={90} radiusValue={radius.lg} />
@@ -136,8 +134,7 @@ export default function ManagerBookingDetailScreen(): React.JSX.Element {
   if (isError || !booking) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('booking.detail', 'تفاصيل الحجز')} showBack />
-        <ErrorState
+                <ErrorState
           message={error ? getApiErrorMessage(error, t('managerBookings.loadFailed', 'تعذر تحميل الحجز')) : undefined}
           onRetry={() => void refetch()}
         />
@@ -147,9 +144,7 @@ export default function ManagerBookingDetailScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('booking.detail', 'تفاصيل الحجز')} showBack />
-
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+            <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Card>
           <View style={styles.vsRow}>
             <AppText variant="h2" style={styles.flex} numberOfLines={2}>
@@ -171,28 +166,28 @@ export default function ManagerBookingDetailScreen(): React.JSX.Element {
 
         <Card>
           <DetailRow
-            icon={<CalendarDays size={18} color={colors.primary} />}
+            icon={<CalendarDays size={18} color={colors.text} />}
             label={t('managerBookings.date', 'التاريخ')}
             value={booking.booking_date ? formatDate(booking.booking_date) : (booking.next_date ? formatDate(booking.next_date) : undefined)}
           />
           <DetailRow
-            icon={<Clock size={18} color={colors.primary} />}
+            icon={<Clock size={18} color={colors.text} />}
             label={t('managerBookings.slotTitle', 'الوقت')}
             value={`${booking.start_time ?? ''}${booking.end_time ? ` — ${booking.end_time}` : ''}`}
           />
           <DetailRow
-            icon={<MapPin size={18} color={colors.primary} />}
+            icon={<MapPin size={18} color={colors.text} />}
             label={t('managerBookings.type', 'نوع الحجز')}
             value={t(`managerBookings.reservationType.${booking.reservation_type ?? 'single'}`, booking.reservation_type ?? '')}
           />
           <DetailRow
-            icon={<Wallet size={18} color={colors.primary} />}
+            icon={<Wallet size={18} color={colors.text} />}
             label={t('managerBookings.price', 'السعر')}
             value={booking.total != null ? `${booking.total}` : undefined}
           />
           {isSubscription && booking.occurrences_remaining != null ? (
             <DetailRow
-              icon={<CalendarDays size={18} color={colors.primary} />}
+              icon={<CalendarDays size={18} color={colors.text} />}
               label={t('managerBookings.occurrences', 'المتبقي من الجلسات')}
               value={String(booking.occurrences_remaining)}
             />

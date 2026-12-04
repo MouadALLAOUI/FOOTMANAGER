@@ -67,7 +67,7 @@ export interface ConvertFromBookingResponse {
     status?: string | null;
     match_datetime?: string | null;
     stadium?: { id?: number; name?: string | null } | null;
-    hostTeam?: { id?: number; name?: string | null } | null;
+    host_team?: { id?: number; name?: string | null } | null;
   } | null;
 }
 

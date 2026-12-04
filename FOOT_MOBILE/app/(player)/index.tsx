@@ -1,24 +1,9 @@
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import { useCallback, useState } from 'react';
-import {
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import {
-  Bell,
-  Calendar,
-  ChevronRight,
-  Clock,
-  Inbox,
-  MapPin,
-  Search,
-  Shield,
-  Trophy,
-} from 'lucide-react-native';
+import { Calendar, Clock, Inbox, MapPin, Search, Shield, Trophy } from '@/components/icons';
 
 import { usePlayerBookings } from '@/api/bookings';
 import { useMyTeam } from '@/api/team';
@@ -27,19 +12,20 @@ import { roleLabel } from '@/auth/roles';
 import { AppText } from '@/components/ui/AppText';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Screen } from '@/components/ui/Screen';
 import { TeamLogo } from '@/components/ui/TeamLogo';
 import { useI18n } from '@/i18n/I18nProvider';
-import { palette } from '@/theme/colors';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, sizes, spacing } from '@/theme/spacing';
+import { spacing } from '@/theme/spacing';
+
+// Corner radius for dashboard cards and tiles (spec: 12px).
+const CARD_RADIUS = 12;
 
 export default function PlayerHomeScreen(): React.JSX.Element {
   const { user, refreshUser } = useAuth();
-  const { t, locale, isRTL } = useI18n();
+  const { t, locale } = useI18n();
   const { colors } = useTheme();
   const router = useRouter();
 
@@ -67,14 +53,13 @@ export default function PlayerHomeScreen(): React.JSX.Element {
 
   const subGreeting = team?.name || roleLabel('player', locale as 'ar' | 'en' | 'fr');
 
-  // Shortcut items with paired icon & short text label
+  // One accent for every shortcut keeps the grid on the brand palette.
   const shortcuts = [
     {
       key: 'find',
       label: t('home.findMatch', 'البحث عن مباراة'),
       Icon: Search,
       href: '/(player)/matches',
-      accent: palette.primaryGreen,
       badge: null,
     },
     {
@@ -82,7 +67,6 @@ export default function PlayerHomeScreen(): React.JSX.Element {
       label: t('nav.team', 'فريقي'),
       Icon: Shield,
       href: '/(player)/team',
-      accent: palette.darkGreen,
       badge: team ? null : t('common.join', 'انضم'),
     },
     {
@@ -90,7 +74,6 @@ export default function PlayerHomeScreen(): React.JSX.Element {
       label: t('nav.bookings', 'حجوزاتي'),
       Icon: Calendar,
       href: '/(player)/bookings',
-      accent: palette.accentBlue,
       badge: null,
     },
     {
@@ -98,7 +81,6 @@ export default function PlayerHomeScreen(): React.JSX.Element {
       label: t('nav.applications', 'طلباتي'),
       Icon: Inbox,
       href: '/(player)/applications',
-      accent: '#8B5CF6',
       badge: null,
     },
   ];
@@ -109,14 +91,10 @@ export default function PlayerHomeScreen(): React.JSX.Element {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => void handleRefresh()}
-            tintColor={palette.primaryGreen}
-          />
+          <RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor={colors.text} />
         }
       >
-        {/* Top Greeting Header with Circular Avatar */}
+        {/* Greeting with avatar */}
         <View style={styles.header}>
           <View style={styles.headerTextWrap}>
             <Text style={[styles.greetingTitle, { color: colors.text }]}>{greeting}</Text>
@@ -131,7 +109,7 @@ export default function PlayerHomeScreen(): React.JSX.Element {
           </Pressable>
         </View>
 
-        {/* Summary Card: Next Upcoming Match or Empty State */}
+        {/* Next match or empty state */}
         <View style={styles.sectionHeader}>
           <AppText variant="h2" style={{ color: colors.text }}>
             {t('home.upcomingMatches', 'المباراة القادمة')}
@@ -149,25 +127,20 @@ export default function PlayerHomeScreen(): React.JSX.Element {
 
           return (
             <Card style={styles.matchCard}>
-              <View style={styles.matchCardTop}>
-                <View style={styles.badgeRow}>
-                  <Badge
-                    label={isPending ? t('common.status.pending', 'قيد الانتظار') : t('match.status.scheduled', 'مؤكدة')}
-                    variant={isPending ? 'pending' : 'available'}
-                  />
-                  {bookingDateStr ? (
-                    <View style={styles.dateRow}>
-                      <Clock size={13} color={colors.textMuted} />
-                      <Text style={[styles.dateTimeText, { color: colors.textMuted }]}>
-                        {bookingDateStr}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
+              <View style={styles.badgeRow}>
+                <Badge
+                  label={isPending ? t('common.status.pending', 'قيد الانتظار') : t('match.status.scheduled', 'مؤكدة')}
+                  variant={isPending ? 'pending' : 'available'}
+                />
+                {bookingDateStr ? (
+                  <View style={styles.dateRow}>
+                    <Clock size={13} color={colors.textMuted} />
+                    <Text style={[styles.dateTimeText, { color: colors.textMuted }]}>{bookingDateStr}</Text>
+                  </View>
+                ) : null}
               </View>
 
               <View style={styles.matchTeamsRow}>
-                {/* My Team */}
                 <View style={styles.teamColumn}>
                   <TeamLogo uri={team?.logo_thumbnail_url ?? team?.logo_url} size="md" />
                   <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
@@ -175,12 +148,10 @@ export default function PlayerHomeScreen(): React.JSX.Element {
                   </Text>
                 </View>
 
-                {/* VS Tag */}
                 <View style={[styles.vsBadge, { backgroundColor: colors.bgMuted }]}>
                   <Text style={[styles.vsText, { color: colors.textMuted }]}>VS</Text>
                 </View>
 
-                {/* Opponent or Reserved Stadium Slot */}
                 <View style={styles.teamColumn}>
                   <TeamLogo size="md" />
                   <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
@@ -189,11 +160,11 @@ export default function PlayerHomeScreen(): React.JSX.Element {
                 </View>
               </View>
 
-              {/* Stadium location info */}
               <View style={[styles.matchVenueRow, { borderTopColor: colors.border }]}>
-                <MapPin size={15} color={palette.primaryGreen} />
+                <MapPin size={15} color={colors.textMuted} />
                 <Text style={[styles.venueName, { color: colors.textMuted }]}>
-                  {stadiumName}{stadiumCity}
+                  {stadiumName}
+                  {stadiumCity}
                 </Text>
               </View>
             </Card>
@@ -209,7 +180,7 @@ export default function PlayerHomeScreen(): React.JSX.Element {
           </Card>
         )}
 
-        {/* Large Shortcut Tiles Row (2x2 Grid) */}
+        {/* Shortcuts: 2 x 2 grid */}
         <View style={styles.sectionHeader}>
           <AppText variant="h2" style={{ color: colors.text }}>
             {t('home.quickActions', 'إجراءات سريعة')}
@@ -235,8 +206,8 @@ export default function PlayerHomeScreen(): React.JSX.Element {
                   },
                 ]}
               >
-                <View style={[styles.shortcutIconBox, { backgroundColor: item.accent + '16' }]}>
-                  <Icon size={26} color={item.accent} />
+                <View style={[styles.shortcutIconBox, { backgroundColor: colors.primaryMuted }]}>
+                  <Icon size={26} color={colors.text} />
                 </View>
                 <Text style={[styles.shortcutLabel, { color: colors.text }]}>{item.label}</Text>
                 {item.badge ? (
@@ -249,14 +220,16 @@ export default function PlayerHomeScreen(): React.JSX.Element {
           })}
         </View>
 
-        {/* Secondary Info / Tips Banner */}
-        <View style={[styles.tipsBanner, { backgroundColor: palette.navy }]}>
-          <View style={styles.tipsIconCircle}>
-            <Trophy size={20} color="#F59E0B" />
+        {/* Tournaments promo */}
+        <View style={[styles.tipsBanner, { backgroundColor: colors.charcoal }]}>
+          <View style={[styles.tipsIconCircle, { backgroundColor: colors.primary }]}>
+            <Trophy size={20} color={colors.textOnPrimary} />
           </View>
           <View style={styles.tipsTextWrap}>
-            <Text style={styles.tipsTitle}>{t('home.tournamentsPromoTitle', 'بطولات الأحياء القادمة')}</Text>
-            <Text style={styles.tipsDesc}>
+            <Text style={[styles.tipsTitle, { color: colors.textOnDark }]}>
+              {t('home.tournamentsPromoTitle', 'بطولات الأحياء القادمة')}
+            </Text>
+            <Text style={[styles.tipsDesc, { color: colors.textOnDark }]}>
               {t('home.tournamentsPromoDesc', 'تابع نتائج وجداول مباريات البطولات المحلية')}
             </Text>
           </View>
@@ -285,11 +258,11 @@ const styles = StyleSheet.create({
   },
   greetingTitle: {
     fontSize: 24,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
   greetingSub: {
     fontSize: 14,
-    fontWeight: '600',
+    fontFamily: fontFamily.semibold,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -298,13 +271,8 @@ const styles = StyleSheet.create({
   },
   matchCard: {
     padding: spacing.lg,
-    borderRadius: radius.large,
+    borderRadius: CARD_RADIUS,
     gap: spacing.md,
-  },
-  matchCardTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
   },
   badgeRow: {
     flexDirection: 'row',
@@ -319,7 +287,7 @@ const styles = StyleSheet.create({
   },
   dateTimeText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: fontFamily.semibold,
   },
   matchTeamsRow: {
     flexDirection: 'row',
@@ -334,7 +302,7 @@ const styles = StyleSheet.create({
   },
   teamName: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
     textAlign: 'center',
   },
   vsBadge: {
@@ -346,7 +314,7 @@ const styles = StyleSheet.create({
   },
   vsText: {
     fontSize: 12,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
   matchVenueRow: {
     flexDirection: 'row',
@@ -360,7 +328,7 @@ const styles = StyleSheet.create({
   },
   emptyCard: {
     padding: spacing.md,
-    borderRadius: radius.large,
+    borderRadius: CARD_RADIUS,
   },
   shortcutsGrid: {
     flexDirection: 'row',
@@ -371,8 +339,8 @@ const styles = StyleSheet.create({
     width: '47.5%',
     minHeight: 110,
     padding: spacing.md,
-    borderRadius: radius.large,
-    borderWidth: 1.5,
+    borderRadius: CARD_RADIUS,
+    borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
@@ -380,13 +348,13 @@ const styles = StyleSheet.create({
   shortcutIconBox: {
     width: 50,
     height: 50,
-    borderRadius: radius.medium,
+    borderRadius: CARD_RADIUS,
     alignItems: 'center',
     justifyContent: 'center',
   },
   shortcutLabel: {
     fontSize: 14,
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
     textAlign: 'center',
   },
   shortcutBadgeWrap: {
@@ -399,14 +367,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     padding: spacing.lg,
-    borderRadius: radius.large,
+    borderRadius: CARD_RADIUS,
     marginTop: spacing.xs,
   },
   tipsIconCircle: {
     width: 44,
     height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(245, 158, 11, 0.2)',
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -415,14 +382,12 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   tipsTitle: {
-    color: '#FFFFFF',
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
   tipsDesc: {
-    color: 'rgba(255, 255, 255, 0.75)',
     fontSize: 12,
     lineHeight: 16,
+    opacity: 0.8,
   },
 });
-

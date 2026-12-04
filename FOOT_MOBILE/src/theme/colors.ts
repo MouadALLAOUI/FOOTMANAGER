@@ -168,13 +168,14 @@ export const lightColors: ThemeColors = {
 };
 
 export const darkColors: ThemeColors = {
-  bg: '#101418',
-  bgMuted: '#161B22',
-  surface: '#1C2229',
-  surfaceHover: '#252B31',
-  surfaceCard: '#20272F',
-  border: '#2E363E',
-  borderStrong: '#3D4752',
+  // Deep green-charcoal surfaces: the lime accent reads as part of the pitch, not a neutral UI.
+  bg: '#0C1812',
+  bgMuted: '#10201A',
+  surface: '#152A21',
+  surfaceHover: '#1C3428',
+  surfaceCard: '#183226',
+  border: '#24422F',
+  borderStrong: '#335640',
   text: '#F2F4F5',
   textMuted: '#9DA6B2',
   textSubtle: '#64748B',

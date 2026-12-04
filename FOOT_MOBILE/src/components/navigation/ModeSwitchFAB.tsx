@@ -4,11 +4,12 @@ import {
   PanResponder,
   Pressable,
   StyleSheet,
-  Text,
   View,
 } from 'react-native';
-import { usePathname, useRouter } from 'expo-router';
-import { Home, LayoutDashboard } from 'lucide-react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { usePathname, useRouter, useSegments } from 'expo-router';
+import { Home, LayoutDashboard } from '@/components/icons';
 import * as Haptics from 'expo-haptics';
 
 import { useAuth } from '@/auth/AuthProvider';
@@ -20,6 +21,7 @@ import { radius, sizes, spacing } from '@/theme/spacing';
 
 export function ModeSwitchFAB(): React.JSX.Element | null {
   const pathname = usePathname();
+  const segments = useSegments();
   const router = useRouter();
   const { role, sessionState } = useAuth();
   const { t, isRTL } = useI18n();
@@ -103,6 +105,11 @@ export function ModeSwitchFAB(): React.JSX.Element | null {
     : sessionState === 'authenticated'
       ? LayoutDashboard
       : Home;
+
+  // Public pages have Home in the bottom bar and sign-in screens have their own links, so the
+  // floating button is hidden there. usePathname() drops route groups, so the group comes from segments.
+  const [group]: string[] = segments;
+  if (group && group !== '+not-found') return null;
 
   return (
     <>

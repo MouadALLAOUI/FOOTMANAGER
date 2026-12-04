@@ -3,16 +3,15 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  ImageBackground,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Calendar,
   Check,
@@ -25,7 +24,7 @@ import {
   Shield,
   Swords,
   Users,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import {
   useCreateMatchRequest,
@@ -34,8 +33,7 @@ import {
   useStadiums,
 } from '@/api/managerMatches';
 import { getApiErrorMessage } from '@/api/errors';
-import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
-import { ManagerFloatingHeader, ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
+import { ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
 import { useToast } from '@/components/ui/Toast';
 import { resolveImageUrl } from '@/utils/image';
 
@@ -108,7 +106,6 @@ function addTwoHours(startTime: string): string {
 
 export default function CreateMatchScreen(): React.JSX.Element {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const toast = useToast();
 
   const days = useMemo(() => buildArabicDayOptions(10), []);
@@ -200,16 +197,10 @@ export default function CreateMatchScreen(): React.JSX.Element {
   };
 
   return (
-    <ImageBackground
-      source={require('../../assets/role-selection-bg.png')}
-      style={styles.screenBg}
-      resizeMode="cover"
-    >
-      <View style={[styles.safeContainer, { paddingTop: insets.top }]}>
-        {/* Floating Header */}
-        <ManagerFloatingHeader />
-
-        <ScrollView
+    <View style={styles.screenBg}>
+      <View style={[styles.safeContainer]}>
+        {/* Detail page: back header, no bottom bar */}
+                <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
@@ -218,15 +209,14 @@ export default function CreateMatchScreen(): React.JSX.Element {
           <ManagerPageTitle
             title="إنشاء مباراة / تحدي"
             subtitle="حدد الملعب والتوقيت وادعُ الفرق للمنافسة"
-            icon={<Swords size={20} color="#FFFFFF" />}
-            showBack
+            icon={<Swords size={20} color="#101418" />}
           />
 
           {/* ─── Section 1: نوع الطلب (Open Request vs Direct Challenge) ─── */}
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
               <Text style={styles.sectionBannerTitle}>1. نوع المباراة</Text>
-              <Flame size={20} color="#FFFFFF" />
+              <Flame size={20} color="#101418" />
             </View>
 
             <View style={styles.sectionBody}>
@@ -242,7 +232,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                   <View style={styles.modeOptionHeader}>
                     <Globe
                       size={22}
-                      color={requestMode === 'open_request' ? '#00875A' : '#64748B'}
+                      color={requestMode === 'open_request' ? '#101418' : '#64748B'}
                     />
                     {requestMode === 'open_request' && (
                       <View style={styles.checkBadge}>
@@ -283,7 +273,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                 <View style={styles.targetTeamsWrap}>
                   <Text style={styles.fieldLabel}>اختر الفريق المنافس:</Text>
                   {registeredTeamsQuery.isLoading ? (
-                    <ActivityIndicator size="small" color="#00875A" />
+                    <ActivityIndicator size="small" color="#101418" />
                   ) : (
                     <ScrollView
                       horizontal
@@ -313,7 +303,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                               <View
                                 style={[
                                   styles.teamChipShield,
-                                  { backgroundColor: team.primary_color || '#00875A' },
+                                  { backgroundColor: team.primary_color || '#101418' },
                                 ]}
                               >
                                 <Shield size={18} color="#FFFFFF" />
@@ -351,7 +341,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
               <Text style={styles.sectionBannerTitle}>2. الملعب وصيغة اللعب</Text>
-              <MapPin size={20} color="#FFFFFF" />
+              <MapPin size={20} color="#101418" />
             </View>
 
             <View style={styles.sectionBody}>
@@ -419,7 +409,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                               .join(' • ')}
                           </Text>
                         </View>
-                        <MapPin size={20} color={selected ? '#00875A' : '#64748B'} />
+                        <MapPin size={20} color={selected ? '#101418' : '#64748B'} />
                       </TouchableOpacity>
                     );
                   })}
@@ -476,7 +466,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
               <Text style={styles.sectionBannerTitle}>3. التاريخ والتوقيت</Text>
-              <Calendar size={20} color="#FFFFFF" />
+              <Calendar size={20} color="#101418" />
             </View>
 
             <View style={styles.sectionBody}>
@@ -533,7 +523,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                       onPress={() => setStartTime(tSlot)}
                       activeOpacity={0.85}
                     >
-                      <Clock size={14} color={isSelected ? '#FFFFFF' : '#00875A'} />
+                      <Clock size={14} color={isSelected ? '#FFFFFF' : '#101418'} />
                       <Text
                         style={[
                           styles.timePillText,
@@ -553,7 +543,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
               <Text style={styles.sectionBannerTitle}>4. تعزيز الصفوف وملاحظات</Text>
-              <Users size={20} color="#FFFFFF" />
+              <Users size={20} color="#101418" />
             </View>
 
             <View style={styles.sectionBody}>
@@ -604,11 +594,11 @@ export default function CreateMatchScreen(): React.JSX.Element {
                       style={styles.stepperCircleBtn}
                       onPress={() => setPlayersNeeded((prev) => Math.max(1, prev - 1))}
                     >
-                      <Minus size={18} color="#062F36" />
+                      <Minus size={18} color="#101418" />
                     </TouchableOpacity>
                     <Text style={styles.stepperValueText}>{playersNeeded}</Text>
                     <TouchableOpacity
-                      style={[styles.stepperCircleBtn, { backgroundColor: '#00875A' }]}
+                      style={[styles.stepperCircleBtn, { backgroundColor: '#101418' }]}
                       onPress={() => setPlayersNeeded((prev) => Math.min(22, prev + 1))}
                     >
                       <Plus size={18} color="#FFFFFF" />
@@ -668,14 +658,14 @@ export default function CreateMatchScreen(): React.JSX.Element {
           </TouchableOpacity>
         </ScrollView>
 
-        <AjiNqssroTabBar mode="manager" />
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screenBg: {
+    backgroundColor: '#F2F4F5',
     flex: 1,
     width: '100%',
     height: '100%',
@@ -693,36 +683,32 @@ const styles = StyleSheet.create({
   },
   sectionCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: '#16A34A',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     overflow: 'hidden',
     marginBottom: 16,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.09,
-    shadowRadius: 6,
   },
   sectionBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end',
     gap: 8,
-    backgroundColor: '#00875A',
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E2E8F0',
     paddingHorizontal: 16,
     paddingVertical: 11,
   },
   sectionBannerTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#101418',
   },
   sectionBody: {
     padding: 16,
   },
   modeCardsRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     gap: 10,
   },
   modeOptionCard: {
@@ -736,7 +722,7 @@ const styles = StyleSheet.create({
   },
   modeOptionCardActive: {
     backgroundColor: '#E9FBF2',
-    borderColor: '#00875A',
+    borderColor: '#101418',
   },
   modeOptionCardActiveOrange: {
     backgroundColor: '#FFF7ED',
@@ -744,7 +730,7 @@ const styles = StyleSheet.create({
   },
   modeOptionHeader: {
     width: '100%',
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 8,
@@ -753,14 +739,14 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: '#00875A',
+    backgroundColor: '#101418',
     alignItems: 'center',
     justifyContent: 'center',
   },
   modeOptionTitle: {
     fontSize: 16,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   modeOptionSub: {
     fontSize: 12,
@@ -776,7 +762,7 @@ const styles = StyleSheet.create({
     borderTopColor: '#E2E8F0',
   },
   teamsHorizontalList: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     gap: 10,
     paddingVertical: 6,
   },
@@ -809,11 +795,11 @@ const styles = StyleSheet.create({
   teamChipName: {
     fontSize: 13,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     textAlign: 'center',
   },
   onlineRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },
@@ -828,7 +814,7 @@ const styles = StyleSheet.create({
     color: '#64748B',
   },
   toggleRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     backgroundColor: '#F1F5F9',
     borderRadius: 14,
     padding: 4,
@@ -842,7 +828,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   toggleBtnActive: {
-    backgroundColor: '#00875A',
+    backgroundColor: '#101418',
   },
   toggleBtnText: {
     fontSize: 14,
@@ -868,13 +854,13 @@ const styles = StyleSheet.create({
   },
   stadiumOptionRowSelected: {
     backgroundColor: '#E9FBF2',
-    borderColor: '#00875A',
+    borderColor: '#101418',
   },
   stadiumCheckCircle: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: '#00875A',
+    backgroundColor: '#101418',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -885,7 +871,7 @@ const styles = StyleSheet.create({
   stadiumNameText: {
     fontSize: 15,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   stadiumMetaText: {
     fontSize: 12,
@@ -903,12 +889,12 @@ const styles = StyleSheet.create({
   fieldLabel: {
     fontSize: 15,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     textAlign: 'right',
     marginBottom: 8,
   },
   formatRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     gap: 8,
   },
   formatPill: {
@@ -921,19 +907,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   formatPillActive: {
-    backgroundColor: '#00875A',
-    borderColor: '#00875A',
+    backgroundColor: '#101418',
+    borderColor: '#101418',
   },
   formatPillText: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   formatPillTextActive: {
     color: '#FFFFFF',
   },
   daysScrollRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     gap: 8,
     paddingVertical: 4,
   },
@@ -948,13 +934,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   dayCardSelected: {
-    backgroundColor: '#00875A',
-    borderColor: '#00875A',
+    backgroundColor: '#101418',
+    borderColor: '#101418',
   },
   dayLabelText: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   dayLabelTextSelected: {
     color: '#FFFFFF',
@@ -969,7 +955,7 @@ const styles = StyleSheet.create({
     color: '#DCFCE7',
   },
   timeGrid: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
   },
@@ -985,13 +971,13 @@ const styles = StyleSheet.create({
     borderColor: '#CBD5E1',
   },
   timePillSelected: {
-    backgroundColor: '#00875A',
-    borderColor: '#00875A',
+    backgroundColor: '#101418',
+    borderColor: '#101418',
   },
   timePillText: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   timePillTextSelected: {
     color: '#FFFFFF',
@@ -1000,7 +986,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   toggleRowCompact: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     gap: 8,
   },
   smallToggleBtn: {
@@ -1013,8 +999,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   smallToggleBtnActive: {
-    backgroundColor: '#00875A',
-    borderColor: '#00875A',
+    backgroundColor: '#101418',
+    borderColor: '#101418',
   },
   smallToggleText: {
     fontSize: 14,
@@ -1055,14 +1041,14 @@ const styles = StyleSheet.create({
   stepperValueText: {
     fontSize: 18,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
     minWidth: 24,
     textAlign: 'center',
   },
   stepperLabel: {
     fontSize: 14,
     fontWeight: '900',
-    color: '#062F36',
+    color: '#101418',
   },
   inputGroup: {
     width: '100%',
@@ -1076,22 +1062,22 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
     fontSize: 15,
     fontWeight: '700',
-    color: '#062F36',
+    color: '#101418',
   },
   textArea: {
     minHeight: 76,
     textAlignVertical: 'top',
   },
   submitBtn: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    backgroundColor: '#00A651',
+    backgroundColor: '#101418',
     paddingVertical: 16,
     borderRadius: 20,
     elevation: 4,
-    shadowColor: '#00875A',
+    shadowColor: '#101418',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,

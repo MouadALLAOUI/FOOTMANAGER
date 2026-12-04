@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
@@ -21,7 +23,7 @@ export function ReviewCard({ label, value, onEdit, hidden }: Props): React.JSX.E
         <Text style={[styles.label, { color: colors.textMuted }]}>{label}</Text>
         {onEdit ? (
           <Pressable onPress={onEdit} accessibilityRole="button" accessibilityLabel={`${t('common.edit', 'Edit')} ${label}`} hitSlop={8}>
-            <Text style={[styles.edit, { color: colors.primary }]}>{t('common.edit', 'Edit')}</Text>
+            <Text style={[styles.edit, { color: colors.text }]}>{t('common.edit', 'Edit')}</Text>
           </Pressable>
         ) : null}
       </View>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { Calendar, MapPin, Swords, Users } from 'lucide-react-native';
+import { Calendar, MapPin, Swords, Users } from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import {
@@ -17,7 +17,6 @@ import { Card } from '@/components/ui/Card';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Loading } from '@/components/ui/Loading';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -95,8 +94,7 @@ export default function PlayerMatchDetailScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('match.detail', 'تفاصيل المباراة')} showBack />
-        <Loading />
+                <Loading />
       </Screen>
     );
   }
@@ -104,8 +102,7 @@ export default function PlayerMatchDetailScreen(): React.JSX.Element {
   if (isError || !match) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('match.detail', 'تفاصيل المباراة')} showBack />
-        <ErrorState
+                <ErrorState
           error={error}
           fallback={t('match.loadError', 'تعذر تحميل المباراة')}
           onRetry={() => void refetch()}
@@ -120,14 +117,12 @@ export default function PlayerMatchDetailScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('match.detail', 'تفاصيل المباراة')} showBack />
-
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+            <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Card padded={false}>
           <View style={[styles.hero, { backgroundColor: colors.bgMuted }]}>
             <View style={styles.heroBadge}>
-              <Swords size={sizes.iconSm} color={colors.primary} />
-              <AppText variant="label" style={{ color: colors.primary }}>
+              <Swords size={sizes.iconSm} color={colors.text} />
+              <AppText variant="label" style={{ color: colors.text }}>
                 {match.player_format ? match.player_format.toUpperCase() : ''}
               </AppText>
             </View>

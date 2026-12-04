@@ -617,6 +617,55 @@ export const MOCK_TOURNAMENTS = [
   },
 ];
 
+// Sample news per tournament id (shape of TournamentNewsResource). Preview only.
+export const MOCK_TOURNAMENT_NEWS: Record<number, Record<string, unknown>[]> = {
+  1: [
+    {
+      id: 101,
+      title: 'انطلاق الجولة الثانية من دوري أبطال رمضان',
+      content:
+        'بدأت منافسات الجولة الثانية في المجموعات، وتتطلع الفرق إلى حجز مقعد في ربع النهائي. تابعوا المباريات مباشرة من صفحة البطولة.',
+      cover_url: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80',
+      cover_thumbnail_url: null,
+      status: 'published',
+      published_at: '2026-11-12T10:00:00Z',
+      created_at: '2026-11-12T09:30:00Z',
+    },
+    {
+      id: 102,
+      title: 'تعديل مواعيد مباريات المجموعة B',
+      content: 'بسبب ظروف الملاعب، تم تأجيل مباراتين من المجموعة B إلى الأسبوع المقبل. التفاصيل متاحة في جدول المباريات.',
+      cover_url: null,
+      cover_thumbnail_url: null,
+      status: 'published',
+      published_at: '2026-11-10T16:00:00Z',
+      created_at: '2026-11-10T15:00:00Z',
+    },
+    {
+      id: 103,
+      title: 'الإعلان عن جوائز أفضل هداف',
+      content: 'ستمنح اللجنة المنظمة جائزة لأفضل هداف في البطولة، إلى جانب جوائز الفريق الفائز. تابعوا الترتيب لمعرفة المرشحين.',
+      cover_url: 'https://images.unsplash.com/photo-1529900241929-57e33a69a031?auto=format&fit=crop&w=800&q=80',
+      cover_thumbnail_url: null,
+      status: 'published',
+      published_at: '2026-11-05T12:00:00Z',
+      created_at: '2026-11-05T11:00:00Z',
+    },
+  ],
+  2: [
+    {
+      id: 201,
+      title: 'فتح باب التسجيل لكأس التحدي الرباط-سلا',
+      content: 'يمكن للفرق المحلية الآن التسجيل في بطولة الكأس. عدد الفرق محدود، فبادروا بالتسجيل.',
+      cover_url: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+      cover_thumbnail_url: null,
+      status: 'published',
+      published_at: '2026-11-08T09:00:00Z',
+      created_at: '2026-11-08T08:00:00Z',
+    },
+  ],
+};
+
 export const MOCK_BOOKINGS = [
   {
     id: 501,

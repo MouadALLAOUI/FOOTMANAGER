@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
-import { ArrowLeftRight, ChevronRight, ChevronLeft, Globe, Info, LogOut, UserCircle } from 'lucide-react-native';
+import { ArrowLeftRight, ChevronRight, ChevronLeft, Globe, Info, LogOut, UserCircle } from '@/components/icons';
 
 import { useAuth } from '@/auth/AuthProvider';
 import { Card } from '@/components/ui/Card';
@@ -32,12 +34,13 @@ export function SettingsScreen(): React.JSX.Element {
 
   return (
     <Screen scroll={false} padded={false}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {/* Detail page: back header, no bottom bar */}
+            <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Language */}
         <Card>
           <View style={styles.cardHeader}>
-            <View style={[styles.iconBox, { backgroundColor: colors.primary + '14' }]}>
-              <Globe size={18} color={colors.primary} />
+            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+              <Globe size={18} color={colors.text} />
             </View>
             <View style={styles.cardHeaderText}>
               <Text style={[styles.cardTitle, { color: colors.text }]}>{t('settings.language', 'اللغة')}</Text>
@@ -58,8 +61,8 @@ export function SettingsScreen(): React.JSX.Element {
             accessibilityRole="button"
             accessibilityLabel={t('settings.account', 'الحساب')}
           >
-            <View style={[styles.iconBox, { backgroundColor: colors.primary + '14' }]}>
-              <UserCircle size={18} color={colors.primary} />
+            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+              <UserCircle size={18} color={colors.text} />
             </View>
             <View style={styles.accountText}>
               <Text style={[styles.cardTitle, { color: colors.text }]}>{t('settings.account', 'الحساب')}</Text>
@@ -74,8 +77,8 @@ export function SettingsScreen(): React.JSX.Element {
         {/* About */}
         <Card>
           <View style={styles.cardHeader}>
-            <View style={[styles.iconBox, { backgroundColor: colors.primary + '14' }]}>
-              <Info size={18} color={colors.primary} />
+            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+              <Info size={18} color={colors.text} />
             </View>
             <View style={styles.cardHeaderText}>
               <Text style={[styles.cardTitle, { color: colors.text }]}>{t('settings.about', 'حول التطبيق')}</Text>
@@ -92,8 +95,8 @@ export function SettingsScreen(): React.JSX.Element {
         {/* Session Management: Switch Account & Logout */}
         <Card>
           <View style={styles.cardHeader}>
-            <View style={[styles.iconBox, { backgroundColor: colors.primary + '14' }]}>
-              <ArrowLeftRight size={18} color={colors.primary} />
+            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+              <ArrowLeftRight size={18} color={colors.text} />
             </View>
             <View style={styles.cardHeaderText}>
               <Text style={[styles.cardTitle, { color: colors.text }]}>
@@ -112,7 +115,7 @@ export function SettingsScreen(): React.JSX.Element {
               onPress={() => setConfirmSwitchAccount(true)}
               variant="outline"
               fullWidth
-              leftIcon={<ArrowLeftRight size={16} color={colors.primary} />}
+              leftIcon={<ArrowLeftRight size={16} color={colors.text} />}
             />
 
             {/* Logout */}

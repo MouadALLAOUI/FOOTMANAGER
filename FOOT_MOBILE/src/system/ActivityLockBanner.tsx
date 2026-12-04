@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useAuth } from '@/auth/useAuth';
 import { useTheme } from '@/theme/ThemeProvider';

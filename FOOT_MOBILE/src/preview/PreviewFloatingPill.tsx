@@ -16,7 +16,7 @@ import {
   Power,
   Sparkles,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import { usePreviewState } from './previewState';
 import { palette } from '@/theme/colors';

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Text, type TextProps } from 'react-native';
+import { type TextProps } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { typography, type TextVariant } from '@/theme/typography';

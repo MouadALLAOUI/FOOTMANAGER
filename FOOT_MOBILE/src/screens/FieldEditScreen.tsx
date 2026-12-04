@@ -16,7 +16,7 @@ import {
   Users,
   Warehouse,
   Wrench,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import {
@@ -38,7 +38,6 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -152,8 +151,7 @@ export default function FieldEditScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('field.operations', 'Field operations')} showBack />
-        <View style={styles.content}>
+                <View style={styles.content}>
           <Skeleton height={140} radiusValue={radius.lg} />
           <Skeleton height={150} radiusValue={radius.lg} />
           <Skeleton height={260} radiusValue={radius.lg} />
@@ -165,8 +163,7 @@ export default function FieldEditScreen(): React.JSX.Element {
   if (isError || !terrain) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('field.operations', 'Field operations')} showBack />
-        <ErrorState
+                <ErrorState
           message={error ? getApiErrorMessage(error, t('fields.loadFailed', 'Could not load field')) : undefined}
           onRetry={() => void refetch()}
         />
@@ -282,9 +279,7 @@ export default function FieldEditScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={terrain.name ?? t('field.operations', 'Field operations')} showBack />
-
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+            <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Card padded={false} style={styles.heroCard}>
           {terrain.cover_image_url ? (
             <Image source={{ uri: resolveImageUrl(terrain.cover_image_url) ?? '' }} style={styles.heroImage} resizeMode="cover" />
@@ -299,7 +294,7 @@ export default function FieldEditScreen(): React.JSX.Element {
         </Card>
 
         <Card>
-          <SectionHeader icon={<Timer size={sizes.iconMd} color={colors.primary} />} title={t('field.availability.title', 'Availability')} />
+          <SectionHeader icon={<Timer size={sizes.iconMd} color={colors.text} />} title={t('field.availability.title', 'Availability')} />
           <View style={styles.availabilityRow}>
             <View style={styles.availabilityText}>
               <AppText variant="bodyBold">
@@ -322,12 +317,12 @@ export default function FieldEditScreen(): React.JSX.Element {
         </Card>
 
         <Card>
-          <SectionHeader icon={<Wrench size={sizes.iconMd} color={colors.primary} />} title={t('field.metadata', 'Details')} />
+          <SectionHeader icon={<Wrench size={sizes.iconMd} color={colors.text} />} title={t('field.metadata', 'Details')} />
           <MetadataGrid terrain={terrain} t={t} />
         </Card>
 
         <Card>
-          <SectionHeader icon={<Tag size={sizes.iconMd} color={colors.primary} />} title={t('field.price.title', 'Hourly rate')} />
+          <SectionHeader icon={<Tag size={sizes.iconMd} color={colors.text} />} title={t('field.price.title', 'Hourly rate')} />
           <View style={styles.priceRow}>
             <View style={styles.priceValue}>
               <AppText variant="h2">{formatMoney(terrain.price_per_hour || terrain.price_per_team)}</AppText>
@@ -343,7 +338,7 @@ export default function FieldEditScreen(): React.JSX.Element {
         </Card>
 
         <Card>
-          <SectionHeader icon={<Clock size={sizes.iconMd} color={colors.primary} />} title={t('field.hours.title', 'Working hours')} hint={t('field.hours.hint', 'Set open and close time per day')} />
+          <SectionHeader icon={<Clock size={sizes.iconMd} color={colors.text} />} title={t('field.hours.title', 'Working hours')} hint={t('field.hours.hint', 'Set open and close time per day')} />
           <View style={styles.hoursList}>
             {rowsValue.map((row) => (
               <View key={row.day_of_week} style={[styles.hoursRow, { borderColor: colors.border }]}>
@@ -387,7 +382,7 @@ export default function FieldEditScreen(): React.JSX.Element {
         </Card>
 
         <Card>
-          <SectionHeader icon={<ImagePlus size={sizes.iconMd} color={colors.primary} />} title={t('field.photos.title', 'Photos')} hint={t('field.photos.hint', 'Tap a photo to make it the cover')} />
+          <SectionHeader icon={<ImagePlus size={sizes.iconMd} color={colors.text} />} title={t('field.photos.title', 'Photos')} hint={t('field.photos.hint', 'Tap a photo to make it the cover')} />
           {activeImages.length ? (
             <View style={styles.photoGrid}>
               {activeImages.map((img) => (
@@ -424,7 +419,7 @@ export default function FieldEditScreen(): React.JSX.Element {
           <Button
             title={t('field.photos.upload', 'Upload photos')}
             variant="outline"
-            leftIcon={<ImagePlus size={sizes.iconMd} color={colors.primary} />}
+            leftIcon={<ImagePlus size={sizes.iconMd} color={colors.text} />}
             onPress={() => void pickImages()}
             loading={uploadImages.isPending || preparingPhotos}
             fullWidth

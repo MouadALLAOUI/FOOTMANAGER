@@ -9,6 +9,7 @@ import {
   MOCK_REGISTERED_TEAMS,
   MOCK_STADIUMS,
   MOCK_TOURNAMENTS,
+  MOCK_TOURNAMENT_NEWS,
   getMockUserForPersona,
 } from './mockData';
 import { getActivePreviewPersona } from './previewState';
@@ -76,8 +77,25 @@ export async function handleMockApiRequest<T = unknown>(
     return { data: stadium } as T;
   }
 
+  // ── 5a. Tournament news: /tournaments/{id}/news and /tournaments/{id}/news/{newsId} ──
+  const newsParts = cleanPath.split('/').filter(Boolean);
+  const tournamentIdx = newsParts.indexOf('tournaments');
+  if (tournamentIdx >= 0 && newsParts[tournamentIdx + 2] === 'news') {
+    const newsList = MOCK_TOURNAMENT_NEWS[Number(newsParts[tournamentIdx + 1])] ?? [];
+    const newsId = newsParts[tournamentIdx + 3];
+    if (newsId === undefined) {
+      return { data: newsList } as T;
+    }
+    const item = newsList.find((n) => String(n.id) === newsId) ?? newsList[0];
+    return { data: item } as T;
+  }
+
   // ── 5. Tournaments ──
-  if (cleanPath === '/tournaments' || cleanPath === '/committee/tournaments') {
+  if (cleanPath.endsWith('/registrations')) {
+    return { data: [] } as T;
+  }
+
+  if (cleanPath === '/tournaments' || cleanPath === '/v1/tournaments' || cleanPath === '/committee/tournaments') {
     return { data: MOCK_TOURNAMENTS, meta: { total: MOCK_TOURNAMENTS.length } } as T;
   }
   if (cleanPath.includes('/tournaments/') && cleanPath.endsWith('/standings')) {
@@ -120,8 +138,8 @@ export async function handleMockApiRequest<T = unknown>(
       ],
     } as T;
   }
-  if (cleanPath.startsWith('/tournaments/') || cleanPath.startsWith('/committee/tournaments/')) {
-    const id = parseInt(cleanPath.split('/')[2], 10);
+  if (cleanPath.startsWith('/tournaments/') || cleanPath.startsWith('/v1/tournaments/') || cleanPath.startsWith('/committee/tournaments/')) {
+    const id = parseInt(cleanPath.split('/').find((p) => /^\d+$/.test(p)) ?? '', 10);
     const tournament = MOCK_TOURNAMENTS.find((t) => t.id === id) ?? MOCK_TOURNAMENTS[0];
     return { data: tournament } as T;
   }
@@ -195,6 +213,75 @@ export async function handleMockApiRequest<T = unknown>(
   }
   if (cleanPath.startsWith('/admin/')) {
     return { data: MOCK_REGISTERED_TEAMS } as T;
+  }
+
+  // ── 10b. Pitch owner: one field and one booking (owner persona only) ──
+  if (persona === 'terrain_owner' && cleanPath.startsWith('/owner/')) {
+    const field = {
+      id: 1,
+      name: 'ملعب المنصوري',
+      city: 'الدار البيضاء',
+      address: 'شارع الحسن الثاني',
+      capacity: 14,
+      type: 'synthetic',
+      player_format: '7x7',
+      price_per_hour: 300,
+      price_per_team: 300,
+      is_open: true,
+      is_available: true,
+      is_covered: false,
+      has_lighting: true,
+      has_benches: true,
+      has_vestiaires: true,
+      supports_tournaments: false,
+      images: [],
+      schedules: [],
+      facilities: [],
+    };
+    const booking = {
+      id: 1,
+      booking_date: '2026-12-03',
+      start_time: '18:00',
+      end_time: '19:00',
+      price: 300,
+      total: 300,
+      status: 'pending',
+      booking_type: 'training',
+      flow_type: 'single',
+      reservation_type: 'single',
+      manager: { id: 101, name: 'يوسف البناني', phone: '+212661234567' },
+      team: { id: 1, name: 'نجوم الحي' },
+      terrain: { id: 1, name: field.name },
+      is_guest: false,
+    };
+    if (cleanPath === '/owner/terrains') {
+      return { terrains: [field] } as T;
+    }
+    if (cleanPath.startsWith('/owner/terrains/') && cleanPath.endsWith('/calendar')) {
+      return {
+        terrain: { id: 1, name: field.name, type: field.type, player_format: field.player_format, price_per_team: 300, is_open: true },
+        week: { start: '2026-11-30', end: '2026-12-06' },
+        stats: { total_bookings: 1, active_subscriptions: 0, empty_slots: 1 },
+        days: [
+          {
+            date: '2026-12-03',
+            day_name: 'الخميس',
+            is_open: true,
+            slots: [
+              { start: '18:00', end: '19:00', status: 'booked', booking: { ...booking } },
+              { start: '19:00', end: '20:00', status: 'available', booking: null },
+            ],
+          },
+        ],
+        pending_bookings: [booking],
+      } as T;
+    }
+    if (cleanPath.startsWith('/owner/terrains/') && cleanPath.endsWith('/slot-closures')) {
+      return { closures: [] } as T;
+    }
+    if (cleanPath.startsWith('/owner/terrains/')) {
+      return { terrain: field } as T;
+    }
   }
 
   // ── 11. Generic Mutations (POST, PUT, PATCH, DELETE) ──

@@ -1,4 +1,4 @@
-import { Calendar, MapPin, Bell, Clock } from 'lucide-react-native';
+import { Calendar, MapPin, Bell, Clock } from '@/components/icons';
 
 import { HomeShell } from '@/components/home/HomeShell';
 import type { QuickAction } from '@/components/home/QuickActions';

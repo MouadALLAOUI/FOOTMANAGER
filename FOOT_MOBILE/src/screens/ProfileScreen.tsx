@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { Link, useRouter } from 'expo-router';
-import { ArrowLeftRight, BadgeCheck, Building2, LogOut, Mail, Phone, Settings, ShieldCheck, Users, LockKeyhole, Pencil, AlertTriangle } from 'lucide-react-native';
+import { ArrowLeftRight, BadgeCheck, Building2, LogOut, Mail, Phone, Settings, ShieldCheck, Users, LockKeyhole, Pencil, AlertTriangle } from '@/components/icons';
 import { settingsPathForRole } from '@/navigation/tabs';
 
 import { useAuth } from '@/auth/AuthProvider';
@@ -60,9 +62,9 @@ export function ProfileScreen(): React.JSX.Element {
         <View style={[styles.headerCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <AvatarPicker editable={canEdit} />
           <Text style={[styles.name, { color: colors.text }]}>{user?.name ?? '—'}</Text>
-          <View style={[styles.roleBadge, { backgroundColor: colors.primary + '14', borderColor: colors.primary + '30' }]}>
-            <ShieldCheck size={12} color={colors.primary} />
-            <Text style={[styles.roleText, { color: colors.primary }]}>{displayRole}</Text>
+          <View style={[styles.roleBadge, { backgroundColor: colors.primaryMuted, borderColor: colors.border }]}>
+            <ShieldCheck size={12} color={colors.text} />
+            <Text style={[styles.roleText, { color: colors.text }]}>{displayRole}</Text>
           </View>
           {user?.status && user.status !== 'approved' ? (
             <View style={[styles.statusChip, { backgroundColor: colors.amber + '14', borderColor: colors.amber + '30' }]}>
@@ -102,8 +104,8 @@ export function ProfileScreen(): React.JSX.Element {
           <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('profile.accountInfo', 'معلومات الحساب')}</Text>
 
           <View style={styles.row}>
-            <View style={[styles.iconBox, { backgroundColor: colors.primary + '14' }]}>
-              <Phone size={16} color={colors.primary} />
+            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+              <Phone size={16} color={colors.text} />
             </View>
             <View style={styles.rowText}>
               <Text style={[styles.rowLabel, { color: colors.textMuted }]}>{t('auth.phone', 'الهاتف')}</Text>
@@ -119,8 +121,8 @@ export function ProfileScreen(): React.JSX.Element {
           <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
           <View style={styles.row}>
-            <View style={[styles.iconBox, { backgroundColor: colors.primary + '14' }]}>
-              <Mail size={16} color={colors.primary} />
+            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+              <Mail size={16} color={colors.text} />
             </View>
             <View style={styles.rowText}>
               <Text style={[styles.rowLabel, { color: colors.textMuted }]}>{t('auth.email', 'البريد')}</Text>
@@ -131,8 +133,8 @@ export function ProfileScreen(): React.JSX.Element {
           <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
           <View style={styles.row}>
-            <View style={[styles.iconBox, { backgroundColor: colors.primary + '14' }]}>
-              <BadgeCheck size={16} color={colors.primary} />
+            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+              <BadgeCheck size={16} color={colors.text} />
             </View>
             <View style={styles.rowText}>
               <Text style={[styles.rowLabel, { color: colors.textMuted }]}>{t('profile.status', 'الحالة')}</Text>
@@ -176,7 +178,7 @@ export function ProfileScreen(): React.JSX.Element {
             title={t('auth.switchAccount', 'تبديل الحساب')}
             onPress={() => setConfirmSwitchAccount(true)}
             variant="outline"
-            leftIcon={<ArrowLeftRight size={16} color={colors.primary} />}
+            leftIcon={<ArrowLeftRight size={16} color={colors.text} />}
             fullWidth
           />
           <Button
@@ -187,7 +189,7 @@ export function ProfileScreen(): React.JSX.Element {
             fullWidth
           />
           <Link href="/(auth)/forgot-password" asChild>
-            <Text style={StyleSheet.flatten([styles.forgotLink, { color: colors.primary }])}>{t('auth.forgotPassword', 'نسيت كلمة المرور؟')}</Text>
+            <Text style={StyleSheet.flatten([styles.forgotLink, { color: colors.text }])}>{t('auth.forgotPassword', 'نسيت كلمة المرور؟')}</Text>
           </Link>
         </View>
 

@@ -6,13 +6,13 @@ import {
   Modal,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Calendar,
   Check,
@@ -26,9 +26,8 @@ import {
   Trophy,
   Users,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
-import { AjiNqssroHeader } from '@/components/ui/AjiNqssroHeader';
 import { usePublicMatches } from '@/api/matches';
 import { useAcceptMatchRequest, useApplyTeamToInvitation } from '@/api/managerMatches';
 import { getApiErrorMessage } from '@/api/errors';
@@ -39,7 +38,6 @@ import { post } from '@/api/client';
 export default function ChallengeDetailScreen(): React.JSX.Element {
   const router = useRouter();
   const params = useLocalSearchParams<{ id: string }>();
-  const insets = useSafeAreaInsets();
   const { isAuthenticated, user } = useAuth();
 
   const [accepted, setAccepted] = useState(false);
@@ -52,8 +50,8 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
   const [formError, setFormError] = useState('');
   const [confirmedOpponent, setConfirmedOpponent] = useState<string | null>(null);
 
-  const { data: matchesData, refetch } = usePublicMatches();
-  const match = matchesData?.data?.find((m) => String(m.id) === String(params.id));
+  const { data: matchesData, isLoading, refetch } = usePublicMatches();
+  const match = (Array.isArray(matchesData?.data) ? matchesData.data : []).find((m) => String(m.id) === String(params.id));
 
   const acceptMatchMutation = useAcceptMatchRequest();
   const applyInvitationMutation = useApplyTeamToInvitation();
@@ -63,7 +61,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
   const stadiumName = match?.stadium?.name || match?.custom_terrain_name || 'ملعب كرة القدم';
   const locationText =
     [match?.stadium?.city, match?.stadium?.type].filter(Boolean).join(' - ') ||
-    'تنغير - الجنوب الشرقي';
+    'المكان غير محدد';
   const matchDate = match?.match_datetime
     ? new Date(match.match_datetime).toLocaleDateString('ar-MA', {
         weekday: 'long',
@@ -71,16 +69,15 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
         month: 'long',
         year: 'numeric',
       })
-    : 'اليوم';
+    : 'التاريخ غير محدد';
   const matchTime = match?.match_datetime
     ? new Date(match.match_datetime).toLocaleTimeString('ar-MA', {
         hour: '2-digit',
         minute: '2-digit',
       })
-    : '18:00';
+    : '—';
   const stadiumThumb =
-    resolveImageUrl(match?.stadium?.cover_image_url) ||
-    'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=600&q=80';
+    resolveImageUrl(match?.stadium?.cover_image_url) || null;
 
   const handleAccept = async () => {
     if (!isAuthenticated) {
@@ -89,8 +86,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
     }
 
     if (!match?.id) {
-      setConfirmedOpponent((user?.team?.name as string) || user?.name || 'فريقك');
-      setAccepted(true);
+      Alert.alert('تنبيه', 'هذا التحدي لم يعد متاحاً');
       return;
     }
 
@@ -134,22 +130,25 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
       return;
     }
 
+    if (!match?.invitation_token) {
+      setFormError('هذا التحدي لا يقبل طلبات الزوار. سجل الدخول للقبول.');
+      return;
+    }
+
     setFormError('');
     setIsSubmitting(true);
 
     try {
-      if (match?.invitation_token) {
-        await post(
-          `/v1/match-invitations/${match.invitation_token}/apply-guest`,
-          {
-            guest_team_name: guestTeamName.trim(),
-            guest_contact_name: guestContactName.trim(),
-            guest_phone: guestPhone.trim(),
-            notes: guestNotes.trim() || undefined,
-          },
-          { auth: false },
-        );
-      }
+      await post(
+        `/v1/match-invitations/${match.invitation_token}/apply-guest`,
+        {
+          guest_team_name: guestTeamName.trim(),
+          guest_contact_name: guestContactName.trim(),
+          guest_phone: guestPhone.trim(),
+          notes: guestNotes.trim() || undefined,
+        },
+        { auth: false },
+      );
       setShowGuestModal(false);
       setConfirmedOpponent(guestTeamName.trim());
       setAccepted(true);
@@ -168,20 +167,19 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
     }
   };
 
-  return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      {/* Header */}
-      <AjiNqssroHeader
-        showBack
-        rightAction={
-          <View style={styles.flameBadge}>
-            <Flame size={16} color="#EA580C" />
-            <Text style={styles.flameBadgeText}>تحدي جديد</Text>
-          </View>
-        }
-      />
+  // An accepted challenge can drop out of the public list, so the success state is kept.
+  if (!match && !accepted) {
+    return (
+      <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
+        {isLoading ? <ActivityIndicator color="#00875A" /> : <Text>هذا التحدي غير متاح</Text>}
+      </View>
+    );
+  }
 
-      <ScrollView
+  return (
+    <View style={[styles.screen]}>
+      {/* Header */}
+            <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
@@ -212,12 +210,9 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
             {/* Stadium & Match Specs Card */}
             <View style={styles.matchCard}>
               <View style={styles.matchCardInner}>
-                <Image
-                  source={{
-                    uri: stadiumThumb,
-                  }}
-                  style={styles.matchCardThumb}
-                />
+                {stadiumThumb ? (
+                  <Image source={{ uri: stadiumThumb }} style={styles.matchCardThumb} />
+                ) : null}
 
                 <View style={styles.matchCardDetails}>
                   <Text style={styles.stadiumNameText}>{stadiumName}</Text>

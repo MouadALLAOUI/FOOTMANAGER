@@ -1,6 +1,8 @@
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import React from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Calendar, Check, Clock, MinusCircle } from 'lucide-react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Calendar, Check, Clock, MinusCircle } from '@/components/icons';
 
 export interface DayOption {
   id: string;
@@ -157,7 +159,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#064E3B',
     textAlign: 'right',
   },
@@ -184,7 +186,7 @@ const styles = StyleSheet.create({
   },
   dayLabel: {
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#334155',
   },
   dayLabelSelected: {
@@ -194,7 +196,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: '#64748B',
     marginTop: 4,
-    fontWeight: '600',
+    fontFamily: fontFamily.semibold,
   },
   dayDateSelected: {
     color: 'rgba(255, 255, 255, 0.9)',
@@ -252,7 +254,7 @@ const styles = StyleSheet.create({
   },
   slotTimeText: {
     fontSize: 14,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#064E3B',
   },
   slotTimeTextBooked: {
@@ -273,7 +275,7 @@ const styles = StyleSheet.create({
   bookedBadgeText: {
     fontSize: 11,
     color: '#DC2626',
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
   },
   selectedBadge: {
     width: 22,
@@ -291,7 +293,7 @@ const styles = StyleSheet.create({
   availableBadgeText: {
     fontSize: 11,
     color: '#00875A',
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
   },
   availableDot: {
     width: 6,
@@ -314,6 +316,6 @@ const styles = StyleSheet.create({
   emptySlotsText: {
     fontSize: 14,
     color: '#64748B',
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
   },
 });

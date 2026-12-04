@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { CalendarX2, Clock, MapPin, Wallet } from 'lucide-react-native';
+import { CalendarX2, Clock, MapPin, Wallet } from '@/components/icons';
 
 import {
   useCancelPlayerBooking,
@@ -15,7 +15,6 @@ import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -108,8 +107,7 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('booking.detail', 'تفاصيل الحجز')} showBack />
-        <DetailSkeleton />
+                <DetailSkeleton />
       </Screen>
     );
   }
@@ -117,8 +115,7 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
   if (isError || !booking) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('booking.detail', 'تفاصيل الحجز')} showBack />
-        {error ? <ErrorState error={error} onRetry={() => void refetch()} /> : <EmptyState icon="📅" />}
+                {error ? <ErrorState error={error} onRetry={() => void refetch()} /> : <EmptyState icon="pitch.calendar" />}
       </Screen>
     );
   }
@@ -131,9 +128,7 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('booking.detail', 'تفاصيل الحجز')} showBack />
-
-      <View style={styles.content}>
+            <View style={styles.content}>
         <Card elevated>
           <View style={styles.headerRow}>
             <View style={styles.headerText}>
@@ -153,17 +148,17 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
             {t('player.bookings.venueTitle', 'الملعب')}
           </AppText>
           <DetailRow
-            icon={<MapPin size={18} color={colors.primary} />}
+            icon={<MapPin size={18} color={colors.text} />}
             label={t('player.bookings.stadiumName', 'اسم الملعب')}
             value={stadiumName}
           />
           <DetailRow
-            icon={<MapPin size={18} color={colors.primary} />}
+            icon={<MapPin size={18} color={colors.text} />}
             label={t('player.bookings.surface', 'نوع الأرضية')}
             value={surface}
           />
           <DetailRow
-            icon={<MapPin size={18} color={colors.primary} />}
+            icon={<MapPin size={18} color={colors.text} />}
             label={t('player.bookings.city', 'المدينة')}
             value={city}
           />
@@ -174,12 +169,12 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
             {t('player.bookings.slotTitle', 'الموعد')}
           </AppText>
           <DetailRow
-            icon={<CalendarX2 size={18} color={colors.primary} />}
+            icon={<CalendarX2 size={18} color={colors.text} />}
             label={t('player.bookings.date', 'التاريخ')}
             value={booking.booking_date}
           />
           <DetailRow
-            icon={<Clock size={18} color={colors.primary} />}
+            icon={<Clock size={18} color={colors.text} />}
             label={t('player.bookings.time', 'الوقت')}
             value={
               booking.start_time
@@ -191,14 +186,14 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
           />
           {typeof booking.duration_minutes === 'number' ? (
             <DetailRow
-              icon={<Clock size={18} color={colors.primary} />}
+              icon={<Clock size={18} color={colors.text} />}
               label={t('player.bookings.duration', 'المدة')}
               value={`${booking.duration_minutes} ${t('player.bookings.minutes', 'دقيقة')}`}
             />
           ) : null}
           {ownerName ? (
             <DetailRow
-              icon={<MapPin size={18} color={colors.primary} />}
+              icon={<MapPin size={18} color={colors.text} />}
               label={t('player.bookings.owner', 'الجهة المالكة')}
               value={ownerName}
             />
@@ -210,27 +205,27 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
             {t('player.bookings.priceTitle', 'التكلفة')}
           </AppText>
           <DetailRow
-            icon={<Wallet size={18} color={colors.primary} />}
+            icon={<Wallet size={18} color={colors.text} />}
             label={t('player.bookings.total', 'الإجمالي')}
             value={typeof booking.total === 'number' ? `${booking.total}` : undefined}
           />
           {typeof booking.subtotal === 'number' ? (
             <DetailRow
-              icon={<Wallet size={18} color={colors.primary} />}
+              icon={<Wallet size={18} color={colors.text} />}
               label={t('player.bookings.subtotal', 'المجموع الفرعي')}
               value={`${booking.subtotal}`}
             />
           ) : null}
           {typeof booking.service_fee === 'number' ? (
             <DetailRow
-              icon={<Wallet size={18} color={colors.primary} />}
+              icon={<Wallet size={18} color={colors.text} />}
               label={t('player.bookings.serviceFee', 'رسوم الخدمة')}
               value={`${booking.service_fee}`}
             />
           ) : null}
           {booking.payment_status ? (
             <DetailRow
-              icon={<Wallet size={18} color={colors.primary} />}
+              icon={<Wallet size={18} color={colors.text} />}
               label={t('player.bookings.payment', 'حالة الدفع')}
               value={t(`player.bookings.paymentStatus.${booking.payment_status}`, booking.payment_status)}
             />

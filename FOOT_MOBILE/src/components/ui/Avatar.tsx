@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Image, StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { sizes } from '@/theme/spacing';

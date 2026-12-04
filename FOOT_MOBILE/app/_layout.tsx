@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
+import { useFonts } from '@expo-google-fonts/cairo';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Text, View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { setupNetworkMonitoring } from '@/api/network';
 import { queryClient } from '@/api/query-client';
@@ -20,10 +23,12 @@ import { OfflineBanner } from '@/system/OfflineBanner';
 import { PushNotificationsBootstrap } from '@/system/PushNotificationsBootstrap';
 import { ThemedStatusBar } from '@/system/ThemedStatusBar';
 import { useAppBootstrap } from '@/system/useAppBootstrap';
+import { AppHeader } from '@/components/ui/AppHeader';
 import { ModeSwitchFAB } from '@/components/navigation/ModeSwitchFAB';
 import { PreviewFloatingPill } from '@/preview/PreviewFloatingPill';
 import { appLogger } from '@/services/logger/app-logger';
 import { ThemeProvider } from '@/theme/ThemeProvider';
+import { cairoFontAssets } from '@/theme/fonts';
 
 function BootstrapGate({ children }: { children: React.ReactNode }): React.JSX.Element {
   const { isReady, error, retry } = useAppBootstrap();
@@ -46,11 +51,16 @@ function BootstrapGate({ children }: { children: React.ReactNode }): React.JSX.E
   return <>{children}</>;
 }
 
-export default function RootLayout(): React.JSX.Element {
+export default function RootLayout(): React.JSX.Element | null {
+  const [fontsLoaded] = useFonts(cairoFontAssets);
+
   useEffect(() => {
     appLogger.init();
     setupNetworkMonitoring();
   }, []);
+
+  // Wait for Cairo so Arabic text never renders in the system fallback font.
+  if (!fontsLoaded) return null;
 
   return (
     <ErrorBoundary>
@@ -69,17 +79,23 @@ export default function RootLayout(): React.JSX.Element {
                     <ActivityLockBanner />
                     <MaintenanceGate>
                       <AuthGuard>
-                        <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
-                          <Stack.Screen name="index" />
-                          <Stack.Screen name="(public)" />
-                          <Stack.Screen name="(auth)" />
-                          <Stack.Screen name="(manager)" />
-                          <Stack.Screen name="(player)" />
-                          <Stack.Screen name="(terrain)" />
-                          <Stack.Screen name="(committee)" />
-                          <Stack.Screen name="(admin)" />
-                          <Stack.Screen name="+not-found" />
-                        </Stack>
+                        {/* One global header on every screen; the splash hides it itself. */}
+                        <View style={styles.appShell}>
+                          <AppHeader />
+                          <View style={styles.appContent}>
+                            <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
+                              <Stack.Screen name="index" />
+                              <Stack.Screen name="(public)" />
+                              <Stack.Screen name="(auth)" />
+                              <Stack.Screen name="(manager)" />
+                              <Stack.Screen name="(player)" />
+                              <Stack.Screen name="(terrain)" />
+                              <Stack.Screen name="(committee)" />
+                              <Stack.Screen name="(admin)" />
+                              <Stack.Screen name="+not-found" />
+                            </Stack>
+                          </View>
+                        </View>
                       </AuthGuard>
                     </MaintenanceGate>
                     <ModeSwitchFAB />
@@ -95,6 +111,11 @@ export default function RootLayout(): React.JSX.Element {
     </ErrorBoundary>
   );
 }
+
+const styles = StyleSheet.create({
+  appShell: { flex: 1 },
+  appContent: { flex: 1 },
+});
 
 const bootstrapStyles = StyleSheet.create({
   container: {

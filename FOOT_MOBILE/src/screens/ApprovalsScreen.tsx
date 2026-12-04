@@ -6,7 +6,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { Check, Phone, Users, X } from 'lucide-react-native';
+import { Check, Phone, Users, X, AjiIcon, type IconName } from '@/components/icons';
 
 import {
   type AdminApprovalRole,
@@ -25,7 +25,6 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { Loading } from '@/components/ui/Loading';
 import { Modal } from '@/components/ui/Modal';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -46,7 +45,7 @@ interface RoleSection {
   key: RoleKey;
   role: AdminApprovalRole;
   count: number;
-  iconEmoji: string;
+  icon: IconName;
 }
 
 function roleLabel(t: ReturnType<typeof useI18n>['t'], key: RoleKey): string {
@@ -78,9 +77,9 @@ export default function ApprovalsScreen(): React.JSX.Element {
   const feed = feedQuery.data;
 
   const sections: RoleSection[] = [
-    { key: 'managers', role: 'manager', count: feed?.managers.length ?? 0, iconEmoji: '🧑‍💼' },
-    { key: 'owners', role: 'terrain_owner', count: feed?.owners.length ?? 0, iconEmoji: '🏟️' },
-    { key: 'committees', role: 'committee', count: feed?.committees.length ?? 0, iconEmoji: '🏅' },
+    { key: 'managers', role: 'manager', count: feed?.managers.length ?? 0, icon: 'team.team' },
+    { key: 'owners', role: 'terrain_owner', count: feed?.owners.length ?? 0, icon: 'nav.pitches' },
+    { key: 'committees', role: 'committee', count: feed?.committees.length ?? 0, icon: 'tournament.committee' },
   ];
 
   const totalPending = sections.reduce((sum, s) => sum + s.count, 0);
@@ -186,14 +185,14 @@ export default function ApprovalsScreen(): React.JSX.Element {
       <View key={section.key} style={styles.section}>
         <View style={styles.sectionHeader}>
           <View style={styles.sectionTitleRow}>
-            <AppText variant="h3">{section.iconEmoji}</AppText>
+            <AjiIcon name={section.icon} size={20} />
             <AppText variant="bodyBold">{roleLabel(t, section.key)}</AppText>
             <Badge label={String(section.count)} variant={roleBadgeVariant(section.key)} />
           </View>
         </View>
         {applicants.length === 0 ? (
           <EmptyState
-            icon="✅"
+            icon="admin.approved"
             title={t('approvals.noPendingRole', 'No pending applications')}
             description={t('approvals.noPendingRoleDesc', 'This role has no pending requests.')}
             style={styles.roleEmpty}
@@ -220,7 +219,7 @@ export default function ApprovalsScreen(): React.JSX.Element {
     if (totalPending === 0)
       return (
         <EmptyState
-          icon="✅"
+          icon="admin.approved"
           title={t('approvals.emptyTitle', 'No pending applications')}
           description={t('approvals.empty', 'There are no pending registration requests right now.')}
         />
@@ -234,9 +233,7 @@ export default function ApprovalsScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('approvals.title', 'Registration Requests')} />
-
-      <ScrollView
+            <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.chipScroll}
@@ -247,9 +244,9 @@ export default function ApprovalsScreen(): React.JSX.Element {
           return (
             <Button
               key={f.key}
-              title={f.label}
+              title={f.key === 'all' ? t('common.all', 'الكل') : roleLabel(t, f.key)}
               size="sm"
-              variant={active ? 'primary' : 'secondary'}
+              variant={active ? 'primary' : 'outline'}
               onPress={() => setFilter(f.key)}
               style={styles.chip}
             />
@@ -272,7 +269,7 @@ export default function ApprovalsScreen(): React.JSX.Element {
         {totalPending > 0 ? (
           <View style={styles.totalRow}>
             <View style={[styles.totalIcon, { backgroundColor: colors.primary + '1A' }]}>
-              <Users size={18} color={colors.primary} />
+              <Users size={18} color={colors.text} />
             </View>
             <AppText variant="body" muted>
               {t('approvals.total', '{count} pending applications').replace('{count}', String(totalPending))}

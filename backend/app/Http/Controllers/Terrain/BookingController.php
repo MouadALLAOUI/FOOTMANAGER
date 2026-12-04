@@ -52,7 +52,29 @@ class BookingController extends Controller
             forTournamentId: $forTournamentId,
         );
 
+        // This route needs no login, so booker and guest names must not leave here.
+        // Owners get them from their own calendar route.
+        $detailed['slots'] = array_map(fn (array $slot) => $this->withoutBookerNames($slot), $detailed['slots']);
+
         return response()->json($detailed);
+    }
+
+    private function withoutBookerNames(array $slot): array
+    {
+        if (empty($slot['booking'])) {
+            return $slot;
+        }
+
+        unset($slot['booking']['manager'], $slot['booking']['guest_name']);
+
+        // A fixture's reason names the two teams; a booking's may name the guest, so rebuild it.
+        if (! isset($slot['fixture'])) {
+            $label = ($slot['booking']['reservation_type'] ?? null) === 'weekly_subscription' ? 'أبونمان أسبوعي' : 'محجوز';
+            $team = $slot['booking']['team']['name'] ?? null;
+            $slot['unavailability_reason'] = $team ? "{$label}: {$team}" : $label;
+        }
+
+        return $slot;
     }
 
     public function createTrainingBooking(Request $request): JsonResponse

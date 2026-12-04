@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { CalendarDays, Clock, MapPin } from 'lucide-react-native';
+import { CalendarDays, Clock, MapPin } from '@/components/icons';
 
 import {
   useCreateManagerBooking,
@@ -16,7 +16,6 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { Loading } from '@/components/ui/Loading';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -69,7 +68,7 @@ export default function TerrainBookScreen(): React.JSX.Element {
 
   const createBooking = useCreateManagerBooking();
 
-  const pricePerHour = stadium?.price_per_hour ?? stadium?.price_per_team ?? null;
+  const pricePerHour = stadium?.price_per_team ?? stadium?.price_per_hour ?? null;
   const total = useMemo(() => {
     if (pricePerHour == null || !selectedSlot) return null;
     const [sh, sm] = selectedSlot.start.split(':').map(Number);
@@ -110,12 +109,7 @@ export default function TerrainBookScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader
-        title={stadium?.name ?? t('terrain.book')}
-        subtitle={t('terrain.bookSubtitle')}
-        showBack
-      />
-      <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.content}>
           {stadium ? (
             <View style={styles.metaBlock}>
@@ -187,13 +181,13 @@ export default function TerrainBookScreen(): React.JSX.Element {
             </View>
           ) : terrainClosed ? (
             <EmptyState
-              icon="⛔"
+              icon="state.unavailable"
               title={t('terrain.closed')}
               description={slotsResponse?.closure_reason ?? slotsResponse?.message ?? undefined}
             />
           ) : availableSlots.length === 0 ? (
             <EmptyState
-              icon="🕒"
+              icon="pitch.availability"
               title={t('terrain.noSlots')}
               description={t('terrain.tryAnotherDay')}
             />
@@ -254,7 +248,7 @@ export default function TerrainBookScreen(): React.JSX.Element {
               <AppText variant="caption" muted>
                 {t('terrain.total')}
               </AppText>
-              <AppText variant="bodyBold" color={colors.primary}>
+              <AppText variant="bodyBold" color={colors.text}>
                 {total} {t('terrain.mad')}
               </AppText>
             </>

@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { type StatusColorKey } from '@/theme/colors';

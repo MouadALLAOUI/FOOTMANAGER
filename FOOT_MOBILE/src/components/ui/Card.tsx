@@ -120,7 +120,7 @@ export function Card({
         >
           <AppText
             variant="captionBold"
-            style={{ color: primaryAction.variant === 'outline' || primaryAction.variant === 'ghost' ? colors.primary : colors.textOnPrimary }}
+            style={{ color: primaryAction.variant === 'outline' || primaryAction.variant === 'ghost' ? colors.text : colors.textOnPrimary }}
           >
             {primaryAction.label}
           </AppText>

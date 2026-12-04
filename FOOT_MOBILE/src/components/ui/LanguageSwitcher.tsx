@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useI18n } from '@/i18n/I18nProvider';
+import { fontFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
 import type { SupportedLocale } from '@/types';
@@ -66,8 +68,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     minWidth: 72,
+    minHeight: 44,
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  label: { fontSize: 12, fontWeight: '600' },
-  labelActive: { fontWeight: '700' },
+  label: { fontSize: 13, fontFamily: fontFamily.semibold },
+  labelActive: { fontFamily: fontFamily.bold },
 });

@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { CalendarDays, MapPin, MessageSquare, UserPlus, ArrowLeftRight, UserCheck } from 'lucide-react-native';
+import { CalendarDays, MapPin, MessageSquare, UserPlus, ArrowLeftRight, UserCheck } from '@/components/icons';
 
 import type { PlayerApplication, PlayerApplicationType } from '@/api/team';
 import { Badge, type BadgeVariant } from '@/components/ui/Badge';
@@ -60,7 +60,7 @@ export function ApplicationCard({ application, responding, onAccept, onDecline, 
     <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       <View style={styles.header}>
         <View style={[styles.iconWrap, { backgroundColor: colors.bgMuted }]}>
-          <Icon size={18} color={colors.primary} />
+          <Icon size={18} color={colors.text} />
         </View>
         <View style={styles.headerText}>
           <AppText variant="bodyBold" numberOfLines={1}>

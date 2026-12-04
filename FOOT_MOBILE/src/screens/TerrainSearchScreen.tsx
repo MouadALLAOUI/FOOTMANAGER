@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { MapPin } from 'lucide-react-native';
+import { MapPin } from '@/components/icons';
 
 import { useTerrainCatalog } from '@/api/managerBookings';
 import { AppText } from '@/components/ui/AppText';
@@ -9,7 +9,6 @@ import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { layout, radius, spacing } from '@/theme/spacing';
@@ -33,9 +32,7 @@ export default function TerrainSearchScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('terrain.book')} subtitle={t('terrain.bookSubtitle')} />
-
-      <View style={styles.searchWrap}>
+            <View style={styles.searchWrap}>
         <Input
           value={query}
           onChangeText={setQuery}
@@ -49,6 +46,7 @@ export default function TerrainSearchScreen(): React.JSX.Element {
         loading={catalog.isLoading}
         error={catalog.isError ? catalog.error : null}
         onRetry={() => void catalog.refetch()}
+        emptyTitle={t('terrain.empty', 'لا توجد ملاعب')}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
@@ -77,8 +75,8 @@ export default function TerrainSearchScreen(): React.JSX.Element {
               </View>
             ) : null}
             {item.price_per_hour != null || item.price_per_team != null ? (
-              <AppText variant="bodyBold" color={colors.primary}>
-                {item.price_per_hour ?? item.price_per_team} {t('terrain.mad')} ·{' '}
+              <AppText variant="bodyBold" color={colors.text}>
+                {item.price_per_team ?? item.price_per_hour} {t('terrain.mad')} ·{' '}
                 {t('terrain.priceHour')}
               </AppText>
             ) : null}

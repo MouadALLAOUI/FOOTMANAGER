@@ -19,6 +19,13 @@ import {
   MapPin,
   Images,
   Shield,
+  ScrollText,
+  Megaphone,
+  LayoutTemplate,
+  BadgePercent,
+  Handshake,
+  Percent,
+  Wallet,
 } from 'lucide-react'
 import Shell from '../../components/admin/Shell'
 import { PermissionRoute } from '../../components/auth'
@@ -43,6 +50,13 @@ const SubAdmins = lazy(() => import('./sub-admins'))
 const Requests = lazy(() => import('./requests'))
 const Presets = lazy(() => import('./presets'))
 const Teams = lazy(() => import('./teams'))
+const Audit = lazy(() => import('./audit'))
+const Advertisers = lazy(() => import('./advertisers'))
+const AdPlacements = lazy(() => import('./ad-placements'))
+const Campaigns = lazy(() => import('./campaigns'))
+const Sponsorships = lazy(() => import('./sponsorships'))
+const Commissions = lazy(() => import('./commissions'))
+const Finance = lazy(() => import('./finance'))
 
 const navConfig = [
   {
@@ -72,6 +86,22 @@ const navConfig = [
     ],
   },
   {
+    label: 'nav.admin.groups.ads',
+    items: [
+      { to: '/admin/advertisers', label: 'nav.admin.advertisers', icon: Megaphone, prefetch: () => import('./advertisers'), permission: 'ads.view' },
+      { to: '/admin/ad-placements', label: 'nav.admin.adPlacements', icon: LayoutTemplate, prefetch: () => import('./ad-placements'), permission: 'ads.view' },
+      { to: '/admin/campaigns', label: 'nav.admin.campaigns', icon: BadgePercent, prefetch: () => import('./campaigns'), permission: 'ads.view' },
+      { to: '/admin/sponsorships', label: 'nav.admin.sponsorships', icon: Handshake, prefetch: () => import('./sponsorships'), permission: 'ads.view' },
+    ],
+  },
+  {
+    label: 'nav.admin.groups.finance',
+    items: [
+      { to: '/admin/commissions', label: 'nav.admin.commissions', icon: Percent, prefetch: () => import('./commissions'), permission: 'commissions.view' },
+      { to: '/admin/finance', label: 'nav.admin.finance', icon: Wallet, prefetch: () => import('./finance'), permission: 'finance.view' },
+    ],
+  },
+  {
     label: 'nav.admin.groups.platform',
     items: [
       { to: '/admin/messages', label: 'nav.admin.messages', icon: Inbox, prefetch: () => import('./messages'), permission: 'messages.view' },
@@ -89,6 +119,7 @@ const subAdminGroup = {
   label: 'nav.admin.groups.administration',
   items: [
     { to: '/admin/sub-admins', label: 'nav.admin.subAdmins', icon: UserPlus, prefetch: () => import('./sub-admins') },
+    { to: '/admin/audit', label: 'nav.admin.audit', icon: ScrollText, prefetch: () => import('./audit') },
   ],
 }
 
@@ -135,6 +166,13 @@ export default function AdminDashboard() {
           <Route path="/activities" element={<PermissionRoute permission="activity.view"><Activity /></PermissionRoute>} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/sub-admins" element={<PermissionRoute permission="admin.manage"><SubAdmins /></PermissionRoute>} />
+          <Route path="/advertisers" element={<PermissionRoute permission="ads.view"><Advertisers /></PermissionRoute>} />
+          <Route path="/ad-placements" element={<PermissionRoute permission="ads.view"><AdPlacements /></PermissionRoute>} />
+          <Route path="/campaigns" element={<PermissionRoute permission="ads.view"><Campaigns /></PermissionRoute>} />
+          <Route path="/sponsorships" element={<PermissionRoute permission="ads.view"><Sponsorships /></PermissionRoute>} />
+          <Route path="/commissions" element={<PermissionRoute permission="commissions.view"><Commissions /></PermissionRoute>} />
+          <Route path="/finance" element={<PermissionRoute permission="finance.view"><Finance /></PermissionRoute>} />
+          <Route path="/audit" element={<PermissionRoute permission="admin.manage"><Audit /></PermissionRoute>} />
         </Routes>
       </Suspense>
     </Shell>

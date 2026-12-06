@@ -9,6 +9,8 @@ import PlanBadge from './PlanBadge'
 import { toast } from '../ui/Toast'
 import { toastApiError } from '../../lib/errors'
 
+const STATUS_LABEL = { active: 'نشط', pending: 'بانتظار الدفع', past_due: 'متعثر الدفع', cancelled: 'ملغى', expired: 'منتهي' }
+
 const planToneForSelect = {
   platinum: 'softViolet',
   gold: 'softAmber',
@@ -106,8 +108,8 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
                 <div className="text-start">
                   <p className="text-[11px] font-black text-slate-400">حالة الاشتراك</p>
                   <div className="mt-2">
-                    <Badge tone={sub.status === 'active' ? 'green' : 'slate'}>
-                      {sub.status === 'active' ? 'نشط' : sub.status}
+                    <Badge tone={sub.status === 'active' ? 'green' : sub.status === 'past_due' ? 'warning' : 'slate'}>
+                      {STATUS_LABEL[sub.status] ?? sub.status}
                     </Badge>
                   </div>
                 </div>
@@ -206,7 +208,7 @@ export default function UserSubscriptionDrawer({ userId, userName, onClose }) {
                     <div className="flex items-center gap-2">
                       <PlanBadge plan={h.plan} />
                       <Badge tone={h.status === 'active' ? 'green' : h.status === 'cancelled' ? 'red' : 'slate'}>
-                        {h.status === 'active' ? 'نشط' : h.status === 'cancelled' ? 'ملغى' : h.status}
+                        {STATUS_LABEL[h.status] ?? h.status}
                       </Badge>
                     </div>
                     <span className="text-[11px] text-slate-400">

@@ -231,7 +231,9 @@
         "users": "User management",
         "moderation": "Moderation",
         "platform": "Platform",
-        "administration": "Administration"
+        "administration": "Administration",
+        "ads": "Advertising",
+        "finance": "Finance"
       },
       "overview": "Overview",
       "analytics": "Analytics",
@@ -251,7 +253,14 @@
       "plans": "Plans & Pricing",
       "subAdmins": "Sub-Admins",
       "requests": "Player Requests",
-      "teams": "Teams Management"
+      "teams": "Teams Management",
+      "audit": "Audit log",
+      "advertisers": "Advertisers",
+      "adPlacements": "Ad placements",
+      "campaigns": "Ad campaigns",
+      "sponsorships": "Sponsorships",
+      "commissions": "Commissions",
+      "finance": "Finance dashboard"
     }
   },
   "teamRequests": {
@@ -731,6 +740,346 @@
       "title": "Activity log",
       "subtitle": "Track all events happening on the platform",
       "allTypes": "All events"
+    },
+    "audit": {
+      "title": "Audit log",
+      "subtitle": "Every sensitive admin action: who, when, and on which record.",
+      "action": "Action",
+      "target": "Target / change",
+      "allActions": "All actions",
+      "onlySettings": "Settings changes",
+      "onlyApprovals": "Approvals",
+      "onlySubAdmins": "Sub-admins",
+      "onlyPlans": "Plans",
+      "settingChanged": "Setting {{key}} changed",
+      "emptyTitle": "No actions recorded",
+      "emptyDescription": "Admin actions appear here as soon as they happen."
+    },
+    "ads": {
+      "title": "Advertisers",
+      "subtitle": "Direct advertisers. Contact details are admin-only and never public.",
+      "add": "Add advertiser",
+      "editTitle": "Edit {{name}}",
+      "privateNote": "Phone, email and notes are visible to admins only.",
+      "advertiser": "Advertiser",
+      "name": "Business / brand name",
+      "category": "Category",
+      "city": "City",
+      "scope": "Reach",
+      "status": "Status",
+      "contactName": "Contact person",
+      "phone": "Phone",
+      "email": "Email",
+      "logo": "Logo",
+      "logoHint": "JPG, PNG or WEBP, up to 2MB",
+      "notes": "Internal notes",
+      "createdBy": "Added by",
+      "choose": "Choose…",
+      "allCategories": "All categories",
+      "allCities": "All cities",
+      "searchPlaceholder": "Search by name, phone or email",
+      "edit": "Edit",
+      "archive": "Archive",
+      "restore": "Restore",
+      "archiveTitle": "Archive this advertiser?",
+      "archiveBody": "{{name}} leaves the active list. No record or campaign is deleted.",
+      "restoreTitle": "Restore this advertiser?",
+      "restoreBody": "{{name}} returns to the active list.",
+      "emptyTitle": "No advertisers yet",
+      "emptyArchived": "No archived advertisers",
+      "emptyDescription": "Add a first advertiser to link campaigns and sponsorships later.",
+      "campaigns": "Campaigns and sponsorships",
+      "history": "Change history",
+      "statuses": {
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "scopes": {
+        "city": "City",
+        "region": "Region",
+        "national": "National"
+      },
+      "links": {
+        "website": "Website",
+        "facebook": "Facebook",
+        "instagram": "Instagram"
+      },
+      "categories": {
+        "sports_store": "Sports store",
+        "sports_brand": "Sports brand",
+        "food": "Food",
+        "telecom": "Telecom",
+        "health": "Health & fitness",
+        "education": "Education",
+        "local_business": "Local business",
+        "other": "Other"
+      },
+      "actions": {
+        "created": "Created",
+        "update": "Edited",
+        "archive": "Archived",
+        "restore": "Restored"
+      },
+      "noCampaigns": "No campaigns for this advertiser yet."
+    },
+    "placements": {
+      "title": "Ad placements",
+      "subtitle": "Where ads can appear on the web and in the app. The key is fixed; everything else is editable.",
+      "adsOff": "Ads are switched off: no placement is served until \"Direct ads\" is enabled in Settings.",
+      "openSettings": "Open settings",
+      "active": "Active",
+      "inactive": "Inactive",
+      "toggleLabel": "Activate placement {{name}}",
+      "noPrice": "No reference price",
+      "mad": "MAD",
+      "testPrice": "Test reference price, not a live offer",
+      "concurrent": "Up to {{count}} at once",
+      "name": "Name",
+      "surface": "Surface",
+      "page": "Page",
+      "aspect": "Aspect ratio",
+      "width": "Width (px)",
+      "height": "Height (px)",
+      "price": "Reference price",
+      "priceMax": "Upper bound (optional)",
+      "unit": "Price unit",
+      "maxConcurrent": "Campaigns at once",
+      "maxConcurrentHint": "More than 1 means campaigns rotate in this slot",
+      "description": "Description",
+      "rules": "Display rules",
+      "surfaces": {
+        "both": "Web and app",
+        "web": "Web",
+        "app": "App"
+      },
+      "units": {
+        "week": "week",
+        "month": "month",
+        "tournament": "tournament",
+        "agreement": "by agreement"
+      }
+    },
+    "campaigns": {
+      "title": "Ad campaigns",
+      "subtitle": "Advertiser campaigns in ad placements. Every campaign is reviewed first, and nothing is shown publicly while ads are off.",
+      "add": "New campaign",
+      "editTitle": "Edit {{title}}",
+      "testNote": "Test campaign: no billing or payment while commercial features are off.",
+      "campaign": "Campaign",
+      "titleField": "Campaign title",
+      "advertiser": "Advertiser",
+      "placement": "Placement",
+      "period": "Period",
+      "city": "City",
+      "state": "Status",
+      "allCities": "All cities",
+      "allAdvertisers": "All advertisers",
+      "allPlacements": "All placements",
+      "cityHint": "Leave empty to run in every city",
+      "startsAt": "Starts",
+      "endsAt": "Ends",
+      "targetUrl": "Ad link",
+      "creative": "Ad image",
+      "creativeHint": "Placement ratio {{ratio}}. JPG, PNG or WEBP up to 3MB.",
+      "creativeHintNone": "Pick the placement to see the ratio it needs.",
+      "creativeAlt": "Image description (screen readers)",
+      "agreedPrice": "Agreed price (MAD)",
+      "priceHint": "Record only; no payment for now",
+      "frequencyCap": "Daily views per user",
+      "frequencyCapHint": "Optional; applied once delivery is on",
+      "notes": "Internal notes",
+      "createdBy": "Created by",
+      "reviewedBy": "Reviewed by",
+      "rejectionReason": "Reason for rejection",
+      "rejectTitle": "Reject campaign",
+      "rejectHint": "The ads team sees this reason so they can fix the campaign.",
+      "preview": "Preview",
+      "onMobile": "On a phone",
+      "onDesktop": "On a computer",
+      "adLabel": "Ad",
+      "noCreative": "No image uploaded yet.",
+      "testBadge": "Test",
+      "placementOff": "Placement is off",
+      "conflictsTitle": "These campaigns use the slot in the same period (limit: {{count}})",
+      "searchPlaceholder": "Search by campaign or advertiser",
+      "emptyTitle": "No campaigns in \"{{state}}\"",
+      "emptyDescription": "Create a campaign for an active advertiser, then send it for review.",
+      "states": {
+        "draft": "Draft",
+        "pending_review": "Pending review",
+        "approved": "Approved",
+        "scheduled": "Scheduled",
+        "active": "Active",
+        "paused": "Paused",
+        "rejected": "Rejected",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "do": {
+        "submit": "Send for review",
+        "approve": "Approve",
+        "reject": "Reject",
+        "pause": "Pause",
+        "resume": "Resume",
+        "end": "End",
+        "cancel": "Cancel campaign"
+      },
+      "confirm": {
+        "submit": {
+          "title": "Send for review?",
+          "body": "\"{{title}}\" cannot be edited until it is reviewed."
+        },
+        "approve": {
+          "title": "Approve the campaign?",
+          "body": "\"{{title}}\" is scheduled by its dates, and is not shown publicly while ads are off."
+        },
+        "pause": {
+          "title": "Pause the campaign?",
+          "body": "\"{{title}}\" stops and frees its place in the slot until resumed."
+        },
+        "resume": {
+          "title": "Resume the campaign?",
+          "body": "The slot is checked for room before \"{{title}}\" resumes."
+        },
+        "end": {
+          "title": "End the campaign now?",
+          "body": "\"{{title}}\" ends for good and cannot be resumed."
+        },
+        "cancel": {
+          "title": "Cancel the campaign?",
+          "body": "\"{{title}}\" is cancelled for good and stays in the history."
+        }
+      },
+      "history": {
+        "created": "Created",
+        "update": "Edited",
+        "submitted": "Sent for review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "paused": "Paused",
+        "resumed": "Resumed",
+        "ended": "Ended",
+        "cancelled": "Cancelled"
+      },
+      "report": {
+        "title": "Performance",
+        "impressions": "Views",
+        "clicks": "Clicks",
+        "ctr": "Click rate",
+        "day": "Day",
+        "export": "Export CSV",
+        "empty": "No views recorded yet."
+      }
+    },
+    "sponsorships": {
+      "title": "Sponsorships",
+      "subtitle": "Tournament sponsorships: an advertiser sponsors a tournament for a set period. The amount is a record only, no payment. The public sees them only when \"Show sponsorships\" is on in Settings.",
+      "add": "Add sponsorship",
+      "editTitle": "Edit sponsorship",
+      "testNote": "Test sponsorship: no billing or payment while commercial features are off.",
+      "advertiser": "Advertiser",
+      "tournament": "Tournament",
+      "level": "Level",
+      "period": "Period",
+      "amount": "Agreed amount",
+      "state": "Status",
+      "searchTournament": "Search a tournament",
+      "agreedAmount": "Agreed amount (MAD)",
+      "cancel": "Cancel sponsorship",
+      "cancelTitle": "Cancel the sponsorship?",
+      "cancelBody": "The sponsorship of \"{{name}}\" for \"{{tournament}}\" is cancelled and disappears from the tournament page.",
+      "emptyTitle": "No sponsorships in this status",
+      "emptyDescription": "Add a sponsorship for an active advertiser and an existing tournament.",
+      "levels": {
+        "sponsor": "Sponsor",
+        "featured_sponsor": "Featured sponsor"
+      },
+      "states": {
+        "active": "Active",
+        "scheduled": "Scheduled",
+        "ended": "Ended",
+        "cancelled": "Cancelled"
+      }
+    },
+    "commissions": {
+      "title": "Commissions",
+      "subtitle": "Future commission rules and a simulation of their effect. Nothing is actually deducted.",
+      "add": "New rule",
+      "editTitle": "Edit rule",
+      "formNote": "A rule starts inactive. One rule can be active per account type.",
+      "off": "Commissions are switched off: rules here are for setup and simulation only, and nobody is charged.",
+      "empty": "No rules yet. Add one, then try it in the simulator.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "toggle": "Activate rule {{name}}",
+      "name": "Rule name",
+      "appliesTo": "Account type",
+      "kind": "How it is worked out",
+      "percent": "Percentage",
+      "fixed": "Fixed amount",
+      "valuePercent": "Percentage (%)",
+      "valueFixed": "Amount (MAD)",
+      "value": "Value",
+      "cap": "Cap",
+      "capHint": "Most that one transaction can be charged",
+      "minAmount": "Minimum amount",
+      "minHint": "No commission below this amount",
+      "effectiveFrom": "Effective from",
+      "exempt": "Exempt accounts (ids)",
+      "exemptHint": "Account ids separated by commas; they are never charged",
+      "citiesOnly": "Only these cities",
+      "citiesHint": "Leave empty to cover every city",
+      "exemptCount": "{{count}} exempt accounts.",
+      "project": "Simulate on the last 30 days of bookings",
+      "projectResult": "In the last {{days}} days: {{count}} bookings ({{gross}}), {{eligible}} would be charged. Possible commission: {{commission}}. Nothing was deducted.",
+      "simulator": "Simulator",
+      "simulatorHint": "Try a rule on one amount before activating it.",
+      "rule": "Rule",
+      "activeBooking": "The active booking rule",
+      "amount": "Amount (MAD)",
+      "run": "Calculate",
+      "wouldCharge": "Commission: {{value}}",
+      "net": "Net to the owner: {{value}}",
+      "capApplied": "cap applied",
+      "noDeduction": "Simulation only: nothing was recorded or deducted.",
+      "areas": {
+        "booking": "Pitch bookings",
+        "tournament_registration": "Tournament registrations",
+        "sponsorship": "Sponsorships"
+      },
+      "reasons": {
+        "no_active_rule": "No active rule for this type",
+        "not_effective_yet": "The rule has not started yet",
+        "below_minimum": "Below the minimum amount: no commission",
+        "city_not_covered": "City is outside the rule",
+        "exempt": "Account is exempt: no commission"
+      }
+    },
+    "finance": {
+      "title": "Finance dashboard (test)",
+      "subtitle": "Agreements recorded with advertisers and sponsors. No invoices or payments yet.",
+      "banner": "Test data: amounts are a record of agreements only. No real invoice is issued and no payment is confirmed; \"Paid\" is always zero until payments are switched on.",
+      "testData": "Test data",
+      "realData": "Real data",
+      "test": "Test",
+      "real": "Real",
+      "agreed": "Agreed",
+      "paid": "Paid",
+      "due": "Due",
+      "counts": "{{count}} agreements",
+      "topAdvertisers": "Top advertisers (by agreed amount)",
+      "type": "Type",
+      "advertiser": "Advertiser",
+      "agreement": "Agreement",
+      "data": "Data",
+      "all": "All",
+      "export": "Export CSV",
+      "types": {
+        "campaign": "Campaign",
+        "sponsorship": "Sponsorship"
+      },
+      "emptyTitle": "No agreements yet",
+      "emptyDescription": "Approved campaigns and active sponsorships appear here."
     }
   },
   "player": {
@@ -3695,6 +4044,12 @@
       "unlimited": "Unlimited",
       "yourPlan": "Your plan",
       "subscriptionActiveUntil": "Your subscription is active until {{date}}",
+      "subscriptionState": {
+        "pending": "Waiting for payment confirmation.",
+        "past_due": "Payment failed, plan benefits are paused.",
+        "cancelled": "Your subscription was cancelled.",
+        "expired": "Your subscription has ended."
+      },
       "subscriptionFreeNote": "You are currently on the free plan.",
       "paymentsTitle": "Payment methods",
       "paymentsSubtitle": "The platform does not process any online payments right now.",
@@ -4704,7 +5059,9 @@
     "hideCityConfirm": "Hide \"{{name}}\"? The city will no longer appear in the usual lists.",
     "showCityConfirm": "Show \"{{name}}\" again?",
     "deleteCityConfirm": "Permanently delete \"{{name}}\"? This cannot be undone.",
-    "editCityData": "Edit details for \"{{name}}\""
+    "editCityData": "Edit details for \"{{name}}\"",
+    "commercialSwitches": "Commercial activation",
+    "commercialSwitchesHint": "Each commercial area is separate and OFF by default. Every change is written to the audit log."
   },
   "formation": {
     "title": "Team formation",

@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { BadgeCheck } from 'lucide-react'
 
-export default function SubscriptionStatus({ subscription, plan, loading }) {
+export default function SubscriptionStatus({ subscription, latest, plan, loading }) {
   const { t, i18n } = useTranslation()
 
   if (loading || !plan) return null
 
   const active = Boolean(subscription?.is_active)
+  // Pending / past_due / ended: say it, instead of silently showing the free plan.
+  const notice = !active && latest && ['pending', 'past_due', 'cancelled', 'expired'].includes(latest.status) ? latest.status : null
   const date = subscription?.ends_at
     ? new Date(subscription.ends_at).toLocaleDateString(
         i18n.language.startsWith('ar') ? 'ar-MA' : 'en-GB',
@@ -20,7 +22,9 @@ export default function SubscriptionStatus({ subscription, plan, loading }) {
         <BadgeCheck className="size-4" />
         {t('pricing.page.yourPlan')}: {plan.name}
       </span>
-      {active && date ? (
+      {notice ? (
+        <p className="text-xs font-bold text-amber-700">{t(`pricing.page.subscriptionState.${notice}`)}</p>
+      ) : active && date ? (
         <p className="text-xs text-slate-500">{t('pricing.page.subscriptionActiveUntil', { date })}</p>
       ) : (
         <p className="text-xs text-slate-500">{t('pricing.page.subscriptionFreeNote')}</p>

@@ -42,6 +42,7 @@ export default function PricingPlans({
         {isAuthenticated ? (
           <SubscriptionStatus
             subscription={subscription?.subscription ?? null}
+            latest={subscription?.latest_subscription ?? null}
             plan={subscription?.plan ?? null}
             loading={subscriptionLoading}
           />

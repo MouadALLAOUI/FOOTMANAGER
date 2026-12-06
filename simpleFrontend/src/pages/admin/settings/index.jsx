@@ -14,6 +14,7 @@ import { appConfirm } from '../../../components/ui/AppConfirm'
 const groups = () => [
   { key: 'platform', label: i18n.t('dash.platformInformation'), icon: Settings2, description: i18n.t('dash.nameContactDetailsSocialAccounts') },
   { key: 'features', label: i18n.t('dash.featureToggles'), icon: Settings2, description: i18n.t('dash.controlTheFeaturesAvailableToUsers') },
+  { key: 'commercial', label: i18n.t('dash.commercialSwitches'), icon: Settings2, description: i18n.t('dash.commercialSwitchesHint') },
   { key: 'rules', label: i18n.t('dash.businessRules'), icon: Settings2, description: i18n.t('dash.limitsAndDefaultValuesForOperations') },
   { key: 'announcement', label: i18n.t('dash.announcementBar'), icon: Settings2, description: i18n.t('dash.aBannerShownAtTheTopOfTheSite') },
 ]

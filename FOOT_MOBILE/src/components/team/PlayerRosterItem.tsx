@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
-import { Forward, Goal, Shield, Shirt, Sparkles } from 'lucide-react-native';
-import type { LucideIcon } from 'lucide-react-native';
+import { Forward, Goal, Shield, Shirt, Sparkles } from '@/components/icons';
+import type { LucideIcon } from '@/components/icons';
 
 import type { PlayerPosition, Teammate } from '@/api/team';
 import { Avatar } from '@/components/ui/Avatar';

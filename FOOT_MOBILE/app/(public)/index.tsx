@@ -1,41 +1,26 @@
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import React from 'react';
-import {
-  Dimensions,
-  Image,
-  ImageBackground,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  Calendar,
-  ChevronLeft,
-  Clock,
-  Flame,
-  MapPin,
-  Trophy,
-  Users,
-} from 'lucide-react-native';
+import { Calendar, ChevronLeft, Clock, Flame, MapPin, Newspaper, Shield, Trophy, Users } from '@/components/icons';
 
-import { AjiNqssroHeader } from '@/components/ui/AjiNqssroHeader';
 import { ActionCategoryCards } from '@/components/home/ActionCategoryCards';
-import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
+import { useTheme } from '@/theme/ThemeProvider';
 import { useQuery } from '@tanstack/react-query';
 import { get } from '@/api/client';
 
 import { usePublicTournaments, useLiveTournamentMatches } from '@/api/publicTournaments';
 import { usePublicMatches } from '@/api/matches';
+import { useLiveMatches, type LiveMatch } from '@/api/liveMatches';
+import { StadiumCard, type StadiumData } from '@/components/stadium/StadiumCard';
 import { resolveImageUrl } from '@/utils/image';
-
-const { width: SW } = Dimensions.get('window');
 
 export default function PublicHomeScreen(): React.JSX.Element {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
+  const { colors, isDark } = useTheme();
+  // Lime text fails contrast on light surfaces; use it only on dark ones.
+  const accentText = isDark ? colors.primary : colors.text;
 
   // Fetch home summary data from API
   const { data: homeData } = useQuery({
@@ -53,8 +38,12 @@ export default function PublicHomeScreen(): React.JSX.Element {
 
   // Fetch tournaments
   const { data: tournamentsResponse } = usePublicTournaments();
-  const tournaments = tournamentsResponse?.data || [];
+  const tournaments = Array.isArray(tournamentsResponse?.data) ? tournamentsResponse.data : [];
   const activeTournament = tournaments.find((t) => t.status === 'in_progress') || tournaments[0];
+
+  // Live matches from the public live feed (empty list hides the section)
+  const { data: liveFeedResponse } = useLiveMatches();
+  const liveFeed: LiveMatch[] = Array.isArray(liveFeedResponse?.data) ? liveFeedResponse.data : [];
 
   // Fetch live and today's matches
   const { data: liveData } = useLiveTournamentMatches();
@@ -65,826 +54,399 @@ export default function PublicHomeScreen(): React.JSX.Element {
   const challenges = homeData?.latest_matches?.length ? homeData.latest_matches : matchesResponse?.data || [];
   const primaryChallenge = challenges[0];
 
-  // Nearby Stadiums from live homeData
-  const nearbyStadiums: {
-    id: number;
-    name: string;
-    city: string;
-    distance: string;
-    image: string;
-    availableToday: boolean;
-  }[] =
-    homeData?.top_stadiums?.map((s: any) => ({
-      id: s.id,
-      name: s.name,
-      city: s.city || 'تنغير',
-      distance: s.distance ? `${s.distance} كم` : 'متاح للحجز',
-      image:
-        resolveImageUrl(s.cover_image_url) ||
-        'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=600&q=80',
-      availableToday: s.is_available ?? true,
-    })) || [];
+  // Nearby stadiums from homeData. Only real values: no invented city, distance or availability.
+  const nearbyStadiums: StadiumData[] = Array.isArray(homeData?.top_stadiums)
+    ? homeData.top_stadiums.map((s: any) => ({
+        id: s.id,
+        name: s.name,
+        city: s.city ?? null,
+        image: s.cover_image_url ?? null,
+        distanceKm: s.distance ?? null,
+        isAvailable: typeof s.is_available === 'boolean' ? s.is_available : null,
+      }))
+    : [];
 
-
+  const sectionTitleStyle = [styles.sectionTitle, { color: colors.text }];
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      {/* 1. Header with Brand Logo, Login, Register, Menu */}
-      <AjiNqssroHeader showAuthButtons showMenu />
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* 2. Hero Banner: كرة القدم تجمعنا */}
-        <View style={styles.heroWrap}>
-          <ImageBackground
-            source={{
-              uri: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1000&q=80',
-            }}
-            style={styles.heroBackground}
-            imageStyle={styles.heroImage}
+    <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+        {/* Hero: one idea and one action */}
+        <View style={[styles.hero, { backgroundColor: colors.charcoal }]}>
+          <Text style={[styles.heroTitle, { color: colors.textOnDark }]}>احجز ملعبك وتحدَّ فريقك</Text>
+          <Text style={[styles.heroSubtitle, { color: colors.textOnDark }]}>
+            الملاعب والتحديات والبطولات في مكان واحد.
+          </Text>
+          <TouchableOpacity
+            style={[styles.heroCta, { backgroundColor: colors.primary }]}
+            onPress={() => router.push('/(public)/stadiums' as any)}
+            activeOpacity={0.88}
+            accessibilityRole="button"
           >
-            <View style={styles.heroOverlay}>
-              {/* Location Tag */}
-              <View style={styles.heroLocationBadge}>
-                <Text style={styles.heroLocationText}>تنغير - الجنوب الشرقي</Text>
-                <MapPin size={13} color="#FFFFFF" />
-              </View>
-
-              {/* Sub-badge: من ملعبك إلى البطولة */}
-              <View style={styles.heroTagBadge}>
-                <Text style={styles.heroTagText}>من ملعبك إلى البطولة ↗</Text>
-              </View>
-
-              {/* Main Title & Subtitle */}
-              <Text style={styles.heroTitle}>كرة القدم{'\n'}تجمعنا</Text>
-              <Text style={styles.heroSubtitle}>
-                احجز ملعبك .. تحدي فريقك .. تابع البطولات
-              </Text>
-            </View>
-          </ImageBackground>
+            <Text style={[styles.heroCtaText, { color: colors.textOnPrimary }]}>احجز ملعباً</Text>
+            <ChevronLeft size={18} color={colors.textOnPrimary} />
+          </TouchableOpacity>
         </View>
 
-        {/* 3. Three Quick Action Cards: شنو باغي دير؟ */}
+        {/* Quick actions */}
         <ActionCategoryCards />
 
-        {/* 4. ملاعب قريبة منك (Nearby Stadiums) */}
-        <View style={styles.sectionContainer}>
-          <View style={styles.sectionHeader}>
-            <TouchableOpacity
-              onPress={() => router.push('/(public)/stadiums' as any)}
-              style={styles.seeAllBtn}
-            >
-              <ChevronLeft size={16} color="#101418" />
-              <Text style={styles.seeAllText}>عرض الكل</Text>
-            </TouchableOpacity>
-            <View style={styles.sectionTitleRow}>
-              <Text style={styles.sectionTitle}>ملاعب قريبة منك</Text>
-              <MapPin size={18} color="#101418" />
+        {/* Live now: shown only when the live feed has a match */}
+        {liveFeed.length > 0 ? (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={sectionTitleStyle}>مباشر الآن</Text>
+              <TouchableOpacity onPress={() => router.push('/(public)/live' as any)} accessibilityRole="button">
+                <Text style={[styles.seeAll, { color: accentText }]}>عرض الكل</Text>
+              </TouchableOpacity>
             </View>
-          </View>
-
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.stadiumsScroll}
-          >
-            {nearbyStadiums.length > 0 ? (
-              nearbyStadiums.map((stadium) => (
-                <View key={stadium.id} style={styles.nearbyStadiumCard}>
-                  <View style={styles.stadiumThumbWrap}>
-                    <Image source={{ uri: stadium.image }} style={styles.stadiumThumb} />
-                    <View style={styles.distanceBadge}>
-                      <Text style={styles.distanceText}>{stadium.distance}</Text>
-                    </View>
-                  </View>
-
-                  <View style={styles.stadiumCardBody}>
-                    <Text style={styles.stadiumCardTitle}>{stadium.name}</Text>
-                    <View style={styles.stadiumLocationRow}>
-                      <Text style={styles.stadiumLocationText}>{stadium.city}</Text>
-                      <MapPin size={12} color="#64748B" />
-                    </View>
-
-                    <View style={styles.stadiumAvailabilityRow}>
-                      <Text style={styles.stadiumAvailabilityText}>أوقات متاحة اليوم</Text>
-                      <Clock size={12} color="#101418" />
-                    </View>
-
-                    <TouchableOpacity
-                      style={styles.viewTimesBtn}
-                      onPress={() => router.push(`/(public)/stadiums/${stadium.id}` as any)}
-                      activeOpacity={0.85}
-                    >
-                      <ChevronLeft size={14} color="#FFFFFF" />
-                      <Text style={styles.viewTimesText}>شوف الأوقات</Text>
-                    </TouchableOpacity>
-                  </View>
+            <TouchableOpacity
+              style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              onPress={() => router.push(`/(public)/live/${liveFeed[0].id}` as any)}
+              activeOpacity={0.88}
+              accessibilityRole="button"
+            >
+              <View style={styles.matchupRow}>
+                <Text style={[styles.matchTeam, { color: colors.text }]} numberOfLines={1}>
+                  {liveFeed[0].home_team.name ?? '—'}
+                </Text>
+                <View style={[styles.vsCircle, { backgroundColor: colors.bgMuted, borderColor: colors.border }]}>
+                  <Text style={[styles.vsText, { color: colors.text }]}>
+                    {liveFeed[0].score.home ?? 0} - {liveFeed[0].score.away ?? 0}
+                  </Text>
                 </View>
-              ))
-            ) : (
-              <View style={styles.emptyNearbyWrap}>
-                <Text style={styles.emptyNearbyText}>جاري تحميل الملاعب المتاحة...</Text>
+                <Text style={[styles.matchTeam, { color: colors.text }]} numberOfLines={1}>
+                  {liveFeed[0].away_team.name ?? '—'}
+                </Text>
               </View>
-            )}
-          </ScrollView>
-        </View>
-
-        {/* 5. تحديات مفتوحة (Open Challenges) */}
-        <View style={styles.sectionContainer}>
-          <View style={styles.sectionHeader}>
-            <TouchableOpacity
-              onPress={() => router.push('/(public)/challenges' as any)}
-              style={styles.seeAllBtn}
-            >
-              <ChevronLeft size={16} color="#101418" />
-              <Text style={styles.seeAllText}>عرض الكل</Text>
             </TouchableOpacity>
-            <View style={styles.sectionTitleRow}>
-              <Text style={styles.sectionTitle}>تحديات مفتوحة</Text>
-              <Flame size={18} color="#EA580C" />
-            </View>
+          </View>
+        ) : null}
+
+        {/* Open challenge */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={sectionTitleStyle}>تحدٍّ مفتوح</Text>
+            <TouchableOpacity onPress={() => router.push('/(public)/challenges' as any)} accessibilityRole="button">
+              <Text style={[styles.seeAll, { color: accentText }]}>عرض الكل</Text>
+            </TouchableOpacity>
           </View>
 
           {primaryChallenge ? (
-            <View style={styles.challengeCard}>
-              <View style={styles.challengeTopBar}>
-                <View style={styles.openChallengeBadge}>
-                  <Text style={styles.openChallengeBadgeText}>
-                    {primaryChallenge.status === 'open' ? 'تحدي مفتوح' : 'مباراة قادمة'}
+            <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <View style={styles.cardTopRow}>
+                <View style={[styles.pill, { backgroundColor: colors.primary }]}>
+                  <Text style={[styles.pillText, { color: colors.textOnPrimary }]}>
+                    {primaryChallenge.status === 'open' ? 'تحدٍّ مفتوح' : 'مباراة قادمة'}
                   </Text>
                 </View>
-                <View style={styles.challengeMetaRow}>
-                  <Text style={styles.challengeMetaText}>
-                    {primaryChallenge.stadium?.name || primaryChallenge.custom_terrain_name || 'ملعب تنغير'}
-                  </Text>
-                  <MapPin size={12} color="#101418" />
-                </View>
+                {primaryChallenge.stadium?.name || primaryChallenge.custom_terrain_name ? (
+                  <View style={styles.metaRow}>
+                    <MapPin size={12} color={colors.textMuted} />
+                    <Text style={[styles.metaText, { color: colors.textMuted }]} numberOfLines={1}>
+                      {primaryChallenge.stadium?.name || primaryChallenge.custom_terrain_name}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
 
-              {/* Matchup Details */}
-              <View style={styles.challengeMatchupRow}>
-                {/* Team 1 (Host) */}
-                <View style={styles.teamCol}>
-                  {primaryChallenge.host_team?.logo_url ? (
-                    <Image
-                      source={{ uri: resolveImageUrl(primaryChallenge.host_team.logo_url) || undefined }}
-                      style={styles.teamLogoImg}
-                      resizeMode="cover"
-                    />
-                  ) : (
-                    <View style={[styles.teamShield, { backgroundColor: '#101418' }]}>
-                      <Text style={styles.teamShieldStar}>★</Text>
-                    </View>
-                  )}
-                  <Text style={styles.teamColName}>
-                    {primaryChallenge.host_team?.name || 'فريق التحدي'}
-                  </Text>
-                  <Text style={styles.teamColCity}>
-                    {primaryChallenge.host_team?.city || 'تنغير'}
-                  </Text>
+              <View style={styles.matchupRow}>
+                <TeamCol
+                  name={primaryChallenge.host_team?.name || 'فريق التحدي'}
+                  logoUrl={primaryChallenge.host_team?.logo_url}
+                  color={colors}
+                />
+                <View style={[styles.vsCircle, { backgroundColor: colors.bgMuted, borderColor: colors.border }]}>
+                  <Text style={[styles.vsText, { color: colors.text }]}>ضد</Text>
                 </View>
-
-                <View style={styles.vsCircle}>
-                  <Text style={styles.vsText}>VS</Text>
-                </View>
-
-                {/* Team 2 / Challenger */}
-                <View style={styles.teamCol}>
-                  {primaryChallenge.opponent_team?.logo_url ? (
-                    <Image
-                      source={{ uri: resolveImageUrl(primaryChallenge.opponent_team.logo_url) || undefined }}
-                      style={styles.teamLogoImg}
-                      resizeMode="cover"
-                    />
-                  ) : (
-                    <View style={[styles.teamShield, { backgroundColor: '#EF4444' }]}>
-                      <Text style={styles.teamShieldStar}>🛡️</Text>
-                    </View>
-                  )}
-                  <Text style={styles.teamColName}>
-                    {primaryChallenge.opponent_team?.name || 'في انتظار منافس'}
-                  </Text>
-                  <Text style={styles.teamColCity}>
-                    {primaryChallenge.opponent_team?.city || 'مفتوح للجميع'}
-                  </Text>
-                </View>
+                <TeamCol
+                  name={primaryChallenge.opponent_team?.name || 'في انتظار منافس'}
+                  logoUrl={primaryChallenge.opponent_team?.logo_url}
+                  color={colors}
+                />
               </View>
 
-              <View style={styles.challengeTimeFooter}>
-                <View style={styles.timeTag}>
-                  <Text style={styles.timeTagText}>
-                    {primaryChallenge.match_datetime
-                      ? new Date(primaryChallenge.match_datetime).toLocaleTimeString('ar-MA', {
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })
-                      : '18:00'}
-                  </Text>
-                  <Clock size={12} color="#101418" />
+              {primaryChallenge.match_datetime ? (
+                <View style={styles.timeRow}>
+                  <View style={styles.metaRow}>
+                    <Clock size={12} color={colors.textMuted} />
+                    <Text style={[styles.metaText, { color: colors.textMuted }]}>
+                      {new Date(primaryChallenge.match_datetime).toLocaleTimeString('ar-MA', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
+                    </Text>
+                  </View>
+                  <View style={styles.metaRow}>
+                    <Calendar size={12} color={colors.textMuted} />
+                    <Text style={[styles.metaText, { color: colors.textMuted }]}>
+                      {new Date(primaryChallenge.match_datetime).toLocaleDateString('ar-MA', {
+                        day: 'numeric',
+                        month: 'short',
+                      })}
+                    </Text>
+                  </View>
                 </View>
-                <View style={styles.timeTag}>
-                  <Text style={styles.timeTagText}>
-                    {primaryChallenge.match_datetime
-                      ? new Date(primaryChallenge.match_datetime).toLocaleDateString('ar-MA', {
-                          day: 'numeric',
-                          month: 'short',
-                        })
-                      : 'اليوم'}
-                  </Text>
-                  <Calendar size={12} color="#101418" />
-                </View>
-              </View>
+              ) : null}
 
               <TouchableOpacity
-                style={styles.acceptChallengeBtn}
+                style={[styles.primaryBtn, { backgroundColor: colors.primary }]}
                 onPress={() => router.push(`/(public)/challenges/${primaryChallenge.id}` as any)}
                 activeOpacity={0.88}
+                accessibilityRole="button"
               >
-                <Flame size={18} color="#FFFFFF" />
-                <Text style={styles.acceptChallengeText}>قبول التحدي</Text>
+                <Flame size={18} color={colors.textOnPrimary} />
+                <Text style={[styles.primaryBtnText, { color: colors.textOnPrimary }]}>قبول التحدي</Text>
               </TouchableOpacity>
             </View>
           ) : (
             <TouchableOpacity
-              style={styles.challengeCard}
-              onPress={() => router.push('/(public)/book-match' as any)}
+              style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              onPress={() => router.push('/(public)/challenges' as any)}
               activeOpacity={0.88}
+              accessibilityRole="button"
             >
-              <View style={[styles.challengeTopBar, { justifyContent: 'center' }]}>
-                <View style={styles.openChallengeBadge}>
-                  <Text style={styles.openChallengeBadgeText}>تحدي جديد</Text>
-                </View>
-              </View>
-              <Text style={[styles.teamColName, { textAlign: 'center', marginVertical: 12 }]}>
-                لا يوجد تحدي مفتوح حالياً. كن أول من ينشئ تحدياً!
+              <Text style={[styles.emptyText, { color: colors.textMuted }]}>
+                لا يوجد تحدٍّ مفتوح حالياً. كن أول من ينشئ تحدياً!
               </Text>
-              <View style={styles.acceptChallengeBtn}>
-                <Flame size={18} color="#FFFFFF" />
-                <Text style={styles.acceptChallengeText}>إنشاء تحدي جديد</Text>
+              <View style={[styles.primaryBtn, { backgroundColor: colors.primary }]}>
+                <Flame size={18} color={colors.textOnPrimary} />
+                <Text style={[styles.primaryBtnText, { color: colors.textOnPrimary }]}>إنشاء تحدٍّ جديد</Text>
               </View>
             </TouchableOpacity>
           )}
         </View>
 
-        {/* 6. البطولات الجارية (Ongoing Tournaments) */}
-        <View style={styles.sectionContainer}>
-          <View style={styles.sectionHeader}>
-            <TouchableOpacity
-              onPress={() => router.push('/(public)/tournaments' as any)}
-              style={styles.seeAllBtn}
-            >
-              <ChevronLeft size={16} color="#101418" />
-              <Text style={styles.seeAllText}>عرض الكل</Text>
-            </TouchableOpacity>
-            <View style={styles.sectionTitleRow}>
-              <Text style={styles.sectionTitle}>البطولات الجارية</Text>
-              <Trophy size={18} color="#101418" />
+        {/* Nearby stadiums: hidden when there is nothing real to show */}
+        {nearbyStadiums.length > 0 ? (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={sectionTitleStyle}>ملاعب قريبة منك</Text>
+              <TouchableOpacity onPress={() => router.push('/(public)/stadiums' as any)} accessibilityRole="button">
+                <Text style={[styles.seeAll, { color: accentText }]}>عرض الكل</Text>
+              </TouchableOpacity>
             </View>
-          </View>
 
-          {activeTournament ? (
-            <View style={styles.tournamentCard}>
-              <View style={styles.tournamentTop}>
-                <View style={styles.tournamentTrophyCircle}>
-                  <Trophy size={28} color="#F59E0B" />
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.stadiumsRow}
+            >
+              {nearbyStadiums.map((stadium) => (
+                <StadiumCard key={stadium.id} stadium={stadium} compact />
+              ))}
+            </ScrollView>
+          </View>
+        ) : null}
+
+        {/* News entry: a link only, the feed loads on its own screen */}
+        <TouchableOpacity
+          style={[styles.card, styles.newsEntry, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          onPress={() => router.push('/(public)/news' as any)}
+          activeOpacity={0.88}
+          accessibilityRole="button"
+          accessibilityLabel="الأخبار"
+        >
+          <View style={[styles.trophyBadge, { backgroundColor: colors.primaryMuted }]}>
+            <Newspaper size={24} color={accentText} />
+          </View>
+          <View style={styles.tournamentText}>
+            <Text style={[styles.tournamentName, { color: colors.text }]}>الأخبار</Text>
+            <Text style={[styles.metaText, { color: colors.textMuted }]}>آخر أخبار البطولات</Text>
+          </View>
+          <ChevronLeft size={18} color={colors.textMuted} />
+        </TouchableOpacity>
+
+        {/* Active tournament: hidden when there is none */}
+        {activeTournament ? (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={sectionTitleStyle}>البطولة الجارية</Text>
+              <TouchableOpacity onPress={() => router.push('/(public)/tournaments' as any)} accessibilityRole="button">
+                <Text style={[styles.seeAll, { color: accentText }]}>عرض الكل</Text>
+              </TouchableOpacity>
+            </View>
+
+            <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <View style={styles.tournamentRow}>
+                <View style={[styles.trophyBadge, { backgroundColor: colors.primaryMuted }]}>
+                  <Trophy size={24} color={accentText} />
                 </View>
-                <View style={styles.tournamentTextCol}>
-                  <Text style={styles.tournamentTitle}>{activeTournament.name}</Text>
-                  <Text style={styles.tournamentOrganizer}>
-                    {activeTournament.location || 'تنغير - الجنوب الشرقي'}
+                <View style={styles.tournamentText}>
+                  <Text style={[styles.tournamentName, { color: colors.text }]} numberOfLines={2}>
+                    {activeTournament.name}
                   </Text>
-                  <View style={styles.tournamentInfoRow}>
-                    <Text style={styles.tournamentInfoText}>
+                  <View style={styles.metaRow}>
+                    <Text style={[styles.metaText, { color: colors.textMuted }]}>
                       {activeTournament.status === 'in_progress' ? 'جارية حالياً' : 'مفتوحة للتسجيل'}
                     </Text>
-                    <Calendar size={12} color="#101418" />
-                    <Text style={[styles.tournamentInfoText, { marginRight: 10 }]}>
-                      {activeTournament.teams_count ?? 16} فرق
-                    </Text>
-                    <Users size={12} color="#101418" />
+                    {activeTournament.teams_count != null ? (
+                      <>
+                        <Users size={12} color={colors.textMuted} />
+                        <Text style={[styles.metaText, { color: colors.textMuted }]}>
+                          {activeTournament.teams_count} فرق
+                        </Text>
+                      </>
+                    ) : null}
                   </View>
                 </View>
               </View>
 
               <TouchableOpacity
-                style={styles.viewTournamentBtn}
+                style={[styles.primaryBtn, { backgroundColor: colors.primary }]}
                 onPress={() => router.push(`/(public)/tournaments/${activeTournament.id}` as any)}
                 activeOpacity={0.88}
+                accessibilityRole="button"
               >
-                <ChevronLeft size={16} color="#FFFFFF" />
-                <Text style={styles.viewTournamentText}>شوف البطولة</Text>
+                <Text style={[styles.primaryBtnText, { color: colors.textOnPrimary }]}>عرض البطولة</Text>
+                <ChevronLeft size={16} color={colors.textOnPrimary} />
               </TouchableOpacity>
             </View>
-          ) : (
-            <View style={styles.tournamentCard}>
-              <Text style={[styles.teamColName, { textAlign: 'center', marginVertical: 10 }]}>
-                جاري إطلاق بطولات كروية جديدة قريباً
-              </Text>
-            </View>
-          )}
-        </View>
-
-        {/* 7. مباريات ونتائج اليوم (Today's Matches & Results) */}
-        <View style={[styles.sectionContainer, { marginBottom: 30 }]}>
-          <View style={styles.sectionHeader}>
-            <TouchableOpacity
-              onPress={() => router.push('/(public)/tournaments' as any)}
-              style={styles.seeAllBtn}
-            >
-              <ChevronLeft size={16} color="#101418" />
-              <Text style={styles.seeAllText}>عرض الكل</Text>
-            </TouchableOpacity>
-            <View style={styles.sectionTitleRow}>
-              <Text style={styles.sectionTitle}>مباريات ونتائج اليوم</Text>
-              <Calendar size={18} color="#101418" />
-            </View>
           </View>
+        ) : null}
 
-          <View style={styles.todayMatchCard}>
-            <View style={styles.todayMatchTournamentPill}>
-              <Text style={styles.todayMatchTournamentText}>
-                {todayLiveMatch?.tournament_name || activeTournament?.name || 'دوري أجي نقصرو'}
-              </Text>
-              <Trophy size={12} color="#101418" />
+        {/* Today's match: hidden when there is none */}
+        {todayLiveMatch ? (
+          <View style={[styles.section, { marginBottom: 24 }]}>
+            <View style={styles.sectionHeader}>
+              <Text style={sectionTitleStyle}>مباراة اليوم</Text>
+              <TouchableOpacity onPress={() => router.push('/(public)/tournaments' as any)} accessibilityRole="button">
+                <Text style={[styles.seeAll, { color: accentText }]}>عرض الكل</Text>
+              </TouchableOpacity>
             </View>
 
-            <View style={styles.todayMatchRow}>
-              <Text style={styles.matchTeam}>
-                {todayLiveMatch?.home_team?.name || 'جمعية أجيال'}
-              </Text>
-              <View style={styles.vsChip}>
-                <Text style={styles.vsChipText}>
-                  {todayLiveMatch?.home_score != null
-                    ? `${todayLiveMatch.home_score} - ${todayLiveMatch.away_score ?? 0}`
-                    : 'VS'}
+            <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              {todayLiveMatch.tournament?.name ? (
+                <Text style={[styles.metaText, { color: colors.textMuted }]}>{todayLiveMatch.tournament.name}</Text>
+              ) : null}
+              <View style={styles.matchupRow}>
+                <Text style={[styles.matchTeam, { color: colors.text }]} numberOfLines={1}>
+                  {todayLiveMatch.home_team?.name ?? '—'}
+                </Text>
+                <View style={[styles.vsCircle, { backgroundColor: colors.bgMuted, borderColor: colors.border }]}>
+                  <Text style={[styles.vsText, { color: colors.text }]}>
+                    {todayLiveMatch.home_score != null
+                      ? `${todayLiveMatch.home_score} - ${todayLiveMatch.away_score ?? 0}`
+                      : 'ضد'}
+                  </Text>
+                </View>
+                <Text style={[styles.matchTeam, { color: colors.text }]} numberOfLines={1}>
+                  {todayLiveMatch.away_team?.name ?? '—'}
                 </Text>
               </View>
-              <Text style={styles.matchTeam}>
-                {todayLiveMatch?.away_team?.name || 'شباب تودغى'}
-              </Text>
-              <View style={styles.matchTimeBadge}>
-                <Text style={styles.matchTimeText}>
-                  {todayLiveMatch?.scheduled_at
-                    ? new Date(todayLiveMatch.scheduled_at).toLocaleTimeString('ar-MA', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })
-                    : '16:45'}
-                </Text>
-              </View>
+              {todayLiveMatch.scheduled_at ? (
+                <View style={styles.metaRow}>
+                  <Clock size={12} color={colors.textMuted} />
+                  <Text style={[styles.metaText, { color: colors.textMuted }]}>
+                    {new Date(todayLiveMatch.scheduled_at).toLocaleTimeString('ar-MA', {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </Text>
+                </View>
+              ) : null}
             </View>
           </View>
-        </View>
-
+        ) : null}
       </ScrollView>
+    </View>
+  );
+}
 
-      {/* 8. Bottom Navigation Tab Bar (Public 5 tabs) */}
-      <AjiNqssroTabBar mode="public" activeTab="home" />
+function TeamCol({
+  name,
+  logoUrl,
+  color,
+}: {
+  name: string;
+  logoUrl?: string | null;
+  color: { text: string; textMuted: string; bgMuted: string; border: string };
+}): React.JSX.Element {
+  const resolved = logoUrl ? resolveImageUrl(logoUrl) : null;
+  return (
+    <View style={styles.teamCol}>
+      {resolved ? (
+        <Image source={{ uri: resolved }} style={styles.teamLogo} resizeMode="cover" />
+      ) : (
+        <View style={[styles.teamLogo, styles.teamLogoFallback, { backgroundColor: color.bgMuted, borderColor: color.border }]}>
+          <Shield size={22} color={color.textMuted} />
+        </View>
+      )}
+      <Text style={[styles.teamName, { color: color.text }]} numberOfLines={1}>
+        {name}
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-  },
-  scrollContent: {
-    paddingBottom: 24,
-  },
-  heroWrap: {
-    marginHorizontal: 16,
-    marginTop: 10,
-    borderRadius: 22,
-    overflow: 'hidden',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 3,
-  },
-  heroBackground: {
-    width: '100%',
-    height: 195,
-  },
-  heroImage: {
-    borderRadius: 22,
-  },
-  heroOverlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(6, 78, 59, 0.62)',
-    padding: 16,
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-  },
-  heroLocationBadge: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 14,
-  },
-  heroLocationText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  heroTagBadge: {
-    backgroundColor: '#A8FF24',
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 12,
+  screen: { flex: 1 },
+  scrollContent: { paddingBottom: 24 },
+
+  hero: { marginHorizontal: 16, marginTop: 16, borderRadius: 12, padding: 20, gap: 8 },
+  heroTitle: { fontSize: 26, lineHeight: 34, fontFamily: fontFamily.black, textAlign: 'right' },
+  heroSubtitle: { fontSize: 14, lineHeight: 22, fontFamily: fontFamily.regular, textAlign: 'right', opacity: 0.85 },
+  heroCta: {
+    marginTop: 8,
     alignSelf: 'flex-start',
-  },
-  heroTagText: {
-    color: '#101418',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  heroTitle: {
-    fontSize: 28,
-    fontWeight: '900',
-    color: '#FFFFFF',
-    textAlign: 'right',
-    lineHeight: 34,
-  },
-  heroSubtitle: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: 'rgba(255, 255, 255, 0.92)',
-    textAlign: 'right',
-  },
-  sectionContainer: {
-    marginTop: 18,
-    paddingHorizontal: 16,
-  },
-  sectionHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  sectionTitleRow: {
-    flexDirection: 'row-reverse',
     alignItems: 'center',
     gap: 6,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#0F172A',
-  },
-  seeAllBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 2,
-  },
-  seeAllText: {
-    fontSize: 13,
-    color: '#101418',
-    fontWeight: '700',
-  },
-  stadiumsScroll: {
-    flexDirection: 'row-reverse',
-    gap: 12,
-  },
-  nearbyStadiumCard: {
-    width: 140,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-  },
-  stadiumThumbWrap: {
-    width: '100%',
-    height: 95,
-    position: 'relative',
-  },
-  stadiumThumb: {
-    width: '100%',
-    height: '100%',
-  },
-  distanceBadge: {
-    position: 'absolute',
-    top: 6,
-    right: 6,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 8,
-  },
-  distanceText: {
-    color: '#FFFFFF',
-    fontSize: 10,
-    fontWeight: '700',
-  },
-  stadiumCardBody: {
-    padding: 8,
-    alignItems: 'flex-end',
-  },
-  stadiumCardTitle: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#064E3B',
-    textAlign: 'right',
-  },
-  stadiumLocationRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 3,
-    marginTop: 2,
-  },
-  stadiumLocationText: {
-    fontSize: 11,
-    color: '#64748B',
-  },
-  stadiumAvailabilityRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 3,
-    marginTop: 4,
-    marginBottom: 8,
-  },
-  stadiumAvailabilityText: {
-    fontSize: 10,
-    color: '#101418',
-    fontWeight: '700',
-  },
-  viewTimesBtn: {
-    width: '100%',
-    backgroundColor: '#101418',
-    borderRadius: 10,
-    paddingVertical: 6,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-  },
-  viewTimesText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '800',
-  },
-  challengeCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-  },
-  challengeTopBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  openChallengeBadge: {
-    backgroundColor: '#DCFCE7',
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: 10,
-  },
-  openChallengeBadgeText: {
-    color: '#101418',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  challengeMetaRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 4,
-  },
-  challengeMetaText: {
-    fontSize: 12,
-    color: '#64748B',
-    fontWeight: '600',
-  },
-  challengeMatchupRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingVertical: 8,
-  },
-  teamCol: {
-    alignItems: 'center',
-  },
-  teamShield: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 4,
-  },
-  teamLogoImg: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    marginBottom: 4,
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-  },
-  teamShieldStar: {
-    color: '#FFFFFF',
-    fontSize: 18,
-  },
-  teamColName: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#0F172A',
-  },
-  teamColCity: {
-    fontSize: 11,
-    color: '#94A3B8',
-  },
-  vsCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F1F5F9',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  vsText: {
-    fontSize: 12,
-    fontWeight: '900',
-    color: '#101418',
-  },
-  challengeTimeFooter: {
-    flexDirection: 'row-reverse',
-    justifyContent: 'center',
-    gap: 16,
-    marginTop: 10,
-    paddingTop: 10,
-    borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
-  },
-  timeTag: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 4,
-  },
-  timeTagText: {
-    fontSize: 11,
-    color: '#334155',
-    fontWeight: '600',
-  },
-  acceptChallengeBtn: {
-    marginTop: 12,
-    backgroundColor: '#A8FF24',
-    borderRadius: 14,
+    borderRadius: 999,
+    paddingHorizontal: 18,
     paddingVertical: 12,
+    minHeight: 44,
+  },
+  heroCtaText: { fontSize: 15, fontFamily: fontFamily.extrabold },
+
+  section: { marginHorizontal: 16, marginTop: 22 },
+  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
+  newsEntry: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginTop: 22 },
+  sectionTitle: { fontSize: 18, fontFamily: fontFamily.black },
+  seeAll: { fontSize: 13, fontFamily: fontFamily.bold },
+
+  stadiumsRow: { gap: 12, paddingEnd: 16 },
+
+  card: { borderRadius: 12, borderWidth: 1, padding: 16, gap: 12 },
+  cardTopRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  pillText: { fontSize: 12, fontFamily: fontFamily.extrabold },
+
+  matchupRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  teamCol: { flex: 1, alignItems: 'center', gap: 6 },
+  teamLogo: { width: 56, height: 56, borderRadius: 28 },
+  teamLogoFallback: { alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  teamName: { fontSize: 13, fontFamily: fontFamily.bold, textAlign: 'center' },
+  vsCircle: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  vsText: { fontSize: 13, fontFamily: fontFamily.black },
+  matchTeam: { flex: 1, fontSize: 14, fontFamily: fontFamily.bold, textAlign: 'center' },
+
+  timeRow: { flexDirection: 'row', gap: 16, justifyContent: 'center' },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  metaText: { fontSize: 12, fontFamily: fontFamily.regular },
+
+  primaryBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
+    borderRadius: 999,
+    paddingVertical: 12,
+    minHeight: 44,
   },
-  acceptChallengeText: {
-    color: '#101418',
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  tournamentCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-  },
-  tournamentTop: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 12,
-  },
-  tournamentTrophyCircle: {
-    width: 54,
-    height: 54,
-    borderRadius: 14,
-    backgroundColor: '#FEF3C7',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tournamentTextCol: {
-    flex: 1,
-    alignItems: 'flex-end',
-  },
-  tournamentTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#0F172A',
-    textAlign: 'right',
-  },
-  tournamentOrganizer: {
-    fontSize: 12,
-    color: '#64748B',
-    textAlign: 'right',
-    marginTop: 2,
-  },
-  tournamentInfoRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 4,
-    marginTop: 6,
-  },
-  tournamentInfoText: {
-    fontSize: 11,
-    color: '#101418',
-    fontWeight: '600',
-  },
-  viewTournamentBtn: {
-    marginTop: 12,
-    backgroundColor: '#F0FDF4',
-    borderWidth: 1,
-    borderColor: '#BBF7D0',
-    borderRadius: 12,
-    paddingVertical: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-  },
-  viewTournamentText: {
-    color: '#101418',
-    fontSize: 13,
-    fontWeight: '800',
-  },
-  todayMatchCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-  },
-  todayMatchTournamentPill: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 4,
-    alignSelf: 'flex-end',
-    backgroundColor: '#F0FDF4',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    marginBottom: 8,
-  },
-  todayMatchTournamentText: {
-    fontSize: 11,
-    color: '#101418',
-    fontWeight: '700',
-  },
-  todayMatchRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 4,
-  },
-  matchTeam: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#0F172A',
-  },
-  vsChip: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
-    backgroundColor: '#F1F5F9',
-  },
-  vsChipText: {
-    fontSize: 11,
-    fontWeight: '800',
-    color: '#64748B',
-  },
-  matchTimeBadge: {
-    backgroundColor: '#101418',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-  },
-  matchTimeText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  emptyNearbyWrap: {
-    paddingVertical: 24,
-    paddingHorizontal: 20,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: SW - 32,
-  },
-  emptyNearbyText: {
-    color: '#64748B',
-    fontSize: 13,
-    fontWeight: '600',
-  },
-});
+  primaryBtnText: { fontSize: 15, fontFamily: fontFamily.extrabold },
 
+  tournamentRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  trophyBadge: { width: 48, height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  tournamentText: { flex: 1, gap: 4 },
+  tournamentName: { fontSize: 16, fontFamily: fontFamily.black, textAlign: 'right' },
+
+  emptyText: { fontSize: 14, fontFamily: fontFamily.regular, textAlign: 'center' },
+});

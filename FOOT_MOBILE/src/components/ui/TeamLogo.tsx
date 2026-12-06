@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Image, StyleSheet, View, type ViewStyle } from 'react-native';
-import { Shield } from 'lucide-react-native';
+import { Shield } from '@/components/icons';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius } from '@/theme/spacing';
@@ -69,8 +69,8 @@ export function TeamLogo({ uri, name, size = 'md', style }: Props): React.JSX.El
           onError={() => setHasError(true)}
         />
       ) : (
-        <View style={[styles.fallback, { borderRadius: borderRadius - 2, backgroundColor: colors.primary + '12' }]}>
-          <Shield size={iconSize} color={colors.primary} />
+        <View style={[styles.fallback, { borderRadius: borderRadius - 2, backgroundColor: colors.primaryMuted }]}>
+          <Shield size={iconSize} color={colors.text} />
         </View>
       )}
     </View>

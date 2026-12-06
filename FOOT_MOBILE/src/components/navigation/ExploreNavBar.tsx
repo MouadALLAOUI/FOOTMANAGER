@@ -1,5 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Calendar, Home, Trophy, User, Users } from 'lucide-react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { Calendar, Home, Trophy, User, Users } from '@/components/icons';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 

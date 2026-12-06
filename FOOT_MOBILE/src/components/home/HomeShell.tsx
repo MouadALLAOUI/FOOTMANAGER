@@ -1,4 +1,6 @@
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAuth } from '@/auth/AuthProvider';
 import { roleLabel } from '@/auth/roles';
@@ -47,7 +49,7 @@ export function HomeShell({ quickActions, upcomingTitleKey = 'home.upcoming', up
         <View style={styles.greetingRow}>
           <View style={styles.greetingWrap}>
             <Text style={[styles.greeting, { color: colors.text }]}>{greeting}</Text>
-            {displayRole ? <Text style={[styles.role, { color: colors.primary }]}>{displayRole}</Text> : null}
+            {displayRole ? <Text style={[styles.role, { color: colors.textMuted }]}>{displayRole}</Text> : null}
             {user?.team && typeof user.team === 'object' ? (
               <Text style={[styles.team, { color: colors.textMuted }]}>{(user.team as Record<string, unknown>).name as string}</Text>
             ) : null}
@@ -97,17 +99,17 @@ const styles = StyleSheet.create({
   greetingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   greetingWrap: { gap: spacing.xs, paddingVertical: spacing.sm, flex: 1, paddingEnd: spacing.sm },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  greeting: { fontSize: 24, fontWeight: '800' },
-  role: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
-  team: { fontSize: 13, fontWeight: '600' },
+  greeting: { fontSize: 24, fontFamily: fontFamily.extrabold },
+  role: { fontSize: 12, fontFamily: fontFamily.bold, textTransform: 'uppercase', letterSpacing: 0.5 },
+  team: { fontSize: 13, fontFamily: fontFamily.semibold },
   upcomingCard: { padding: spacing.lg, borderRadius: radius.large },
   lockBanner: { padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, gap: 4 },
-  lockText: { fontSize: 12, fontWeight: '700' },
+  lockText: { fontSize: 12, fontFamily: fontFamily.bold },
   lockReason: { fontSize: 11, lineHeight: 16 },
   statusCard: { padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, alignItems: 'center' },
-  statusText: { fontSize: 12, fontWeight: '700' },
+  statusText: { fontSize: 12, fontFamily: fontFamily.bold },
   section: { gap: spacing.md },
-  sectionTitle: { fontSize: 13, fontWeight: '700' },
+  sectionTitle: { fontSize: 13, fontFamily: fontFamily.bold },
   empty: { fontSize: 13, textAlign: 'center', marginTop: spacing.sm, fontStyle: 'italic' },
   hint: { fontSize: 11, textAlign: 'center', lineHeight: 16 },
 });

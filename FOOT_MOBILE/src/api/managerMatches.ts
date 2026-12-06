@@ -93,11 +93,11 @@ export interface ManagerMatchRequest {
   players_remaining?: number;
   players_full?: boolean;
   pending_proposals_count?: number;
-  hostTeam?: (ManagerTeam & { manager?: ManagerUserBrief | null }) | null;
-  opponentTeam?: (ManagerTeam & { manager?: ManagerUserBrief | null }) | null;
-  targetTeam?: (ManagerTeam & { manager?: ManagerUserBrief | null }) | null;
+  host_team?: (ManagerTeam & { manager?: ManagerUserBrief | null }) | null;
+  opponent_team?: (ManagerTeam & { manager?: ManagerUserBrief | null }) | null;
+  target_team?: (ManagerTeam & { manager?: ManagerUserBrief | null }) | null;
   stadium?: MatchStadium | null;
-  playerApplications?: MatchPlayerApplication[];
+  player_applications?: MatchPlayerApplication[];
 }
 
 export interface ManagerMatchRequestsResponse {
@@ -377,9 +377,9 @@ export function useManagerMatchDetail(id: number | string | undefined) {
   const challenges = useReceivedChallenges();
 
   const match =
-    myRequests.data?.match_requests.find((m) => String(m.id) === String(id)) ??
-    feed.data?.matches.find((m) => String(m.id) === String(id)) ??
-    challenges.data?.challenges.find((m) => String(m.id) === String(id));
+    myRequests.data?.match_requests?.find((m) => String(m.id) === String(id)) ??
+    feed.data?.matches?.find((m) => String(m.id) === String(id)) ??
+    challenges.data?.challenges?.find((m) => String(m.id) === String(id));
 
   return {
     match,

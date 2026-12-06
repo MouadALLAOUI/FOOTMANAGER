@@ -1,7 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -11,9 +10,8 @@ export default function MatchDetailScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('match.detail', 'تفاصيل المباراة')} showBack />
-      <EmptyState
-        icon="⚽"
+            <EmptyState
+        icon="football.matches"
         description={`${t('common.matchId', 'مباراة رقم')}: ${id}`}
       />
     </Screen>

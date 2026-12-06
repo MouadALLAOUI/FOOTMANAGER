@@ -2,6 +2,7 @@
 
 namespace App\Domains\Stadium\Services;
 
+use App\Domains\Booking\Services\CalendarSlotService;
 use App\Domains\Stadium\Models\Stadium;
 use Illuminate\Support\Facades\Cache;
 

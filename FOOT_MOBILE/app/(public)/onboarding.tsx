@@ -1,146 +1,116 @@
-import { useState, useRef } from 'react';
-import {
-  Dimensions,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-} from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BarChart3, Trophy, Users, type LucideIcon } from '@/components/icons';
 
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
-import {
-  Onboarding1Illustration,
-  Onboarding2Illustration,
-  Onboarding3Illustration,
-} from '@/components/ui/illustrations';
+import { Wordmark } from '@/components/ui/Wordmark';
 import { useI18n } from '@/i18n/I18nProvider';
-import { palette } from '@/theme/colors';
-import { radius, spacing } from '@/theme/spacing';
+import { APP_NAME } from '@/lib';
+import { fontFamily } from '@/theme/fonts';
+import { useTheme } from '@/theme/ThemeProvider';
+import { spacing } from '@/theme/spacing';
+import { markOnboardingSeen } from '@/services/onboarding';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+// Brand assets from the approved design package: the mascot is used as-is (never recoloured or redrawn).
+const MASCOT = require('../../assets/brand/aji-mascot.jpg');
 
-interface Slide {
-  id: string;
-  illustration: React.ReactNode;
-  titleKey: string;
-  titleFallback: string;
+interface Highlight {
+  key: string;
+  label: string;
+  icon: LucideIcon;
 }
 
+const HIGHLIGHTS: Highlight[] = [
+  { key: 'friends', label: 'أصدقاء جدد', icon: Users },
+  { key: 'live', label: 'مباريات حية', icon: Trophy },
+  { key: 'teams', label: 'كل الفرق', icon: BarChart3 },
+];
+
+// Splash of the guest journey: shown once on first launch, then the landing page.
 export default function OnboardingScreen(): React.JSX.Element {
-  const { t, isRTL } = useI18n();
+  const { t } = useI18n();
+  const { colors } = useTheme();
   const router = useRouter();
-  const flatListRef = useRef<FlatList>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const insets = useSafeAreaInsets();
 
-  const slides: Slide[] = [
-    {
-      id: '1',
-      illustration: <Onboarding1Illustration width={SCREEN_WIDTH * 0.75} height={210} />,
-      titleKey: 'onboarding.step1',
-      titleFallback: 'ابحث واحجز ملاعب كرة القدم القريبة منك',
-    },
-    {
-      id: '2',
-      illustration: <Onboarding2Illustration width={SCREEN_WIDTH * 0.75} height={210} />,
-      titleKey: 'onboarding.step2',
-      titleFallback: 'نظّم مبارياتك مع أصدقائك بكل سهولة',
-    },
-    {
-      id: '3',
-      illustration: <Onboarding3Illustration width={SCREEN_WIDTH * 0.75} height={210} />,
-      titleKey: 'onboarding.step3',
-      titleFallback: 'كن جزءاً من مجتمع كروي أكبر',
-    },
-  ];
-
-  const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const offsetX = e.nativeEvent.contentOffset.x;
-    const index = Math.round(offsetX / SCREEN_WIDTH);
-    setCurrentIndex(Math.max(0, Math.min(index, slides.length - 1)));
-  };
-
-  const handleNext = () => {
-    if (currentIndex < slides.length - 1) {
-      flatListRef.current?.scrollToIndex({
-        index: currentIndex + 1,
-        animated: true,
-      });
-      setCurrentIndex(currentIndex + 1);
-    } else {
-      handleFinish();
-    }
-  };
-
-  const handleFinish = () => {
-    router.replace('/(public)');
+  // Skipping, starting, or choosing a sign-up path all mark the splash as seen.
+  const finish = (next: '/(public)' | '/(auth)/account-type') => {
+    markOnboardingSeen();
+    router.replace(next as never);
   };
 
   return (
     <Screen padded={false}>
-      <View style={styles.container}>
-        {/* Top Header with Skip */}
+      {/* No global header here, so this screen clears the status bar itself. */}
+      <View style={[styles.container, { backgroundColor: colors.bg, paddingTop: insets.top + spacing.sm }]}>
         <View style={styles.topBar}>
           <Pressable
-            onPress={handleFinish}
+            onPress={() => finish('/(public)')}
             accessibilityRole="button"
-            accessibilityLabel={t('common.skip', 'تخطي')}
+            accessibilityLabel={t('onboarding.skip', 'تخطى')}
             hitSlop={12}
             style={styles.skipButton}
           >
-            <Text style={styles.skipText}>{t('common.skip', 'تخطي')}</Text>
+            <Text style={[styles.skipText, { color: colors.textMuted }]}>{t('onboarding.skip', 'تخطى')}</Text>
           </Pressable>
         </View>
 
-        {/* Carousel Slides */}
-        <FlatList
-          ref={flatListRef}
-          data={slides}
-          horizontal
-          pagingEnabled
-          showsHorizontalScrollIndicator={false}
-          onMomentumScrollEnd={handleScroll}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
-            <View style={[styles.slide, { width: SCREEN_WIDTH }]}>
-              <View style={styles.illustrationWrap}>{item.illustration}</View>
-              <Text style={styles.slideTitle}>{t(item.titleKey, item.titleFallback)}</Text>
-            </View>
-          )}
-        />
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.hero} showsVerticalScrollIndicator={false}>
+          <View style={[styles.mascotFrame, { borderColor: colors.border }]}>
+            <Image
+              source={MASCOT}
+              style={styles.mascot}
+              resizeMode="contain"
+              accessibilityIgnoresInvertColors
+              accessibilityLabel={APP_NAME}
+            />
+          </View>
 
-        {/* Bottom Section: Dots + Next Button + Skip link */}
-        <View style={styles.footer}>
-          {/* Pagination Dots */}
-          <View style={styles.dotsRow}>
-            {slides.map((_, i) => (
-              <View
-                key={i}
-                style={[
-                  styles.dot,
-                  currentIndex === i ? styles.dotActive : styles.dotInactive,
-                ]}
-              />
+          <Wordmark size={32} />
+
+          <Text style={[styles.tagline, { color: colors.text }]}>الكرة تجمعنا</Text>
+
+          <View style={styles.highlights}>
+            {HIGHLIGHTS.map(({ key, label, icon: Icon }) => (
+              <View key={key} style={styles.highlight}>
+                <View style={[styles.highlightIcon, { backgroundColor: colors.bgMuted }]}>
+                  <Icon size={22} color={colors.text} />
+                </View>
+                <Text style={[styles.highlightLabel, { color: colors.textMuted }]}>{label}</Text>
+              </View>
             ))}
           </View>
 
-          {/* Action Buttons */}
-          <View style={styles.buttonGroup}>
-            <Button
-              title={
-                currentIndex === slides.length - 1
-                  ? t('common.getStarted', 'ابدأ الآن')
-                  : t('common.next', 'التالي')
-              }
-              onPress={handleNext}
-              size="lg"
-              fullWidth
-            />
+          <Text style={[styles.subline, { color: colors.textMuted }]}>
+            عيش شغف الكرة المغربية مع مجتمع واحد
+          </Text>
+        </ScrollView>
+
+        <View style={styles.footer}>
+          <Button
+            title="ابدأ دابا"
+            onPress={() => finish('/(public)')}
+            size="lg"
+            fullWidth
+          />
+
+          <View style={styles.orRow}>
+            <View style={[styles.orLine, { backgroundColor: colors.border }]} />
+            <Text style={[styles.orText, { color: colors.textMuted }]}>أو</Text>
+            <View style={[styles.orLine, { backgroundColor: colors.border }]} />
           </View>
+
+          <Button
+            title="تسجيل بالرقم الهاتفي"
+            onPress={() => finish('/(auth)/account-type')}
+            variant="outline"
+            size="lg"
+            fullWidth
+          />
+          <Text style={[styles.smsNote, { color: colors.textSubtle }]}>سنرسل لك رمز التحقق عبر SMS</Text>
         </View>
       </View>
     </Screen>
@@ -150,15 +120,13 @@ export default function OnboardingScreen(): React.JSX.Element {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'space-between',
     paddingVertical: spacing.lg,
   },
   topBar: {
     height: 44,
     paddingHorizontal: spacing.lg,
     flexDirection: 'row',
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-start',
     alignItems: 'center',
   },
   skipButton: {
@@ -168,53 +136,87 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#64748B',
+    fontFamily: fontFamily.semibold,
   },
-  slide: {
-    flex: 1,
+  hero: {
     alignItems: 'center',
-    justifyContent: 'center',
     paddingHorizontal: spacing.xl,
-    gap: spacing.xl,
+    paddingBottom: spacing.lg,
+    gap: spacing.md,
   },
-  illustrationWrap: {
+  scroll: {
+    flex: 1,
+  },
+  mascotFrame: {
+    width: 188,
+    height: 244,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 28,
+    borderWidth: 1,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 220,
   },
-  slideTitle: {
+  mascot: {
+    width: 176,
+    height: 234,
+  },
+  tagline: {
     fontSize: 22,
-    fontWeight: '800',
-    color: palette.navy,
+    fontFamily: fontFamily.black,
     textAlign: 'center',
-    lineHeight: 32,
-    paddingHorizontal: spacing.md,
+  },
+  highlights: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    gap: spacing.lg,
+  },
+  highlight: {
+    alignItems: 'center',
+    gap: spacing.xs,
+    minWidth: 84,
+  },
+  highlightIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  highlightLabel: {
+    fontSize: 12,
+    fontFamily: fontFamily.semibold,
+    textAlign: 'center',
+  },
+  subline: {
+    fontSize: 14,
+    fontFamily: fontFamily.regular,
+    textAlign: 'center',
+    lineHeight: 22,
   },
   footer: {
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.lg,
-    gap: spacing.lg,
-  },
-  dotsRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 8,
-  },
-  dot: {
-    height: 8,
-    borderRadius: 4,
-  },
-  dotActive: {
-    width: 24,
-    backgroundColor: palette.primaryGreen,
-  },
-  dotInactive: {
-    width: 8,
-    backgroundColor: '#CBD5E1',
-  },
-  buttonGroup: {
     gap: spacing.sm,
+  },
+  orRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginVertical: spacing.xs,
+  },
+  orLine: {
+    flex: 1,
+    height: 1,
+  },
+  orText: {
+    fontSize: 13,
+    fontFamily: fontFamily.semibold,
+  },
+  smsNote: {
+    fontSize: 12,
+    fontFamily: fontFamily.regular,
+    textAlign: 'center',
   },
 });

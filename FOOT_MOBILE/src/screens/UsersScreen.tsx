@@ -13,7 +13,7 @@ import {
   Search,
   Unlock,
   Users,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import {
   type AdminUser,
@@ -33,7 +33,6 @@ import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { List } from '@/components/ui/List';
 import { Modal } from '@/components/ui/Modal';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -210,7 +209,7 @@ export default function UsersScreen(): React.JSX.Element {
               title={t('users.unlockActivity', 'Unlock activity')}
               variant="outline"
               size="sm"
-              leftIcon={<LockOpen size={15} color={colors.primary} />}
+              leftIcon={<LockOpen size={15} color={colors.text} />}
               style={styles.flex}
               onPress={() => setConfirm({ kind: 'unlock', user: item })}
             />
@@ -303,9 +302,7 @@ export default function UsersScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('users.title', 'Users')} />
-
-      <View style={styles.top}>
+            <View style={styles.top}>
         {searchBar}
 
         <ScrollView

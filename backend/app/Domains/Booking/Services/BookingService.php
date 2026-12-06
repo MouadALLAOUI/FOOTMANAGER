@@ -60,14 +60,14 @@ class BookingService
 
                         $conflict = TerrainBooking::where('terrain_id', $terrain->id)
                 ->whereIn('status', ['pending', 'confirmed', 'approved'])
-                ->where(function ($q) use ($dateStr, $start, $end) {
+                ->where(function ($q) use ($date, $dateStr, $start, $end) {
                     $q->where(function ($sq) use ($dateStr, $start, $end) {
                         $sq->where('reservation_type', 'single')
                             ->where('booking_date', $dateStr)
                             ->where('start_time', '<', $end)
                             ->where('end_time', '>', $start);
                     });
-                    $q->orWhere(function ($sq) use ($date, $start, $end) {
+                    $q->orWhere(function ($sq) use ($date, $dateStr, $start, $end) {
                         $sq->where('reservation_type', 'weekly_subscription')
                             ->where('day_of_week', $date->dayOfWeek)
                             ->where(function ($wq) use ($dateStr) {

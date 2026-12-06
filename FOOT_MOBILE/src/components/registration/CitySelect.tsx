@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Modal as RNModal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { ChevronDown, Search, X } from 'lucide-react-native';
+import { ActivityIndicator, FlatList, Modal as RNModal, Pressable, StyleSheet, TextInput, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { ChevronDown, Search, X } from '@/components/icons';
 
 import { useCities, type City, cityDisplayName } from '@/api/cities';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -107,7 +109,7 @@ export function CitySelect({ label, value, onChange, error, placeholder }: Props
 
             {isLoading ? (
               <View style={styles.stateBox}>
-                <ActivityIndicator color={colors.primary} />
+                <ActivityIndicator color={colors.text} />
                 <Text style={[styles.stateText, { color: colors.textMuted }]}>{isRTL ? 'جاري التحميل...' : 'Loading...'}</Text>
               </View>
             ) : isError ? (
@@ -134,7 +136,7 @@ export function CitySelect({ label, value, onChange, error, placeholder }: Props
                   const active = item.name === value;
                   return (
                     <Pressable onPress={() => handleSelect(item)} style={({ pressed }) => [styles.item, { backgroundColor: active ? colors.primary + '14' : 'transparent', borderColor: active ? colors.primary : 'transparent', opacity: pressed ? 0.8 : 1 }]}>
-                      <Text style={[styles.itemTitle, { color: active ? colors.primary : colors.text }]}>{cityDisplayName(item, locale)}</Text>
+                      <Text style={[styles.itemTitle, { color: active ? colors.text : colors.text }]}>{cityDisplayName(item, locale)}</Text>
                       <Text style={[styles.itemSub, { color: colors.textMuted }]}>{item.name} · {item.slug}</Text>
                     </Pressable>
                   );

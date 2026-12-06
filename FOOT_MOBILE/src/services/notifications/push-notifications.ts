@@ -21,7 +21,8 @@ function isExpoGoAndroid(): boolean {
  * unevaluated in Expo Go while loading normally in dev/production builds.
  */
 function loadNotifications(): NotificationsModule | null {
-  if (isExpoGoAndroid()) return null;
+  // Web has no native notification module; callers already treat null as "unsupported".
+  if (Platform.OS === 'web' || isExpoGoAndroid()) return null;
   if (!notificationsModule) {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     notificationsModule = require('expo-notifications') as NotificationsModule;
@@ -162,7 +163,7 @@ export function resetPushTokenCache(): void {
  * Trigger an immediate test notification via expo-notifications
  */
 export async function sendLocalTestNotification(
-  title = '⚽ FootMANAGER Notification',
+  title = 'AJI NQSSRO',
   body = 'تذكير بمباراة اليوم: الرجاء ضد الوداد الساعة 18:00 على ملعب Oasis',
 ): Promise<{ success: boolean; message: string }> {
   try {

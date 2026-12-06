@@ -1,40 +1,97 @@
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import React, { useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  Calendar,
-  ChevronDown,
-  ChevronLeft,
-  Clock,
-  MapPin,
-  Shield,
-  Trophy,
-  Users,
-} from 'lucide-react-native';
+import { Calendar, Clock, MapPin, Trophy, type LucideIcon } from '@/components/icons';
 
-import { AjiNqssroHeader } from '@/components/ui/AjiNqssroHeader';
-import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
-import {
-  useTournamentDetail,
-  useTournamentFixtures,
-} from '@/api/publicTournaments';
-import { resolveImageUrl } from '@/utils/image';
+import { TeamLogo } from '@/components/tournament/TeamLogo';
+import { useTournamentDetail, useTournamentFixtures, type TournamentFixtureItem } from '@/api/publicTournaments';
+import { useTheme } from '@/theme/ThemeProvider';
 
 type MatchFilter = 'all' | 'today' | 'upcoming' | 'finished';
+
+const FILTERS: { key: MatchFilter; label: string }[] = [
+  { key: 'all', label: 'الكل' },
+  { key: 'today', label: 'اليوم' },
+  { key: 'upcoming', label: 'القادمة' },
+  { key: 'finished', label: 'انتهت' },
+];
+
+function isFinishedFixture(f: TournamentFixtureItem): boolean {
+  return (
+    f.status === 'finished' ||
+    f.status === 'completed' ||
+    f.match?.status === 'finished' ||
+    (f.match?.home_score != null && f.match?.away_score != null)
+  );
+}
+
+// Local calendar day, so "today" and the date headers agree on the device's timezone.
+function localDayKey(date: Date): string {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+}
+
+function formatDayHeader(date: Date): string {
+  return date.toLocaleDateString('ar-MA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function formatTime(date: Date): string {
+  return date.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' });
+}
+
+function FilterChip({
+  label,
+  selected,
+  onPress,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+}): React.JSX.Element {
+  const { colors } = useTheme();
+  return (
+    <TouchableOpacity
+      style={[
+        styles.chip,
+        { backgroundColor: colors.surface, borderColor: colors.border },
+        selected && { backgroundColor: colors.primary, borderColor: colors.primary },
+      ]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      activeOpacity={0.85}
+    >
+      <Text
+        style={[
+          styles.chipText,
+          { color: colors.textMuted },
+          selected && { color: colors.textOnPrimary, fontFamily: fontFamily.extrabold },
+        ]}
+      >
+        {label}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
+function InfoLine({ icon: Icon, text }: { icon: LucideIcon; text: string }): React.JSX.Element {
+  const { colors, isDark } = useTheme();
+  return (
+    <View style={styles.infoLine}>
+      <Icon size={14} color={isDark ? colors.primary : colors.text} />
+      <Text style={[styles.infoText, { color: colors.textMuted }]} numberOfLines={1}>
+        {text}
+      </Text>
+    </View>
+  );
+}
 
 export default function TournamentMatchesScreen(): React.JSX.Element {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const insets = useSafeAreaInsets();
+  const { colors, isDark } = useTheme();
+  const accent = isDark ? colors.primary : colors.text;
 
   const [activeFilter, setActiveFilter] = useState<MatchFilter>('all');
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
@@ -43,561 +100,261 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
   const tournament = detailResponse?.data;
 
   const { data: fixturesResponse, isLoading: isFixturesLoading } = useTournamentFixtures(id);
-  const fixtures = fixturesResponse?.data || [];
+  const fixtures = useMemo(() => fixturesResponse?.data ?? [], [fixturesResponse]);
 
-  // Extract unique group names
   const availableGroups = useMemo(() => {
-    const set = new Set<string>();
+    const names = new Set<string>();
     fixtures.forEach((f) => {
-      if (f.group_name) set.add(f.group_name);
+      if (f.group_name) names.add(f.group_name);
     });
-    return Array.from(set);
+    return Array.from(names);
   }, [fixtures]);
 
-  // Filter fixtures
-  const filteredFixtures = useMemo(() => {
-    const todayStr = new Date().toISOString().split('T')[0];
+  const groupedByDate = useMemo(() => {
+    const todayKey = localDayKey(new Date());
+    const filtered = fixtures.filter((f) => {
+      if (selectedGroup !== 'all' && f.group_name !== selectedGroup) return false;
 
-    return fixtures.filter((f) => {
-      // Group filter
-      if (selectedGroup !== 'all' && f.group_name !== selectedGroup) {
-        return false;
-      }
+      const finished = isFinishedFixture(f);
+      const scheduled = f.scheduled_at ? new Date(f.scheduled_at) : null;
 
-      const isFinished =
-        f.status === 'finished' ||
-        f.status === 'completed' ||
-        f.match?.status === 'finished' ||
-        (f.match?.home_score !== null &&
-          f.match?.home_score !== undefined &&
-          f.match?.away_score !== null &&
-          f.match?.away_score !== undefined);
-
-      const scheduledDate = f.scheduled_at
-        ? new Date(f.scheduled_at).toISOString().split('T')[0]
-        : null;
-
-      if (activeFilter === 'finished') return isFinished;
-      if (activeFilter === 'upcoming') return !isFinished;
-      if (activeFilter === 'today') return scheduledDate === todayStr;
-
+      if (activeFilter === 'finished') return finished;
+      if (activeFilter === 'upcoming') return !finished;
+      if (activeFilter === 'today') return scheduled !== null && localDayKey(scheduled) === todayKey;
       return true;
     });
+
+    // Keep the API order; matches without a date go under their own heading.
+    const groups = new Map<string, { label: string; items: TournamentFixtureItem[] }>();
+    filtered.forEach((f) => {
+      const key = f.scheduled_at ? localDayKey(new Date(f.scheduled_at)) : 'no-date';
+      const label = f.scheduled_at ? formatDayHeader(new Date(f.scheduled_at)) : 'بدون موعد';
+      const entry = groups.get(key) ?? { label, items: [] };
+      entry.items.push(f);
+      groups.set(key, entry);
+    });
+    return Array.from(groups.values());
   }, [fixtures, activeFilter, selectedGroup]);
 
-  // Group filtered fixtures by date
-  const groupedByDate = useMemo(() => {
-    const groups: { [key: string]: typeof fixtures } = {};
-    filteredFixtures.forEach((f) => {
-      let dateKey = 'مواعيد قادمة';
-      if (f.scheduled_at) {
-        const d = new Date(f.scheduled_at);
-        dateKey = d.toLocaleDateString('ar-MA', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        });
-      }
-      if (!groups[dateKey]) groups[dateKey] = [];
-      groups[dateKey].push(f);
-    });
-    return groups;
-  }, [filteredFixtures]);
-
-  const tournamentTitle = tournament?.name || (isDetailLoading ? 'جاري التحميل...' : 'بطولة كرة القدم');
-  const locationText = [tournament?.location, tournament?.stadium?.name].filter(Boolean).join(' - ') || 'تنغير - الجنوب الشرقي';
+  const title = tournament?.name ?? (isDetailLoading ? 'جاري التحميل...' : '');
+  const locationText = [tournament?.location, tournament?.stadium?.name].filter(Boolean).join(' - ') || null;
   const datesText = tournament?.start_date
-    ? `من ${new Date(tournament.start_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short' })} إلى ${tournament.end_date ? new Date(tournament.end_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short', year: 'numeric' }) : 'نهاية الشهر'}`
-    : 'مواعيد البطولة تعلن قريباً';
+    ? `من ${new Date(tournament.start_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short' })}${
+        tournament.end_date
+          ? ` إلى ${new Date(tournament.end_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short', year: 'numeric' })}`
+          : ''
+      }`
+    : null;
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      {/* Header */}
-      <AjiNqssroHeader showBack />
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* Compact Tournament Banner (Mockup 4 Left) */}
-        <View style={styles.bannerCard}>
-          <View style={styles.bannerBadgeRow}>
-            <View style={styles.activePill}>
-              <Text style={styles.activePillText}>
-                {tournament?.status === 'in_progress' ? 'جارية' : 'مفتوحة'}
-              </Text>
-              <View style={styles.greenMiniDot} />
-            </View>
-            <View style={styles.trophyEmblemBadge}>
-              <Trophy size={28} color="#F59E0B" />
-            </View>
+    <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+        {/* Tournament summary: only the facts the API returned */}
+        {/* Hidden until the tournament has something to show */}
+        {title || locationText || datesText ? (
+          <View style={[styles.summary, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            {tournament?.status === 'in_progress' ? (
+              <View style={[styles.livePill, { backgroundColor: colors.primaryMuted }]}>
+                <View style={[styles.liveDot, { backgroundColor: colors.primary }]} />
+                <Text style={[styles.livePillText, { color: colors.text }]}>جارية</Text>
+              </View>
+            ) : null}
+            <Text style={[styles.summaryTitle, { color: colors.text }]}>{title}</Text>
+            {locationText ? <InfoLine icon={MapPin} text={locationText} /> : null}
+            {datesText ? <InfoLine icon={Calendar} text={datesText} /> : null}
           </View>
+        ) : null}
 
-          <Text style={styles.bannerTitle}>{tournamentTitle}</Text>
-
-          <View style={styles.bannerMetaRow}>
-            <Text style={styles.bannerMetaText}>{locationText}</Text>
-            <MapPin size={13} color="#00875A" />
-          </View>
-
-          <View style={styles.bannerMetaRow}>
-            <Text style={styles.bannerMetaText}>{datesText}</Text>
-            <Calendar size={13} color="#00875A" />
-          </View>
+        {/* Date filters */}
+        <View style={styles.filterRow}>
+          {FILTERS.map((f) => (
+            <FilterChip
+              key={f.key}
+              label={f.label}
+              selected={activeFilter === f.key}
+              onPress={() => setActiveFilter(f.key)}
+            />
+          ))}
         </View>
 
-        {/* Filter Pills (الكل, اليوم, القادمة, انتهت) */}
-        <View style={styles.filterPillsRow}>
-          <TouchableOpacity
-            style={[styles.filterPill, activeFilter === 'finished' && styles.filterPillActive]}
-            onPress={() => setActiveFilter('finished')}
-          >
-            <Text style={[styles.filterPillText, activeFilter === 'finished' && styles.filterPillTextActive]}>
-              انتهت
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.filterPill, activeFilter === 'upcoming' && styles.filterPillActive]}
-            onPress={() => setActiveFilter('upcoming')}
-          >
-            <Text style={[styles.filterPillText, activeFilter === 'upcoming' && styles.filterPillTextActive]}>
-              القادمة
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.filterPill, activeFilter === 'today' && styles.filterPillActive]}
-            onPress={() => setActiveFilter('today')}
-          >
-            <Text style={[styles.filterPillText, activeFilter === 'today' && styles.filterPillTextActive]}>
-              اليوم
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.filterPill, activeFilter === 'all' && styles.filterPillActive]}
-            onPress={() => setActiveFilter('all')}
-          >
-            <Text style={[styles.filterPillText, activeFilter === 'all' && styles.filterPillTextActive]}>
-              الكل
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Group Selector Dropdown / Row */}
-        {availableGroups.length > 0 && (
-          <View style={styles.groupSelectorRow}>
-            <TouchableOpacity
-              style={styles.groupSelectBtn}
-              onPress={() => {
-                // Cycle through groups or reset to all
-                if (selectedGroup === 'all') {
-                  setSelectedGroup(availableGroups[0]);
-                } else {
-                  const currIdx = availableGroups.indexOf(selectedGroup);
-                  if (currIdx < availableGroups.length - 1) {
-                    setSelectedGroup(availableGroups[currIdx + 1]);
-                  } else {
-                    setSelectedGroup('all');
-                  }
-                }
-              }}
-            >
-              <ChevronDown size={16} color="#00875A" />
-              <Text style={styles.groupSelectText}>
-                {selectedGroup === 'all' ? 'جميع المجموعات' : selectedGroup}
-              </Text>
-            </TouchableOpacity>
-
-            <View style={styles.groupIconBox}>
-              <Users size={16} color="#00875A" />
-            </View>
+        {/* Group filters, shown only when the fixtures name their groups */}
+        {availableGroups.length > 0 ? (
+          <View style={styles.filterRow}>
+            <FilterChip label="جميع المجموعات" selected={selectedGroup === 'all'} onPress={() => setSelectedGroup('all')} />
+            {availableGroups.map((name) => (
+              <FilterChip
+                key={name}
+                label={name}
+                selected={selectedGroup === name}
+                onPress={() => setSelectedGroup(name)}
+              />
+            ))}
           </View>
-        )}
+        ) : null}
 
-        {/* Matches Grouped by Date */}
         {isFixturesLoading ? (
-          <ActivityIndicator color="#00875A" style={{ marginTop: 40 }} />
-        ) : Object.keys(groupedByDate).length > 0 ? (
-          Object.entries(groupedByDate).map(([dateLabel, matchList]) => (
-            <View key={dateLabel} style={styles.dateGroupWrap}>
-              {/* Date Header */}
-              <View style={styles.dateHeaderRow}>
-                <Text style={styles.dateHeaderText}>{dateLabel}</Text>
-                <Calendar size={16} color="#00875A" />
+          <ActivityIndicator color={accent} style={styles.loader} />
+        ) : groupedByDate.length > 0 ? (
+          groupedByDate.map((group, gIdx) => (
+            <View key={`${group.label}-${gIdx}`} style={styles.dayBlock}>
+              <View style={styles.dayHeader}>
+                <Calendar size={16} color={accent} />
+                <Text style={[styles.dayHeaderText, { color: colors.text }]}>{group.label}</Text>
               </View>
 
-              {/* Match Cards */}
-              {matchList.map((m) => {
-                const dt = m.scheduled_at ? new Date(m.scheduled_at) : null;
-                const timeStr = dt
-                  ? dt.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' })
-                  : '17:00';
-
-                const isFinished =
-                  m.status === 'finished' ||
-                  m.status === 'completed' ||
-                  m.match?.status === 'finished' ||
-                  (m.match?.home_score !== null &&
-                    m.match?.home_score !== undefined &&
-                    m.match?.away_score !== null &&
-                    m.match?.away_score !== undefined);
-
-                const homeScore = m.match?.home_score ?? m.home_score;
-                const awayScore = m.match?.away_score ?? m.away_score;
-                const stadiumName = m.stadium?.name || tournament?.stadium?.name || 'ملعب أجيال - تنغير';
+              {group.items.map((m) => {
+                const finished = isFinishedFixture(m);
+                const { home, away } = {
+                  home: m.match?.home_score ?? m.home_score ?? null,
+                  away: m.match?.away_score ?? m.away_score ?? null,
+                };
+                const when = m.scheduled_at ? new Date(m.scheduled_at) : null;
+                const stadiumName = m.stadium?.name || tournament?.stadium?.name || null;
+                const roundLabel = m.group_name || m.round_name;
                 const matchIdentifier = m.match?.id || m.id;
 
                 return (
                   <TouchableOpacity
                     key={m.id}
-                    style={styles.matchCard}
+                    style={[styles.matchCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
                     onPress={() => router.push(`/(public)/tournaments/${id}/match/${matchIdentifier}` as any)}
                     activeOpacity={0.88}
                   >
-                    {/* Group Badge */}
-                    <View style={styles.matchGroupBadge}>
-                      <Text style={styles.matchGroupBadgeText}>
-                        {m.group_name || m.round_name || 'المجموعة 1'}
-                      </Text>
-                    </View>
+                    {roundLabel ? (
+                      <View style={[styles.roundPill, { backgroundColor: colors.bgMuted }]}>
+                        <Text style={[styles.roundPillText, { color: colors.textMuted }]}>{roundLabel}</Text>
+                      </View>
+                    ) : null}
 
-                    {/* Teams and Score/Time Row */}
                     <View style={styles.matchRow}>
-                      {/* Left side chevron */}
-                      <ChevronLeft size={18} color="#00875A" />
-
-                      {/* Team A (Right in RTL) */}
                       <View style={styles.teamColumn}>
-                        {m.home_team?.logo_url ? (
-                          <Image
-                            source={{ uri: resolveImageUrl(m.home_team.logo_url) || undefined }}
-                            style={styles.teamLogo}
-                            resizeMode="cover"
-                          />
-                        ) : (
-                          <View style={[styles.teamShieldFallback, { backgroundColor: '#00875A' }]}>
-                            <Shield size={16} color="#FFFFFF" />
-                          </View>
-                        )}
-                        <Text style={styles.teamName} numberOfLines={1}>
-                          {m.home_team?.name || 'فريق 1'}
+                        <TeamLogo logoUrl={m.home_team?.logo_url} />
+                        <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={2}>
+                          {m.home_team?.name || 'لم يحدد بعد'}
                         </Text>
                       </View>
 
-                      {/* Center Time or Score */}
-                      <View style={styles.centerScoreBox}>
-                        {isFinished && homeScore !== null && awayScore !== null ? (
-                          <View style={styles.scorePill}>
-                            <Text style={styles.scorePillText}>
-                              {homeScore} - {awayScore}
+                      <View style={styles.centerBox}>
+                        {finished && home != null && away != null ? (
+                          <View style={[styles.scorePill, { backgroundColor: colors.primary }]}>
+                            <Text style={[styles.scoreText, { color: colors.textOnPrimary }]}>
+                              {home} - {away}
                             </Text>
                           </View>
-                        ) : (
-                          <View style={styles.timePill}>
-                            <Clock size={13} color="#00875A" />
-                            <Text style={styles.timePillText}>{timeStr}</Text>
+                        ) : when ? (
+                          <View style={[styles.timePill, { backgroundColor: colors.primaryMuted }]}>
+                            <Clock size={13} color={accent} />
+                            <Text style={[styles.timeText, { color: colors.text }]}>{formatTime(when)}</Text>
                           </View>
+                        ) : (
+                          <Text style={[styles.noTimeText, { color: colors.textSubtle }]}>موعد غير محدد</Text>
                         )}
                       </View>
 
-                      {/* Team B */}
                       <View style={styles.teamColumn}>
-                        {m.away_team?.logo_url ? (
-                          <Image
-                            source={{ uri: resolveImageUrl(m.away_team.logo_url) || undefined }}
-                            style={styles.teamLogo}
-                            resizeMode="cover"
-                          />
-                        ) : (
-                          <View style={[styles.teamShieldFallback, { backgroundColor: '#EA580C' }]}>
-                            <Shield size={16} color="#FFFFFF" />
-                          </View>
-                        )}
-                        <Text style={styles.teamName} numberOfLines={1}>
-                          {m.away_team?.name || 'فريق 2'}
+                        <TeamLogo logoUrl={m.away_team?.logo_url} />
+                        <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={2}>
+                          {m.away_team?.name || 'لم يحدد بعد'}
                         </Text>
                       </View>
                     </View>
 
-                    {/* Stadium Location Footer */}
-                    <View style={styles.matchLocationRow}>
-                      <Text style={styles.matchLocationText}>{stadiumName}</Text>
-                      <MapPin size={12} color="#00875A" />
-                    </View>
+                    {stadiumName ? (
+                      <View style={[styles.stadiumRow, { borderTopColor: colors.border }]}>
+                        <MapPin size={12} color={colors.textSubtle} />
+                        <Text style={[styles.stadiumText, { color: colors.textMuted }]} numberOfLines={1}>
+                          {stadiumName}
+                        </Text>
+                      </View>
+                    ) : null}
                   </TouchableOpacity>
                 );
               })}
             </View>
           ))
         ) : (
-          <View style={styles.emptyWrap}>
-            <Calendar size={36} color="#CBD5E1" />
-            <Text style={styles.emptyText}>لا توجد مباريات تطابق هذا التصنيف</Text>
+          <View style={[styles.emptyCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Trophy size={32} color={colors.textSubtle} />
+            <Text style={[styles.emptyText, { color: colors.textMuted }]}>لا توجد مباريات تطابق هذا التصنيف</Text>
           </View>
         )}
       </ScrollView>
 
-      {/* Tab Bar */}
-      <AjiNqssroTabBar mode="public" activeTab="tournaments" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-  },
-  scrollContent: {
-    paddingBottom: 24,
-    paddingHorizontal: 16,
-  },
-  bannerCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginTop: 10,
-    alignItems: 'flex-end',
-  },
-  bannerBadgeRow: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  activePill: {
+  screen: { flex: 1 },
+  scrollContent: { paddingBottom: 24, paddingHorizontal: 16 },
+  loader: { marginTop: 40 },
+
+  summary: { borderRadius: 12, borderWidth: 1, padding: 14, marginTop: 12, gap: 6, alignItems: 'flex-end' },
+  livePill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#DCFCE7',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 12,
   },
-  activePillText: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#00875A',
-  },
-  greenMiniDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#00875A',
-  },
-  trophyEmblemBadge: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: '#FEF3C7',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  bannerTitle: {
-    fontSize: 19,
-    fontWeight: '900',
-    color: '#064E3B',
-    textAlign: 'right',
-    marginBottom: 6,
-  },
-  bannerMetaRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 6,
-    marginTop: 4,
-  },
-  bannerMetaText: {
-    fontSize: 12,
-    color: '#64748B',
-    fontWeight: '600',
-  },
-  filterPillsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 16,
-    gap: 8,
-  },
-  filterPill: {
-    flex: 1,
+  liveDot: { width: 6, height: 6, borderRadius: 3 },
+  livePillText: { fontSize: 11, fontFamily: fontFamily.extrabold },
+  summaryTitle: { fontSize: 17, fontFamily: fontFamily.black, textAlign: 'right' },
+  infoLine: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
+  infoText: { fontSize: 12, fontFamily: fontFamily.semibold, textAlign: 'right' },
+
+  filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  chip: {
+    paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 12,
-    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  filterPillActive: {
-    backgroundColor: '#00875A',
-    borderColor: '#00875A',
-  },
-  filterPillText: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: '#64748B',
-  },
-  filterPillTextActive: {
-    color: '#FFFFFF',
-    fontWeight: '800',
-  },
-  groupSelectorRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    gap: 8,
-    marginTop: 14,
-  },
-  groupSelectBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 10,
-  },
-  groupSelectText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#064E3B',
-  },
-  groupIconBox: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#F0FDF4',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dateGroupWrap: {
-    marginTop: 18,
-  },
-  dateHeaderRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 6,
-    marginBottom: 10,
-  },
-  dateHeaderText: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: '#064E3B',
-  },
-  matchCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginBottom: 10,
-    position: 'relative',
-  },
-  matchGroupBadge: {
-    alignSelf: 'flex-end',
-    backgroundColor: '#F0FDF4',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-    marginBottom: 8,
-  },
-  matchGroupBadgeText: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#00875A',
-  },
-  matchRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  teamColumn: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 4,
-  },
-  teamLogo: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#F8FAFC',
-  },
-  teamShieldFallback: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  teamName: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#0F172A',
-    textAlign: 'center',
-  },
-  centerScoreBox: {
-    paddingHorizontal: 8,
-    alignItems: 'center',
-  },
+  chipText: { fontSize: 13, fontFamily: fontFamily.bold },
+
+  dayBlock: { marginTop: 18, gap: 10 },
+  dayHeader: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
+  dayHeaderText: { fontSize: 14, fontFamily: fontFamily.extrabold, textAlign: 'right' },
+
+  matchCard: { borderRadius: 12, borderWidth: 1, padding: 14, gap: 10 },
+  roundPill: { alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  roundPillText: { fontSize: 10, fontFamily: fontFamily.bold },
+  matchRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  teamColumn: { flex: 1, alignItems: 'center', gap: 6 },
+  teamName: { fontSize: 12, fontFamily: fontFamily.extrabold, textAlign: 'center' },
+  centerBox: { minWidth: 84, alignItems: 'center' },
+  scorePill: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 10 },
+  scoreText: { fontSize: 15, fontFamily: fontFamily.black },
   timePill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F0FDF4',
-    borderWidth: 1,
-    borderColor: '#BBF7D0',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
   },
-  timePillText: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#00875A',
-  },
-  scorePill: {
-    backgroundColor: '#00875A',
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 10,
-  },
-  scorePillText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '900',
-  },
-  matchLocationRow: {
+  timeText: { fontSize: 12, fontFamily: fontFamily.extrabold },
+  noTimeText: { fontSize: 11, fontFamily: fontFamily.semibold, textAlign: 'center' },
+  stadiumRow: {
     flexDirection: 'row-reverse',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
-    marginTop: 10,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
   },
-  matchLocationText: {
-    fontSize: 11,
-    color: '#64748B',
-    fontWeight: '600',
-  },
-  emptyWrap: {
+  stadiumText: { fontSize: 11, fontFamily: fontFamily.semibold },
+
+  emptyCard: {
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 40,
-    gap: 8,
+    gap: 10,
+    padding: 24,
+    marginTop: 18,
+    borderRadius: 12,
+    borderWidth: 1,
   },
-  emptyText: {
-    fontSize: 13,
-    color: '#94A3B8',
-    fontWeight: '600',
-  },
+  emptyText: { fontSize: 13, fontFamily: fontFamily.semibold, textAlign: 'center' },
 });

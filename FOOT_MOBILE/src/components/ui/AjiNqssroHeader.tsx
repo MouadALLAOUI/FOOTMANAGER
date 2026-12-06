@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import {
-  ArrowLeft,
+  ArrowRight,
   Calendar,
   ChevronLeft,
   Flame,
@@ -12,8 +14,8 @@ import {
   Trophy,
   User,
   X,
-} from 'lucide-react-native';
-import { AjiNqssroLogo } from './AjiNqssroLogo';
+} from '@/components/icons';
+import { LogoPlaceholder } from './LogoPlaceholder';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface AjiNqssroHeaderProps {
@@ -22,18 +24,18 @@ interface AjiNqssroHeaderProps {
   title?: string;
   subtitle?: string;
   titleIcon?: React.ReactNode;
-  showAuthButtons?: boolean;
   showMenu?: boolean;
   rightAction?: React.ReactNode;
 }
 
+// One header for every screen: the logo always sits at the start edge, the back
+// button, menu and custom action sit at the end edge, and the title (if any) is below.
 export function AjiNqssroHeader({
   showBack = false,
   onBack,
   title,
   subtitle,
   titleIcon,
-  showAuthButtons = false,
   showMenu = false,
   rightAction,
 }: AjiNqssroHeaderProps): React.JSX.Element {
@@ -56,10 +58,12 @@ export function AjiNqssroHeader({
 
   return (
     <View style={styles.headerContainer}>
-      {/* Top row: Logo, Auth buttons or Back button */}
       <View style={styles.topRow}>
-        {/* Left side actions */}
-        <View style={styles.leftActions}>
+        <View style={styles.logoSlot}>
+          <LogoPlaceholder size={36} />
+        </View>
+
+        <View style={styles.actionSlot}>
           {showBack && (
             <TouchableOpacity
               onPress={handleBack}
@@ -67,52 +71,23 @@ export function AjiNqssroHeader({
               accessibilityLabel="رجوع"
               accessibilityRole="button"
             >
-              <ArrowLeft size={20} color={colors.charcoal} />
+              <ArrowRight size={20} color={colors.charcoal} />
             </TouchableOpacity>
-          )}
-
-          {showAuthButtons && (
-            <View style={styles.authGroup}>
-              <TouchableOpacity
-                onPress={() => router.push('/(auth)')}
-                style={[styles.loginBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
-                accessibilityRole="button"
-              >
-                <Text style={[styles.loginBtnText, { color: colors.text }]}>دخول</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => router.push('/(auth)/register')}
-                style={[styles.registerBtn, { backgroundColor: colors.primary }]}
-                accessibilityRole="button"
-              >
-                <Text style={[styles.registerBtnText, { color: colors.charcoal }]}>إنشاء حساب</Text>
-              </TouchableOpacity>
-            </View>
           )}
 
           {showMenu && (
             <TouchableOpacity
-              style={styles.menuBtn}
+              style={[styles.circleBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
               onPress={() => setIsMenuOpen(true)}
               accessibilityRole="button"
               accessibilityLabel="القائمة"
             >
-              <Menu size={24} color={colors.charcoal} />
+              <Menu size={20} color={colors.charcoal} />
             </TouchableOpacity>
           )}
-        </View>
 
-        {/* Center / Right Brand Logo */}
-        <View style={styles.centerLogo}>
-          <AjiNqssroLogo size={36} showText layout="vertical" color={colors.charcoal} textColor={colors.charcoal} />
+          {rightAction}
         </View>
-
-        {/* Custom right action if provided */}
-        {rightAction ? (
-          <View style={styles.rightActionWrap}>{rightAction}</View>
-        ) : (
-          <View style={styles.placeholder} />
-        )}
       </View>
 
       {/* Screen Title & Subtitle (Optional) */}
@@ -120,7 +95,9 @@ export function AjiNqssroHeader({
         <View style={styles.titleSection}>
           <View style={styles.titleRow}>
             {titleIcon && <View style={styles.titleIconWrap}>{titleIcon}</View>}
-            <Text style={[styles.titleText, { color: colors.text }]}>{title}</Text>
+            <Text style={[styles.titleText, { color: colors.text }]} numberOfLines={1}>
+              {title}
+            </Text>
           </View>
           {subtitle ? <Text style={[styles.subtitleText, { color: colors.textMuted }]}>{subtitle}</Text> : null}
         </View>
@@ -149,7 +126,7 @@ export function AjiNqssroHeader({
               >
                 <X size={20} color={colors.text} />
               </TouchableOpacity>
-              <AjiNqssroLogo size={32} showText={false} color={colors.charcoal} />
+              <LogoPlaceholder size={32} />
             </View>
 
             {/* Menu Links */}
@@ -235,7 +212,7 @@ export function AjiNqssroHeader({
               </TouchableOpacity>
             </View>
 
-            {/* Bottom Drawer Actions */}
+            {/* Bottom Drawer Actions: sign in and sign up live here, not in the header */}
             <View style={[styles.drawerFooter, { borderTopColor: colors.border }]}>
               <TouchableOpacity
                 style={[styles.drawerLoginBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}
@@ -267,58 +244,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    minHeight: 48,
   },
-  leftActions: {
+  logoSlot: {
+    minHeight: 48,
+    justifyContent: 'center',
+  },
+  actionSlot: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'flex-end',
     gap: 8,
+    minHeight: 48,
   },
+  // 44px: the minimum touch target on iOS (44pt) and close to Android's 48dp.
   circleBtn: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: 14,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  authGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  loginBtn: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 14,
-    borderWidth: 1,
-  },
-  loginBtnText: {
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  registerBtn: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 14,
-  },
-  registerBtnText: {
-    fontSize: 13,
-    fontWeight: '800',
-  },
-  menuBtn: {
-    padding: 6,
-    marginLeft: 4,
-  },
-  centerLogo: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  placeholder: {
-    width: 40,
-  },
-  rightActionWrap: {
-    minWidth: 40,
-    alignItems: 'flex-end',
   },
   titleSection: {
     marginTop: 10,
@@ -334,11 +280,12 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontSize: 20,
-    fontWeight: '900',
+    fontFamily: fontFamily.black,
     textAlign: 'center',
   },
   subtitleText: {
     fontSize: 13,
+    fontFamily: fontFamily.regular,
     textAlign: 'center',
     marginTop: 2,
   },
@@ -370,8 +317,11 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   closeBtn: {
-    padding: 6,
-    borderRadius: 10,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   menuList: {
     flex: 1,
@@ -392,7 +342,7 @@ const styles = StyleSheet.create({
   },
   menuItemText: {
     fontSize: 15,
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
   },
   menuIconCircle: {
     width: 36,
@@ -418,7 +368,7 @@ const styles = StyleSheet.create({
   },
   drawerLoginText: {
     fontSize: 14,
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
   },
   drawerRegisterBtn: {
     paddingVertical: 12,
@@ -427,6 +377,6 @@ const styles = StyleSheet.create({
   },
   drawerRegisterText: {
     fontSize: 14,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
 });

@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { CalendarDays, Clock, MapPin } from 'lucide-react-native';
+import { CalendarDays, Clock, MapPin } from '@/components/icons';
 
 import {
   useManagerBookings,
@@ -13,7 +13,6 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -103,19 +102,7 @@ export default function ManagerBookingsListScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-                <ScreenHeader
-          title={t('bookings.title', 'الحجوزات')}
-          rightAction={
-            <Button
-              size="sm"
-              variant="secondary"
-              title={t('terrain.book')}
-              leftIcon={<CalendarDays size={14} color={colors.primary} />}
-              onPress={() => router.push('/terrain' as never)}
-            />
-          }
-        />
-        <View style={styles.content}>
+                        <View style={styles.content}>
           <Skeleton height={110} radiusValue={radius.lg} />
           <Skeleton height={110} radiusValue={radius.lg} />
           <Skeleton height={110} radiusValue={radius.lg} />
@@ -126,9 +113,7 @@ export default function ManagerBookingsListScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('bookings.title', 'الحجوزات')} />
-
-      <View style={[styles.tabs, { backgroundColor: colors.bgMuted }]}>
+            <View style={[styles.tabs, { backgroundColor: colors.bgMuted }]}>
         {FILTERS.map((f) => (
           <Pressable
             key={f}

@@ -3,6 +3,7 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/spacing';
+import { AjiIcon, ICONS, type IconName } from '@/components/icons';
 import { AppText } from './AppText';
 import { Button, type ButtonVariant } from './Button';
 import { GoalpostEmptyIllustration } from './illustrations';
@@ -10,7 +11,7 @@ import { GoalpostEmptyIllustration } from './illustrations';
 interface Props {
   title?: string;
   description?: string;
-  icon?: ReactNode | string;
+  icon?: ReactNode | IconName;
   illustration?: ReactNode;
   actionLabel?: string;
   onAction?: () => void;
@@ -41,11 +42,11 @@ export function EmptyState({
   const renderVisual = () => {
     if (illustration) return <View style={styles.illustrationNode}>{illustration}</View>;
     if (icon && typeof icon !== 'string') return <View style={styles.iconNode}>{icon}</View>;
-    if (typeof icon === 'string' && icon !== '—') {
+    if (typeof icon === 'string' && icon in ICONS) {
       return (
-        <AppText variant="h1" style={[styles.icon, { color: colors.textSubtle }]}>
-          {icon}
-        </AppText>
+        <View style={styles.iconNode}>
+          <AjiIcon name={icon as IconName} size={40} color={colors.textSubtle} />
+        </View>
       );
     }
     // Default: Shared flat goalpost illustration
@@ -111,7 +112,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  icon: { marginBottom: spacing.xs },
   iconNode: { marginBottom: spacing.xs, justifyContent: 'center', alignItems: 'center' },
   title: { textAlign: 'center', fontWeight: '700' },
   desc: { textAlign: 'center', lineHeight: 22, maxWidth: 300 },

@@ -1,385 +1,339 @@
-import React, { useState } from 'react';
-import {
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Image, Linking, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  ArrowLeft,
-  Calendar,
-  ChevronLeft,
-  Info,
-  Lightbulb,
-  Map,
-  MapPin,
-  ParkingCircle,
-  Shirt,
-  Sparkles,
-  Star,
-  Zap,
-} from 'lucide-react-native';
 
-import { AjiNqssroHeader } from '@/components/ui/AjiNqssroHeader';
-import {
-  DayOption,
-  DaySlotPicker,
-  SlotOption,
-} from '@/components/booking/DaySlotPicker';
-import { usePublicStadium, useStadiumSlots } from '@/api/stadiums';
+import { isApiError, getUserMessage } from '@/api/errors';
+import { useConfirmBooking, usePublicStadium, useStadiumSlots, type BookingConfirmResponse, type StadiumApiItem } from '@/api/stadiums';
+import { useAuth } from '@/auth/AuthProvider';
+import { DateStrip, ltr, ReservationList, SectionTitle, SlotGrid } from '@/components/booking/PitchBooking';
+import { Calendar, CalendarCheck, Check, Clock, ExternalLink, Image as ImageIcon, MapPin, Share2, Users } from '@/components/icons';
+import { stadiumTypeLabel } from '@/components/stadium/StadiumCard';
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { useI18n } from '@/i18n/I18nProvider';
+import { fontFamily } from '@/theme/fonts';
+import { useTheme } from '@/theme/ThemeProvider';
+import { BOOKING_MINUTES, bookableStarts, endOf, isoDate, reservations } from '@/utils/bookingSlots';
 import { resolveImageUrl } from '@/utils/image';
 
-function generateDays(): DayOption[] {
-  const days: DayOption[] = [];
-  const arabicDays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-  const arabicMonths = [
-    'يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو',
-    'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر',
-  ];
+const DAYS_AHEAD = 14;
 
-  for (let i = 0; i < 7; i++) {
-    const d = new Date();
-    d.setDate(d.getDate() + i);
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    const fullDate = `${yyyy}-${mm}-${dd}`;
-    const dayName = arabicDays[d.getDay()];
-    const monthName = arabicMonths[d.getMonth()];
+// Pitch details and booking on one page. Every value comes from the API; missing values are not shown.
+export default function PitchBookingScreen(): React.JSX.Element {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { colors } = useTheme();
+  const { t } = useI18n();
+  const { data, isLoading, isError, refetch } = usePublicStadium(id);
+  const pitch = data?.data;
 
-    let label = dayName;
-    if (i === 0) label = 'اليوم';
-    else if (i === 1) label = 'غداً';
-
-    days.push({
-      id: String(i + 1),
-      label,
-      dateFormatted: `${label} ${d.getDate()} ${monthName}`,
-      fullDate,
-    });
+  if (isLoading) {
+    return (
+      <View style={[styles.center, { backgroundColor: colors.bg }]}>
+        <ActivityIndicator color={colors.textMuted} />
+      </View>
+    );
   }
-  return days;
+
+  if (isError || !pitch) {
+    return (
+      <View style={[styles.center, { backgroundColor: colors.bg }]}>
+        <Text style={[styles.note, { color: colors.textMuted }]}>{t('pitch.loadFailed')}</Text>
+        <Pressable onPress={() => void refetch()} accessibilityRole="button" style={styles.linkRow}>
+          <Text style={[styles.link, { color: colors.text }]}>{t('pitch.retry')}</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  // Keyed so a different pitch starts with a fresh selection.
+  return <Booking key={pitch.id} pitch={pitch} />;
 }
 
-export default function StadiumDetailsScreen(): React.JSX.Element {
+function Booking({ pitch }: { pitch: StadiumApiItem }): React.JSX.Element {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const insets = useSafeAreaInsets();
+  const { colors, isDark } = useTheme();
+  const { t, locale } = useI18n();
+  const { isAuthenticated } = useAuth();
 
-  const days = React.useMemo(() => generateDays(), []);
-  const [selectedDayId, setSelectedDayId] = useState<string>('1');
+  const days = useMemo(() => {
+    const today = new Date();
+    return Array.from({ length: DAYS_AHEAD }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i));
+  }, []);
+  const [date, setDate] = useState(() => isoDate(days[0]));
+  const [start, setStart] = useState<string | null>(null);
+  const [failure, setFailure] = useState('');
+  const [booked, setBooked] = useState<BookingConfirmResponse['data'] | null>(null);
+  // isPending only flips on the next render; the ref stops a second tap before that.
+  const sending = useRef(false);
 
-  const selectedDay = days.find((d) => d.id === selectedDayId) || days[0];
+  const slotsQuery = useStadiumSlots(pitch.id, date);
+  const slots = slotsQuery.data?.slots ?? [];
+  const closed = slotsQuery.data?.terrain_closed || pitch.is_available === false;
+  const starts = closed ? [] : bookableStarts(slots, date, new Date());
+  // A refresh can take the chosen hour away; a selection only counts while it is still offered.
+  const chosen = start && starts.includes(start) ? start : null;
+  const expired = start !== null && chosen === null && !slotsQuery.isFetching && !booked;
 
-  // Fetch real stadium info
-  const { data: stadiumResponse } = usePublicStadium(id);
-  const stadium = stadiumResponse?.data;
+  // The server charges a booking from these two fields, whatever price_per_hour says.
+  const price = pitch.price_per_team ?? pitch.total_price ?? null;
+  const priceColor = isDark ? colors.primary : colors.text;
+  const priceText = price != null ? ltr(`${price} DH`) : t('pitch.noPrice');
 
-  // Fetch real slots for selected date
-  const { data: slotsResponse } = useStadiumSlots(id, selectedDay.fullDate);
+  const confirm = useConfirmBooking();
 
-  const slots: SlotOption[] = (slotsResponse?.slots && slotsResponse.slots.length > 0)
-    ? slotsResponse.slots
-        .filter((s) => s.status !== 'closed')
-        .map((s, idx) => ({
-          id: `${s.start}-${s.end}-${idx}`,
-          timeRange: `${s.start.slice(0, 5)} - ${s.end.slice(0, 5)}`,
-          status: s.status === 'available' ? 'available' : 'booked',
-        }))
-    : [];
-
-  const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
-  const activeSlot = slots.find((s) => s.id === selectedSlotId) || slots.find((s) => s.status === 'available');
-
-  const handleContinue = () => {
-    router.push({
-      pathname: '/(public)/book-match' as any,
-      params: {
-        stadiumId: id || '1',
-        stadiumName: stadium?.name || 'ملعب كرة القدم',
-        dayLabel: selectedDay.dateFormatted,
-        timeSlot: activeSlot?.timeRange || '18:00 - 19:00',
-      },
-    });
+  const choose = (value: string) => {
+    setStart(value);
+    setFailure('');
+    setBooked(null);
   };
 
-  const stadiumName = stadium?.name || 'ملعب أجيال';
-  const locationText = [stadium?.city, stadium?.address].filter(Boolean).join(' - ') || 'تنغير - جماعة أيت سدرين';
-  const bannerImage =
-    resolveImageUrl(stadium?.cover_image_url) ||
-    'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1000&q=80';
-  const ratingNum = stadium?.rating ?? 4.8;
-  const reviewsCount = stadium?.reviews_count ?? 52;
+  const changeDate = (value: string) => {
+    setDate(value);
+    setStart(null);
+    setFailure('');
+    setBooked(null);
+  };
 
+  const submit = () => {
+    if (!chosen || sending.current) return;
+    if (!isAuthenticated) {
+      router.push('/(auth)' as never);
+      return;
+    }
+    sending.current = true;
+    setFailure('');
+    confirm.mutate(
+      { terrain_id: pitch.id, booking_type: 'match', booking_date: date, start_time: chosen, end_time: endOf(chosen) },
+      {
+        onSuccess: (response) => {
+          setBooked(response.data);
+          setStart(null);
+        },
+        onError: (error) => {
+          if (isApiError(error) && error.kind === 'forbidden') setFailure(t('pitch.forbidden'));
+          // The request may have reached the server before the connection dropped.
+          else if (isApiError(error) && (error.kind === 'network' || error.kind === 'timeout')) setFailure(t('pitch.unknownResult'));
+          else setFailure(getUserMessage(error));
+        },
+        onSettled: () => {
+          sending.current = false;
+        },
+      },
+    );
+  };
+
+  const dateLabel = days
+    .find((day) => isoDate(day) === date)
+    ?.toLocaleDateString(locale === 'ar' ? 'ar-MA' : locale, { weekday: 'long', day: 'numeric', month: 'long' });
+
+  const location = [pitch.address, pitch.city].filter(Boolean).join('، ');
+  const facts = [
+    pitch.player_format,
+    stadiumTypeLabel(pitch.type),
+    pitch.is_covered == null ? null : t(pitch.is_covered ? 'pitch.covered' : 'pitch.outdoor'),
+    ...(pitch.facilities ?? []),
+  ].filter((fact): fact is string => !!fact);
+
+  const share = () =>
+    void Share.share({ message: [pitch.name, location, pitch.google_maps_url].filter(Boolean).join('\n') }).catch(() => {});
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      {/* Header */}
-      <AjiNqssroHeader
-        showBack
-        rightAction={
-          <TouchableOpacity
-            style={styles.mapShortcutBtn}
-            onPress={() => router.push('/(public)/stadiums' as any)}
-          >
-            <Text style={styles.mapShortcutText}>الملاعب</Text>
-            <Map size={16} color="#00875A" />
-          </TouchableOpacity>
-        }
-      />
+    <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Gallery pitch={pitch} />
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* Stadium Image Banner */}
-        <View style={styles.bannerWrap}>
-          <Image
-            source={{
-              uri: bannerImage,
-            }}
-            style={styles.bannerImage}
+        <View style={styles.headRow}>
+          <View style={styles.headText}>
+            <Text style={[styles.name, { color: colors.text }]}>{pitch.name}</Text>
+            {location ? (
+              <View style={styles.row}>
+                <MapPin size={16} color={colors.textMuted} />
+                <Text style={[styles.note, styles.shrink, { color: colors.textMuted }]}>{location}</Text>
+              </View>
+            ) : null}
+          </View>
+          <View style={styles.priceBox}>
+            <Text style={[styles.price, { color: priceColor }]}>{priceText}</Text>
+            <Text style={[styles.small, { color: colors.textMuted }]}>{t('pitch.per60')}</Text>
+          </View>
+        </View>
+
+        <View style={styles.wrap}>
+          {pitch.capacity != null ? (
+            <View style={[styles.fact, { borderColor: colors.border }]}>
+              <Users size={14} color={colors.textMuted} />
+              <Text style={[styles.small, { color: colors.textMuted }]}>{`${pitch.capacity} ${t('pitch.players')}`}</Text>
+            </View>
+          ) : null}
+          {facts.map((fact) => (
+            <View key={fact} style={[styles.fact, { borderColor: colors.border }]}>
+              <Text style={[styles.small, { color: colors.textMuted }]}>{fact}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.actions}>
+          {pitch.google_maps_url ? (
+            <Pressable onPress={() => void Linking.openURL(pitch.google_maps_url as string)} accessibilityRole="link" style={styles.linkRow}>
+              <ExternalLink size={16} color={colors.text} />
+              <Text style={[styles.link, { color: colors.text }]}>{t('pitch.map')}</Text>
+            </Pressable>
+          ) : null}
+          <Pressable onPress={share} accessibilityRole="button" style={styles.linkRow}>
+            <Share2 size={16} color={colors.text} />
+            <Text style={[styles.link, { color: colors.text }]}>{t('pitch.share')}</Text>
+          </Pressable>
+        </View>
+
+        <View style={[styles.section, { borderTopColor: colors.border }]}>
+          <SectionTitle icon={Calendar} title={t('pitch.chooseDate')} />
+          <DateStrip days={days} value={date} onChange={changeDate} />
+        </View>
+
+        <View style={[styles.section, { borderTopColor: colors.border }]}>
+          <SectionTitle icon={Clock} title={t('pitch.times')} />
+          <SlotGrid
+            starts={starts}
+            value={chosen}
+            onChange={choose}
+            loading={slotsQuery.isLoading}
+            failed={slotsQuery.isError}
+            onRetry={() => void slotsQuery.refetch()}
+            emptyText={closed ? slotsQuery.data?.closure_reason || t('pitch.closed') : t('pitch.noTimes')}
           />
-          <View style={styles.bannerLocationBadge}>
-            <Text style={styles.bannerLocationText}>{stadium?.city || 'تنغير'}</Text>
-            <MapPin size={12} color="#FFFFFF" />
-          </View>
-          <View style={styles.bannerRatingBadge}>
-            <Text style={styles.ratingReviews}>({reviewsCount} تقييم)</Text>
-            <Text style={styles.ratingNum}>{ratingNum}</Text>
-            <Star size={13} color="#F59E0B" fill="#F59E0B" />
-          </View>
+          {expired ? <Text style={[styles.note, { color: colors.danger }]}>{t('pitch.expired')}</Text> : null}
         </View>
 
-        {/* Stadium Title & Location */}
-        <View style={styles.titleCard}>
-          <Text style={styles.stadiumTitle}>{stadiumName}</Text>
-          <View style={styles.locationSubtitleRow}>
-            <Text style={styles.locationSubtitleText}>
-              {locationText}
-            </Text>
-            <MapPin size={14} color="#00875A" />
+        {slotsQuery.data && !slotsQuery.isError ? (
+          <View style={[styles.section, { borderTopColor: colors.border }]}>
+            <SectionTitle icon={Users} title={t('pitch.otherBookings')} />
+            <ReservationList items={reservations(slots)} />
           </View>
-
-          {/* Amenities Row */}
-          <View style={styles.amenitiesGrid}>
-            <View style={styles.amenityItem}>
-              <Text style={styles.amenityLabel}>إنارة ليلية</Text>
-              <Zap size={18} color="#00875A" />
-            </View>
-            <View style={styles.amenityItem}>
-              <Text style={styles.amenityLabel}>مواقف سيارات</Text>
-              <ParkingCircle size={18} color="#00875A" />
-            </View>
-            <View style={styles.amenityItem}>
-              <Text style={styles.amenityLabel}>غرف تغيير الملابس</Text>
-              <Shirt size={18} color="#00875A" />
-            </View>
-            <View style={styles.amenityItem}>
-              <Text style={styles.amenityLabel}>عشب صناعي</Text>
-              <Sparkles size={18} color="#00875A" />
-            </View>
-          </View>
-        </View>
-
-        {/* Day & Slot Picker */}
-        <DaySlotPicker
-          days={days}
-          selectedDayId={selectedDayId}
-          onSelectDay={(d) => setSelectedDayId(d.id)}
-          slots={slots}
-          selectedSlotId={selectedSlotId}
-          onSelectSlot={(s) => setSelectedSlotId(s.id)}
-        />
-
-        {/* Info Note */}
-        <View style={styles.infoBox}>
-          <Text style={styles.infoText}>
-            يمكنك تعديل موعد الحجز لاحقاً من حسابك
-          </Text>
-          <Calendar size={16} color="#00875A" />
-        </View>
+        ) : null}
       </ScrollView>
 
-      {/* Bottom Sticky CTA Button: متابعة */}
-      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 16) }]}>
-        <TouchableOpacity
-          style={styles.continueBtn}
-          onPress={handleContinue}
-          activeOpacity={0.88}
+      {/* Outside the scroll view, so it sits above the tab bar without covering content. */}
+      <View style={[styles.footer, { backgroundColor: colors.bg, borderTopColor: colors.border }]}>
+        {booked ? (
+          <View style={styles.result} accessibilityLiveRegion="polite">
+            <Check size={20} color={colors.text} />
+            <View style={styles.headText}>
+              <Text style={[styles.strong, { color: colors.text }]}>
+                {t(booked.status === 'pending' ? 'pitch.requestSent' : 'pitch.bookingDone')}
+              </Text>
+              <Pressable onPress={() => router.push('/(manager)/bookings' as never)} accessibilityRole="link" style={styles.linkRow}>
+                <Text style={[styles.link, { color: colors.text }]}>{t('pitch.myBookings')}</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
+
+        {failure ? (
+          <Text style={[styles.note, { color: colors.danger }]} accessibilityLiveRegion="polite">{failure}</Text>
+        ) : null}
+
+        {chosen ? (
+          <View style={[styles.summary, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <View style={styles.headText}>
+              <Text style={[styles.strong, { color: colors.text }]}>{dateLabel}</Text>
+              <Text style={[styles.small, { color: colors.textMuted }]}>
+                {`${ltr(`${chosen} - ${endOf(chosen)}`)} (${BOOKING_MINUTES} ${t('pitch.minutes')})`}
+              </Text>
+            </View>
+            <View style={styles.priceBox}>
+              <Text style={[styles.strong, { color: priceColor }]}>{priceText}</Text>
+              <Text style={[styles.small, { color: colors.textMuted }]}>{t('pitch.total')}</Text>
+            </View>
+          </View>
+        ) : null}
+
+        <Pressable
+          onPress={submit}
+          disabled={!chosen || confirm.isPending}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !chosen, busy: confirm.isPending }}
+          style={[styles.button, { backgroundColor: chosen ? colors.primary : colors.bgMuted }]}
         >
-          <ArrowLeft size={20} color="#FFFFFF" />
-          <Text style={styles.continueBtnText}>متابعة</Text>
-        </TouchableOpacity>
+          {confirm.isPending ? (
+            <ActivityIndicator color={colors.textOnPrimary} />
+          ) : (
+            <>
+              <CalendarCheck size={20} color={chosen ? colors.textOnPrimary : colors.textMuted} />
+              <Text style={[styles.buttonText, { color: chosen ? colors.textOnPrimary : colors.textMuted }]}>
+                {t(chosen && !isAuthenticated ? 'pitch.signInToBook' : 'pitch.bookNow')}
+              </Text>
+            </>
+          )}
+        </Pressable>
       </View>
     </View>
   );
 }
 
+function Gallery({ pitch }: { pitch: StadiumApiItem }): React.JSX.Element {
+  const { colors } = useTheme();
+  const { t } = useI18n();
+  const [index, setIndex] = useState(0);
+
+  // The server sends images as objects; the cover is the fallback.
+  const gallery = (pitch.images ?? [])
+    .map((image) => resolveImageUrl(typeof image === 'string' ? image : image.image_url))
+    .filter((url): url is string => !!url);
+  const cover = resolveImageUrl(pitch.cover_image_url);
+  const photos = gallery.length > 0 ? gallery : cover ? [cover] : [];
+  const current = Math.min(index, photos.length - 1);
+
+  return (
+    <View style={[styles.gallery, { backgroundColor: colors.bgMuted }]}>
+      {photos.length > 0 ? (
+        <Pressable
+          onPress={() => setIndex((current + 1) % photos.length)}
+          disabled={photos.length < 2}
+          accessibilityRole="imagebutton"
+          accessibilityLabel={`${t('pitch.photo')} ${current + 1} / ${photos.length}`}
+          style={styles.fill}
+        >
+          <Image source={{ uri: photos[current] }} style={styles.fill} resizeMode="cover" />
+        </Pressable>
+      ) : (
+        <View style={styles.center}>
+          <ImageIcon size={32} color={colors.textMuted} />
+        </View>
+      )}
+      {photos.length > 1 ? (
+        <View style={[styles.counter, { backgroundColor: colors.charcoal }]} pointerEvents="none">
+          <Text style={[styles.small, { color: colors.textOnDark }]}>{ltr(`${current + 1} / ${photos.length}`)}</Text>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-  },
-  scrollContent: {
-    paddingBottom: 90,
-  },
-  mapShortcutBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: '#F0FDF4',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 12,
-  },
-  mapShortcutText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#00875A',
-  },
-  bannerWrap: {
-    width: '100%',
-    height: 190,
-    position: 'relative',
-  },
-  bannerImage: {
-    width: '100%',
-    height: '100%',
-  },
-  bannerLocationBadge: {
-    position: 'absolute',
-    top: 14,
-    left: 14,
-    backgroundColor: '#00875A',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  bannerLocationText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  bannerRatingBadge: {
-    position: 'absolute',
-    bottom: 14,
-    right: 14,
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 12,
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 4,
-  },
-  ratingNum: {
-    fontSize: 13,
-    fontWeight: '900',
-    color: '#0F172A',
-  },
-  ratingReviews: {
-    fontSize: 11,
-    color: '#64748B',
-  },
-  titleCard: {
-    backgroundColor: '#FFFFFF',
-    marginHorizontal: 16,
-    marginTop: -16,
-    borderRadius: 20,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    alignItems: 'flex-end',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  stadiumTitle: {
-    fontSize: 22,
-    fontWeight: '900',
-    color: '#064E3B',
-    textAlign: 'right',
-  },
-  locationSubtitleRow: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 4,
-    marginTop: 4,
-  },
-  locationSubtitleText: {
-    fontSize: 13,
-    color: '#64748B',
-    fontWeight: '600',
-  },
-  amenitiesGrid: {
-    flexDirection: 'row-reverse',
-    justifyContent: 'space-between',
-    width: '100%',
-    marginTop: 16,
-    paddingTop: 14,
-    borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
-  },
-  amenityItem: {
-    alignItems: 'center',
-    gap: 4,
-  },
-  amenityLabel: {
-    fontSize: 11,
-    color: '#334155',
-    fontWeight: '700',
-  },
-  infoBox: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    marginHorizontal: 16,
-    marginTop: 8,
-    padding: 12,
-    backgroundColor: '#F0FDF4',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: '#BBF7D0',
-  },
-  infoText: {
-    fontSize: 12,
-    color: '#00875A',
-    fontWeight: '700',
-  },
-  bottomBar: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: '#FFFFFF',
-    borderTopWidth: 1,
-    borderTopColor: '#F0FDF4',
-    paddingHorizontal: 16,
-    paddingTop: 12,
-  },
-  continueBtn: {
-    backgroundColor: '#00875A',
-    borderRadius: 16,
-    paddingVertical: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  continueBtnText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '800',
-  },
+  screen: { flex: 1 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
+  content: { padding: 16, gap: 12 },
+  gallery: { height: 180, borderRadius: 18, overflow: 'hidden' },
+  fill: { width: '100%', height: '100%' },
+  counter: { position: 'absolute', bottom: 10, start: 10, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 2 },
+  headRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  headText: { flex: 1, alignItems: 'flex-start' },
+  priceBox: { alignItems: 'flex-end' },
+  name: { fontSize: 20, fontFamily: fontFamily.black },
+  price: { fontSize: 22, fontFamily: fontFamily.black },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  shrink: { flexShrink: 1 },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  fact: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
+  actions: { flexDirection: 'row', gap: 24 },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44 },
+  link: { fontSize: 14, fontFamily: fontFamily.bold, textDecorationLine: 'underline' },
+  section: { borderTopWidth: 1, paddingTop: 12, gap: 10 },
+  note: { fontSize: 13, lineHeight: 20, fontFamily: fontFamily.semibold },
+  small: { fontSize: 12, fontFamily: fontFamily.semibold },
+  strong: { fontSize: 15, fontFamily: fontFamily.bold },
+  footer: { borderTopWidth: 1, paddingHorizontal: 16, paddingVertical: 10, gap: 8 },
+  result: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  summary: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 8 },
+  button: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 16 },
+  buttonText: { fontSize: 16, fontFamily: fontFamily.black },
 });

@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { I18nManager, Platform, View } from 'react-native';
-import * as Localization from 'expo-localization';
 
 import { STORAGE_KEYS } from '@/services/storage/keys';
 import { persistentStorage } from '@/services/storage/persistent-storage';
@@ -18,13 +17,6 @@ const dictionaries: Record<SupportedLocale, Record<string, string>> = {
   en,
   fr,
 };
-
-function detectDeviceLocale(): SupportedLocale {
-  const tag = Localization.getLocales()[0]?.languageTag ?? 'ar';
-  if (tag.startsWith('fr')) return 'fr';
-  if (tag.startsWith('en')) return 'en';
-  return 'ar';
-}
 
 function getStoredLocale(): SupportedLocale | null {
   const raw = persistentStorage.getString(STORAGE_KEYS.locale);
@@ -61,7 +53,7 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }): React.JSX.Element {
-  const [locale, setLocaleState] = useState<SupportedLocale>(() => detectDeviceLocale());
+  const [locale, setLocaleState] = useState<SupportedLocale>('ar');
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -125,7 +117,8 @@ export function I18nProvider({ children }: { children: ReactNode }): React.JSX.E
 
   return (
     <I18nContext.Provider value={value}>
-      <View style={{ flex: 1, direction: value.direction }}>{children}</View>
+      {/* Web takes direction from <html dir> (applyRTL); the style prop is native only. */}
+      <View style={Platform.OS === 'web' ? { flex: 1 } : { flex: 1, direction: value.direction }}>{children}</View>
     </I18nContext.Provider>
   );
 }

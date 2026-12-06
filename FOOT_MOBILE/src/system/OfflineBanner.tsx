@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { useI18n } from '@/i18n/I18nProvider';

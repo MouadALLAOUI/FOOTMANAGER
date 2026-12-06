@@ -19,7 +19,7 @@ import {
   Search,
   Sparkles,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import { Screen } from '@/components/ui/Screen';
 import { palette } from '@/theme/colors';
@@ -111,12 +111,20 @@ export const SCREEN_CATALOG: ScreenCatalogItem[] = [
     badge: 'تفاصيل البطولة',
   },
   {
-    id: 'pub-design-system',
+    id: 'pub-news',
     category: 'public',
-    title: 'دليل نظام التصميم (Design System Hub)',
-    description: 'استعراض جميع أزرار وتنبيهات ومكونات الهوية البصرية للتحقق.',
-    route: '/(public)/dev/design-system',
-    badge: 'مكونات التصميم',
+    title: 'الأخبار (News Feed)',
+    description: 'آخر أخبار البطولات مرتبة من الأحدث، مع اسم البطولة وصورة الغلاف.',
+    route: '/(public)/news',
+    badge: 'الأخبار',
+  },
+  {
+    id: 'pub-news-detail',
+    category: 'public',
+    title: 'تفاصيل الخبر (News Detail)',
+    description: 'نص الخبر كاملاً مع صورة الغلاف واسم البطولة وتاريخ النشر.',
+    route: '/(public)/news/1/101',
+    badge: 'تفاصيل الخبر',
   },
 
   // ── 2. Auth & Onboarding ──
@@ -156,27 +164,11 @@ export const SCREEN_CATALOG: ScreenCatalogItem[] = [
     badge: 'تهيئة المدير',
   },
   {
-    id: 'auth-team-setup-2',
+    id: 'auth-team-setup',
     category: 'auth',
-    title: 'إعداد الفريق — الخطوة 2 (Team Setup Step 2)',
-    description: 'اختيار هوية الفريق البصرية وشعار الفريق المعتمد.',
-    route: '/(auth)/team-setup-step2',
-    badge: 'إعداد الفريق',
-  },
-  {
-    id: 'auth-team-setup-3',
-    category: 'auth',
-    title: 'إعداد الفريق — الخطوة 3 (Team Setup Step 3)',
-    description: 'إضافة التشكيلة الأساسية للاعبين وأرقام قمصانهم.',
-    route: '/(auth)/team-setup-step3',
-    badge: 'إعداد الفريق',
-  },
-  {
-    id: 'auth-team-setup-4',
-    category: 'auth',
-    title: 'إعداد الفريق — الخطوة 4 (Team Setup Step 4)',
-    description: 'المراجعة النهائية لملف الفريق قبل إرسال طلب الاعتماد.',
-    route: '/(auth)/team-setup-step4',
+    title: 'إعداد الفريق (Team Setup)',
+    description: 'اسم الفريق والمدينة والفئة والشعار والموعد الأسبوعي.',
+    route: '/(manager)/team-setup',
     badge: 'إعداد الفريق',
   },
   {

@@ -5,10 +5,11 @@ import {
   Pressable,
   Share,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   AlertCircle,
@@ -22,7 +23,7 @@ import {
   Share2,
   Trash2,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import { appLogger, type LogEntry, type LogLevel } from '@/services/logger/app-logger';
 import { palette } from '@/theme/colors';

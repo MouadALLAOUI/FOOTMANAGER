@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { FlatList, Image, RefreshControl, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Inbox, Users } from 'lucide-react-native';
+import { Inbox, Users } from '@/components/icons';
 
 import { useMyTeam, type Teammate } from '@/api/team';
 import { PlayerRosterItem } from '@/components/team/PlayerRosterItem';
@@ -11,7 +11,6 @@ import { AppText } from '@/components/ui/AppText';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
@@ -38,7 +37,6 @@ export default function TeamScreen(): React.JSX.Element {
   if (isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('team.title', 'الفريق')} />
         <TeamSkeleton />
       </Screen>
     );
@@ -47,7 +45,6 @@ export default function TeamScreen(): React.JSX.Element {
   if (isError || !data) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('team.title', 'الفريق')} />
         <ErrorState
           error={error}
           fallback={t('team.loadError', 'تعذر تحميل الفريق')}
@@ -62,7 +59,6 @@ export default function TeamScreen(): React.JSX.Element {
   if (!membership || !team) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('team.title', 'الفريق')} />
         <EmptyState
           icon={<Users size={40} color={colors.textMuted} />}
           title={t('team.noTeam.title', 'ليس لديك فريق حالياً')}
@@ -105,7 +101,7 @@ export default function TeamScreen(): React.JSX.Element {
       <View
         style={[styles.applicationsCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
       >
-        <Inbox size={20} color={colors.primary} />
+        <Inbox size={20} color={colors.text} />
         <AppText variant="bodyBold" style={styles.applicationsTitle}>
           {t('team.applications.title', 'طلبات الانضمام')}
         </AppText>
@@ -127,7 +123,6 @@ export default function TeamScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('team.title', 'الفريق')} />
       <FlatList
         data={teammates}
         keyExtractor={(item) => String(item.id)}

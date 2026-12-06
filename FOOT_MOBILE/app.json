@@ -46,7 +46,8 @@
       "expo-splash-screen",
       "expo-status-bar",
       "expo-sqlite",
-      "expo-notifications"
+      "expo-notifications",
+      "expo-font"
     ],
     "extra": {
       "appEnv": "development",

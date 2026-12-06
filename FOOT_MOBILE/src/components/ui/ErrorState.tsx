@@ -1,5 +1,5 @@
 import { StyleSheet, View, type ViewStyle } from 'react-native';
-import { AlertTriangle } from 'lucide-react-native';
+import { AlertTriangle } from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import { useTheme } from '@/theme/ThemeProvider';

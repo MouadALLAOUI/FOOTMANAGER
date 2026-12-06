@@ -1,21 +1,19 @@
 import { Tabs } from 'expo-router';
-import { Home, Trophy, User } from 'lucide-react-native';
+import { Home, Trophy, User } from '@/components/icons';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { baseTabScreenOptions } from '@/navigation/tabOptions';
 import { useTheme } from '@/theme/ThemeProvider';
-
-import { roleAccents } from '@/theme/colors';
 
 export default function CommitteeLayout(): React.JSX.Element {
   const { t } = useI18n();
   const { colors } = useTheme();
 
   return (
-    <Tabs screenOptions={baseTabScreenOptions(colors, roleAccents.committee)}>
+    <Tabs screenOptions={baseTabScreenOptions(colors, colors.text)}>
       <Tabs.Screen
         name="index"
-        options={{ title: t('nav.home', 'الرئيسية'), tabBarIcon: ({ color, size }) => <Home size={size} color={color} /> }}
+        options={{ title: t('nav.home', 'الرئيسية'), tabBarIcon: ({ color, size, focused }) => <Home size={size} color={color} fill={focused ? color : 'none'} /> }}
       />
       <Tabs.Screen
         name="tournaments"

@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { ChevronLeft, ChevronRight, MapPin, Users } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, MapPin, Users } from '@/components/icons';
 
 import { type TournamentStatus, useCommitteeTournaments } from '@/api/committeeTournaments';
 import { AppText } from '@/components/ui/AppText';
 import { Card } from '@/components/ui/Card';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import {
   tournamentStatusLabel,
   tournamentStatusVariant,
@@ -46,9 +45,7 @@ export default function TournamentsListScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('tournaments.title', 'Tournaments')} />
-
-      <View style={styles.filterRow}>
+            <View style={styles.filterRow}>
         <View style={[styles.filterScroll, { borderColor: colors.border }]}>
           {FILTERS.map((key) => {
             const active = key === filter;
@@ -85,7 +82,7 @@ export default function TournamentsListScreen(): React.JSX.Element {
         onRetry={() => void query.refetch()}
         onRefresh={() => void query.refetch()}
         refreshing={query.isRefetching}
-        emptyIcon="🏆"
+        emptyIcon="tournament.trophy"
         emptyTitle={t('tournaments.emptyTitle', 'No tournaments')}
         emptyDescription={t('tournaments.empty', 'No tournaments are available right now.')}
         contentContainerStyle={styles.listContent}
@@ -106,11 +103,6 @@ export default function TournamentsListScreen(): React.JSX.Element {
               metadata={dateLabel || undefined}
               statusLabel={tournamentStatusLabel(t, item.status)}
               statusVariant={tournamentStatusVariant(item.status)}
-              leading={
-                <View style={styles.leadingIcon}>
-                  <Users size={20} color={colors.primary} />
-                </View>
-              }
             >
               <View style={styles.metaRow}>
                 {item.remaining_teams != null ? (
@@ -158,14 +150,6 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   listContent: { padding: spacing.lg, paddingBottom: spacing['4xl'] },
-  leadingIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#16a34a1F',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   metaItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   metaText: { maxWidth: 160 },

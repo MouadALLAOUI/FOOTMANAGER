@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { Eye, EyeOff } from '@/components/icons';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -15,7 +19,8 @@ interface Props extends Omit<TextInputProps, 'style'> {
 
 export function Input({ label, error, hint, containerStyle, editable = true, ...rest }: Props): React.JSX.Element {
   const { colors, isDark } = useTheme();
-  const { isRTL } = useI18n();
+  const { isRTL, t } = useI18n();
+  const [revealed, setRevealed] = useState(false);
   const [focused, setFocused] = useState(false);
   const hasError = !!error;
   const isLtrField =
@@ -32,8 +37,10 @@ export function Input({ label, error, hint, containerStyle, editable = true, ...
           {label}
         </Text>
       ) : null}
+      <View style={styles.field}>
       <TextInput
         {...rest}
+        secureTextEntry={rest.secureTextEntry && !revealed}
         editable={editable}
         autoCapitalize={rest.autoCapitalize ?? (rest.secureTextEntry ? 'none' : undefined)}
         autoCorrect={rest.autoCorrect ?? (rest.secureTextEntry ? false : undefined)}
@@ -57,9 +64,21 @@ export function Input({ label, error, hint, containerStyle, editable = true, ...
             height: sizes.inputHeight,
             textAlign,
           },
+          rest.secureTextEntry ? { paddingEnd: 52 } : null,
           !editable && { opacity: 0.6 },
         ]}
       />
+      {rest.secureTextEntry ? (
+        <Pressable
+          onPress={() => setRevealed((v) => !v)}
+          style={styles.eye}
+          accessibilityRole="button"
+          accessibilityLabel={t(revealed ? 'auth.hidePassword' : 'auth.showPassword')}
+        >
+          {revealed ? <EyeOff size={20} color={colors.textMuted} /> : <Eye size={20} color={colors.textMuted} />}
+        </Pressable>
+      ) : null}
+      </View>
       {hasError ? (
         <Text style={[typography.caption, { color: colors.danger, marginTop: 4, textAlign: isRTL ? 'right' : 'left' }]}>
           {error}
@@ -75,10 +94,12 @@ export function Input({ label, error, hint, containerStyle, editable = true, ...
 
 const styles = StyleSheet.create({
   container: { gap: 0 },
+  field: { justifyContent: 'center' },
+  eye: { position: 'absolute', end: 4, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   input: {
     borderRadius: radius.md,
     paddingHorizontal: 16,
     fontSize: 15,
-    fontWeight: '600',
+    fontFamily: fontFamily.semibold,
   },
 });

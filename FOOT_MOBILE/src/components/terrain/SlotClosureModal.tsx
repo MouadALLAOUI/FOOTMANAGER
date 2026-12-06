@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { CalendarX2 } from 'lucide-react-native';
+import { CalendarX2 } from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import { useCreateSlotClosure } from '@/api/ownerBookings';
@@ -86,7 +86,7 @@ export function SlotClosureModal({
     <Modal visible={visible} onClose={onClose} title={t('bookings.closureTitle', 'Block a slot')}>
       <ScrollView showsVerticalScrollIndicator={false} style={styles.body}>
         <View style={styles.row}>
-          <CalendarX2 size={sizes.iconMd} color={colors.primary} />
+          <CalendarX2 size={sizes.iconMd} color={colors.text} />
           <AppText variant="caption" muted>
             {t('bookings.closure.hint', 'Block a time slot for maintenance or events. Active bookings in that window block saving.')}
           </AppText>

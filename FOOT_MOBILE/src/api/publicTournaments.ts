@@ -16,6 +16,13 @@ export interface PublicTournamentItem {
   teams_count?: number;
   category?: string | null;
   edition?: string | null;
+  // Registration fields from the same resource (TournamentResource): real server values only.
+  registration_open?: boolean;
+  registration_end_at?: string | null;
+  registered_teams_count?: number;
+  is_full?: boolean;
+  remaining_teams?: number;
+  tournament_format?: string | null;
 }
 
 export interface PublicTournamentsResponse {
@@ -81,7 +88,9 @@ export interface LiveTournamentMatchItem {
   away_team?: { name: string; logo_url?: string | null } | null;
   home_score?: number | null;
   away_score?: number | null;
-  tournament_name?: string | null;
+  // Fixture id is `id`; the match-detail route needs `match_id` (FootballMatch id).
+  match_id?: number | null;
+  tournament?: { id: number; name: string; slug?: string | null } | null;
   status?: string | null;
   scheduled_at?: string | null;
 }
@@ -98,7 +107,8 @@ export interface LiveTournamentMatchesResponse {
 export function getPublicTournaments(): Promise<PublicTournamentsResponse> {
   return get<PublicTournamentsResponse>('/v1/tournaments', {
     auth: false,
-    params: { per_page: 20 },
+    // 50 is the backend maximum per page; the discovery screen filters the loaded list.
+    params: { per_page: 50 },
   });
 }
 
@@ -135,6 +145,50 @@ export function useTournamentFixtures(id: number | string | undefined) {
   return useQuery({
     queryKey: ['public', 'tournament-fixtures', String(id)],
     queryFn: () => getTournamentFixtures(id!),
+    enabled: id !== undefined && id !== null && id !== '',
+    staleTime: 3 * 60 * 1000,
+  });
+}
+
+// Knockout bracket: GET /v1/tournaments/{id}/bracket (TournamentBracketService::bracket).
+export interface BracketTeam {
+  id: number;
+  name: string;
+  logo_url?: string | null;
+}
+
+export interface BracketFixture {
+  id: number;
+  match_id?: number | null;
+  home_team: BracketTeam | null;
+  away_team: BracketTeam | null;
+  bye_team: BracketTeam | null;
+  home_score?: number | null;
+  away_score?: number | null;
+  winner_team_id?: number | null;
+  status?: string | null;
+  scheduled_at?: string | null;
+}
+
+export interface BracketRound {
+  round_id: number;
+  name: string;
+  stage: string;
+  status: string;
+  order_index: number;
+  fixtures: BracketFixture[];
+}
+
+export function getTournamentBracket(id: number | string): Promise<{ data: BracketRound[] }> {
+  return get<{ data: BracketRound[] }>(`/v1/tournaments/${id}/bracket`, {
+    auth: false,
+  });
+}
+
+export function useTournamentBracket(id: number | string | undefined) {
+  return useQuery({
+    queryKey: ['public', 'tournament-bracket', String(id)],
+    queryFn: () => getTournamentBracket(id!),
     enabled: id !== undefined && id !== null && id !== '',
     staleTime: 3 * 60 * 1000,
   });

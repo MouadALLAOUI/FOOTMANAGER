@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { updateProfile } from '@/api/profile';
 import { getUserMessage, getValidationErrors } from '@/api/errors';

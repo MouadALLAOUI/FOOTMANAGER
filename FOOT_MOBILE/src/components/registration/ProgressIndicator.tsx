@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -18,7 +20,7 @@ export function ProgressIndicator({ current, total = 4, label }: Props): React.J
   return (
     <View style={styles.container} accessibilityRole="progressbar" accessibilityValue={{ now: current, min: 1, max: total }}>
       <View style={styles.header}>
-        <Text style={[styles.step, { color: colors.primary }]}>{stepText}</Text>
+        <Text style={[styles.step, { color: colors.text }]}>{stepText}</Text>
         {label ? <Text style={[styles.label, { color: colors.textMuted }]}>{label}</Text> : null}
       </View>
       <View style={styles.track} accessible={false}>

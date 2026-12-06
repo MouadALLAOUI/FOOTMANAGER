@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ActivityIndicator, Image, Pressable, StyleSheet, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import { Camera } from 'lucide-react-native';
+import { Camera } from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import { useUploadTeamLogo } from '@/api/managerTeam';

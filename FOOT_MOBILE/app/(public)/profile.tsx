@@ -1,311 +1,222 @@
 import React from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Linking, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  Bell,
-  ChevronLeft,
-  Globe,
-  HelpCircle,
-  LogIn,
-  Moon,
-  Shield,
-  User,
-  UserCheck,
-  UserPlus,
-} from 'lucide-react-native';
+import { useQuery } from '@tanstack/react-query';
+import { Bell, ChevronLeft, Globe, LogIn, Mail, MessageCircle, Phone, User, UserPlus } from '@/components/icons';
 
-import { AjiNqssroHeader } from '@/components/ui/AjiNqssroHeader';
-import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { fontFamily } from '@/theme/fonts';
+import { useTheme } from '@/theme/ThemeProvider';
 import { useAuth } from '@/auth/AuthProvider';
+import { homeForRole } from '@/auth/homeForRole';
+import { get } from '@/api/client';
+
+const ROLE_LABELS: Record<string, string> = {
+  manager: 'مدير فريق',
+  player: 'لاعب',
+  terrain_owner: 'صاحب ملعب',
+  committee: 'منظم بطولات',
+  admin: 'مسؤول المنصة',
+  sub_admin: 'مسؤول المنصة',
+};
 
 export default function PublicProfileScreen(): React.JSX.Element {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const { sessionState, user, logout } = useAuth();
 
   const isAuthenticated = sessionState === 'authenticated' && user;
+  const dashboard = isAuthenticated ? String(homeForRole(user.role)) : null;
+
+  // Same cache entry as the home screen: contact details come from the platform settings.
+  const { data: homeData } = useQuery({
+    queryKey: ['public', 'home'],
+    queryFn: async () => {
+      try {
+        const res = await get<any>('/v1/home');
+        return res?.data || res;
+      } catch {
+        return null;
+      }
+    },
+    staleTime: 60_000,
+  });
+  const platform = homeData?.platform;
+
+  // Only rows that do something are listed.
+  const menuItems = [
+    dashboard && dashboard !== '/(public)'
+      ? { key: 'notifications', label: 'الإشعارات', icon: Bell, onPress: () => router.push(`${dashboard}/notifications` as never) }
+      : null,
+    platform?.contact_phone
+      ? { key: 'phone', label: 'اتصل بالدعم', icon: Phone, onPress: () => void Linking.openURL(`tel:${platform.contact_phone}`) }
+      : null,
+    platform?.whatsapp_number
+      ? {
+          key: 'whatsapp',
+          label: 'واتساب الدعم',
+          icon: MessageCircle,
+          onPress: () => void Linking.openURL(`https://wa.me/${String(platform.whatsapp_number).replace(/\D/g, '').replace(/^0/, '212')}`),
+        }
+      : null,
+    platform?.contact_email
+      ? { key: 'email', label: 'راسل الدعم', icon: Mail, onPress: () => void Linking.openURL(`mailto:${platform.contact_email}`) }
+      : null,
+  ].filter((item) => item !== null);
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      <AjiNqssroHeader title="حسابي" subtitle="إدارة بياناتك وإعدادات التطبيق" />
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* User Card */}
-        {isAuthenticated ? (
-          <View style={styles.userCard}>
-            <View style={styles.avatarCircle}>
-              <Text style={styles.avatarInitial}>
-                {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
-              </Text>
-            </View>
-            <Text style={styles.userName}>{user.name}</Text>
-            <Text style={styles.userRole}>
-              {user.role === 'manager' ? 'مدير فريق' : 'لاعب'}
-            </Text>
-
-            <TouchableOpacity
-              style={styles.switchRoleBtn}
-              onPress={() => router.push('/(manager)')}
-            >
-              <Text style={styles.switchRoleText}>الدخول إلى لوحة المدير ➔</Text>
-            </TouchableOpacity>
+    <ScrollView
+      style={[styles.screen, { backgroundColor: colors.bg }]}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      {isAuthenticated ? (
+        <View style={[styles.card, styles.centered, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
+            <Text style={styles.avatarInitial}>{user.name ? user.name.charAt(0).toUpperCase() : 'U'}</Text>
           </View>
-        ) : (
-          <View style={styles.guestCard}>
-            <View style={styles.guestIconBox}>
-              <User size={36} color="#00875A" />
-            </View>
-            <Text style={styles.guestTitle}>مرحباً بك في أجي نقصرو!</Text>
-            <Text style={styles.guestSubtitle}>
-              سجل الدخول أو أنشئ حساباً جديداً لحجز الملاعب وتحدي الفرق
-            </Text>
+          <Text style={[styles.title, { color: colors.text }]}>{user.name}</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            {ROLE_LABELS[user.role] ?? ''}
+          </Text>
 
-            <View style={styles.authButtonsRow}>
-              <TouchableOpacity
-                style={styles.loginActionBtn}
-                onPress={() => router.push('/(auth)')}
-                activeOpacity={0.88}
-              >
-                <LogIn size={16} color="#FFFFFF" />
-                <Text style={styles.loginActionText}>تسجيل الدخول</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.registerActionBtn}
-                onPress={() => router.push('/(auth)/register')}
-                activeOpacity={0.88}
-              >
-                <UserPlus size={16} color="#00875A" />
-                <Text style={styles.registerActionText}>إنشاء حساب جديد</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        )}
-
-        {/* Settings Menu List */}
-        <View style={styles.menuCard}>
-          <TouchableOpacity style={styles.menuItem}>
-            <ChevronLeft size={18} color="#94A3B8" />
-            <View style={styles.menuItemRight}>
-              <Text style={styles.menuItemTitle}>الإشعارات</Text>
-              <Bell size={18} color="#00875A" />
-            </View>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.menuItem}>
-            <ChevronLeft size={18} color="#94A3B8" />
-            <View style={styles.menuItemRight}>
-              <Text style={styles.menuItemTitle}>اللغة (العربية)</Text>
-              <Globe size={18} color="#00875A" />
-            </View>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.menuItem}>
-            <ChevronLeft size={18} color="#94A3B8" />
-            <View style={styles.menuItemRight}>
-              <Text style={styles.menuItemTitle}>مركز المساعدة والدعم</Text>
-              <HelpCircle size={18} color="#00875A" />
-            </View>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={[styles.menuItem, { borderBottomWidth: 0 }]}>
-            <ChevronLeft size={18} color="#94A3B8" />
-            <View style={styles.menuItemRight}>
-              <Text style={styles.menuItemTitle}>سياسة الخصوصية والشروط</Text>
-              <Shield size={18} color="#00875A" />
-            </View>
+          <TouchableOpacity
+            style={[styles.secondaryBtn, { backgroundColor: colors.primaryMuted, borderColor: colors.border }]}
+            onPress={() => router.push(dashboard as never)}
+            activeOpacity={0.88}
+            accessibilityRole="button"
+          >
+            <Text style={[styles.secondaryBtnText, { color: colors.text }]}>الدخول إلى لوحة التحكم</Text>
+            <ChevronLeft size={16} color={colors.text} />
           </TouchableOpacity>
         </View>
+      ) : (
+        <View style={[styles.card, styles.centered, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <View style={[styles.iconCircle, { backgroundColor: colors.primaryMuted }]}>
+            <User size={30} color={colors.text} />
+          </View>
+          <Text style={[styles.title, { color: colors.text }]}>مرحباً بك في أجي نقصرو!</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            سجل الدخول أو أنشئ حساباً جديداً لحجز الملاعب وتحدي الفرق
+          </Text>
 
-        {isAuthenticated && (
-          <TouchableOpacity
-            style={styles.logoutBtn}
-            onPress={() => logout()}
-            activeOpacity={0.85}
-          >
-            <Text style={styles.logoutBtnText}>تسجيل الخروج</Text>
-          </TouchableOpacity>
-        )}
-      </ScrollView>
+          <View style={styles.actions}>
+            <TouchableOpacity
+              style={[styles.primaryBtn, { backgroundColor: colors.primary }]}
+              onPress={() => router.push('/(auth)')}
+              activeOpacity={0.88}
+              accessibilityRole="button"
+            >
+              <LogIn size={18} color="#101418" />
+              <Text style={styles.primaryBtnText}>تسجيل الدخول</Text>
+            </TouchableOpacity>
 
-      {/* Tab Bar */}
-      <AjiNqssroTabBar mode="public" activeTab="profile" />
-    </View>
+            <TouchableOpacity
+              style={[styles.secondaryBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              onPress={() => router.push('/(auth)/register')}
+              activeOpacity={0.88}
+              accessibilityRole="button"
+            >
+              <UserPlus size={18} color={colors.text} />
+              <Text style={[styles.secondaryBtnText, { color: colors.text }]}>إنشاء حساب جديد</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+
+      <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <View style={styles.languageHead}>
+          <Globe size={18} color={colors.textMuted} />
+          <Text style={[styles.menuLabel, { color: colors.text }]}>اللغة</Text>
+        </View>
+        <LanguageSwitcher />
+      </View>
+
+      {menuItems.length > 0 ? (
+        <View style={[styles.card, styles.menu, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          {menuItems.map((item, index) => {
+            const Icon = item.icon;
+            const isLast = index === menuItems.length - 1;
+            return (
+              <TouchableOpacity
+                key={item.key}
+                onPress={item.onPress}
+                accessibilityRole="button"
+                style={[styles.menuRow, !isLast && { borderBottomColor: colors.border, borderBottomWidth: 1 }]}
+              >
+                <Icon size={18} color={colors.textMuted} />
+                <Text style={[styles.menuLabel, { color: colors.text }]}>{item.label}</Text>
+                <ChevronLeft size={18} color={colors.textMuted} />
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      ) : null}
+
+      {isAuthenticated ? (
+        <TouchableOpacity
+          style={[styles.logoutBtn, { backgroundColor: colors.bgMuted, borderColor: colors.border }]}
+          onPress={() => logout()}
+          activeOpacity={0.88}
+          accessibilityRole="button"
+        >
+          <Text style={[styles.logoutText, { color: colors.danger }]}>تسجيل الخروج</Text>
+        </TouchableOpacity>
+      ) : null}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-  },
-  scrollContent: {
-    paddingBottom: 24,
-    paddingHorizontal: 16,
-  },
-  userCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 20,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginTop: 14,
-  },
-  avatarCircle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#00875A',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-  avatarInitial: {
-    color: '#FFFFFF',
-    fontSize: 24,
-    fontWeight: '900',
-  },
-  userName: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#0F172A',
-  },
-  userRole: {
-    fontSize: 13,
-    color: '#64748B',
-    marginTop: 2,
-  },
-  switchRoleBtn: {
-    marginTop: 14,
-    backgroundColor: '#F0FDF4',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#BBF7D0',
-  },
-  switchRoleText: {
-    color: '#00875A',
-    fontWeight: '800',
-    fontSize: 13,
-  },
-  guestCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 20,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginTop: 14,
-  },
-  guestIconBox: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    backgroundColor: '#F0FDF4',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
-  },
-  guestTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#064E3B',
-    textAlign: 'center',
-  },
-  guestSubtitle: {
-    fontSize: 12,
-    color: '#64748B',
-    textAlign: 'center',
-    marginTop: 4,
-    lineHeight: 18,
-  },
-  authButtonsRow: {
-    width: '100%',
-    gap: 10,
-    marginTop: 18,
-  },
-  loginActionBtn: {
-    width: '100%',
-    backgroundColor: '#00875A',
-    borderRadius: 14,
-    paddingVertical: 12,
+  screen: { flex: 1 },
+  content: { padding: 16, gap: 16, paddingBottom: 32 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 20, gap: 8 },
+  centered: { alignItems: 'center' },
+
+  avatar: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
+  avatarInitial: { color: '#101418', fontSize: 24, fontFamily: fontFamily.black },
+  iconCircle: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
+  title: { fontSize: 18, fontFamily: fontFamily.black, textAlign: 'center' },
+  subtitle: { fontSize: 13, fontFamily: fontFamily.regular, textAlign: 'center', lineHeight: 20 },
+
+  actions: { alignSelf: 'stretch', gap: 10, marginTop: 10 },
+  primaryBtn: {
+    minHeight: 44,
+    borderRadius: 999,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-  },
-  loginActionText: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  registerActionBtn: {
-    width: '100%',
-    backgroundColor: '#F0FDF4',
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#BBF7D0',
     paddingVertical: 12,
+  },
+  primaryBtnText: { color: '#101418', fontSize: 15, fontFamily: fontFamily.extrabold },
+  secondaryBtn: {
+    minHeight: 44,
+    borderRadius: 999,
+    borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginTop: 10,
   },
-  registerActionText: {
-    color: '#00875A',
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  menuCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginTop: 18,
-  },
-  menuItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F8FAFC',
-  },
-  menuItemRight: {
-    flexDirection: 'row-reverse',
-    alignItems: 'center',
-    gap: 10,
-  },
-  menuItemTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#334155',
-  },
+  secondaryBtnText: { fontSize: 14, fontFamily: fontFamily.extrabold },
+
+  menu: { paddingVertical: 6, paddingHorizontal: 14 },
+  languageHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  menuRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 14 },
+  menuLabel: { flex: 1, fontSize: 14, fontFamily: fontFamily.semibold, textAlign: 'right' },
+
   logoutBtn: {
-    marginTop: 16,
-    backgroundColor: '#FEE2E2',
-    borderRadius: 14,
-    paddingVertical: 12,
+    minHeight: 44,
+    borderRadius: 999,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingVertical: 12,
   },
-  logoutBtnText: {
-    color: '#DC2626',
-    fontSize: 14,
-    fontWeight: '800',
-  },
+  logoutText: { fontSize: 14, fontFamily: fontFamily.extrabold },
 });

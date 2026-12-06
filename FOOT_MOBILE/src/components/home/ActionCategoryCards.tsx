@@ -1,156 +1,80 @@
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { ArrowLeft, Calendar, Flame, Trophy } from 'lucide-react-native';
-import { palette } from '@/theme/colors';
+import { ArrowLeft, Calendar, Flame, Trophy, type LucideIcon } from '@/components/icons';
+import { useTheme } from '@/theme/ThemeProvider';
+
+interface Action {
+  title: string;
+  subtitle: string;
+  route: '/(public)/stadiums' | '/(public)/challenges' | '/(public)/tournaments';
+  Icon: LucideIcon;
+}
+
+// One accent (lime) on neutral surfaces: the three actions differ by icon, not by colour.
+const ACTIONS: Action[] = [
+  { title: 'حجز ملعب', subtitle: 'اختار الملعب والنهار والساعة', route: '/(public)/stadiums', Icon: Calendar },
+  { title: 'تحدي فريق', subtitle: 'تحدَّ فريقاً أو ابحث عن خصم', route: '/(public)/challenges', Icon: Flame },
+  { title: 'البطولات', subtitle: 'المباريات والنتائج والترتيب', route: '/(public)/tournaments', Icon: Trophy },
+];
 
 export function ActionCategoryCards(): React.JSX.Element {
   const router = useRouter();
+  const { colors, isDark } = useTheme();
+  // Lime icons on light surfaces fail non-text contrast; use dark ink there.
+  const iconColor = isDark ? colors.primary : colors.text;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.sectionTitle}>شنو باغي دير؟</Text>
-      
-      <View style={styles.cardsRow}>
-        {/* Card 1: حجز ملعب (Blue) */}
-        <TouchableOpacity
-          style={[styles.actionCard, styles.blueCard]}
-          activeOpacity={0.88}
-          onPress={() => router.push('/(public)/stadiums' as any)}
-          accessibilityRole="button"
-        >
-          <View style={styles.cardHeader}>
-            <View style={[styles.iconWrap, styles.blueIconWrap]}>
-              <Calendar size={22} color="#0284C7" />
-            </View>
-          </View>
-          <Text style={styles.cardTitle}>حجز ملعب</Text>
-          <Text style={styles.cardSubtitle}>اختار الملعب والنهار والساعة</Text>
-          <View style={styles.arrowCircle}>
-            <ArrowLeft size={16} color="#FFFFFF" />
-          </View>
-        </TouchableOpacity>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>شنو باغي دير؟</Text>
 
-        {/* Card 2: تحدي فريق (Orange) */}
-        <TouchableOpacity
-          style={[styles.actionCard, styles.orangeCard]}
-          activeOpacity={0.88}
-          onPress={() => router.push('/(public)/challenges' as any)}
-          accessibilityRole="button"
-        >
-          <View style={styles.cardHeader}>
-            <View style={[styles.iconWrap, styles.orangeIconWrap]}>
-              <Flame size={22} color="#EA580C" />
+      <View style={styles.row}>
+        {ACTIONS.map(({ title, subtitle, route, Icon }) => (
+          <TouchableOpacity
+            key={route}
+            style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            activeOpacity={0.88}
+            onPress={() => router.push(route as any)}
+            accessibilityRole="button"
+            accessibilityLabel={title}
+          >
+            <View style={[styles.iconWrap, { backgroundColor: colors.primaryMuted }]}>
+              <Icon size={20} color={iconColor} />
             </View>
-          </View>
-          <Text style={styles.cardTitle}>تحدي فريق</Text>
-          <Text style={styles.cardSubtitle}>تحدى فريق أو قلب على خصم</Text>
-          <View style={styles.arrowCircle}>
-            <ArrowLeft size={16} color="#FFFFFF" />
-          </View>
-        </TouchableOpacity>
-
-        {/* Card 3: البطولات (Charcoal & Lime) */}
-        <TouchableOpacity
-          style={[styles.actionCard, styles.greenCard]}
-          activeOpacity={0.88}
-          onPress={() => router.push('/(public)/tournaments' as any)}
-          accessibilityRole="button"
-        >
-          <View style={styles.cardHeader}>
-            <View style={[styles.iconWrap, styles.greenIconWrap]}>
-              <Trophy size={22} color={palette.primaryLime} />
+            <Text style={[styles.cardTitle, { color: colors.text }]} numberOfLines={1}>
+              {title}
+            </Text>
+            <Text style={[styles.cardSubtitle, { color: colors.textMuted }]} numberOfLines={2}>
+              {subtitle}
+            </Text>
+            <View style={[styles.arrow, { borderColor: colors.border }]}>
+              <ArrowLeft size={14} color={iconColor} />
             </View>
-          </View>
-          <Text style={styles.cardTitle}>البطولات</Text>
-          <Text style={[styles.cardSubtitle, { color: palette.primaryLime }]}>المباريات والنتائج والترتيب</Text>
-          <View style={[styles.arrowCircle, { backgroundColor: 'rgba(168, 255, 36, 0.2)' }]}>
-            <ArrowLeft size={16} color={palette.primaryLime} />
-          </View>
-        </TouchableOpacity>
+          </TouchableOpacity>
+        ))}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginVertical: 16,
-    paddingHorizontal: 16,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#101418',
-    textAlign: 'right',
-    marginBottom: 12,
-  },
-  cardsRow: {
-    flexDirection: 'row',
-    gap: 10,
-    justifyContent: 'space-between',
-  },
-  actionCard: {
-    flex: 1,
-    borderRadius: 18,
-    padding: 12,
-    minHeight: 140,
-    justifyContent: 'space-between',
-    shadowColor: '#101418',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  blueCard: {
-    backgroundColor: '#0284C7',
-  },
-  orangeCard: {
-    backgroundColor: '#EA580C',
-  },
-  greenCard: {
-    backgroundColor: '#101418',
-  },
-  cardHeader: {
-    width: '100%',
-    alignItems: 'flex-end',
-  },
-  iconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  blueIconWrap: {},
-  orangeIconWrap: {},
-  greenIconWrap: {
-    backgroundColor: '#252B31',
-  },
-  cardTitle: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#FFFFFF',
-    textAlign: 'right',
-    marginTop: 6,
-  },
-  cardSubtitle: {
-    fontSize: 11,
-    color: 'rgba(255, 255, 255, 0.9)',
-    textAlign: 'right',
-    lineHeight: 14,
-    marginTop: 2,
-    fontWeight: '600',
-  },
-  arrowCircle: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: 'rgba(255, 255, 255, 0.25)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  container: { marginHorizontal: 16, marginTop: 22 },
+  sectionTitle: { fontSize: 18, fontFamily: fontFamily.black, marginBottom: 10 },
+  row: { flexDirection: 'row', gap: 10 },
+  card: { flex: 1, borderRadius: 18, borderWidth: 1, padding: 12, gap: 6, minHeight: 150 },
+  iconWrap: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  cardTitle: { fontSize: 14, fontFamily: fontFamily.black, marginTop: 4 },
+  cardSubtitle: { fontSize: 11, lineHeight: 16, fontFamily: fontFamily.regular },
+  arrow: {
+    marginTop: 'auto',
     alignSelf: 'flex-start',
-    marginTop: 8,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View, type ListRenderItem } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Calendar, History } from 'lucide-react-native';
+import { Calendar, History } from '@/components/icons';
 
 import {
   usePlayerBookings,
@@ -11,7 +11,6 @@ import {
 import { AppText } from '@/components/ui/AppText';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
@@ -106,7 +105,6 @@ export default function PlayerBookingsListScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('bookings.title', 'الحجوزات')} />
 
       <View style={[styles.tabs, { backgroundColor: colors.bgMuted }]}>
         <Pressable

@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { AlertTriangle, CircleAlert } from 'lucide-react-native';
+import { AlertTriangle, CircleAlert } from '@/components/icons';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { sizes, spacing } from '@/theme/spacing';

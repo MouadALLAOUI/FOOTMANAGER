@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ban, CalendarDays, ChevronLeft, ChevronRight, MapPin, UserPlus } from 'lucide-react-native';
+import { Ban, CalendarDays, ChevronLeft, ChevronRight, MapPin, UserPlus } from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import {
@@ -18,7 +18,6 @@ import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { GuestBookingModal } from '@/components/terrain/GuestBookingModal';
@@ -185,7 +184,6 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
   if (terrainsQuery.isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('bookings.title', 'Schedule')} />
         <View style={styles.content}>
           <Skeleton height={64} radiusValue={radius.md} />
           <Skeleton height={300} radiusValue={radius.lg} />
@@ -197,7 +195,6 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
   if (!terrains.length) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('bookings.title', 'Schedule')} />
         <ErrorState
           message={terrainsQuery.error ? getApiErrorMessage(terrainsQuery.error, t('bookings.loadFailed', 'Could not load calendar')) : t('bookings.noTerrain', 'Add a field to manage its schedule')}
           onRetry={() => void terrainsQuery.refetch()}
@@ -208,7 +205,6 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('bookings.title', 'Schedule')} />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Terrain selector */}
@@ -237,7 +233,7 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
           </View>
         ) : activeTerrain ? (
           <View style={[styles.terrainHeader, { borderColor: colors.border }]}>
-            <MapPin size={sizes.iconMd} color={colors.primary} />
+            <MapPin size={sizes.iconMd} color={colors.text} />
             <AppText variant="bodyBold" numberOfLines={1} style={{ flex: 1 }}>
               {activeTerrain.name ?? t('bookings.title', 'Schedule')}
             </AppText>
@@ -264,10 +260,10 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
                   <ChevronLeft size={sizes.iconMd} color={colors.text} />
                 </Pressable>
                 <View style={styles.weekLabel}>
-                  <CalendarDays size={sizes.iconMd} color={colors.primary} />
+                  <CalendarDays size={sizes.iconMd} color={colors.text} />
                   <AppText variant="bodyBold">
                     {formatDate(weekDays[0]?.date ?? '', { month: 'short', day: 'numeric' })}
-                    {' â€“ '}
+                    {' – '}
                     {formatDate(weekDays[weekDays.length - 1]?.date ?? '', { month: 'short', day: 'numeric' })}
                   </AppText>
                 </View>
@@ -312,7 +308,7 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
               <Button
                 title={t('bookings.blockSlot', 'Block slot')}
                 variant="outline"
-                leftIcon={<Ban size={sizes.iconMd} color={colors.primary} />}
+                leftIcon={<Ban size={sizes.iconMd} color={colors.text} />}
                 style={styles.actionBtn}
                 onPress={openClosure}
               />
@@ -354,8 +350,8 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
                   return (
                     <Card
                       title={who}
-                      subtitle={`${item.start_time ?? ''} â€“ ${item.end_time ?? ''}`}
-                      metadata={`${item.booking_type ? t(`bookings.type.${item.booking_type}`, item.booking_type) : ''}${item.booking_date ? ` Â· ${formatDate(item.booking_date, { day: 'numeric', month: 'short' })}` : ''}`}
+                      subtitle={`${item.start_time ?? ''} – ${item.end_time ?? ''}`}
+                      metadata={`${item.booking_type ? t(`bookings.type.${item.booking_type}`, item.booking_type) : ''}${item.booking_date ? ` · ${formatDate(item.booking_date, { day: 'numeric', month: 'short' })}` : ''}`}
                       statusLabel={t('bookings.slot.pending', 'Pending')}
                       statusVariant="warning"
                       onPress={() =>

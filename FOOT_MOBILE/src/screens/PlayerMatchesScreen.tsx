@@ -1,13 +1,12 @@
 import { useCallback, useState } from 'react';
 import { StyleSheet, View, type ListRenderItem } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Swords } from 'lucide-react-native';
+import { Swords } from '@/components/icons';
 
 import { useMatchFeed, type FeedMatch } from '@/api/matches';
 import { MatchCard } from '@/components/matches/MatchCard';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/spacing';
@@ -21,7 +20,8 @@ export default function PlayerMatchesScreen(): React.JSX.Element {
   const { data, isLoading, isError, error, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useMatchFeed();
 
-  const matches = data?.pages.flatMap((page) => page.matches) ?? [];
+  // A page without a matches array must not add undefined rows (the list key reads item.id).
+  const matches = data?.pages.flatMap((page) => page.matches ?? []) ?? [];
   const initialLoading = isLoading && matches.length === 0;
 
   const handleRefresh = useCallback(async () => {
@@ -47,7 +47,6 @@ export default function PlayerMatchesScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={t('matches.title', 'المباريات')} />
       <List
         data={matches}
         renderItem={renderItem}

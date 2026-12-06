@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { TabShellContext } from '@/components/shell/TabShellContext';
 import { layout } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -14,10 +15,12 @@ interface Props {
 
 export function Screen({ children, padded = true, scroll = false, style }: Props): React.JSX.Element {
   const { colors } = useTheme();
+  // The global AppHeader clears the status bar; under a group shell the bottom bar is clear too.
+  const inShell = useContext(TabShellContext);
   const content = <View style={[styles.inner, padded && styles.padded, style]}>{children}</View>;
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={['top', 'bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={inShell ? [] : ['bottom']}>
       {scroll ? (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           {content}

@@ -1,39 +1,40 @@
-import { Tabs } from 'expo-router';
-import { Home, Trophy, Calendar, Users, User } from 'lucide-react-native';
+import { Stack, useSegments } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
-import { useI18n } from '@/i18n/I18nProvider';
-import { baseTabScreenOptions } from '@/navigation/tabOptions';
-import { useTheme } from '@/theme/ThemeProvider';
+import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
+import { TabShellContext } from '@/components/shell/TabShellContext';
+
+// The five player tabs. The global header is rendered by the root layout.
+// Detail pages (matches/[id], bookings/[id], settings, ...) are not listed and keep their own back navigation.
+const TAB_KEYS: Record<string, string> = {
+  '': 'home',
+  matches: 'matches',
+  bookings: 'bookings',
+  team: 'team',
+  profile: 'profile',
+};
 
 export default function PlayerLayout(): React.JSX.Element {
-  const { t } = useI18n();
-  const { colors } = useTheme();
+  const segments = useSegments();
+
+  // segments look like ['(player)', 'matches']; the screen name follows the group.
+  const rawScreen: string = segments[1] ?? '';
+  const screen = rawScreen === 'index' ? '' : rawScreen;
+  const tabKey = segments.length <= 2 ? TAB_KEYS[screen] : undefined;
 
   return (
-    <Tabs screenOptions={baseTabScreenOptions(colors)}>
-      <Tabs.Screen
-        name="index"
-        options={{ title: t('nav.home', 'الرئيسية'), tabBarIcon: ({ color, size }) => <Home size={size} color={color} /> }}
-      />
-      <Tabs.Screen
-        name="matches"
-        options={{ title: t('nav.matches', 'المباريات'), tabBarIcon: ({ color, size }) => <Trophy size={size} color={color} /> }}
-      />
-      <Tabs.Screen
-        name="bookings"
-        options={{ title: t('nav.bookings', 'الحجوزات'), tabBarIcon: ({ color, size }) => <Calendar size={size} color={color} /> }}
-      />
-      <Tabs.Screen
-        name="team"
-        options={{ title: t('nav.team', 'الفريق'), tabBarIcon: ({ color, size }) => <Users size={size} color={color} /> }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{ title: t('nav.profile', 'حسابي'), tabBarIcon: ({ color, size }) => <User size={size} color={color} /> }}
-      />
-      <Tabs.Screen name="settings" options={{ href: null }} />
-      <Tabs.Screen name="notifications" options={{ href: null }} />
-      <Tabs.Screen name="applications" options={{ href: null }} />
-    </Tabs>
+    <View style={styles.shell}>
+      <TabShellContext.Provider value={Boolean(tabKey)}>
+        <View style={styles.content}>
+          <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+        </View>
+      </TabShellContext.Provider>
+      {tabKey ? <AjiNqssroTabBar mode="player" activeTab={tabKey} /> : null}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  shell: { flex: 1 },
+  content: { flex: 1 },
+});

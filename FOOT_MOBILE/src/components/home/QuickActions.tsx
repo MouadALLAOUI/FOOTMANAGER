@@ -1,6 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import type { LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from '@/components/icons';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -41,7 +43,7 @@ export function QuickActions({ actions }: Props): React.JSX.Element {
           accessibilityRole="button"
           accessibilityLabel={t(a.labelKey, a.fallback)}
         >
-          <a.Icon size={22} color={a.primary ? colors.textOnPrimary : colors.primary} />
+          <a.Icon size={22} color={a.primary ? colors.textOnPrimary : colors.text} />
           <Text style={[styles.label, { color: a.primary ? colors.textOnPrimary : colors.text }]}>{t(a.labelKey, a.fallback)}</Text>
         </Pressable>
       ))}
@@ -64,5 +66,5 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     minHeight: 104,
   },
-  label: { fontSize: 14, fontWeight: '700', textAlign: 'center' },
+  label: { fontSize: 14, fontFamily: fontFamily.bold, textAlign: 'center' },
 });

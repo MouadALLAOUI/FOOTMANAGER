@@ -13,7 +13,6 @@ export default function AuthPage() {
   useSeo({
     title: 'الدخول إلى المنصة | أجي نقصرو',
     description: 'بوابة الدخول الموحدة لمنصة أجي نقصرو — اختر دورك وابدأ تنظيم ومشاركة مباريات كرة القدم وحجز الملاعب بسهولة.',
-    canonical: 'https://ajin9essro.com/login',
     keywords: 'أجي نقصرو, تسجيل دخول, حساب مسير فريق, حجز ملاعب, aji nqssro auth',
   })
 

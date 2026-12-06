@@ -1,6 +1,8 @@
 import React from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Calendar, Clock, Flame, MapPin, Shield, Swords, Users } from 'lucide-react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { Calendar, Clock, Flame, MapPin, Shield, Swords, Users } from '@/components/icons';
 
 import type { FeedMatch } from '@/api/matches';
 import { useI18n } from '@/i18n/I18nProvider';

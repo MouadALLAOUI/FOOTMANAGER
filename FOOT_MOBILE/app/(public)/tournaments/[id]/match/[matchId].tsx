@@ -1,30 +1,22 @@
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import React, { useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Linking from 'expo-linking';
 import {
   Calendar,
   CheckCircle2,
+  Goal,
   Clock,
-  Flame,
   MapPin,
   Share2,
   Shield,
   Trophy,
   User,
   Users,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
-import { AjiNqssroHeader } from '@/components/ui/AjiNqssroHeader';
 import { useToast } from '@/components/ui/Toast';
 import {
   useTournamentDetail,
@@ -37,7 +29,6 @@ type MatchSubTab = 'details' | 'stats' | 'standings' | 'lineup';
 export default function TournamentMatchDetailScreen(): React.JSX.Element {
   const router = useRouter();
   const { id: tournamentId, matchId } = useLocalSearchParams<{ id: string; matchId: string }>();
-  const insets = useSafeAreaInsets();
   const toast = useToast();
 
   const [activeTab, setActiveTab] = useState<MatchSubTab>('details');
@@ -63,30 +54,36 @@ export default function TournamentMatchDetailScreen(): React.JSX.Element {
     });
   };
 
-  const stadiumName = match?.stadium?.name || tournament?.stadium?.name || 'ملعب أجيال';
-  const locationCity = tournament?.location || 'تنغير';
-  const roundName = match?.round?.name || match?.group?.name || 'الجولة 3';
-  const tournamentName = tournament?.name || 'بطولة وادي دادس';
+  const stadiumName = match?.stadium?.name || tournament?.stadium?.name || 'الملعب غير محدد';
+  const locationCity = tournament?.location || '';
+  const roundName = match?.round?.name || match?.group?.name || '';
+  const tournamentName = tournament?.name || '';
 
   const scheduledDt = match?.scheduled_at ? new Date(match.scheduled_at) : null;
   const dateStr = scheduledDt
     ? scheduledDt.toLocaleDateString('ar-MA', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })
-    : 'الأحد 14 شتنبر 2026';
+    : 'التاريخ غير محدد';
   const timeStr = scheduledDt
     ? scheduledDt.toLocaleTimeString('ar-MA', { hour: '2-digit', minute: '2-digit' })
-    : '16:45';
+    : '—';
 
   const isFinished = match?.is_finished || match?.status === 'finished' || match?.status === 'completed';
   const isLive = match?.is_live || match?.status === 'live';
   const homeScore = match?.home_score ?? 0;
   const awayScore = match?.away_score ?? 0;
 
-  return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      {/* Header */}
-      <AjiNqssroHeader showBack />
+  if (!isLoading && !match) {
+    return (
+      <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
+        <Text style={styles.noEventsText}>تعذّر تحميل المباراة</Text>
+      </View>
+    );
+  }
 
-      <ScrollView
+  return (
+    <View style={[styles.screen]}>
+      {/* Header */}
+            <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
@@ -97,11 +94,11 @@ export default function TournamentMatchDetailScreen(): React.JSX.Element {
             {/* Scoreboard Banner (Mockup 4 Right) */}
             <View style={styles.scoreboardBanner}>
               {/* Group badge */}
-              <View style={styles.groupBadgeTop}>
-                <Text style={styles.groupBadgeText}>
-                  {match?.group?.name || match?.round?.name || 'المجموعة 1'}
-                </Text>
-              </View>
+              {roundName ? (
+                <View style={styles.groupBadgeTop}>
+                  <Text style={styles.groupBadgeText}>{roundName}</Text>
+                </View>
+              ) : null}
 
               <View style={styles.scoreboardRow}>
                 {/* Team A (Home) */}
@@ -220,7 +217,7 @@ export default function TournamentMatchDetailScreen(): React.JSX.Element {
                 onPress={() => setActiveTab('details')}
               >
                 <Text style={[styles.subTabBtnText, activeTab === 'details' && styles.subTabBtnTextActive]}>
-                  تفاصيل المباراة
+                  التفاصيل
                 </Text>
               </TouchableOpacity>
             </View>
@@ -240,7 +237,7 @@ export default function TournamentMatchDetailScreen(): React.JSX.Element {
                         <Text style={styles.eventMinute}>{ev.minute ? `${ev.minute}'` : '-'}</Text>
                         <View style={styles.eventIconBox}>
                           {ev.type === 'goal' ? (
-                            <Text style={styles.emojiIcon}>⚽</Text>
+                            <Goal size={16} color="#00875A" />
                           ) : ev.type === 'yellow_card' ? (
                             <View style={styles.yellowCardIcon} />
                           ) : ev.type === 'red_card' ? (
@@ -268,40 +265,12 @@ export default function TournamentMatchDetailScreen(): React.JSX.Element {
                       </View>
                     ))}
 
-                    {/* Final whistle item if finished */}
-                    {isFinished && (
-                      <View style={styles.timelineItem}>
-                        <Text style={styles.eventMinute}>90'</Text>
-                        <View style={styles.eventIconBox}>
-                          <Text style={styles.emojiIcon}>⏱️</Text>
-                        </View>
-                        <View style={styles.eventTexts}>
-                          <Text style={styles.eventPrimary}>نهاية المباراة</Text>
-                          <Text style={styles.eventSecondary}>
-                            النتيجة النهائية: {homeScore} - {awayScore}
-                          </Text>
-                        </View>
-                      </View>
-                    )}
                   </View>
                 ) : (
                   <View style={styles.noEventsBox}>
-                    {isFinished ? (
-                      <View style={styles.timelineItem}>
-                        <Text style={styles.eventMinute}>90'</Text>
-                        <View style={styles.eventIconBox}>
-                          <Text style={styles.emojiIcon}>⏱️</Text>
-                        </View>
-                        <View style={styles.eventTexts}>
-                          <Text style={styles.eventPrimary}>نهاية المباراة</Text>
-                          <Text style={styles.eventSecondary}>
-                            النتيجة النهائية: {homeScore} - {awayScore}
-                          </Text>
-                        </View>
-                      </View>
-                    ) : (
-                      <Text style={styles.noEventsText}>المباراة لم تبدأ بعد، سيتم تحديث الأحداث مباشرة عند انطلاقها</Text>
-                    )}
+                    <Text style={styles.noEventsText}>
+                      {isFinished ? 'لا توجد أحداث مسجلة' : 'المباراة لم تبدأ بعد، سيتم تحديث الأحداث مباشرة عند انطلاقها'}
+                    </Text>
                   </View>
                 )}
 
@@ -324,7 +293,7 @@ export default function TournamentMatchDetailScreen(): React.JSX.Element {
                       <User size={14} color="#00875A" />
                       <Text style={styles.refereeLabel}>حكم المباراة</Text>
                     </View>
-                    <Text style={styles.refereeValue}>{match?.referee_name || 'طاقم تحكيم معتمد'}</Text>
+                    <Text style={styles.refereeValue}>{match?.referee_name || 'غير محدد'}</Text>
                   </View>
                 </View>
               </View>
@@ -433,7 +402,7 @@ const styles = StyleSheet.create({
   groupBadgeText: {
     color: '#FFFFFF',
     fontSize: 11,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
   scoreboardRow: {
     flexDirection: 'row',
@@ -465,7 +434,7 @@ const styles = StyleSheet.create({
   },
   scoreboardTeamName: {
     fontSize: 14,
-    fontWeight: '900',
+    fontFamily: fontFamily.black,
     color: '#FFFFFF',
     textAlign: 'center',
   },
@@ -475,13 +444,13 @@ const styles = StyleSheet.create({
   },
   scoreBigText: {
     fontSize: 32,
-    fontWeight: '900',
+    fontFamily: fontFamily.black,
     color: '#FFFFFF',
     letterSpacing: 2,
   },
   timeBigText: {
     fontSize: 22,
-    fontWeight: '900',
+    fontFamily: fontFamily.black,
     color: '#FFFFFF',
   },
   statusPill: {
@@ -494,7 +463,7 @@ const styles = StyleSheet.create({
   statusPillText: {
     color: '#FFFFFF',
     fontSize: 12,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
   infoColsRow: {
     flexDirection: 'row',
@@ -522,7 +491,7 @@ const styles = StyleSheet.create({
   },
   infoColTitle: {
     fontSize: 11,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#0F172A',
     textAlign: 'center',
   },
@@ -554,12 +523,12 @@ const styles = StyleSheet.create({
   },
   subTabBtnText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
     color: '#64748B',
   },
   subTabBtnTextActive: {
     color: '#FFFFFF',
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
   eventsCard: {
     backgroundColor: '#FFFFFF',
@@ -580,7 +549,7 @@ const styles = StyleSheet.create({
   },
   eventsHeaderTitle: {
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#064E3B',
   },
   timelineList: {
@@ -594,7 +563,7 @@ const styles = StyleSheet.create({
   eventMinute: {
     width: 32,
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#00875A',
     textAlign: 'left',
   },
@@ -603,9 +572,6 @@ const styles = StyleSheet.create({
     height: 28,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  emojiIcon: {
-    fontSize: 18,
   },
   yellowCardIcon: {
     width: 14,
@@ -625,7 +591,7 @@ const styles = StyleSheet.create({
   },
   eventPrimary: {
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#0F172A',
     textAlign: 'right',
   },
@@ -670,11 +636,11 @@ const styles = StyleSheet.create({
   refereeLabel: {
     fontSize: 11,
     color: '#64748B',
-    fontWeight: '600',
+    fontFamily: fontFamily.semibold,
   },
   refereeValue: {
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#064E3B',
   },
   refereeDivider: {
@@ -692,13 +658,13 @@ const styles = StyleSheet.create({
   },
   statNum: {
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
     color: '#00875A',
   },
   statLabel: {
     fontSize: 13,
     color: '#334155',
-    fontWeight: '700',
+    fontFamily: fontFamily.bold,
   },
   viewStandingsFullBtn: {
     backgroundColor: '#F0FDF4',
@@ -712,7 +678,7 @@ const styles = StyleSheet.create({
   viewStandingsFullText: {
     color: '#00875A',
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
   shareBtn: {
     backgroundColor: '#FFFFFF',
@@ -729,6 +695,6 @@ const styles = StyleSheet.create({
   shareBtnText: {
     color: '#00875A',
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: fontFamily.extrabold,
   },
 });

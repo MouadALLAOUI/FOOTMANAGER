@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
-import { Goal, Plus, RotateCcw, Trash2, Trophy } from 'lucide-react-native';
+import { Goal, Plus, RotateCcw, Trash2, Trophy, CircleDot, RectangleVertical, type LucideIcon } from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import {
@@ -33,12 +33,12 @@ interface Props {
 /** Match statuses that no longer accept events or result edits. */
 const LOCKED_STATUSES = ['finished', 'cancelled', 'postponed'];
 
-const EVENT_TYPES: { type: string; label: string; emoji: string }[] = [
-  { type: 'goal', label: 'Goal', emoji: '⚽' },
-  { type: 'penalty_goal', label: 'Penalty', emoji: '🥅' },
-  { type: 'own_goal', label: 'Own goal', emoji: '🙈' },
-  { type: 'yellow_card', label: 'Yellow', emoji: '🟨' },
-  { type: 'red_card', label: 'Red', emoji: '🟥' },
+const EVENT_TYPES: { type: string; label: string; Icon: LucideIcon; color?: string }[] = [
+  { type: 'goal', label: 'Goal', Icon: CircleDot },
+  { type: 'penalty_goal', label: 'Penalty', Icon: Goal },
+  { type: 'own_goal', label: 'Own goal', Icon: RotateCcw },
+  { type: 'yellow_card', label: 'Yellow', Icon: RectangleVertical, color: '#EAB308' },
+  { type: 'red_card', label: 'Red', Icon: RectangleVertical, color: '#DC2626' },
 ];
 
 export function ResultEntryModal({ tournamentId, fixture, onClose }: Props): React.JSX.Element {
@@ -209,7 +209,7 @@ export function ResultEntryModal({ tournamentId, fixture, onClose }: Props): Rea
           {hasMatch ? (
             <View style={styles.eventsBlock}>
               <View style={styles.blockTitleRow}>
-                <Goal size={sizes.iconSm} color={colors.primary} />
+                <Goal size={sizes.iconSm} color={colors.text} />
                 <AppText variant="bodyBold">{t('tournaments.result.events', 'Events')}</AppText>
               </View>
 
@@ -249,7 +249,8 @@ export function ResultEntryModal({ tournamentId, fixture, onClose }: Props): Rea
                         return (
                           <Button
                             key={et.type}
-                            title={`${et.emoji} ${et.label}`}
+                            title={et.label}
+                            leftIcon={<et.Icon size={16} color={et.color ?? (active ? colors.textOnPrimary : colors.text)} fill={et.color ?? 'none'} />}
                             size="sm"
                             variant={active ? 'primary' : 'outline'}
                             onPress={() => setEventType(et.type)}
@@ -324,7 +325,7 @@ export function ResultEntryModal({ tournamentId, fixture, onClose }: Props): Rea
                     title={t('tournaments.events.add', 'Add event')}
                     variant="outline"
                     size="sm"
-                    leftIcon={<Plus size={sizes.iconSm} color={colors.primary} />}
+                    leftIcon={<Plus size={sizes.iconSm} color={colors.text} />}
                     fullWidth
                     onPress={() => setAddingEvent(true)}
                   />

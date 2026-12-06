@@ -1,25 +1,9 @@
+import { CairoText as Text } from '@/components/ui/CairoText';
+import { fontFamily } from '@/theme/fonts';
 import { useState } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import {
-  Bell,
-  CheckCircle,
-  Clock,
-  FileCheck,
-  MapPin,
-  Send,
-  Shield,
-  Sparkles,
-  Terminal,
-  Trophy,
-  Users,
-} from 'lucide-react-native';
+import { Bell, CheckCircle, Clock, FileCheck, MapPin, Send, Terminal, Trophy, Users } from '@/components/icons';
 import * as Haptics from 'expo-haptics';
 
 import { useAuth } from '@/auth/AuthProvider';
@@ -36,9 +20,11 @@ import { Screen } from '@/components/ui/Screen';
 import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { sendLocalTestNotification } from '@/services/notifications/push-notifications';
-import { palette, roleAccents } from '@/theme/colors';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, sizes, spacing } from '@/theme/spacing';
+import { spacing, sizes } from '@/theme/spacing';
+
+// Corner radius for dashboard cards and tiles (spec: 12px).
+const CARD_RADIUS = 12;
 
 export default function AdminHome(): React.JSX.Element {
   const { user } = useAuth();
@@ -58,14 +44,14 @@ export default function AdminHome(): React.JSX.Element {
 
     try {
       const res = await sendLocalTestNotification(
-        '⚽ FootMANAGER Test Notification',
+        'FootMANAGER Test Notification',
         'تذكير تجريبي من لوحة المشرف: تم حجز ملعب Oasis اليوم الساعة 18:00',
       );
 
       if (res.success) {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         setTestStatus(t('admin.notifSuccess', 'تم إرسال الإشعار بنجاح!'));
-        toast.show('🔔 تم إرسال الإشعار التجريبي بنجاح عبر الجهاز!', 'success');
+        toast.show(t('admin.notifToast', 'تم إرسال الإشعار التجريبي بنجاح عبر الجهاز'), 'success');
       } else {
         setTestStatus(res.message);
         toast.show(res.message, 'info');
@@ -81,9 +67,9 @@ export default function AdminHome(): React.JSX.Element {
 
   const greeting = user?.name
     ? locale === 'ar'
-      ? `مرحباً المدير ${user.name} 👋`
-      : `Welcome Admin ${user.name} 👋`
-    : t('admin.welcome', 'لوحة تحكم المشرف 👋');
+      ? `مرحباً المدير ${user.name}`
+      : `Welcome Admin ${user.name}`
+    : t('admin.welcome', 'لوحة تحكم المشرف');
 
   const { data: approvalsData } = useAdminApprovalFeed();
   const { data: catalogData } = useTerrainCatalog();
@@ -99,11 +85,8 @@ export default function AdminHome(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScrollView
-        contentContainerStyle={styles.scroll}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Header with Admin Badge */}
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        {/* Header with admin badge */}
         <View style={styles.header}>
           <View style={styles.headerTextWrap}>
             <View style={styles.badgeLine}>
@@ -123,87 +106,54 @@ export default function AdminHome(): React.JSX.Element {
           </Pressable>
         </View>
 
-        {/* Quick KPI Overview Grid */}
+        {/* KPI overview. Only counts the app returns; no total-users endpoint exists, so that tile shows "—". */}
         <View style={styles.kpiGrid}>
-          {/* Pending Approvals */}
-          <Pressable
+          <KpiTile
+            icon={Clock}
+            count={pendingCount}
+            label={t('admin.pendingApprovals', 'طلبات معلقة')}
             onPress={() => router.push('/(admin)/approvals' as never)}
-            style={[styles.kpiCard, { backgroundColor: colors.surface, borderColor: palette.amber + '40' }]}
-          >
-            <View style={[styles.kpiIconBox, { backgroundColor: palette.amber + '18' }]}>
-              <Clock size={20} color={palette.amber} />
-            </View>
-            <Text style={[styles.kpiCount, { color: colors.text }]}>{pendingCount}</Text>
-            <Text style={[styles.kpiLabel, { color: colors.textMuted }]}>
-              {t('admin.pendingApprovals', 'طلبات معلقة')}
-            </Text>
-          </Pressable>
-
-          {/* Registered Users */}
-          <Pressable
+            colors={colors}
+            styles={styles}
+          />
+          <KpiTile
+            icon={Users}
+            count="—"
+            label={t('admin.totalUsers', 'المستخدمين')}
             onPress={() => router.push('/(admin)/users' as never)}
-            style={[styles.kpiCard, { backgroundColor: colors.surface, borderColor: palette.accentBlue + '40' }]}
-          >
-            <View style={[styles.kpiIconBox, { backgroundColor: palette.accentBlue + '18' }]}>
-              <Users size={20} color={palette.accentBlue} />
-            </View>
-            <Text style={[styles.kpiCount, { color: colors.text }]}>
-              {pendingCount > 0 ? `${pendingCount}+` : '—'}
-            </Text>
-            <Text style={[styles.kpiLabel, { color: colors.textMuted }]}>
-              {t('admin.totalUsers', 'المستخدمين')}
-            </Text>
-          </Pressable>
-
-          {/* Fields */}
-          <View style={[styles.kpiCard, { backgroundColor: colors.surface, borderColor: palette.primaryGreen + '40' }]}>
-            <View style={[styles.kpiIconBox, { backgroundColor: palette.primaryGreen + '18' }]}>
-              <MapPin size={20} color={palette.primaryGreen} />
-            </View>
-            <Text style={[styles.kpiCount, { color: colors.text }]}>{stadiumsCount}</Text>
-            <Text style={[styles.kpiLabel, { color: colors.textMuted }]}>
-              {t('admin.totalFields', 'الملاعب')}
-            </Text>
-          </View>
-
-          {/* Tournaments */}
-          <View style={[styles.kpiCard, { backgroundColor: colors.surface, borderColor: palette.navy + '40' }]}>
-            <View style={[styles.kpiIconBox, { backgroundColor: palette.navy + '18' }]}>
-              <Trophy size={20} color={palette.navy} />
-            </View>
-            <Text style={[styles.kpiCount, { color: colors.text }]}>{tournamentsCount}</Text>
-            <Text style={[styles.kpiLabel, { color: colors.textMuted }]}>
-              {t('admin.totalTournaments', 'البطولات')}
-            </Text>
-          </View>
+            colors={colors}
+            styles={styles}
+          />
+          <KpiTile icon={MapPin} count={stadiumsCount} label={t('admin.totalFields', 'الملاعب')} colors={colors} styles={styles} />
+          <KpiTile icon={Trophy} count={tournamentsCount} label={t('admin.totalTournaments', 'البطولات')} colors={colors} styles={styles} />
         </View>
 
-        {/* Dedicated Notification Testing Center */}
-        <Card style={styles.notificationTestCard}>
-          <View style={styles.notifCardHeader}>
-            <View style={[styles.notifIconWrap, { backgroundColor: palette.primaryGreen + '16' }]}>
-              <Bell size={24} color={palette.primaryGreen} />
+        {/* Notification testing */}
+        <Card style={styles.panelCard}>
+          <View style={styles.panelHeader}>
+            <View style={[styles.panelIconWrap, { backgroundColor: colors.primaryMuted }]}>
+              <Bell size={24} color={colors.text} />
             </View>
-            <View style={styles.notifTitleWrap}>
-              <Text style={[styles.notifCardTitle, { color: colors.text }]}>
+            <View style={styles.panelTitleWrap}>
+              <Text style={[styles.panelTitle, { color: colors.text }]}>
                 {t('admin.notificationCenterTitle', 'مركز اختبار الإشعارات')}
               </Text>
-              <Text style={[styles.notifCardSubtitle, { color: colors.textMuted }]}>
+              <Text style={[styles.panelSubtitle, { color: colors.textMuted }]}>
                 {t('admin.notificationCenterDesc', 'إرسال إشعارات فورية عبر Expo Notifications وتأكيد وصولها على جهازك')}
               </Text>
             </View>
           </View>
 
           {testStatus ? (
-            <View style={[styles.statusBanner, { backgroundColor: palette.primaryGreen + '12', borderColor: palette.primaryGreen + '30' }]}>
-              <CheckCircle size={16} color={palette.primaryGreen} />
-              <Text style={[styles.statusBannerText, { color: palette.darkGreen }]}>{testStatus}</Text>
+            <View style={[styles.statusBanner, { backgroundColor: colors.primaryMuted, borderColor: colors.primary }]}>
+              <CheckCircle size={16} color={colors.text} />
+              <Text style={[styles.statusBannerText, { color: colors.text }]}>{testStatus}</Text>
             </View>
           ) : null}
 
           <Button
             title={t('admin.sendTestNotif', 'إرسال إشعار تجريبي (Test Notification)')}
-            leftIcon={<Send size={18} color="#FFFFFF" />}
+            leftIcon={<Send size={18} color={colors.textOnPrimary} />}
             onPress={() => void handleTestNotification()}
             loading={testing}
             disabled={testing}
@@ -212,17 +162,17 @@ export default function AdminHome(): React.JSX.Element {
           />
         </Card>
 
-        {/* Dedicated App Logs & Bugs Inspector Card */}
-        <Card style={[styles.notificationTestCard, { borderColor: palette.accentBlue + '40' }]}>
-          <View style={styles.notifCardHeader}>
-            <View style={[styles.notifIconWrap, { backgroundColor: palette.accentBlue + '16' }]}>
-              <Terminal size={24} color={palette.accentBlue} />
+        {/* Logs and bugs inspector */}
+        <Card style={styles.panelCard}>
+          <View style={styles.panelHeader}>
+            <View style={[styles.panelIconWrap, { backgroundColor: colors.bgMuted }]}>
+              <Terminal size={24} color={colors.text} />
             </View>
-            <View style={styles.notifTitleWrap}>
-              <Text style={[styles.notifCardTitle, { color: colors.text }]}>
+            <View style={styles.panelTitleWrap}>
+              <Text style={[styles.panelTitle, { color: colors.text }]}>
                 سجل أخطاء وعمليات التطبيق (Logs & Bugs)
               </Text>
-              <Text style={[styles.notifCardSubtitle, { color: colors.textMuted }]}>
+              <Text style={[styles.panelSubtitle, { color: colors.textMuted }]}>
                 معاينة جميع أخطاء التطبيق وطلبات الـ API لحظياً وتصديرها للتحليل
               </Text>
             </View>
@@ -237,7 +187,7 @@ export default function AdminHome(): React.JSX.Element {
           />
         </Card>
 
-        {/* Quick Management Actions */}
+        {/* Quick actions */}
         <View style={styles.sectionHeader}>
           <AppText variant="h2" style={{ color: colors.text }}>
             {t('home.quickActions', 'إجراءات سريعة')}
@@ -248,8 +198,11 @@ export default function AdminHome(): React.JSX.Element {
           <Pressable
             onPress={() => router.push('/(admin)/approvals' as never)}
             style={[styles.actionBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            accessibilityRole="button"
           >
-            <FileCheck size={22} color={palette.primaryGreen} />
+            <View style={[styles.actionIconTile, { backgroundColor: colors.primaryMuted }]}>
+              <FileCheck size={22} color={colors.text} />
+            </View>
             <Text style={[styles.actionBtnText, { color: colors.text }]}>
               {t('nav.approvals', 'مراجعة طلبات التسجيل')}
             </Text>
@@ -258,8 +211,11 @@ export default function AdminHome(): React.JSX.Element {
           <Pressable
             onPress={() => router.push('/(admin)/users' as never)}
             style={[styles.actionBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            accessibilityRole="button"
           >
-            <Users size={22} color={palette.accentBlue} />
+            <View style={[styles.actionIconTile, { backgroundColor: colors.primaryMuted }]}>
+              <Users size={22} color={colors.text} />
+            </View>
             <Text style={[styles.actionBtnText, { color: colors.text }]}>
               {t('nav.users', 'إدارة المستخدمين والفرق')}
             </Text>
@@ -272,135 +228,125 @@ export default function AdminHome(): React.JSX.Element {
   );
 }
 
-const styles = StyleSheet.create({
-  scroll: {
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing.lg,
-    gap: spacing.lg,
-    paddingBottom: spacing['4xl'],
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingTop: spacing.xs,
-  },
-  headerTextWrap: {
-    flex: 1,
-    gap: 4,
-  },
-  badgeLine: {
-    alignSelf: 'flex-start',
-    marginBottom: 2,
-  },
-  greetingTitle: {
-    fontSize: 22,
-    fontWeight: '800',
-  },
-  greetingSub: {
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '800',
-  },
-  subtitle: {
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  kpiGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.md,
-  },
-  kpiCard: {
-    width: '47.5%',
-    padding: spacing.md,
-    borderRadius: radius.large,
-    borderWidth: 1.5,
-    gap: 4,
-  },
-  kpiIconBox: {
-    width: 38,
-    height: 38,
-    borderRadius: radius.medium,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 4,
-  },
-  kpiCount: {
-    fontSize: 22,
-    fontWeight: '800',
-  },
-  kpiLabel: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  notificationTestCard: {
-    padding: spacing.lg,
-    borderRadius: radius.large,
-    gap: spacing.md,
-    borderWidth: 1.5,
-    borderColor: palette.primaryGreen + '40',
-  },
-  notifCardHeader: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    alignItems: 'flex-start',
-  },
-  notifIconWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.medium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  notifTitleWrap: {
-    flex: 1,
-    gap: 4,
-  },
-  notifCardTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  notifCardSubtitle: {
-    fontSize: 12,
-    lineHeight: 16,
-  },
-  statusBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    padding: spacing.md,
-    borderRadius: radius.medium,
-    borderWidth: 1,
-  },
-  statusBannerText: {
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: spacing.xs,
-  },
-  actionRow: {
-    gap: spacing.sm,
-  },
-  actionBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.lg,
-    borderRadius: radius.large,
-    borderWidth: 1.5,
-    minHeight: sizes.touchTarget,
-  },
-  actionBtnText: {
-    fontSize: 15,
-    fontWeight: '700',
-  },
-});
+function KpiTile({
+  icon: Icon,
+  count,
+  label,
+  onPress,
+  colors,
+  styles,
+}: {
+  icon: React.ComponentType<{ size?: number; color?: string }>;
+  count: number | string;
+  label: string;
+  onPress?: () => void;
+  colors: ReturnType<typeof useTheme>['colors'];
+  styles: ReturnType<typeof makeStyles>;
+}): React.JSX.Element {
+  const body = (
+    <>
+      <View style={[styles.kpiIconBox, { backgroundColor: colors.primaryMuted }]}>
+        <Icon size={20} color={colors.text} />
+      </View>
+      <Text style={[styles.kpiCount, { color: colors.text }]}>{count}</Text>
+      <Text style={[styles.kpiLabel, { color: colors.textMuted }]}>{label}</Text>
+    </>
+  );
+  if (!onPress) {
+    return <View style={[styles.kpiCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>{body}</View>;
+  }
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={[styles.kpiCard, { backgroundColor: colors.surface, borderColor: colors.border }]}
+    >
+      {body}
+    </Pressable>
+  );
+}
 
+const styles = makeStyles();
+
+function makeStyles() {
+  return StyleSheet.create({
+    scroll: {
+      paddingVertical: spacing.lg,
+      paddingHorizontal: spacing.lg,
+      gap: spacing.lg,
+      paddingBottom: spacing['4xl'],
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingTop: spacing.xs,
+    },
+    headerTextWrap: { flex: 1, gap: 4 },
+    badgeLine: { alignSelf: 'flex-start', marginBottom: 2 },
+    greetingTitle: { fontSize: 22, fontFamily: fontFamily.extrabold },
+    greetingSub: { fontSize: 13, fontFamily: fontFamily.medium },
+
+    kpiGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+    kpiCard: {
+      width: '47.5%',
+      padding: spacing.md,
+      borderRadius: CARD_RADIUS,
+      borderWidth: 1,
+      gap: 4,
+    },
+    kpiIconBox: {
+      width: 38,
+      height: 38,
+      borderRadius: 10,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 4,
+    },
+    kpiCount: { fontSize: 22, fontFamily: fontFamily.extrabold },
+    kpiLabel: { fontSize: 12, fontFamily: fontFamily.semibold },
+
+    panelCard: { padding: spacing.lg, borderRadius: CARD_RADIUS, gap: spacing.md },
+    panelHeader: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
+    panelIconWrap: {
+      width: 48,
+      height: 48,
+      borderRadius: CARD_RADIUS,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    panelTitleWrap: { flex: 1, gap: 4 },
+    panelTitle: { fontSize: 16, fontFamily: fontFamily.extrabold },
+    panelSubtitle: { fontSize: 12, lineHeight: 16 },
+    statusBanner: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      padding: spacing.md,
+      borderRadius: CARD_RADIUS,
+      borderWidth: 1,
+    },
+    statusBannerText: { fontSize: 13, fontFamily: fontFamily.bold },
+
+    sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.xs },
+    actionRow: { gap: spacing.sm },
+    actionBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      padding: spacing.md,
+      borderRadius: CARD_RADIUS,
+      borderWidth: 1,
+      minHeight: sizes.touchTarget,
+    },
+    actionIconTile: {
+      width: 40,
+      height: 40,
+      borderRadius: 10,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    actionBtnText: { flex: 1, fontSize: 15, fontFamily: fontFamily.bold },
+  });
+}

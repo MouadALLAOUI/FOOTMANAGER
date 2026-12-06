@@ -10,7 +10,7 @@ import {
   Trophy,
   Users,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 
 import { getApiErrorMessage } from '@/api/errors';
 import {
@@ -34,7 +34,6 @@ import { Card } from '@/components/ui/Card';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Screen } from '@/components/ui/Screen';
-import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
 import { ResultEntryModal } from '@/components/tournament/ResultEntryModal';
@@ -341,8 +340,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
   if (detailQuery.isLoading) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('tournament.detail', 'Tournament details')} showBack />
-        <View style={styles.skeletonWrap}>
+                <View style={styles.skeletonWrap}>
           <Skeleton height={180} radiusValue={16} />
           <Skeleton height={120} radiusValue={16} />
           <Skeleton height={160} radiusValue={16} />
@@ -354,8 +352,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
   if (!tournament) {
     return (
       <Screen padded={false}>
-        <ScreenHeader title={t('tournament.detail', 'Tournament details')} showBack />
-        <ErrorState
+                <ErrorState
           message={detailQuery.error ? getApiErrorMessage(detailQuery.error, t('tournaments.loadFailed', 'Could not load tournament')) : t('tournament.notFound', 'Tournament not found')}
           onRetry={() => void detailQuery.refetch()}
         />
@@ -376,9 +373,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader title={tournament.name ?? t('tournament.detail', 'Tournament details')} showBack />
-
-      <View style={[styles.tabRow, { backgroundColor: colors.bgMuted }]}>
+            <View style={[styles.tabRow, { backgroundColor: colors.bgMuted }]}>
         {tabs.map((tab) => {
           const active = tab.key === activeTab;
           return (
@@ -389,7 +384,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
               accessibilityState={{ selected: active }}
               style={[styles.tabButton, { backgroundColor: active ? colors.surface : 'transparent' }]}
             >
-              <AppText variant="captionBold" style={{ color: active ? colors.primary : colors.textMuted }}>
+              <AppText variant="captionBold" style={{ color: active ? colors.text : colors.textMuted }}>
                 {tab.label}
               </AppText>
             </Pressable>
@@ -425,9 +420,9 @@ export default function TournamentDetailScreen(): React.JSX.Element {
             ) : null}
 
             <View style={styles.statsGrid}>
-              <StatTile icon={<Users size={18} color={colors.primary} />} label={t('tournaments.stats.registered', 'Teams')} value={stats?.registered_teams ?? 0} />
+              <StatTile icon={<Users size={18} color={colors.text} />} label={t('tournaments.stats.registered', 'Teams')} value={stats?.registered_teams ?? 0} />
               <StatTile icon={<Users size={18} color={colors.amber} />} label={t('tournaments.stats.pending', 'Pending')} value={stats?.pending_registrations ?? 0} />
-              <StatTile icon={<Swords size={18} color={colors.primary} />} label={t('tournaments.stats.fixtures', 'Fixtures')} value={stats?.fixtures ?? 0} />
+              <StatTile icon={<Swords size={18} color={colors.text} />} label={t('tournaments.stats.fixtures', 'Fixtures')} value={stats?.fixtures ?? 0} />
               <StatTile icon={<Crown size={18} color={colors.amber} />} label={t('tournaments.stats.finished', 'Finished')} value={stats?.finished_matches ?? 0} />
             </View>
 
@@ -444,27 +439,27 @@ export default function TournamentDetailScreen(): React.JSX.Element {
               <View style={styles.infoBlock}>
                 {tournament.stadium ? (
                   <View style={styles.infoRow}>
-                    <MapPin size={18} color={colors.primary} />
+                    <MapPin size={18} color={colors.text} />
                     <AppText variant="body" style={styles.infoText}>{tournament.stadium.name}</AppText>
                   </View>
                 ) : null}
                 {tournament.location ? (
                   <View style={styles.infoRow}>
-                    <MapPin size={18} color={colors.primary} />
+                    <MapPin size={18} color={colors.text} />
                     <AppText variant="body" style={styles.infoText}>{tournament.location}</AppText>
                   </View>
                 ) : null}
                 <View style={styles.infoRow}>
-                  <CalendarDays size={18} color={colors.primary} />
+                  <CalendarDays size={18} color={colors.text} />
                   <AppText variant="body" style={styles.infoText}>
                     {tournament.start_date
                       ? `${formatDate(tournament.start_date, { day: 'numeric', month: 'short', year: 'numeric' })} – ${tournament.end_date ? formatDate(tournament.end_date, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}`
                       : '—'}
                   </AppText>
                 </View>
-                {tournament.organizer ? (
+                {tournament.organizer?.name ? (
                   <View style={styles.infoRow}>
-                    <Users size={18} color={colors.primary} />
+                    <Users size={18} color={colors.text} />
                     <AppText variant="body" style={styles.infoText}>{tournament.organizer.name}</AppText>
                   </View>
                 ) : null}
@@ -616,7 +611,7 @@ function FixturesView({
             onPress={() => setView('fixtures')}
             style={[styles.segButton, { backgroundColor: view === 'fixtures' ? colors.surface : 'transparent' }]}
           >
-            <AppText variant="captionBold" style={{ color: view === 'fixtures' ? colors.primary : colors.textMuted }}>
+            <AppText variant="captionBold" style={{ color: view === 'fixtures' ? colors.text : colors.textMuted }}>
               {t('tournaments.tab.fixtures', 'Fixtures')}
             </AppText>
           </Pressable>
@@ -624,7 +619,7 @@ function FixturesView({
             onPress={() => setView('standings')}
             style={[styles.segButton, { backgroundColor: view === 'standings' ? colors.surface : 'transparent' }]}
           >
-            <AppText variant="captionBold" style={{ color: view === 'standings' ? colors.primary : colors.textMuted }}>
+            <AppText variant="captionBold" style={{ color: view === 'standings' ? colors.text : colors.textMuted }}>
               {t('tournaments.tab.standings', 'Standings')}
             </AppText>
           </Pressable>

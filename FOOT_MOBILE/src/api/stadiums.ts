@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { get } from '@/api/client';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { get, post } from '@/api/client';
 import { q, type QueryParams } from '@/api/query-keys';
 
 export interface StadiumApiItem {
@@ -24,7 +24,7 @@ export interface StadiumApiItem {
   supports_tournaments?: boolean;
   google_maps_url?: string | null;
   cover_image_url?: string | null;
-  images?: string[];
+  images?: (string | { image_url?: string | null })[];
   facilities?: string[];
   distance?: number | null;
 }
@@ -51,12 +51,12 @@ export interface StadiumDetailResponse {
       name?: string;
       phone?: string;
     };
-    schedules?: Array<{
+    schedules?: {
       day_of_week: number;
       start_time: string;
       end_time: string;
       is_open: boolean;
-    }>;
+    }[];
   };
 }
 
@@ -71,6 +71,10 @@ export interface BackendSlotItem {
     status?: string;
     manager?: { id: number; name: string } | null;
     team?: { id: number; name: string } | null;
+  } | null;
+  fixture?: {
+    home_team?: { id: number; name: string } | null;
+    away_team?: { id: number; name: string } | null;
   } | null;
   closure?: {
     id: number | null;
@@ -143,5 +147,42 @@ export function useStadiumSlots(id: number | string | undefined, date: string) {
     queryFn: () => getStadiumSlots(id!, date),
     enabled: !!id && !!date,
     staleTime: 60 * 1000,
+  });
+}
+
+// Filters the backend list supports (app/Domains/Stadium/Queries/StadiumQuery.php).
+export interface PitchListParams {
+  q?: string;
+  city?: string;
+  type?: string;
+  player_format?: string;
+  coverage?: 'covered' | 'outdoor';
+  per_page?: number;
+}
+
+export interface BookingConfirmPayload {
+  terrain_id: number;
+  booking_type: 'match' | 'training' | 'private';
+  booking_date: string;
+  start_time: string;
+  end_time: string;
+  notes?: string;
+}
+
+export interface BookingConfirmResponse {
+  data: { id: number; booking_date?: string; start_time?: string; end_time?: string; status?: string };
+}
+
+// Signed-in booking. Only approved managers with a team can create one (backend policy).
+export function useConfirmBooking() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: BookingConfirmPayload) =>
+      post<BookingConfirmResponse>('/v1/bookings/confirm', payload),
+    // Also after a failure: a conflict means the shown availability is out of date.
+    onSettled: (_data, _error, payload) => {
+      void queryClient.invalidateQueries({ queryKey: ['terrains', 'slots', String(payload.terrain_id)] });
+      void queryClient.invalidateQueries({ queryKey: ['manager'] });
+    },
   });
 }

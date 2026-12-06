@@ -2,41 +2,29 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Image,
-  ImageSourcePropType,
   Modal,
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
-  Bell,
-  Camera,
   Check,
   ChevronDown,
-  ChevronLeft,
   Search,
   UserPlus,
   X,
-} from 'lucide-react-native';
+} from '@/components/icons';
 import Svg, { Rect, Line, Circle } from 'react-native-svg';
 
 import { useCreatePlayer } from '@/api/managerTeam';
-import { useUnreadNotificationCount } from '@/api/notifications';
 import { get, post } from '@/api/client';
-
-// ── Fallback Reference Avatars ──
-const REF_AVATARS: Record<number, ImageSourcePropType> = {
-  1: require('../../../assets/ref-player-avatar-1.png'),
-  2: require('../../../assets/ref-player-avatar-2.png'),
-  3: require('../../../assets/ref-player-avatar-3.png'),
-};
+import { Avatar } from '@/components/ui/Avatar';
 
 // ── Football Pitch Tactics Icon ──
 function PitchIcon({ size = 20, color = '#101418' }: { size?: number; color?: string }) {
@@ -51,61 +39,31 @@ function PitchIcon({ size = 20, color = '#101418' }: { size?: number; color?: st
 
 // ── Supported Position Definitions ──
 const POSITION_OPTIONS = [
-  { key: 'forward', label: 'مهاجم (Forward)', icon: '⚽' },
-  { key: 'midfielder', label: 'وسط (Midfielder)', icon: '🥅' },
-  { key: 'defender', label: 'مدافع (Defender)', icon: '🛡️' },
-  { key: 'goalkeeper', label: 'حارس مرمى (Goalkeeper)', icon: '🧤' },
+  { key: 'forward', label: 'مهاجم (Forward)' },
+  { key: 'midfielder', label: 'وسط (Midfielder)' },
+  { key: 'defender', label: 'مدافع (Defender)' },
+  { key: 'goalkeeper', label: 'حارس مرمى (Goalkeeper)' },
 ];
 
 interface PlayerSuggestion {
   id: number;
   user_id?: number;
   name: string;
-  label?: string;
   position?: string;
   avatar_url?: string | null;
-  avatarSource?: ImageSourcePropType;
 }
-
-// ── Default Benchmark Suggestions ──
-const DEFAULT_SUGGESTIONS: PlayerSuggestion[] = [
-  {
-    id: 1,
-    name: 'أحمد العكري',
-    label: 'مسجل في AJI NQSSRO',
-    position: 'forward',
-    avatarSource: REF_AVATARS[1],
-  },
-  {
-    id: 2,
-    name: 'أحمد القاسمي',
-    label: 'مسجل في AJI NQSSRO',
-    position: 'midfielder',
-    avatarSource: REF_AVATARS[2],
-  },
-  {
-    id: 3,
-    name: 'أحمد الزهراني',
-    label: 'مسجل في AJI NQSSRO',
-    position: 'defender',
-    avatarSource: REF_AVATARS[3],
-  },
-];
 
 export default function AddPlayerScreen(): React.JSX.Element {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const createPlayerMutation = useCreatePlayer();
-  const { data: notifData } = useUnreadNotificationCount();
 
-  // Form State (Initialized to match Reference A demonstration)
-  const [searchQuery, setSearchQuery] = useState('أحمد');
-  const [selectedPlayer, setSelectedPlayer] = useState<PlayerSuggestion | null>(DEFAULT_SUGGESTIONS[0]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedPlayer, setSelectedPlayer] = useState<PlayerSuggestion | null>(null);
   const [selectedPosition, setSelectedPosition] = useState<string>('');
   const [showPositionPicker, setShowPositionPicker] = useState(false);
   const [loadingSearch, setLoadingSearch] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [suggestions, setSuggestions] = useState<PlayerSuggestion[]>(DEFAULT_SUGGESTIONS);
+  const [suggestions, setSuggestions] = useState<PlayerSuggestion[]>([]);
 
   // ── Autocomplete Search API ──
   const searchRegisteredPlayers = useCallback(async (query: string) => {
@@ -132,30 +90,18 @@ export default function AddPlayerScreen(): React.JSX.Element {
         params: { search: query.trim() },
       });
 
-      if (res?.players && res.players.length > 0) {
-        const mapped = res.players.slice(0, 5).map((p, idx) => ({
+      setSuggestions(
+        (res?.players ?? []).slice(0, 5).map((p) => ({
           id: p.id,
           user_id: p.user?.id || p.user_id,
           name: p.user?.name || `لاعب ${p.id}`,
-          label: 'مسجل في AJI NQSSRO',
-          position: p.position || 'midfielder',
+          position: p.position,
           avatar_url: p.user?.avatar_url,
-          avatarSource: REF_AVATARS[(idx % 3) + 1],
-        }));
-        setSuggestions(mapped);
-      } else {
-        // Fallback filter over default benchmark
-        const filtered = DEFAULT_SUGGESTIONS.filter((p) =>
-          p.name.toLowerCase().includes(query.toLowerCase())
-        );
-        setSuggestions(filtered);
-      }
-    } catch {
-      // Offline fallback
-      const filtered = DEFAULT_SUGGESTIONS.filter((p) =>
-        p.name.toLowerCase().includes(query.toLowerCase())
+        })),
       );
-      setSuggestions(filtered);
+    } catch {
+      // Search is optional: the typed name can still be added.
+      setSuggestions([]);
     } finally {
       setLoadingSearch(false);
     }
@@ -164,9 +110,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
   // Debounced search trigger
   useEffect(() => {
     const handler = setTimeout(() => {
-      if (searchQuery.trim().length >= 1) {
-        void searchRegisteredPlayers(searchQuery);
-      }
+      void searchRegisteredPlayers(searchQuery);
     }, 300);
     return () => clearTimeout(handler);
   }, [searchQuery, searchRegisteredPlayers]);
@@ -203,18 +147,10 @@ export default function AddPlayerScreen(): React.JSX.Element {
     try {
       // 1. If player has user_id, use team membership add
       if (selectedPlayer?.user_id) {
-        try {
-          await post('/manager/team-members', {
-            user_id: selectedPlayer.user_id,
-            position: selectedPosition,
-          });
-        } catch {
-          // fallback to createPlayer mutation
-          await createPlayerMutation.mutateAsync({
-            name: finalName,
-            position: selectedPosition,
-          });
-        }
+        await post('/manager/team-members', {
+          user_id: selectedPlayer.user_id,
+          position: selectedPosition,
+        });
       } else {
         // 2. Add squad player via managerTeam mutation
         await createPlayerMutation.mutateAsync({
@@ -241,81 +177,21 @@ export default function AddPlayerScreen(): React.JSX.Element {
     }
   };
 
-  const unreadCount = notifData?.unread_count ?? 3;
 
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
 
-      {/* Background Stadium Atmosphere */}
-      <Image
-        source={require('../../../assets/role-selection-bg.png')}
-        style={styles.bgImage}
-        resizeMode="cover"
-      />
-
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingTop: insets.top + 6, paddingBottom: 40 },
+          { paddingTop: 6, paddingBottom: 40 },
         ]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {/* ─── A. Header ─── */}
-        <View style={styles.headerRow}>
-          {/* Left: Notification Bell with Badge */}
-          <Pressable
-            onPress={() => router.push('/(manager)/notifications')}
-            style={({ pressed }) => [styles.notificationBtn, pressed && styles.btnPressed]}
-          >
-            <Bell size={22} color="#0B192C" />
-            {unreadCount > 0 && (
-              <View style={styles.notifBadge}>
-                <Text style={styles.notifBadgeText}>{unreadCount}</Text>
-              </View>
-            )}
-          </Pressable>
-
-          {/* Center: Brand Logo */}
-          <View style={styles.brandCenter}>
-            <Image
-              source={require('../../../assets/role-header-logo.png')}
-              style={styles.brandLogo}
-              resizeMode="contain"
-            />
-            <Text style={styles.brandTitle}>AJI NQSSRO</Text>
-          </View>
-
-          {/* Right: Greeting & Manager Avatar */}
-          <Pressable
-            onPress={() => router.push('/(manager)/profile')}
-            style={({ pressed }) => [styles.managerProfileRow, pressed && styles.btnPressed]}
-          >
-            <View style={styles.managerGreetingTexts}>
-              <Text style={styles.greetingTitle}>مرحبا بك</Text>
-              <Text style={styles.managerRoleTitle}>مسيّر الفريق</Text>
-            </View>
-            <View style={styles.coachAvatarWrap}>
-              <Image
-                source={require('../../../assets/dashboard-coach-avatar.png')}
-                style={styles.coachAvatarImg}
-                resizeMode="cover"
-              />
-            </View>
-          </Pressable>
-        </View>
-
         {/* ─── B. Page Title Block ─── */}
         <View style={styles.titleBlock}>
-          {/* Circular Back Button (Left) */}
-          <Pressable
-            onPress={() => router.back()}
-            style={({ pressed }) => [styles.backBtnCircle, pressed && styles.btnPressed]}
-          >
-            <ChevronLeft size={22} color="#0B192C" strokeWidth={2.5} />
-          </Pressable>
-
           {/* Title & Subtitle (Center / Right) */}
           <View style={styles.titleTextsCol}>
             <View style={styles.titleRow}>
@@ -349,7 +225,10 @@ export default function AddPlayerScreen(): React.JSX.Element {
               placeholder="اكتب اسم اللاعب..."
               placeholderTextColor="#94A3B8"
               value={searchQuery}
-              onChangeText={setSearchQuery}
+              onChangeText={(text) => {
+                setSearchQuery(text);
+                setSelectedPlayer(null);
+              }}
               textAlign="right"
             />
 
@@ -395,56 +274,19 @@ export default function AddPlayerScreen(): React.JSX.Element {
                         {item.name}
                       </Text>
                       <Text style={styles.suggestionSubtitle}>
-                        {item.label || 'مسجل في AJI NQSSRO'}
+                        مسجل في AJI NQSSRO
                       </Text>
                     </View>
 
                     {/* Right: Avatar */}
                     <View style={styles.suggestionAvatarWrap}>
-                      <Image
-                        source={
-                          item.avatar_url
-                            ? { uri: item.avatar_url }
-                            : item.avatarSource || REF_AVATARS[1]
-                        }
-                        style={styles.suggestionAvatarImg}
-                        resizeMode="cover"
-                      />
+                      <Avatar uri={item.avatar_url} name={item.name} size="md" />
                     </View>
                   </Pressable>
                 );
               })}
             </View>
           )}
-        </View>
-
-        {/* ─── D. Card 2: Player Photo ─── */}
-        <View style={styles.cardContainer}>
-          <Text style={styles.fieldLabel}>
-            <Text style={styles.asterisk}>* </Text>صورة اللاعب
-          </Text>
-
-          <View style={styles.photoContainer}>
-            <View style={styles.largeAvatarCircle}>
-              {selectedPlayer?.avatarSource ? (
-                <Image
-                  source={selectedPlayer.avatarSource}
-                  style={styles.largeAvatarImg}
-                  resizeMode="cover"
-                />
-              ) : (
-                <View style={styles.neutralSilhouette}>
-                  <View style={styles.silhouetteHead} />
-                  <View style={styles.silhouetteBody} />
-                </View>
-              )}
-
-              {/* Camera Badge Overlay */}
-              <View style={styles.cameraOverlayBadge}>
-                <Camera size={16} color="#FFFFFF" />
-              </View>
-            </View>
-          </View>
         </View>
 
         {/* ─── E. Card 3: Position Selector ─── */}
@@ -533,7 +375,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
                           isSelected && styles.pickerOptionTextActive,
                         ]}
                       >
-                        {pos.icon} {pos.label}
+                        {pos.label}
                       </Text>
                     </View>
                   </Pressable>
@@ -553,110 +395,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F2F4F5',
   },
-  bgImage: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    width: '100%',
-    height: '100%',
-    opacity: 0.25,
-  },
   scrollContent: {
     paddingHorizontal: 16,
   },
 
   // ── A. Header ──
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 6,
-    marginBottom: 8,
-  },
-  notificationBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  notifBadge: {
-    position: 'absolute',
-    top: 6,
-    right: 6,
-    backgroundColor: '#EF4444',
-    borderRadius: 8,
-    minWidth: 16,
-    height: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 3,
-  },
-  notifBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 9,
-    fontWeight: '800',
-  },
-  brandCenter: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  brandLogo: {
-    width: 32,
-    height: 32,
-  },
-  brandTitle: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#0B192C',
-    marginTop: 2,
-    letterSpacing: 0.5,
-  },
-  managerProfileRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  managerGreetingTexts: {
-    alignItems: 'flex-end',
-  },
-  greetingTitle: {
-    fontSize: 11,
-    fontWeight: '500',
-    color: '#64748B',
-    textAlign: 'right',
-  },
-  managerRoleTitle: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#0B192C',
-    textAlign: 'right',
-  },
-  coachAvatarWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#ECFDF5',
-    borderWidth: 2,
-    borderColor: '#A8FF24',
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  coachAvatarImg: {
-    width: '100%',
-    height: '100%',
-  },
 
   // ── B. Page Title Block ──
   titleBlock: {
@@ -664,21 +407,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 12,
-  },
-  backBtnCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
   },
   titleTextsCol: {
     alignItems: 'flex-end',
@@ -802,70 +530,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: '#ECFDF5',
   },
-  suggestionAvatarImg: {
-    width: '100%',
-    height: '100%',
-  },
 
   // ── D. Player Photo Card ──
-  photoContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 16,
-  },
-  largeAvatarCircle: {
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    borderWidth: 2.5,
-    borderColor: '#A8FF24',
-    backgroundColor: '#F2F4F5',
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-    overflow: 'visible',
-  },
-  largeAvatarImg: {
-    width: 135,
-    height: 135,
-    borderRadius: 67.5,
-  },
-  neutralSilhouette: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  silhouetteHead: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#CBD5E1',
-    marginBottom: 4,
-  },
-  silhouetteBody: {
-    width: 72,
-    height: 36,
-    borderTopLeftRadius: 36,
-    borderTopRightRadius: 36,
-    backgroundColor: '#CBD5E1',
-  },
-  cameraOverlayBadge: {
-    position: 'absolute',
-    bottom: 2,
-    right: 6,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#00875A',
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 3,
-    elevation: 3,
-  },
 
   // ── E. Position Selector ──
   positionSelectorBox: {

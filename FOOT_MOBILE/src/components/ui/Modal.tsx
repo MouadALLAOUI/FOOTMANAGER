@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Modal as RNModal, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Modal as RNModal, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';

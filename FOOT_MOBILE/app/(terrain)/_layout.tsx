@@ -1,22 +1,33 @@
 import React, { useEffect } from 'react';
-import { Tabs } from 'expo-router';
-import { Home, Calendar, MapPin, User } from 'lucide-react-native';
+import { Stack, useSegments } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { useI18n } from '@/i18n/I18nProvider';
-import { baseTabScreenOptions } from '@/navigation/tabOptions';
-import { useTheme } from '@/theme/ThemeProvider';
-import { roleAccents } from '@/theme/colors';
+import { AjiNqssroTabBar } from '@/components/navigation/AjiNqssroTabBar';
+import { TabShellContext } from '@/components/shell/TabShellContext';
 import { persistentStorage } from '@/services/storage/persistent-storage';
 import { post } from '@/api/client';
 import { q } from '@/api/query-keys';
 import { useAuth } from '@/auth/AuthProvider';
 
+// Pitch owner tabs that get the bottom bar. The global header is rendered by the root layout.
+// Detail pages (bookings/[id], fields/[id], settings, notifications) keep their own back navigation.
+const TAB_CONFIG: Record<string, { key: string }> = {
+  '': { key: 'home' },
+  bookings: { key: 'bookings' },
+  fields: { key: 'fields' },
+  profile: { key: 'profile' },
+};
+
 export default function TerrainLayout(): React.JSX.Element {
-  const { t } = useI18n();
-  const { colors } = useTheme();
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const segments = useSegments();
+
+  // segments look like ['(terrain)', 'fields']; the screen name follows the group.
+  const rawScreen: string = segments[1] ?? '';
+  const screen = rawScreen === 'index' ? '' : rawScreen;
+  const tab = segments.length <= 2 ? TAB_CONFIG[screen] : undefined;
 
   // On entry to the approved owner dashboard, sync any pending stadium/bookings from onboarding
   useEffect(() => {
@@ -66,25 +77,19 @@ export default function TerrainLayout(): React.JSX.Element {
   }, [user?.id, user?.phone, queryClient]);
 
   return (
-    <Tabs screenOptions={baseTabScreenOptions(colors, roleAccents.terrain_owner)}>
-      <Tabs.Screen
-        name="index"
-        options={{ title: t('nav.home', 'الرئيسية'), tabBarIcon: ({ color, size }) => <Home size={size} color={color} /> }}
-      />
-      <Tabs.Screen
-        name="bookings"
-        options={{ title: t('nav.bookings', 'الحجوزات'), tabBarIcon: ({ color, size }) => <Calendar size={size} color={color} /> }}
-      />
-      <Tabs.Screen
-        name="fields"
-        options={{ title: t('nav.fields', 'الملاعب'), tabBarIcon: ({ color, size }) => <MapPin size={size} color={color} /> }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{ title: t('nav.profile', 'حسابي'), tabBarIcon: ({ color, size }) => <User size={size} color={color} /> }}
-      />
-      <Tabs.Screen name="settings" options={{ href: null }} />
-      <Tabs.Screen name="notifications" options={{ href: null }} />
-    </Tabs>
+    <View style={styles.shell}>
+      <TabShellContext.Provider value={Boolean(tab)}>
+        <View style={styles.content}>
+          <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+        </View>
+      </TabShellContext.Provider>
+      {tab ? <AjiNqssroTabBar mode="terrain" activeTab={tab.key} /> : null}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  shell: { flex: 1 },
+  header: {},
+  content: { flex: 1 },
+});

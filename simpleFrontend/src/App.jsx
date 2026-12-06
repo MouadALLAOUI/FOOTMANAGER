@@ -9,6 +9,7 @@ import MaintenanceGate from './components/system/MaintenanceGate'
 import PageMaintenanceGate from './components/system/PageMaintenanceGate'
 import ActivityLockBanner from './components/system/ActivityLockBanner'
 import PageSkeleton from './components/system/PageSkeleton'
+import CanonicalUrl from './components/system/CanonicalUrl'
 import { ThemeProvider } from './context/ThemeContext'
 import { ProfileModalProvider } from './components/profile/ProfileModalContext'
 import { AppConfirmProvider } from './components/ui/AppConfirm'
@@ -71,6 +72,7 @@ function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
+      <CanonicalUrl />
       <AppConfirmProvider>
       <Suspense fallback={<RouteFallback />}>
         <ErrorBoundary>

@@ -343,6 +343,7 @@ class TournamentResultService
                 'status' => $status,
                 'current_period' => isset($data['current_period']) ? (string) $data['current_period'] : ($status === MatchStatus::Finished ? 'full_time' : $match->current_period),
                 'second_half_started_at' => $status === MatchStatus::SecondHalf && ! $match->second_half_started_at ? now() : $match->second_half_started_at,
+                'clock_paused_at' => $status === $match->status ? $match->clock_paused_at : null,
                 'ended_at' => $status === MatchStatus::Finished ? ($match->ended_at ?? now()) : null,
             ])->save();
 
@@ -433,12 +434,54 @@ class TournamentResultService
             $match->current_period = 'second_half';
             $match->current_minute = $match->current_minute ?: 0;
             $match->second_half_started_at = now();
+            $match->clock_paused_at = null;
             $match->status = MatchStatus::SecondHalf;
             $match->save();
 
             $this->audit($match, $fixture, 'second_half_started', $userId, [
                 'status' => MatchStatus::SecondHalf->value,
             ]);
+
+            return $fixture->fresh(['round', 'group', 'homeTeam', 'awayTeam', 'match']);
+        });
+    }
+
+    /**
+     * Stop or restart the clock of the running half, or set its added minutes.
+     * Restarting moves the half's start forward by the time stood still, so every
+     * reader of the start time keeps showing the right minute.
+     *
+     * @param  array{paused?: bool, added_minutes?: int}  $data
+     */
+    public function updateClock(Fixture $fixture, array $data, int $userId): Fixture
+    {
+        return DB::transaction(function () use ($fixture, $data, $userId) {
+            $match = $fixture->match()->lockForUpdate()->first();
+
+            $half = match ($match?->status) {
+                MatchStatus::Kickoff, MatchStatus::FirstHalf => 'first',
+                MatchStatus::SecondHalf => 'second',
+                default => throw new DomainException('ساعة المباراة تعمل أثناء الشوط فقط'),
+            };
+
+            if (array_key_exists('paused', $data)) {
+                if ($data['paused']) {
+                    $match->clock_paused_at ??= now();
+                } elseif ($match->clock_paused_at) {
+                    $stood = (int) max(0, now()->getTimestamp() - $match->clock_paused_at->getTimestamp());
+                    $column = $half === 'second' ? 'second_half_started_at' : 'kicked_off_at';
+                    $match->{$column} = $match->{$column}?->copy()->addSeconds($stood);
+                    $match->clock_paused_at = null;
+                }
+            }
+
+            if (array_key_exists('added_minutes', $data)) {
+                $match->{"{$half}_half_added_minutes"} = (int) $data['added_minutes'];
+            }
+
+            $match->save();
+
+            $this->audit($match, $fixture, 'match_clock_updated', $userId, $data);
 
             return $fixture->fresh(['round', 'group', 'homeTeam', 'awayTeam', 'match']);
         });

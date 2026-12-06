@@ -1063,6 +1063,8 @@ class TournamentBracketService
             ->where('competition_id', $tournament->competition_id)
             ->where('season_id', $tournament->season_id)
             ->where('stage', '!=', RoundStage::Group)
+            // The third-place match feeds nothing: left in, its single fixture reads as an odd round and wipes the final.
+            ->where('stage', '!=', RoundStage::ThirdPlace)
             ->orderBy('order_index')
             ->get()
             ->values();

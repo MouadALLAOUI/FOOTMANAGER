@@ -11,6 +11,8 @@ class TerrainOwnerProfileController extends Controller
 {
     public function show(int $ownerId): JsonResponse
     {
+        abort_unless(request()->user('sanctum') !== null, 403, 'سجّل الدخول لعرض هذه الصفحة');
+
         $owner = User::where('id', $ownerId)
             ->where('role', 'terrain_owner')
             ->where('status', 'approved')

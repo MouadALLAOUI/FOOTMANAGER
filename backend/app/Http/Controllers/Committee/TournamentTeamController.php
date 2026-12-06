@@ -114,6 +114,7 @@ class TournamentTeamController extends Controller
                 'team_id' => $team->id,
                 'status' => TournamentTeam::STATUS_REGISTERED,
                 'payment_status' => $this->registrationService->initialPaymentStatus($tournament),
+                'contact_phone' => $request->validated('manager_phone'),
             ]);
 
             $this->checkAndCloseIfFull($tournament);
@@ -172,12 +173,21 @@ class TournamentTeamController extends Controller
 
         // After the first settled result only identity edits (name/logo/photo) are allowed.
         if ($tournament->hasSettledResult()) {
-            $data = array_intersect_key($data, array_flip(['name', 'logo', 'remove_logo', 'logo_preset_id', 'photo', 'remove_photo']));
+            $data = array_intersect_key($data, array_flip(['manager_phone', 'name', 'logo', 'remove_logo', 'logo_preset_id', 'photo', 'remove_photo']));
         }
 
         if (isset($data['name'])) {
             $data['name'] = trim($data['name']);
             $this->assertUniqueTeamNames($tournament, [$data['name']], $team->id);
+        }
+
+        // the phone belongs to the registration, not to the team's public record
+        if (array_key_exists('manager_phone', $data)) {
+            TournamentTeam::query()
+                ->where('tournament_id', $tournament->id)
+                ->where('team_id', $team->id)
+                ->update(['contact_phone' => $data['manager_phone']]);
+            unset($data['manager_phone']);
         }
 
         $logoFile = $data['logo'] ?? null;

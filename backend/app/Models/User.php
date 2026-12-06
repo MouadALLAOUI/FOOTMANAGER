@@ -99,6 +99,7 @@ class User extends Authenticatable
             'activity_locked' => 'boolean',
             'activity_locked_at' => 'datetime',
             'onboarding_completed_at' => 'datetime',
+            'accepts_tournament_invitations' => 'boolean',
         ];
     }
 

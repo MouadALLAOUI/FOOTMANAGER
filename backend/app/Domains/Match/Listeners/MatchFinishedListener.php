@@ -10,6 +10,7 @@ use App\Domains\Match\Services\PlayerPerformanceService;
 use App\Domains\Player\Models\Player;
 use App\Domains\Shared\Support\PublicCache;
 use App\Domains\Shared\Support\TeamCache;
+use App\Domains\Social\Services\TeamFollowerNotifier;
 use App\Domains\Team\Models\Team;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -82,6 +83,8 @@ class MatchFinishedListener implements ShouldQueue
     {
         $teamIds = array_unique([$match->home_team_id, $match->away_team_id]);
 
+        $told = [];
+
         foreach ($teamIds as $teamId) {
             if (! $teamId) {
                 continue;
@@ -95,9 +98,22 @@ class MatchFinishedListener implements ShouldQueue
             User::query()
                 ->whereIn('id', $userIds)
                 ->get()
-                ->each(function (User $user) use ($match, $teamId) {
+                ->each(function (User $user) use ($match, $teamId, &$told) {
+                    $told[] = (int) $user->id;
                     $user->notify(new MatchFinishedNotification($match, (int) $teamId));
                 });
         }
+
+        // People who follow either team hear the final score, once each.
+        TeamFollowerNotifier::notify(
+            $teamIds,
+            $told,
+            'followed_team_finished',
+            'انتهت مباراة فريقك',
+            TeamFollowerNotifier::fixture($match->home_team_id, $match->away_team_id)
+                .' ('.$match->home_score.' - '.$match->away_score.')',
+            ['match_id' => $match->id],
+            "/matches/details/{$match->id}",
+        );
     }
 }

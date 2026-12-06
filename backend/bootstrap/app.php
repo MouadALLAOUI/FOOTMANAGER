@@ -54,6 +54,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => EnsureIsAdmin::class,
             'admin.access' => EnsureAdminAccess::class,
+            'admin.audit' => \App\Http\Middleware\RecordAdminAudit::class,
             'permission' => EnsurePermission::class,
             'manager.approved' => EnsureManagerApproved::class,
             'committee.approved' => EnsureCommitteeApproved::class,

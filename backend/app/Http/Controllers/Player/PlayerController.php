@@ -316,8 +316,24 @@ class PlayerController extends Controller
             return response()->json(['message' => 'هذه الدعوة لم تعد متاحة'], 400);
         }
 
+        if ($application->expires_at && $application->expires_at->isPast()) {
+            return response()->json(['message' => 'انتهت مهلة الرد على هذه الدعوة'], 409);
+        }
+
         if ($validated['action'] === 'decline') {
-            $application->update(['status' => 'declined']);
+            $application->update(['status' => 'declined', 'responded_at' => now(), 'viewed_at' => $application->viewed_at ?? now()]);
+            $application->loadMissing('matchRequest.hostTeam');
+
+            if ($application->matchRequest?->hostTeam?->manager_id) {
+                NotificationService::push(
+                    (int) $application->matchRequest->hostTeam->manager_id,
+                    'player_invite_declined',
+                    'اللاعب اعتذر عن الدعوة',
+                    "اللاعب {$user->name} اعتذر عن دعوة مباراتك",
+                    ['match_request_id' => $application->match_request_id, 'invitation_id' => $application->id, 'invitation_kind' => 'player_match'],
+                    "/invitations/matches/{$application->match_request_id}",
+                );
+            }
 
             return response()->json([
                 'message' => 'تم رفض الدعوة',
@@ -341,15 +357,15 @@ class PlayerController extends Controller
                     return response()->json(['message' => 'لديك مباراة أخرى في نفس التوقيت'], 422);
                 }
 
-                $application->update(['status' => 'accepted']);
+                $application->update(['status' => 'accepted', 'responded_at' => now(), 'viewed_at' => $application->viewed_at ?? now()]);
 
                 NotificationService::push(
                     (int) $match->hostTeam->manager_id,
                     'player_invite_accepted',
                     'اللاعب قبل الدعوة',
                     "اللاعب {$user->name} قبل دعوة الانضمام لمباراتك",
-                    ['match_request_id' => $match->id],
-                    '/dashboard',
+                    ['match_request_id' => $match->id, 'invitation_id' => $application->id, 'invitation_kind' => 'player_match'],
+                    "/invitations/matches/{$match->id}",
                 );
 
                 return response()->json([
@@ -363,7 +379,7 @@ class PlayerController extends Controller
                 return response()->json(['message' => 'عذراً، تم اختيار لاعب آخر لهذه المباراة'], 400);
             }
 
-            $application->update(['status' => 'accepted']);
+            $application->update(['status' => 'accepted', 'responded_at' => now(), 'viewed_at' => $application->viewed_at ?? now()]);
             $match->update([
                 'mercenary_player_id' => $user->id,
                 'status' => 'accepted',
@@ -374,8 +390,8 @@ class PlayerController extends Controller
                 'player_invite_accepted',
                 'اللاعب قبل الدعوة',
                 "اللاعب {$user->name} قبل دعوة الانضمام لمباراتك",
-                ['match_request_id' => $match->id],
-                '/dashboard',
+                ['match_request_id' => $match->id, 'invitation_id' => $application->id, 'invitation_kind' => 'player_match'],
+                "/invitations/matches/{$match->id}",
             );
 
             return response()->json([

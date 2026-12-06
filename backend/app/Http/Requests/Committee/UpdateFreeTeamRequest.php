@@ -17,6 +17,7 @@ class UpdateFreeTeamRequest extends FormRequest
 
         return [
             'name' => 'sometimes|string|max:60',
+            'manager_phone' => ['nullable', 'string', 'max:30', 'regex:/^\+?[0-9][0-9\s\-]{4,}$/'],
             'city' => 'nullable|string|max:255',
             'logo' => "sometimes|image|mimes:jpeg,png,jpg,webp|max:{$maxKb}",
             'logo_preset_id' => 'nullable|integer|exists:presets,id',
@@ -31,6 +32,7 @@ class UpdateFreeTeamRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'manager_phone.regex' => 'رقم الهاتف غير صالح',
             'name.max' => 'اسم الفريق يجب ألا يتجاوز 60 حرفاً',
             'city.max' => 'المدينة يجب ألا تتجاوز 255 حرفاً',
             'logo.image' => 'الشعار يجب أن يكون صورة',

@@ -21,6 +21,11 @@ class LeaderboardController extends Controller
             fn () => TeamLeaderboardQuery::base($category)->paginate(TeamLeaderboardQuery::PER_PAGE),
         );
 
+        // the cached rows are shared, so visitors are filtered after reading them
+        if ($request->user('sanctum') === null) {
+            $teams->getCollection()->each(fn ($team) => $team->unsetRelation('manager')->makeHidden('manager_id'));
+        }
+
         return response()->json([
             'teams' => $teams->items(),
             'current_page' => $teams->currentPage(),

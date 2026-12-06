@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Domains\Shared\Base\Controller;
 use App\Domains\Shared\Support\PublicCache;
+use App\Models\AuditLog;
 use App\Models\MaintenanceModule;
 use App\Models\PageMaintenance;
 use App\Models\Setting;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Cache;
 
 class SettingsController extends Controller
 {
-    public const GROUPS = ['platform', 'features', 'rules', 'announcement'];
+    public const GROUPS = ['platform', 'features', 'commercial', 'rules', 'announcement'];
 
     public function index(): JsonResponse
     {
@@ -47,7 +48,14 @@ class SettingsController extends Controller
                 $value = json_encode($value);
             }
 
+            $before = $setting->value;
             $setting->update(['value' => $value]);
+            $after = $setting->fresh()->value;
+
+            // Every real change is audited, so turning a commercial switch on is always traceable.
+            if ($before !== $after) {
+                AuditLog::record('setting.changed', 'setting', $setting->id, ['key' => $setting->key, 'value' => $before], ['key' => $setting->key, 'value' => $after]);
+            }
         }
 
         PublicCache::flushSettings();

@@ -17,10 +17,10 @@ class StadiumDetailsResource extends StadiumResource
             'supports_tournaments' => (bool) $this->supports_tournaments,
             'has_lighting' => (bool) $this->has_lighting,
             'has_vestiaires' => (bool) $this->has_vestiaires,
-            'owner' => $this->whenLoaded('owner', fn () => [
+            'owner' => $this->when($request->user('sanctum') !== null, fn () => $this->whenLoaded('owner', fn () => [
                 'id' => $this->owner->id,
                 'name' => $this->owner->name,
-            ]),
+            ])),
             'schedules' => $this->whenLoaded('schedules', fn () => $this->schedules
                 ->filter(fn ($s) => $s->is_active)
                 ->map(fn ($s) => [

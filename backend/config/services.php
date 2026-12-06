@@ -61,5 +61,9 @@ return [
         'redirect' => env('FACEBOOK_REDIRECT_URI', env('APP_URL') . '/api/auth/facebook/callback'),
     ],
 
-];
+    // Sandbox payments only: a shared secret signs the test notifications. No real provider is wired yet.
+    'payments' => [
+        'sandbox_secret' => env('PAYMENTS_SANDBOX_SECRET'),
+    ],
 
+];

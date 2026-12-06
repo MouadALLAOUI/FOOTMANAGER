@@ -37,7 +37,9 @@ use App\Domains\Social\Controllers\ModerationController;
 use App\Domains\Social\Controllers\ReactionController;
 use App\Domains\Social\Controllers\SearchController;
 use App\Domains\Stadium\Controllers\StadiumController as PublicStadiumController;
+use App\Domains\Subscription\Controllers\CheckoutController;
 use App\Domains\Subscription\Controllers\MySubscriptionController;
+use App\Domains\Subscription\Controllers\SandboxPaymentWebhookController;
 use App\Domains\Subscription\Controllers\PlansController;
 use App\Domains\Team\Controllers\AttendanceController as V1AttendanceController;
 use App\Http\Controllers\GenieController;
@@ -224,6 +226,11 @@ Route::prefix('v1')->group(function () {
     Route::get('/tournaments', [PublicTournamentController::class, 'index']);
     Route::get('/tournaments/{tournament}', [PublicTournamentController::class, 'show']);
     Route::post('/tournaments/{tournament}/view', [PublicTournamentController::class, 'recordView'])->middleware('throttle:60,1');
+
+    // Ads: empty while ads_enabled is off. Tracking is de-duplicated per visit session and day.
+    Route::get('/ads', [\App\Http\Controllers\Public\AdController::class, 'show'])->middleware('throttle:120,1');
+    Route::post('/ads/{campaign}/impression', [\App\Http\Controllers\Public\AdController::class, 'impression'])->whereNumber('campaign')->middleware('throttle:60,1');
+    Route::post('/ads/{campaign}/click', [\App\Http\Controllers\Public\AdController::class, 'click'])->whereNumber('campaign')->middleware('throttle:30,1');
     Route::get('/tournaments/{tournament}/fixtures', [PublicTournamentController::class, 'fixtures']);
     Route::get('/tournaments/{tournament}/live', [PublicTournamentController::class, 'live']);
     Route::get('/tournaments/{tournament}/teams', [PublicTournamentController::class, 'teams']);
@@ -618,6 +625,8 @@ Route::get('/cities', [CityController::class, 'index']);
 Route::get('/cities/select', [CityController::class, 'listForSelect']);
 Route::get('/cities/{city}', [CityController::class, 'show']);
 
+Route::post('/webhooks/payments/sandbox', [SandboxPaymentWebhookController::class, 'handle'])->middleware('throttle:60,1');
+
 Route::get('/settings/public', [SettingsController::class, 'publicSettings']);
 
 // Public match invitation routes (accessible directly via /api/match-invitations/{token})
@@ -629,6 +638,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/me/subscription', [MySubscriptionController::class, 'show']);
+    Route::post('/subscriptions/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1');
 
     Route::middleware('activity.not_locked')->group(function () {
         Route::put('/me', [AuthController::class, 'updateProfile']);
@@ -691,7 +701,8 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
         });
     });
 
-    Route::prefix('admin')->middleware(['admin', 'throttle:admin'])->group(function () {
+    Route::prefix('admin')->middleware(['admin', 'throttle:admin', 'admin.audit'])->group(function () {
+        Route::get('/audit-logs', [\App\Http\Controllers\Admin\AuditLogController::class, 'index']);
         Route::get('/achievements', [AdminAchievementController::class, 'index']);
         Route::post('/achievements', [AdminAchievementController::class, 'store']);
         Route::post('/achievements/{achievement}', [AdminAchievementController::class, 'update']);
@@ -702,7 +713,7 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
         Route::put('/sub-admins/{id}/status', [SubAdminController::class, 'updateStatus']);
     });
 
-    Route::prefix('admin')->middleware(['admin.access', 'throttle:admin'])->group(function () {
+    Route::prefix('admin')->middleware(['admin.access', 'throttle:admin', 'admin.audit'])->group(function () {
         Route::get('/stats', [ManagerApprovalController::class, 'stats']);
 
         Route::middleware('permission:users.view')->group(function () {
@@ -826,6 +837,63 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
             Route::put('/moderation/users/{user}/unblock', [ModerationController::class, 'unblock']);
         });
 
+        Route::middleware('permission:ads.view')->group(function () {
+            Route::get('/advertisers', [\App\Http\Controllers\Admin\AdvertiserController::class, 'index']);
+            Route::get('/advertisers/{advertiser}', [\App\Http\Controllers\Admin\AdvertiserController::class, 'show'])->whereNumber('advertiser');
+            Route::get('/ad-placements', [\App\Http\Controllers\Admin\AdPlacementController::class, 'index']);
+            Route::get('/campaigns', [\App\Http\Controllers\Admin\AdCampaignController::class, 'index']);
+            Route::get('/campaigns/{campaign}', [\App\Http\Controllers\Admin\AdCampaignController::class, 'show'])->whereNumber('campaign');
+            Route::get('/campaigns/{campaign}/report', [\App\Http\Controllers\Admin\AdReportController::class, 'show'])->whereNumber('campaign');
+            Route::get('/campaigns/{campaign}/report/export', [\App\Http\Controllers\Admin\AdReportController::class, 'export'])->whereNumber('campaign');
+            Route::get('/sponsorships', [\App\Http\Controllers\Admin\SponsorshipController::class, 'index']);
+            Route::get('/sponsorships/tournaments', [\App\Http\Controllers\Admin\SponsorshipController::class, 'tournaments']);
+        });
+
+        Route::middleware('permission:ads.manage')->group(function () {
+            Route::post('/advertisers', [\App\Http\Controllers\Admin\AdvertiserController::class, 'store']);
+            // POST with _method=PUT too, so a logo can be sent as multipart.
+            Route::match(['put', 'post'], '/advertisers/{advertiser}', [\App\Http\Controllers\Admin\AdvertiserController::class, 'update'])->whereNumber('advertiser');
+            Route::post('/advertisers/{advertiser}/archive', [\App\Http\Controllers\Admin\AdvertiserController::class, 'archive'])->whereNumber('advertiser');
+            Route::post('/advertisers/{advertiser}/restore', [\App\Http\Controllers\Admin\AdvertiserController::class, 'restore'])->whereNumber('advertiser');
+            Route::put('/ad-placements/{placement}', [\App\Http\Controllers\Admin\AdPlacementController::class, 'update'])->whereNumber('placement');
+            Route::post('/campaigns', [\App\Http\Controllers\Admin\AdCampaignController::class, 'store']);
+            Route::match(['put', 'post'], '/campaigns/{campaign}', [\App\Http\Controllers\Admin\AdCampaignController::class, 'update'])->whereNumber('campaign');
+            Route::post('/campaigns/{campaign}/submit', [\App\Http\Controllers\Admin\AdCampaignController::class, 'submit'])->whereNumber('campaign');
+            Route::post('/campaigns/{campaign}/pause', [\App\Http\Controllers\Admin\AdCampaignController::class, 'pause'])->whereNumber('campaign');
+            Route::post('/campaigns/{campaign}/resume', [\App\Http\Controllers\Admin\AdCampaignController::class, 'resume'])->whereNumber('campaign');
+            Route::post('/campaigns/{campaign}/end', [\App\Http\Controllers\Admin\AdCampaignController::class, 'end'])->whereNumber('campaign');
+            Route::post('/campaigns/{campaign}/cancel', [\App\Http\Controllers\Admin\AdCampaignController::class, 'cancel'])->whereNumber('campaign');
+            Route::post('/sponsorships', [\App\Http\Controllers\Admin\SponsorshipController::class, 'store']);
+            Route::match(['put', 'post'], '/sponsorships/{sponsorship}', [\App\Http\Controllers\Admin\SponsorshipController::class, 'update'])->whereNumber('sponsorship');
+            Route::post('/sponsorships/{sponsorship}/cancel', [\App\Http\Controllers\Admin\SponsorshipController::class, 'cancel'])->whereNumber('sponsorship');
+        });
+
+        // Approving a campaign is a separate right from preparing it.
+        Route::middleware('permission:ads.review')->group(function () {
+            Route::post('/campaigns/{campaign}/approve', [\App\Http\Controllers\Admin\AdCampaignController::class, 'approve'])->whereNumber('campaign');
+            Route::post('/campaigns/{campaign}/reject', [\App\Http\Controllers\Admin\AdCampaignController::class, 'reject'])->whereNumber('campaign');
+        });
+
+        Route::middleware('permission:commissions.view')->group(function () {
+            Route::get('/commission-rules', [\App\Http\Controllers\Admin\CommissionRuleController::class, 'index']);
+            Route::get('/commission-rules/simulate', [\App\Http\Controllers\Admin\CommissionRuleController::class, 'simulate']);
+            Route::get('/commission-rules/{rule}/projection', [\App\Http\Controllers\Admin\CommissionRuleController::class, 'projection'])->whereNumber('rule');
+        });
+
+        Route::middleware('permission:commissions.manage')->group(function () {
+            Route::post('/commission-rules', [\App\Http\Controllers\Admin\CommissionRuleController::class, 'store']);
+            Route::match(['put', 'post'], '/commission-rules/{rule}', [\App\Http\Controllers\Admin\CommissionRuleController::class, 'update'])->whereNumber('rule');
+            Route::post('/commission-rules/{rule}/activate', [\App\Http\Controllers\Admin\CommissionRuleController::class, 'activate'])->whereNumber('rule');
+            Route::post('/commission-rules/{rule}/deactivate', [\App\Http\Controllers\Admin\CommissionRuleController::class, 'deactivate'])->whereNumber('rule');
+        });
+
+        Route::middleware('permission:finance.view')->group(function () {
+            Route::get('/finance/summary', [\App\Http\Controllers\Admin\FinanceController::class, 'summary']);
+            Route::get('/finance/agreements', [\App\Http\Controllers\Admin\FinanceController::class, 'agreements']);
+        });
+
+        Route::middleware('permission:finance.export')->get('/finance/agreements/export', [\App\Http\Controllers\Admin\FinanceController::class, 'export']);
+
         Route::middleware('permission:facilities.view')->group(function () {
             Route::get('/facilities', [FacilityController::class, 'index']);
             Route::get('/facilities/{facility}', [FacilityController::class, 'show']);
@@ -875,6 +943,12 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
 
     Route::middleware(['committee.approved', 'module.maintenance:tournaments'])->prefix('committee')->group(function () {
         Route::get('/teams', [CommitteeTeamController::class, 'index']);
+        Route::get('/invitations', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'outgoing']);
+
+        Route::middleware(['activity.not_locked', 'throttle:team-request'])->group(function () {
+            Route::post('/invitations/favorites/teams/{teamId}', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'favorite']);
+            Route::delete('/invitations/favorites/teams/{teamId}', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'favorite']);
+        });
         Route::get('/tournaments', [TournamentController::class, 'index']);
 
         Route::middleware('activity.not_locked')->group(function () {
@@ -896,6 +970,16 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
         Route::scopeBindings()->prefix('tournaments/{tournament}')->group(function () {
             Route::get('/', [TournamentController::class, 'show']);
             Route::get('/progress', [TournamentController::class, 'progress']);
+
+            // Smart Invitation Center: organizer invites teams (TournamentPolicy::manage)
+            Route::get('/invitations/discover', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'discover'])->middleware('throttle:60,1');
+            Route::get('/invitations', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'index']);
+
+            Route::middleware(['activity.not_locked', 'throttle:team-request'])->group(function () {
+                Route::post('/invitations', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'send']);
+                Route::post('/invitations/{invitation}/cancel', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'cancel']);
+                Route::post('/invitations/{invitation}/remind', [\App\Http\Controllers\Committee\TournamentInvitationController::class, 'remind']);
+            });
 
             Route::post('/reservation-mode', [TournamentController::class, 'setReservationMode']);
 
@@ -1020,6 +1104,7 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
             Route::middleware('activity.not_locked')->group(function () {
                 Route::post('/fixtures/{fixture}/start', [TournamentResultController::class, 'start']);
                 Route::post('/fixtures/{fixture}/start-second-half', [TournamentResultController::class, 'startSecondHalf']);
+                Route::post('/fixtures/{fixture}/clock', [TournamentResultController::class, 'clock']);
                 Route::post('/fixtures/{fixture}/result', [TournamentResultController::class, 'store']);
                 Route::put('/fixtures/{fixture}/result', [TournamentResultController::class, 'update']);
                 Route::delete('/fixtures/{fixture}/result', [TournamentResultController::class, 'destroy']);
@@ -1275,10 +1360,25 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
             Route::post('/manager/recruitment/{playerId}/invite', [PlayerRecruitController::class, 'invite']);
             Route::put('/manager/recruitment/applications/{applicationId}/respond', [PlayerRecruitController::class, 'respond']);
         });
+
+            // Smart Invitation Center: player call-ups
+            Route::get('/manager/invitations/matches', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'matches']);
+            Route::get('/manager/invitations/players/discover', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'discover'])->middleware('throttle:60,1');
+            Route::get('/manager/invitations/players', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'outgoing']);
+            Route::get('/manager/invitations/matches/{matchRequestId}', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'track']);
+
+            Route::middleware(['activity.not_locked', 'throttle:team-request'])->group(function () {
+                Route::post('/manager/invitations/players', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'send']);
+                Route::post('/manager/invitations/players/{id}/cancel', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'cancel']);
+                Route::post('/manager/invitations/players/{id}/remind', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'remind']);
+                Route::post('/manager/invitations/favorites/players/{playerId}', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'favorite']);
+                Route::delete('/manager/invitations/favorites/players/{playerId}', [\App\Http\Controllers\Manager\PlayerInvitationController::class, 'favorite']);
+            });
         });
 
         Route::middleware('module.maintenance:tournaments')->group(function () {
             Route::get('/manager/tournaments', [ManagerTournamentController::class, 'index']);
+            Route::get('/manager/tournaments/{tournament}', [ManagerTournamentController::class, 'show'])->whereNumber('tournament');
 
             Route::middleware('activity.not_locked')->group(function () {
                 Route::post('/manager/tournaments/{tournament}/register', [ManagerTournamentController::class, 'register']);
@@ -1287,6 +1387,17 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
             });
 
             Route::get('/manager/tournaments/{tournament}/squad', [ManagerTournamentSquadController::class, 'index']);
+
+            // Smart Invitation Center: tournament invitations received by the manager (interest only)
+            Route::get('/manager/tournament-invitations', [\App\Http\Controllers\Manager\TournamentInvitationController::class, 'index']);
+            Route::get('/manager/tournament-invitations/{id}', [\App\Http\Controllers\Manager\TournamentInvitationController::class, 'show']);
+            Route::get('/manager/invitation-preferences', [\App\Http\Controllers\Manager\TournamentInvitationController::class, 'preferences']);
+
+            Route::middleware(['activity.not_locked', 'throttle:team-request'])->group(function () {
+                Route::post('/manager/tournament-invitations/{id}/accept', [\App\Http\Controllers\Manager\TournamentInvitationController::class, 'accept']);
+                Route::post('/manager/tournament-invitations/{id}/decline', [\App\Http\Controllers\Manager\TournamentInvitationController::class, 'decline']);
+                Route::put('/manager/invitation-preferences', [\App\Http\Controllers\Manager\TournamentInvitationController::class, 'preferences']);
+            });
         });
     });
 
@@ -1295,6 +1406,8 @@ Route::middleware(['auth:sanctum', 'user.approved'])->group(function () {
         Route::get('/match-feed', [PlayerProfileController::class, 'matchFeed']);
         Route::get('/matches/{matchId}', [PlayerProfileController::class, 'matchDetail']);
         Route::get('/applications', [PlayerProfileController::class, 'applications']);
+        Route::get('/invitations', [\App\Http\Controllers\Player\PlayerInvitationController::class, 'index']);
+        Route::get('/invitations/{id}', [\App\Http\Controllers\Player\PlayerInvitationController::class, 'show']);
         Route::get('/matches', [PlayerProfileController::class, 'matches']);
         Route::get('/stats', [PlayerProfileController::class, 'stats']);
         Route::get('/overview', [PlayerProfileController::class, 'overview']);

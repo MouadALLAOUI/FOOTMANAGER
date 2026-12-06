@@ -40,6 +40,8 @@ class MySubscriptionController extends Controller
 
         return response()->json([
             'subscription' => $subscription ? new SubscriptionResource($subscription) : null,
+            // Newest record of any status, so the app can tell "waiting for payment" or "payment failed" from "no plan".
+            'latest_subscription' => ($latest = $user->subscriptions()->latest('id')->first()) ? new SubscriptionResource($latest) : null,
             'plan' => new PlanResource($plan, $this->subscriptionService->getEffectiveFeatures($user)),
             'usage' => $usage,
         ]);

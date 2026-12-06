@@ -104,7 +104,7 @@ class TeamProfileController extends Controller
                 'goal_difference' => $team->goal_difference,
                 'created_at' => $team->created_at,
                 'weekly_bookings' => $weeklyBookings,
-                'manager' => $team->manager ? [
+                'manager' => $team->manager && request()->user('sanctum') !== null ? [
                     'id' => $team->manager->id,
                     'name' => $team->manager->name,
                     'avatar_url' => $team->manager->avatar_url,

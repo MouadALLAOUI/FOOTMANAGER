@@ -18,6 +18,14 @@ class PlayerMatchRequest extends Model
         'position',
         'status',
         'message',
+        'invited_by',
+        'expires_at',
+        'viewed_at',
+        'responded_at',
+        'cancelled_at',
+        'reminder_count',
+        'last_reminded_at',
+        'dispatch_status',
     ];
 
     protected function casts(): array
@@ -25,12 +33,24 @@ class PlayerMatchRequest extends Model
         return [
             'player_id' => 'integer',
             'match_request_id' => 'integer',
+            'invited_by' => 'integer',
+            'expires_at' => 'datetime',
+            'viewed_at' => 'datetime',
+            'responded_at' => 'datetime',
+            'cancelled_at' => 'datetime',
+            'last_reminded_at' => 'datetime',
+            'reminder_count' => 'integer',
         ];
     }
 
     public function player(): BelongsTo
     {
         return $this->belongsTo(User::class, 'player_id');
+    }
+
+    public function inviter(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'invited_by');
     }
 
     public function matchRequest(): BelongsTo

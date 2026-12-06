@@ -257,6 +257,15 @@ class TournamentSetupService
             return 0;
         }
 
+        // Before the draw is confirmed and scheduled, empty groups are the slots the draw fills.
+        if ($tournament->draw_confirmed_at === null && ! Fixture::query()
+            ->where('competition_id', $competitionId)
+            ->where('season_id', $seasonId)
+            ->whereNotNull('group_id')
+            ->exists()) {
+            return 0;
+        }
+
         $participatingGroupIds = $this->participatingGroupIds($tournament);
 
         $emptyGroups = Group::query()

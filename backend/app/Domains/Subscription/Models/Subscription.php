@@ -21,6 +21,9 @@ class Subscription extends Model
         'price_at_start',
         'currency',
         'billing_interval',
+        'provider',
+        'payment_reference',
+        'is_test',
     ];
 
     protected function casts(): array
@@ -32,6 +35,7 @@ class Subscription extends Model
             'cancelled_at' => 'datetime',
             'price_at_start' => 'decimal:2',
             'billing_interval' => BillingInterval::class,
+            'is_test' => 'boolean',
         ];
     }
 

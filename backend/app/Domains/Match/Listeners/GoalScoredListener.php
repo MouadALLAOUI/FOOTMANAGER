@@ -5,6 +5,7 @@ namespace App\Domains\Match\Listeners;
 use App\Domains\Match\Events\GoalScored;
 use App\Domains\Match\Notifications\GoalScoredNotification;
 use App\Domains\Player\Models\Player;
+use App\Domains\Social\Services\TeamFollowerNotifier;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
@@ -40,6 +41,23 @@ class GoalScoredListener implements ShouldQueue
                     $user->notify(new GoalScoredNotification($event->match, $event->event, (int) $teamId));
                 });
         }
+
+        // Followers of the scoring team; players of that team were told above.
+        $playerIds = Player::query()
+            ->where('team_id', $scoringTeamId)
+            ->whereNotNull('user_id')
+            ->pluck('user_id')
+            ->all();
+
+        TeamFollowerNotifier::notify(
+            [(int) $scoringTeamId],
+            $playerIds,
+            'followed_team_goal',
+            'هدف لفريقك',
+            TeamFollowerNotifier::fixture($homeTeamId, $awayTeamId),
+            ['match_id' => $event->match->id],
+            "/matches/details/{$event->match->id}",
+        );
     }
 
     protected function updatePerformances(GoalScored $event): void

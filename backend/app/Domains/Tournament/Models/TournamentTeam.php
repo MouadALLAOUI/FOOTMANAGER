@@ -39,7 +39,11 @@ class TournamentTeam extends Model
         'rules_accepted_at',
         'rules_accepted_by',
         'rules_version',
+        'contact_phone',
     ];
+
+    /** Private: only the committee's own responses add it back. */
+    protected $hidden = ['contact_phone'];
 
     protected function casts(): array
     {

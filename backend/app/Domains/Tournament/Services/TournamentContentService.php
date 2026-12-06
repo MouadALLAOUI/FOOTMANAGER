@@ -173,6 +173,7 @@ class TournamentContentService
     public function updateSponsor(TournamentSponsor $sponsor, array $data): TournamentSponsor
     {
         $this->assertBelongsToTournament($sponsor, $sponsor->tournament_id);
+        $this->assertNotAgreement($sponsor);
 
         if (! empty($data['logo']) && $data['logo'] instanceof UploadedFile) {
             $this->deleteFiles([$sponsor->logo_path, $sponsor->logo_thumbnail_path]);
@@ -208,6 +209,7 @@ class TournamentContentService
     public function deleteSponsor(TournamentSponsor $sponsor): void
     {
         $this->assertBelongsToTournament($sponsor, $sponsor->tournament_id);
+        $this->assertNotAgreement($sponsor);
 
         $this->deleteFiles([$sponsor->logo_path, $sponsor->logo_thumbnail_path]);
         $sponsor->delete();
@@ -274,6 +276,14 @@ class TournamentContentService
     /* ------------------------------------------------------------------ */
     /* Helpers                                                            */
     /* ------------------------------------------------------------------ */
+
+    /** Sponsorship agreements belong to the platform admin; the committee only manages its own sponsors. */
+    private function assertNotAgreement(TournamentSponsor $sponsor): void
+    {
+        if ($sponsor->advertiser_id) {
+            throw new \App\Domains\Shared\Exceptions\DomainException('هذه رعاية متفق عليها مع الإدارة ولا يمكن تعديلها من اللجنة', 403);
+        }
+    }
 
     private function assertBelongsToTournament(mixed $model, int $tournamentId): void
     {

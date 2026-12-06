@@ -55,10 +55,10 @@ class TeamResource extends JsonResource
                 'number' => $this->viceCaptain->number,
                 'role' => 'vice_captain',
             ] : null),
-            'manager' => $this->whenLoaded('manager', fn () => [
+            'manager' => $this->when($request->user('sanctum') !== null, fn () => $this->whenLoaded('manager', fn () => [
                 'id' => $this->manager->id,
                 'name' => $this->manager->name,
-            ]),
+            ])),
         ];
     }
 }

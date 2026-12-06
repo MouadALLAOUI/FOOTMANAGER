@@ -4,16 +4,17 @@ import { StyleSheet, View } from 'react-native';
 import { CairoText as Text } from '@/components/ui/CairoText';
 
 import { darkColors } from '@/theme/colors';
+import { tr } from '@/i18n/tr';
 
 export default function NotFound(): React.JSX.Element {
   return (
     <>
-      <Stack.Screen options={{ title: 'Not found' }} />
+      <Stack.Screen options={{ title: tr('الصفحة غير موجودة') }} />
       <View style={styles.container}>
         <Text style={styles.title}>404</Text>
-        <Text style={styles.subtitle}>Page not found</Text>
+        <Text style={styles.subtitle}>{tr(tr('هذه الصفحة غير موجودة'))}</Text>
         <Link href="/(public)" style={styles.link}>
-          Back to home
+          {tr('العودة إلى الرئيسية')}
         </Link>
       </View>
     </>

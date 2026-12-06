@@ -21,6 +21,7 @@ import { Loading } from '@/components/ui/Loading';
 import { Modal } from '@/components/ui/Modal';
 import { spacing } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeProvider';
+import { tr } from '@/i18n/tr';
 
 const POSITION_LABELS: Record<string, string> = {
   goalkeeper: 'حارس مرمى',
@@ -54,16 +55,16 @@ export default function SquadMemberDetailScreen(): React.JSX.Element {
         id: squadMember.id,
         position: posKey,
       });
-      Alert.alert('تم بنجاح', 'تم تحديث مركز اللاعب داخل الفريق.');
+      Alert.alert(tr('تم بنجاح'), tr('تم تحديث مركز اللاعب داخل الفريق.'));
     } catch {
-      Alert.alert('تنبيه', 'تعذر تحديث المركز، يرجى المحاولة مرة أخرى.');
+      Alert.alert(tr('تنبيه'), tr('تعذر تحديث المركز، يرجى المحاولة مرة أخرى.'));
     }
   };
 
   const handleSaveJerseyNumber = async () => {
     const num = parseInt(newJerseyInput, 10);
     if (isNaN(num) || num < 0 || num > 99) {
-      Alert.alert('خطأ', 'يرجى إدخال رقم قميص صالح بين 0 و 99.');
+      Alert.alert(tr('خطأ'), tr('يرجى إدخال رقم قميص صالح بين 0 و 99.'));
       return;
     }
     setJerseyModalVisible(false);
@@ -73,30 +74,30 @@ export default function SquadMemberDetailScreen(): React.JSX.Element {
         id: squadMember.id,
         data: { number: num },
       });
-      Alert.alert('تم بنجاح', `تم تعيين رقم القميص (${num}) للاعب.`);
+      Alert.alert(tr('تم بنجاح'), tr('تم تعيين رقم القميص ({0}) للاعب.', [num]));
     } catch {
-      Alert.alert('تنبيه', 'تعذر تحديث رقم القميص، يرجى المحاولة مرة أخرى.');
+      Alert.alert(tr('تنبيه'), tr('تعذر تحديث رقم القميص، يرجى المحاولة مرة أخرى.'));
     }
   };
 
   const handleConfirmRemove = () => {
     Alert.alert(
-      'إزالة من الفريق',
-      `هل أنت متأكد من رغبتك في إزالة اللاعب "${squadMember?.name}" من قائمة الفريق؟`,
+      tr('إزالة من الفريق'),
+      tr('هل أنت متأكد من رغبتك في إزالة اللاعب "{0}" من قائمة الفريق؟', [squadMember?.name]),
       [
-        { text: 'إلغاء', style: 'cancel' },
+        { text: tr('إلغاء'), style: 'cancel' },
         {
-          text: 'إزالة',
+          text: tr('إزالة'),
           style: 'destructive',
           onPress: async () => {
             if (!squadMember?.id) return;
             try {
               await removeMemberMutation.mutateAsync(squadMember.id);
-              Alert.alert('تمت الإزالة', 'تم حذف اللاعب من الفريق بنجاح.', [
-                { text: 'حسناً', onPress: () => router.back() },
+              Alert.alert(tr('تمت الإزالة'), tr('تم حذف اللاعب من الفريق بنجاح.'), [
+                { text: tr('حسناً'), onPress: () => router.back() },
               ]);
             } catch {
-              Alert.alert('خطأ', 'تعذر حذف اللاعب من الفريق.');
+              Alert.alert(tr('خطأ'), tr('تعذر حذف اللاعب من الفريق.'));
             }
           },
         },
@@ -107,18 +108,18 @@ export default function SquadMemberDetailScreen(): React.JSX.Element {
   if (!squadMember) {
     if (isLoading) return <Loading />;
     if (isError) return <ErrorState error={error} onRetry={() => void refetch()} />;
-    return <EmptyState icon={<User size={40} color={colors.textSubtle} />} title="اللاعب غير موجود في فريقك" />;
+    return <EmptyState icon={<User size={40} color={colors.textSubtle} />} title={tr('اللاعب غير موجود في فريقك')} />;
   }
 
   const rawPos = squadMember.position || squadMember.preferred_position || '';
   // Only what the API returned; a missing field is not shown.
   const facts = [
-    ['المركز', POSITION_LABELS[rawPos]],
-    ['رقم القميص', squadMember.number != null ? String(squadMember.number) : null],
-    ['تاريخ الانضمام', squadMember.joined_at?.slice(0, 10)],
-    ['القدم المفضلة', squadMember.preferred_foot && (FOOT_LABELS[squadMember.preferred_foot] ?? squadMember.preferred_foot)],
-    ['الطول', squadMember.height_cm ? `${squadMember.height_cm} سم` : null],
-    ['الوزن', squadMember.weight_kg ? `${squadMember.weight_kg} كغ` : null],
+    [tr('المركز'), POSITION_LABELS[rawPos]],
+    [tr('رقم القميص'), squadMember.number != null ? String(squadMember.number) : null],
+    [tr('تاريخ الانضمام'), squadMember.joined_at?.slice(0, 10)],
+    [tr('القدم المفضلة'), squadMember.preferred_foot && (FOOT_LABELS[squadMember.preferred_foot] ?? squadMember.preferred_foot)],
+    [tr('الطول'), squadMember.height_cm ? tr('{0} سم', [squadMember.height_cm]) : null],
+    [tr('الوزن'), squadMember.weight_kg ? tr('{0} كغ', [squadMember.weight_kg]) : null],
   ].filter((row): row is [string, string] => Boolean(row[1]));
 
   return (
@@ -144,14 +145,14 @@ export default function SquadMemberDetailScreen(): React.JSX.Element {
         ) : null}
 
         <Button
-          title="تعديل المركز"
+          title={tr('تعديل المركز')}
           variant="secondary"
           fullWidth
           leftIcon={<Users size={18} color={colors.textOnDark} />}
           onPress={() => setPositionModalVisible(true)}
         />
         <Button
-          title="تغيير رقم القميص"
+          title={tr('تغيير رقم القميص')}
           variant="outline"
           fullWidth
           leftIcon={<Shirt size={18} color={colors.text} />}
@@ -161,7 +162,7 @@ export default function SquadMemberDetailScreen(): React.JSX.Element {
           }}
         />
         <Button
-          title="إزالة من الفريق"
+          title={tr('إزالة من الفريق')}
           variant="ghost"
           fullWidth
           leftIcon={<Trash2 size={18} color={colors.danger} />}
@@ -171,7 +172,7 @@ export default function SquadMemberDetailScreen(): React.JSX.Element {
 
       <AjiNqssroTabBar mode="manager" activeTab="team" />
 
-      <Modal visible={positionModalVisible} onClose={() => setPositionModalVisible(false)} title="تعديل مركز اللاعب">
+      <Modal visible={positionModalVisible} onClose={() => setPositionModalVisible(false)} title={tr('تعديل مركز اللاعب')}>
         <View style={styles.modalList}>
           {Object.entries(POSITION_LABELS).map(([key, label]) => (
             <Button
@@ -185,16 +186,16 @@ export default function SquadMemberDetailScreen(): React.JSX.Element {
         </View>
       </Modal>
 
-      <Modal visible={jerseyModalVisible} onClose={() => setJerseyModalVisible(false)} title="تغيير رقم القميص">
+      <Modal visible={jerseyModalVisible} onClose={() => setJerseyModalVisible(false)} title={tr('تغيير رقم القميص')}>
         <View style={styles.modalList}>
           <Input
-            label="رقم القميص (من 0 إلى 99)"
+            label={tr('رقم القميص (من 0 إلى 99)')}
             value={newJerseyInput}
             onChangeText={setNewJerseyInput}
             keyboardType="number-pad"
             maxLength={2}
           />
-          <Button title="حفظ" fullWidth onPress={() => void handleSaveJerseyNumber()} />
+          <Button title={tr('حفظ')} fullWidth onPress={() => void handleSaveJerseyNumber()} />
         </View>
       </Modal>
     </View>

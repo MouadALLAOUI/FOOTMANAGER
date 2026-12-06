@@ -34,6 +34,18 @@ class TournamentController extends Controller
         return response()->json(['data' => ManagerTournamentResource::collection($tournaments)]);
     }
 
+    /** One tournament from the manager's side: can my team ask to join, and how many places are left. */
+    public function show(Request $request, Tournament $tournament): JsonResponse
+    {
+        if ($tournament->isHidden()) {
+            throw new DomainException('هذه البطولة غير متاحة حالياً', 404);
+        }
+
+        $tournament->load(['organizer', 'allRegistrations']);
+
+        return response()->json(['data' => new ManagerTournamentResource($tournament)]);
+    }
+
     public function register(Request $request, Tournament $tournament): JsonResponse
     {
         $team = app(\App\Domains\Shared\Support\CurrentTeamResolver::class)->for($request->user());

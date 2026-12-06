@@ -11,7 +11,9 @@ class ManagerTournamentResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        $teamId = $request->user()?->team?->id;
+        // Same team the register endpoint acts for (managers can run several teams); none yet → null, never an error.
+        $user = $request->user();
+        $teamId = $user ? rescue(fn () => app(\App\Domains\Shared\Support\CurrentTeamResolver::class)->for($user)->id, null, false) : null;
 
         $myStatus = null;
         if ($teamId && $this->relationLoaded('allRegistrations')) {
@@ -44,7 +46,8 @@ class ManagerTournamentResource extends JsonResource
             'requires_registration_fee' => $this->registrationRequiresFee(),
             'my_registration' => $myStatus,
             'draw_confirmed_at' => $this->draw_confirmed_at?->toIso8601String(),
-            'can_register' => $this->canRegister() && $myStatus === null,
+            // Same rules as TournamentRegistrationService::register: open window, places left, no live or rejected request.
+            'can_register' => $this->canRegister() && $remaining > 0 && in_array($myStatus, [null, 'cancelled'], true),
             'registered_teams' => $registered,
             'remaining_teams' => $remaining,
             'organizer' => $this->whenLoaded('organizer', fn () => [

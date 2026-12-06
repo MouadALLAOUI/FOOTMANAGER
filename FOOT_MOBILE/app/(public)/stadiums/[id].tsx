@@ -6,14 +6,18 @@ import { isApiError, getUserMessage } from '@/api/errors';
 import { useConfirmBooking, usePublicStadium, useStadiumSlots, type BookingConfirmResponse, type StadiumApiItem } from '@/api/stadiums';
 import { useAuth } from '@/auth/AuthProvider';
 import { DateStrip, ltr, ReservationList, SectionTitle, SlotGrid } from '@/components/booking/PitchBooking';
-import { Calendar, CalendarCheck, Check, Clock, ExternalLink, Image as ImageIcon, MapPin, Share2, Users } from '@/components/icons';
+import { ThemedArt } from '@/components/art/variants';
+import { Calendar, CalendarCheck, Check, Clock, ExternalLink, MapPin, Share2, Users } from '@/components/icons';
 import { stadiumTypeLabel } from '@/components/stadium/StadiumCard';
+import { PageBackdrop } from '@/components/ui/PageBackdrop';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { useI18n } from '@/i18n/I18nProvider';
 import { fontFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BOOKING_MINUTES, bookableStarts, endOf, isoDate, reservations } from '@/utils/bookingSlots';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
+import { FavoriteButton } from '@/components/favorites/FavoriteButton';
 
 const DAYS_AHEAD = 14;
 
@@ -125,7 +129,7 @@ function Booking({ pitch }: { pitch: StadiumApiItem }): React.JSX.Element {
     .find((day) => isoDate(day) === date)
     ?.toLocaleDateString(locale === 'ar' ? 'ar-MA' : locale, { weekday: 'long', day: 'numeric', month: 'long' });
 
-  const location = [pitch.address, pitch.city].filter(Boolean).join('، ');
+  const location = [pitch.address, pitch.city].filter(Boolean).join(tr('، '));
   const facts = [
     pitch.player_format,
     stadiumTypeLabel(pitch.type),
@@ -138,6 +142,7 @@ function Booking({ pitch }: { pitch: StadiumApiItem }): React.JSX.Element {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      <PageBackdrop />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Gallery pitch={pitch} />
 
@@ -154,6 +159,7 @@ function Booking({ pitch }: { pitch: StadiumApiItem }): React.JSX.Element {
           <View style={styles.priceBox}>
             <Text style={[styles.price, { color: priceColor }]}>{priceText}</Text>
             <Text style={[styles.small, { color: colors.textMuted }]}>{t('pitch.per60')}</Text>
+            <FavoriteButton type="stadium" id={pitch.id} />
           </View>
         </View>
 
@@ -295,9 +301,7 @@ function Gallery({ pitch }: { pitch: StadiumApiItem }): React.JSX.Element {
           <Image source={{ uri: photos[current] }} style={styles.fill} resizeMode="cover" />
         </Pressable>
       ) : (
-        <View style={styles.center}>
-          <ImageIcon size={32} color={colors.textMuted} />
-        </View>
+        <ThemedArt scene="pitch" width="100%" height="100%" />
       )}
       {photos.length > 1 ? (
         <View style={[styles.counter, { backgroundColor: colors.charcoal }]} pointerEvents="none">

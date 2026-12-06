@@ -1,3 +1,4 @@
+import { PageBackdrop } from '@/components/ui/PageBackdrop';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
 import React from 'react';
@@ -8,6 +9,7 @@ import { TeamLogo } from '@/components/tournament/TeamLogo';
 import { useLiveMatch, type LiveEvent, type LiveMatch, type LiveStatistics } from '@/api/liveMatches';
 import { eventLabel, minuteLabel, periodLabel } from '@/components/live/liveLabels';
 import { useTheme } from '@/theme/ThemeProvider';
+import { tr } from '@/i18n/tr';
 
 // Stat rows shown only when both teams report a value for them.
 const STAT_ROWS: { key: keyof LiveStatistics; label: string; suffix?: string }[] = [
@@ -28,15 +30,16 @@ export default function LiveMatchScreen(): React.JSX.Element {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      <PageBackdrop />
             {isLoading ? (
         <View style={styles.center}>
           <ActivityIndicator color={colors.primary} />
         </View>
       ) : isError || !match ? (
         <View style={styles.center}>
-          <Text style={[styles.message, { color: colors.textMuted }]}>تعذّر تحميل المباراة</Text>
+          <Text style={[styles.message, { color: colors.textMuted }]}>{tr(tr('تعذّر تحميل المباراة'))}</Text>
           <Text style={[styles.retry, { color: colors.text }]} onPress={() => void refetch()} accessibilityRole="button">
-            إعادة المحاولة
+            {tr('إعادة المحاولة')}
           </Text>
         </View>
       ) : (
@@ -65,11 +68,11 @@ export default function LiveMatchScreen(): React.JSX.Element {
 
           {/* Events */}
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>الأحداث</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>{tr(tr('الأحداث'))}</Text>
             {match.events && match.events.length > 0 ? (
               match.events.map((event) => <EventRow key={event.id} event={event} />)
             ) : (
-              <Text style={[styles.message, { color: colors.textMuted }]}>لا توجد أحداث بعد</Text>
+              <Text style={[styles.message, { color: colors.textMuted }]}>{tr(tr('لا توجد أحداث بعد'))}</Text>
             )}
           </View>
 
@@ -121,7 +124,7 @@ function StatsSection({ match }: { match: LiveMatch }): React.JSX.Element | null
 
   return (
     <View style={styles.section}>
-      <Text style={[styles.sectionTitle, { color: colors.text }]}>الإحصائيات</Text>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>{tr(tr('الإحصائيات'))}</Text>
       {rows.map((row) => {
         const h = Number(home[row.key]);
         const a = Number(away[row.key]);

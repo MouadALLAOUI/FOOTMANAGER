@@ -140,3 +140,9 @@ flowchart LR
 
 `/(public)/stadiums/[id]` now books directly (to `/(auth)` for guests, to `/(manager)/bookings` after a request).
 `/(public)/stadiums/[id]/book` only redirects back to it. The graph above predates this change.
+## Home quick actions (visitor)
+البطولات → /(public)/tournaments, التحديات → /(public)/challenges, الملاعب → /(public)/stadiums, مباشر → /(public)/live, الأخبار → /(public)/news, حسابي → /(public)/profile. Booking card → /(public)/stadiums.
+
+## Open: manager tabs that leave the manager shell (found 2026-12-05, not changed)
+- The manager bar's "البطولات" goes to `/(public)/tournaments` by design, and "حسابي" goes to `/(manager)/profile`. Both URLs are `/tournaments` and `/profile` on the web, so the visitor shell answers: the manager then sees the visitor's five tabs (الرئيسية, الملاعب, التحديات, البطولات, حسابي) and the visitor account page with the manager's name.
+- Fix to decide with the owner: give the manager its own tournaments screen inside `(manager)`, or rename the manager profile route so it does not clash with `/(public)/profile`.

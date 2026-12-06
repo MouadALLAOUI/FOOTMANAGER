@@ -16,6 +16,7 @@ use App\Domains\Tournament\Models\Tournament;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Central entry point for plan/feature resolution.
@@ -147,6 +148,84 @@ class SubscriptionService
 
         return $subscription;
     }
+    /** The end date a paid period starting at $from has for this plan. */
+    private function periodEnd(Plan $plan, \Illuminate\Support\Carbon $from): \Illuminate\Support\Carbon
+    {
+        return match ($plan->billing_interval) {
+            BillingInterval::Yearly => $from->copy()->addYear(),
+            BillingInterval::PerTournament => $from->copy()->addDays(self::PER_TOURNAMENT_DAYS),
+            default => $from->copy()->addMonth(),
+        };
+    }
+
+    /**
+     * Opens a checkout: a pending subscription waiting for the provider to say "paid".
+     * It grants nothing until applyPaymentEvent() receives that confirmation.
+     */
+    public function startCheckout(User $user, Plan $plan, string $provider, bool $isTest): Subscription
+    {
+        return Subscription::create([
+            'user_id' => $user->id,
+            'plan_id' => $plan->id,
+            'status' => SubscriptionStatus::Pending,
+            'price_at_start' => $plan->price,
+            'currency' => $plan->currency,
+            'billing_interval' => $plan->billing_interval,
+            'provider' => $provider,
+            'payment_reference' => $provider.'_'.Str::random(24),
+            'is_test' => $isTest,
+        ]);
+    }
+
+    /**
+     * The one path by which a payment notification changes a subscription.
+     * paid: becomes active (any other active one is expired first); a paid renewal of an active one extends it.
+     * failed: an active subscription becomes past_due (access paused), a pending one stays pending.
+     * cancelled / expired: ends it.
+     */
+    public function applyPaymentEvent(Subscription $subscription, string $type): Subscription
+    {
+        $now = now();
+        $status = $subscription->status;
+
+        switch ($type) {
+            case 'paid':
+                if (in_array($status, [SubscriptionStatus::Cancelled, SubscriptionStatus::Expired], true)) {
+                    break; // a late "paid" never revives an ended subscription
+                }
+                $from = $status === SubscriptionStatus::Active && $subscription->ends_at?->isFuture() ? $subscription->ends_at : $now;
+                Subscription::where('user_id', $subscription->user_id)
+                    ->where('id', '!=', $subscription->id)
+                    ->where('status', SubscriptionStatus::Active)
+                    ->update(['status' => SubscriptionStatus::Expired, 'cancelled_at' => $now]);
+                $subscription->update([
+                    'status' => SubscriptionStatus::Active,
+                    'starts_at' => $subscription->starts_at ?? $now,
+                    'ends_at' => $this->periodEnd($subscription->plan, $from),
+                ]);
+                break;
+            case 'failed':
+                if ($status === SubscriptionStatus::Active) {
+                    $subscription->update(['status' => SubscriptionStatus::PastDue]);
+                }
+                break;
+            case 'cancelled':
+                if (! in_array($status, [SubscriptionStatus::Cancelled, SubscriptionStatus::Expired], true)) {
+                    $subscription->update(['status' => SubscriptionStatus::Cancelled, 'cancelled_at' => $now]);
+                }
+                break;
+            case 'expired':
+                if ($status !== SubscriptionStatus::Cancelled) {
+                    $subscription->update(['status' => SubscriptionStatus::Expired]);
+                }
+                break;
+        }
+
+        $subscription->user?->unsetRelation('activeSubscription');
+
+        return $subscription->refresh();
+    }
+
     /**
      * Effective feature configuration for the user's current plan.
      *

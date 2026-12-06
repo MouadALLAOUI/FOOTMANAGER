@@ -540,3 +540,5 @@ Screens: 85
 
 `/(public)/stadiums/[id]` is now the pitch booking page (details, date, 60-minute times, other reservations, summary, confirm).
 `/(public)/stadiums/[id]/book` is a redirect to it.
+## Home (visitor) sections
+Hero, booking card, quick actions, open challenge, nearby pitches, current tournament, live now and today's match (the last two only when the API has one).

@@ -1,15 +1,18 @@
+import { PageBackdrop } from '@/components/ui/PageBackdrop';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
 import React from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import { Radio } from '@/components/icons';
-
+import { EmptyState } from '@/components/ui/EmptyState';
+import { LiveDot } from '@/components/ui/LiveDot';
+import { SignatureHero } from '@/components/ui/SignatureHero';
 import { TeamLogo } from '@/components/tournament/TeamLogo';
 import { useLiveMatches, type LiveMatch } from '@/api/liveMatches';
 import { periodLabel, minuteLabel } from '@/components/live/liveLabels';
 import { useTheme } from '@/theme/ThemeProvider';
+import { tr } from '@/i18n/tr';
 
 export default function LiveMatchesScreen(): React.JSX.Element {
   const router = useRouter();
@@ -19,39 +22,47 @@ export default function LiveMatchesScreen(): React.JSX.Element {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
-            {isLoading ? (
-        <View style={styles.center}>
-          <ActivityIndicator color={colors.primary} />
-        </View>
-      ) : isError ? (
-        <View style={styles.center}>
-          <Text style={[styles.message, { color: colors.textMuted }]}>تعذّر تحميل المباريات المباشرة</Text>
-          <Text style={[styles.retry, { color: colors.text }]} onPress={() => void refetch()} accessibilityRole="button">
-            إعادة المحاولة
-          </Text>
-        </View>
-      ) : matches.length === 0 ? (
-        <View style={styles.center}>
-          <Radio size={36} color={colors.textMuted} />
-          <Text style={[styles.message, { color: colors.textMuted }]}>لا توجد مباريات مباشرة الآن</Text>
-        </View>
-      ) : (
-        <ScrollView
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-          refreshControl={<RefreshControl refreshing={isFetching} onRefresh={() => void refetch()} />}
-        >
-          {matches.map((match) => (
+      <PageBackdrop />
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={isFetching && !isLoading} onRefresh={() => void refetch()} />}
+      >
+        <SignatureHero title={tr('مباشر')} subtitle={tr('المباريات التي تُلعب الآن')} art="matches" style={styles.hero} />
+        {isLoading ? (
+          <View style={styles.center}>
+            <ActivityIndicator color={colors.primary} />
+          </View>
+        ) : isError ? (
+          <View style={styles.center}>
+            <Text style={[styles.message, { color: colors.textMuted }]}>{tr(tr('تعذّر تحميل المباريات المباشرة'))}</Text>
+            <Text style={[styles.retry, { color: colors.text }]} onPress={() => void refetch()} accessibilityRole="button">
+              {tr('إعادة المحاولة')}
+            </Text>
+          </View>
+        ) : matches.length === 0 ? (
+          <View style={[styles.emptyCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <EmptyState
+              icon="matches"
+              title={tr('لا توجد مباريات مباشرة الآن')}
+              description={tr('عندما تنطلق مباراة في بطولة ستظهر هنا بالنتيجة والدقيقة.')}
+              actionLabel={tr('البطولات')}
+              onAction={() => router.push('/(public)/tournaments' as never)}
+            />
+          </View>
+        ) : (
+          matches.map((match) => (
             <TouchableOpacity
               key={match.id}
               style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
               onPress={() => router.push(`/(public)/live/${match.id}` as never)}
               activeOpacity={0.88}
               accessibilityRole="button"
-              accessibilityLabel={`${match.home_team.name ?? ''} ضد ${match.away_team.name ?? ''}`}
+              accessibilityLabel={tr('{0} ضد {1}', [match.home_team.name ?? '', match.away_team.name ?? ''])}
             >
               <View style={styles.topRow}>
                 <View style={[styles.liveBadge, { backgroundColor: colors.primary }]}>
+                  <LiveDot color={colors.textOnPrimary} />
                   <Text style={[styles.liveBadgeText, { color: colors.textOnPrimary }]}>{periodLabel(match.status)}</Text>
                 </View>
                 <Text style={[styles.meta, { color: colors.textMuted }]}>{minuteLabel(match)}</Text>
@@ -65,9 +76,9 @@ export default function LiveMatchesScreen(): React.JSX.Element {
               </View>
               {match.stadium?.name ? <Text style={[styles.meta, { color: colors.textMuted }]}>{match.stadium.name}</Text> : null}
             </TouchableOpacity>
-          ))}
-        </ScrollView>
-      )}
+          ))
+        )}
+      </ScrollView>
     </View>
   );
 }
@@ -86,13 +97,15 @@ function TeamSide({ name, logoUrl }: { name: string | null; logoUrl?: string | n
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
+  center: { alignItems: 'center', justifyContent: 'center', gap: 12, padding: 40 },
+  hero: { marginHorizontal: -16, marginBottom: 4 },
+  emptyCard: { borderRadius: 16, borderWidth: 1 },
   message: { fontSize: 14, fontFamily: fontFamily.regular, textAlign: 'center' },
   retry: { fontSize: 14, fontFamily: fontFamily.bold, textDecorationLine: 'underline' },
-  content: { paddingHorizontal: 16, paddingBottom: 32, gap: 12, paddingTop: 8 },
-  card: { borderRadius: 12, borderWidth: 1, padding: 14, gap: 10 },
+  content: { paddingHorizontal: 16, paddingBottom: 32, gap: 12 },
+  card: { borderRadius: 16, borderWidth: 1, padding: 14, gap: 10 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  liveBadge: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  liveBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   liveBadgeText: { fontSize: 12, fontFamily: fontFamily.extrabold },
   scoreRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   side: { flex: 1, alignItems: 'center', gap: 6 },

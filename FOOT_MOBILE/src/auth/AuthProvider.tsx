@@ -16,8 +16,7 @@ import { type Role, isAdmin as checkAdmin, hasAdminAccess as checkAdminAccess } 
 import { registerCurrentDevice, unregisterCurrentDevice } from '@/services/notifications/push-notifications';
 import { persistentStorage } from '@/services/storage/persistent-storage';
 import { secureStorage } from '@/services/storage/secure-storage';
-import { isPreviewModeActive, getActivePreviewPersona, subscribePreviewState } from '@/preview/previewState';
-import { getMockUserForPersona } from '@/preview/mockData';
+import { tr } from '@/i18n/tr';
 
 // ─── Public types ────────────────────────────────────────────
 
@@ -114,16 +113,6 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
     }
   });
   const [isLoading, setIsLoading] = useState(true);
-  const [, setPreviewVer] = useState(0);
-
-  // ── Reactive Preview Mode Subscription ──
-  useEffect(() => {
-    if (!__DEV__) return;
-    return subscribePreviewState(() => {
-      setPreviewVer((v) => v + 1);
-      queryClient.invalidateQueries();
-    });
-  }, []);
 
   // ── Session restoration on mount ──
   useEffect(() => {
@@ -164,11 +153,6 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
 
   // ── Login ──
   const login = useCallback(async (loginField: string, password: string): Promise<void> => {
-    if (__DEV__ && isPreviewModeActive()) {
-      queryClient.clear();
-      return;
-    }
-
     const deviceId = await secureStorage.getDeviceIdAsync();
 
     const res = await post<{ user: AuthUser; token: string }>(
@@ -187,15 +171,6 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
 
   // ── Logout ──
   const logout = useCallback(async (): Promise<void> => {
-    if (__DEV__ && isPreviewModeActive()) {
-      queryClient.clear();
-      try {
-        const { router } = await import('expo-router');
-        router.replace('/(auth)');
-      } catch {}
-      return;
-    }
-
     // Remove the device push token before server-side logout
     await unregisterCurrentDevice().catch(() => {});
 
@@ -268,10 +243,6 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
 
   // ── Refresh user from server ──
   const refreshUser = useCallback(async (): Promise<void> => {
-    if (__DEV__ && isPreviewModeActive()) {
-      return;
-    }
-
     try {
       const data = await get<{ user: AuthUser }>('/me');
       setUser(data.user);
@@ -293,66 +264,59 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
   const getLoginErrorMessage = useCallback((error: unknown): string => {
     if (isApiError(error)) {
       if (error.kind === 'network' || error.kind === 'timeout') {
-        return 'لا يوجد اتصال بالإنترنت';
+        return tr('لا يوجد اتصال بالإنترنت');
       }
       if (error.status === 401) {
-        return 'بيانات الدخول غير صحيحة';
+        return tr('بيانات الدخول غير صحيحة');
       }
       if (error.status === 404) {
         const data = error.data as { message?: string } | null;
         if (data?.message) return data.message;
-        if (error.message && error.message !== 'Not Found' && error.message !== 'المورد غير موجود') {
+        if (error.message && error.message !== 'Not Found' && error.message !== tr('المورد غير موجود')) {
           return error.message;
         }
-        return 'الحساب غير مسجل لدينا، يرجى التأكد من البيانات المدخلة';
+        return tr('الحساب غير مسجل لدينا، يرجى التأكد من البيانات المدخلة');
       }
       if (error.status === 403) {
         const data = error.data as { status?: string; message?: string } | null;
-        if (data?.status === 'pending') return 'حسابك قيد المراجعة من قبل الإدارة';
-        if (data?.status === 'rejected') return 'تم رفض طلب الانضمام الخاص بك';
-        if (data?.status === 'blocked') return 'تم حظر حسابك من قبل الإدارة';
+        if (data?.status === 'pending') return tr('حسابك قيد المراجعة من قبل الإدارة');
+        if (data?.status === 'rejected') return tr('تم رفض طلب الانضمام الخاص بك');
+        if (data?.status === 'blocked') return tr('تم حظر حسابك من قبل الإدارة');
         if (data?.message) return data.message;
-        return 'تم رفض الوصول';
+        return tr('تم رفض الوصول');
       }
     }
-    return getUserMessage(error, 'حدث خطأ غير متوقع');
+    return getUserMessage(error, tr('حدث خطأ غير متوقع'));
   }, []);
 
-  // ── Derived state with Preview Mode support ──
-  const inPreview = __DEV__ && isPreviewModeActive();
-  const previewPersona = inPreview ? getActivePreviewPersona() : null;
-  const previewUser = inPreview && previewPersona ? getMockUserForPersona(previewPersona) : null;
-
-  const effectiveUser = inPreview ? previewUser : user;
-  const effectiveIsLoading = inPreview ? false : isLoading;
-
-  const isAuthenticated = !!effectiveUser;
-  const isActivityLocked = !!effectiveUser?.activity_locked;
-  const userRole = (effectiveUser?.role as Role) ?? null;
+  // ── Derived state ──
+  const isAuthenticated = !!user;
+  const isActivityLocked = !!user?.activity_locked;
+  const userRole = (user?.role as Role) ?? null;
   const isAdminUser = checkAdmin(userRole ?? ('' as Role));
   const hasAdminAccessUser = userRole ? checkAdminAccess(userRole) : false;
 
-  const sessionState: SessionState = effectiveIsLoading
+  const sessionState: SessionState = isLoading
     ? 'restoring'
-    : !effectiveUser
+    : !user
       ? 'unauthenticated'
-      : effectiveUser.status === 'blocked'
+      : user.status === 'blocked'
         ? 'blocked'
-        : effectiveUser.status === 'rejected'
+        : user.status === 'rejected'
           ? 'rejected'
-          : effectiveUser.status === 'pending'
+          : user.status === 'pending'
             ? 'pending'
             : 'authenticated';
 
-  const can = useMemo(() => createCan(effectiveUser), [effectiveUser]);
-  const activityLock = useMemo(() => getActivityLockInfo(effectiveUser), [effectiveUser]);
+  const can = useMemo(() => createCan(user), [user]);
+  const activityLock = useMemo(() => getActivityLockInfo(user), [user]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      user: effectiveUser,
+      user,
       sessionState,
       isAuthenticated,
-      isLoading: effectiveIsLoading,
+      isLoading,
       isActivityLocked,
       isAdmin: isAdminUser,
       hasAdminAccess: hasAdminAccessUser,
@@ -367,10 +331,10 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
       getLoginErrorMessage,
     }),
     [
-      effectiveUser,
+      user,
       sessionState,
       isAuthenticated,
-      effectiveIsLoading,
+      isLoading,
       isActivityLocked,
       isAdminUser,
       hasAdminAccessUser,

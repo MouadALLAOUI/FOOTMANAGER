@@ -36,7 +36,10 @@ class PublicRegisteredTeamsController extends Controller
 
         $syncService = app(TeamStatisticsSyncService::class);
 
-        $teams = collect($paginated->items())->map(function (Team $team) use ($syncService) {
+        // names and phone numbers are for signed-in users only
+        $signedIn = $request->user('sanctum') !== null;
+
+        $teams = collect($paginated->items())->map(function (Team $team) use ($syncService, $signedIn) {
             $synced = $syncService->syncTeam($team);
             $manager = $synced->manager;
             $isOnline = $manager ? $manager->isOnline() : false;
@@ -80,7 +83,7 @@ class PublicRegisteredTeamsController extends Controller
                     'player_format' => $synced->primaryStadium->player_format,
                     'price_per_team' => $synced->primaryStadium->price_per_team,
                 ] : null,
-                'manager' => $manager ? [
+                'manager' => $manager && $signedIn ? [
                     'id' => $manager->id,
                     'name' => $manager->name,
                     'phone' => $formattedPhone,
@@ -107,6 +110,9 @@ class PublicRegisteredTeamsController extends Controller
      */
     public function validateChallenge(Request $request): JsonResponse
     {
+        // this answers with the manager's name and phone number
+        abort_unless($request->user('sanctum') !== null, 403, 'سجّل الدخول لإرسال التحدي');
+
         $validated = $request->validate([
             'target_team_id' => 'required|exists:teams,id',
             'stadium_id' => 'required|exists:stadiums,id',

@@ -5,11 +5,11 @@ import { Check } from '@/components/icons';
 
 import { useAuth } from '@/auth/AuthProvider';
 import { AuthShell, TextLink } from '@/components/auth/AuthShell';
+import { DevQuickLogin, devLoginEnabled } from '@/components/auth/DevQuickLogin';
 import { Button } from '@/components/ui/Button';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { Input } from '@/components/ui/Input';
 import { useI18n } from '@/i18n/I18nProvider';
-import { setPreviewModeActive } from '@/preview/previewState';
 import { persistentStorage } from '@/services/storage/persistent-storage';
 import { fontFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -49,6 +49,16 @@ export default function LoginScreen(): React.JSX.Element {
     }
   };
 
+  // shortcut: the login form is hidden while building; it returns when EXPO_PUBLIC_DEV_PASSWORD is unset
+  if (devLoginEnabled) {
+    return (
+      <AuthShell title={t('auth.chooseRole')} error={error}>
+        <DevQuickLogin onError={setError} />
+        <TextLink title={t('auth.guest')} onPress={() => router.replace('/(public)')} />
+      </AuthShell>
+    );
+  }
+
   return (
     <AuthShell title={t('auth.loginTitle')} subtitle={t('auth.enterCredentials')} error={error}>
       <Input
@@ -86,16 +96,6 @@ export default function LoginScreen(): React.JSX.Element {
       <Button title={t('auth.loginTitle')} onPress={() => void handleSubmit()} loading={loading} fullWidth />
       <Button title={t('auth.createAccount')} onPress={() => router.push('/(auth)/account-type')} variant="outline" fullWidth />
       <TextLink title={t('auth.guest')} onPress={() => router.replace('/(public)')} />
-
-      {__DEV__ && (
-        <TextLink
-          title="Preview Mode (dev)"
-          onPress={() => {
-            setPreviewModeActive(true);
-            router.push('/(public)/preview');
-          }}
-        />
-      )}
     </AuthShell>
   );
 }

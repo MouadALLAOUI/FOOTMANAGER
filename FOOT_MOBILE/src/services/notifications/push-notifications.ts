@@ -2,6 +2,7 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
 
 import { del, post } from '@/api/client';
+import { tr } from '@/i18n/tr';
 
 type NotificationsModule = typeof import('expo-notifications');
 
@@ -164,7 +165,7 @@ export function resetPushTokenCache(): void {
  */
 export async function sendLocalTestNotification(
   title = 'AJI NQSSRO',
-  body = 'تذكير بمباراة اليوم: الرجاء ضد الوداد الساعة 18:00 على ملعب Oasis',
+  body = tr('تذكير بمباراة اليوم: الرجاء ضد الوداد الساعة 18:00 على ملعب Oasis'),
 ): Promise<{ success: boolean; message: string }> {
   try {
     const Notifications = loadNotifications();

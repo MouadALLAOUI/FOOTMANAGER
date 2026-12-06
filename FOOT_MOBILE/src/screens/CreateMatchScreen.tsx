@@ -36,6 +36,7 @@ import { getApiErrorMessage } from '@/api/errors';
 import { ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
 import { useToast } from '@/components/ui/Toast';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 const FORMATS = ['5v5', '7v7', '8v8', '11v11'] as const;
 
@@ -58,20 +59,20 @@ interface DayOption {
 
 function buildArabicDayOptions(count = 10): DayOption[] {
   const days: DayOption[] = [];
-  const arabicDays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const arabicDays = [tr('الأحد'), tr('الإثنين'), tr('الثلاثاء'), tr('الأربعاء'), tr('الخميس'), tr('الجمعة'), tr('السبت')];
   const arabicMonths = [
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'ماي',
-    'يونيو',
-    'يوليوز',
-    'غشت',
-    'شتنبر',
-    'أكتوبر',
-    'نونبر',
-    'دجنبر',
+    tr('يناير'),
+    tr('فبراير'),
+    tr('مارس'),
+    tr('أبريل'),
+    tr('ماي'),
+    tr('يونيو'),
+    tr('يوليوز'),
+    tr('غشت'),
+    tr('شتنبر'),
+    tr('أكتوبر'),
+    tr('نونبر'),
+    tr('دجنبر'),
   ];
 
   const now = new Date();
@@ -84,8 +85,8 @@ function buildArabicDayOptions(count = 10): DayOption[] {
     const yyyyMmDd = `${yyyy}-${mm}-${dd}`;
 
     let label = arabicDays[d.getDay()];
-    if (i === 0) label = 'اليوم';
-    else if (i === 1) label = 'غداً';
+    if (i === 0) label = tr('اليوم');
+    else if (i === 1) label = tr('غداً');
 
     days.push({
       id: String(i),
@@ -146,15 +147,15 @@ export default function CreateMatchScreen(): React.JSX.Element {
 
   const handleSubmit = async () => {
     if (venueMode === 'stadium' && !activeStadiumId) {
-      Alert.alert('تنبيه', 'يرجى اختيار الملعب أولاً أو التبديل إلى ملعب خارجي.');
+      Alert.alert(tr('تنبيه'), tr('يرجى اختيار الملعب أولاً أو التبديل إلى ملعب خارجي.'));
       return;
     }
     if (venueMode === 'custom' && !customTerrain.trim()) {
-      Alert.alert('تنبيه', 'يرجى كتابة اسم الملعب الخارجي.');
+      Alert.alert(tr('تنبيه'), tr('يرجى كتابة اسم الملعب الخارجي.'));
       return;
     }
     if (requestMode === 'direct_challenge' && !selectedTargetTeamId) {
-      Alert.alert('تنبيه', 'يرجى اختيار الفريق المنافس الذي ترغب في تحديه.');
+      Alert.alert(tr('تنبيه'), tr('يرجى اختيار الفريق المنافس الذي ترغب في تحديه.'));
       return;
     }
 
@@ -173,7 +174,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
           needs_players: needsPlayers,
           players_needed: needsPlayers ? playersNeeded : undefined,
         });
-        toast.show(res.message || 'تم إرسال التحدي المباشر للفريق بنجاح!', 'success');
+        toast.show(res.message || tr('تم إرسال التحدي المباشر للفريق بنجاح!'), 'success');
         router.back();
       } else {
         const res = await createMatchMutation.mutateAsync({
@@ -188,11 +189,11 @@ export default function CreateMatchScreen(): React.JSX.Element {
           needs_players: needsPlayers,
           players_needed: needsPlayers ? playersNeeded : undefined,
         });
-        toast.show(res.message || 'تم نشر طلب المباراة الودية بنجاح!', 'success');
+        toast.show(res.message || tr('تم نشر طلب المباراة الودية بنجاح!'), 'success');
         router.back();
       }
     } catch (err) {
-      Alert.alert('تعذر إتمام الطلب', getApiErrorMessage(err));
+      Alert.alert(tr('تعذر إتمام الطلب'), getApiErrorMessage(err));
     }
   };
 
@@ -207,15 +208,15 @@ export default function CreateMatchScreen(): React.JSX.Element {
         >
           {/* Page Title with Back Button */}
           <ManagerPageTitle
-            title="إنشاء مباراة / تحدي"
-            subtitle="حدد الملعب والتوقيت وادعُ الفرق للمنافسة"
+            title={tr('إنشاء مباراة / تحدي')}
+            subtitle={tr('حدد الملعب والتوقيت وادعُ الفرق للمنافسة')}
             icon={<Swords size={20} color="#101418" />}
           />
 
           {/* ─── Section 1: نوع الطلب (Open Request vs Direct Challenge) ─── */}
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
-              <Text style={styles.sectionBannerTitle}>1. نوع المباراة</Text>
+              <Text style={styles.sectionBannerTitle}>{tr(tr('1. نوع المباراة'))}</Text>
               <Flame size={20} color="#101418" />
             </View>
 
@@ -240,8 +241,8 @@ export default function CreateMatchScreen(): React.JSX.Element {
                       </View>
                     )}
                   </View>
-                  <Text style={styles.modeOptionTitle}>تحدي مفتوح</Text>
-                  <Text style={styles.modeOptionSub}>متاح لجميع الفرق المعتمدة</Text>
+                  <Text style={styles.modeOptionTitle}>{tr(tr('تحدي مفتوح'))}</Text>
+                  <Text style={styles.modeOptionSub}>{tr(tr('متاح لجميع الفرق المعتمدة'))}</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
@@ -263,15 +264,15 @@ export default function CreateMatchScreen(): React.JSX.Element {
                       </View>
                     )}
                   </View>
-                  <Text style={styles.modeOptionTitle}>تحدي فريق محدد</Text>
-                  <Text style={styles.modeOptionSub}>إرسال دعوة مباشرة لفريق</Text>
+                  <Text style={styles.modeOptionTitle}>{tr(tr('تحدي فريق محدد'))}</Text>
+                  <Text style={styles.modeOptionSub}>{tr(tr('إرسال دعوة مباشرة لفريق'))}</Text>
                 </TouchableOpacity>
               </View>
 
               {/* Target Team Selector if Direct Challenge */}
               {requestMode === 'direct_challenge' && (
                 <View style={styles.targetTeamsWrap}>
-                  <Text style={styles.fieldLabel}>اختر الفريق المنافس:</Text>
+                  <Text style={styles.fieldLabel}>{tr(tr('اختر الفريق المنافس:'))}</Text>
                   {registeredTeamsQuery.isLoading ? (
                     <ActivityIndicator size="small" color="#101418" />
                   ) : (
@@ -324,7 +325,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                                 ]}
                               />
                               <Text style={styles.onlineText}>
-                                {team.manager_online ? 'متصل الآن' : team.city || 'المغرب'}
+                                {team.manager_online ? tr('متصل الآن') : team.city || tr('المغرب')}
                               </Text>
                             </View>
                           </TouchableOpacity>
@@ -340,7 +341,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
           {/* ─── Section 2: اختيار الملعب وصيغة اللعب ─── */}
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
-              <Text style={styles.sectionBannerTitle}>2. الملعب وصيغة اللعب</Text>
+              <Text style={styles.sectionBannerTitle}>{tr(tr('2. الملعب وصيغة اللعب'))}</Text>
               <MapPin size={20} color="#101418" />
             </View>
 
@@ -360,7 +361,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                       venueMode === 'stadium' && styles.toggleBtnTextActive,
                     ]}
                   >
-                    ملعب معتمد بالمنصة
+                    {tr('ملعب معتمد بالمنصة')}
                   </Text>
                 </TouchableOpacity>
 
@@ -377,7 +378,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                       venueMode === 'custom' && styles.toggleBtnTextActive,
                     ]}
                   >
-                    ملعب خارجي آخر
+                    {tr('ملعب خارجي آخر')}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -415,16 +416,16 @@ export default function CreateMatchScreen(): React.JSX.Element {
                   })}
                   {stadiums.length === 0 && (
                     <Text style={styles.emptyHintText}>
-                      لا توجد ملاعب مسجلة حالياً — يمكنك اختيار &quot;ملعب خارجي آخر&quot;.
+                      {tr('لا توجد ملاعب مسجلة حالياً — يمكنك اختيار "ملعب خارجي آخر".')}
                     </Text>
                   )}
                 </View>
               ) : (
                 <View style={styles.inputGroup}>
-                  <Text style={styles.fieldLabel}>اسم الملعب الخارجي:</Text>
+                  <Text style={styles.fieldLabel}>{tr(tr('اسم الملعب الخارجي:'))}</Text>
                   <TextInput
                     style={styles.textInput}
-                    placeholder="مثال: ملعب القرب الحي الحسني"
+                    placeholder={tr('مثال: ملعب القرب الحي الحسني')}
                     placeholderTextColor="#94A3B8"
                     value={customTerrain}
                     onChangeText={setCustomTerrain}
@@ -434,7 +435,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
               )}
 
               {/* Player Format Pills */}
-              <Text style={[styles.fieldLabel, { marginTop: 12 }]}>صيغة اللعب:</Text>
+              <Text style={[styles.fieldLabel, { marginTop: 12 }]}>{tr(tr('صيغة اللعب:'))}</Text>
               <View style={styles.formatRow}>
                 {FORMATS.map((f) => {
                   const selected = f === format;
@@ -465,12 +466,12 @@ export default function CreateMatchScreen(): React.JSX.Element {
           {/* ─── Section 3: التاريخ والتوقيت ─── */}
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
-              <Text style={styles.sectionBannerTitle}>3. التاريخ والتوقيت</Text>
+              <Text style={styles.sectionBannerTitle}>{tr(tr('3. التاريخ والتوقيت'))}</Text>
               <Calendar size={20} color="#101418" />
             </View>
 
             <View style={styles.sectionBody}>
-              <Text style={styles.fieldLabel}>اختر يوم المباراة:</Text>
+              <Text style={styles.fieldLabel}>{tr(tr('اختر يوم المباراة:'))}</Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -509,7 +510,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                 })}
               </ScrollView>
 
-              <Text style={[styles.fieldLabel, { marginTop: 14 }]}>اختر ساعة البداية:</Text>
+              <Text style={[styles.fieldLabel, { marginTop: 14 }]}>{tr(tr('اختر ساعة البداية:'))}</Text>
               <View style={styles.timeGrid}>
                 {POPULAR_TIMES.map((tSlot) => {
                   const isSelected = tSlot === startTime;
@@ -542,7 +543,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
           {/* ─── Section 4: تعزيز الفريق وملاحظات إضافية ─── */}
           <View style={styles.sectionCard}>
             <View style={styles.sectionBanner}>
-              <Text style={styles.sectionBannerTitle}>4. تعزيز الصفوف وملاحظات</Text>
+              <Text style={styles.sectionBannerTitle}>{tr(tr('4. تعزيز الصفوف وملاحظات'))}</Text>
               <Users size={20} color="#101418" />
             </View>
 
@@ -563,7 +564,7 @@ export default function CreateMatchScreen(): React.JSX.Element {
                         needsPlayers && styles.smallToggleTextActive,
                       ]}
                     >
-                      نعم، أحتاج لاعبين
+                      {tr('نعم، أحتاج لاعبين')}
                     </Text>
                   </TouchableOpacity>
 
@@ -580,11 +581,11 @@ export default function CreateMatchScreen(): React.JSX.Element {
                         !needsPlayers && styles.smallToggleTextActive,
                       ]}
                     >
-                      الفريق مكتمل
+                      {tr('الفريق مكتمل')}
                     </Text>
                   </TouchableOpacity>
                 </View>
-                <Text style={styles.fieldLabel}>هل تحتاج لاعبين إضافيين؟</Text>
+                <Text style={styles.fieldLabel}>{tr(tr('هل تحتاج لاعبين إضافيين؟'))}</Text>
               </View>
 
               {needsPlayers && (
@@ -604,15 +605,15 @@ export default function CreateMatchScreen(): React.JSX.Element {
                       <Plus size={18} color="#FFFFFF" />
                     </TouchableOpacity>
                   </View>
-                  <Text style={styles.stepperLabel}>عدد اللاعبين المطلوبين:</Text>
+                  <Text style={styles.stepperLabel}>{tr(tr('عدد اللاعبين المطلوبين:'))}</Text>
                 </View>
               )}
 
               <View style={[styles.inputGroup, { marginTop: 12 }]}>
-                <Text style={styles.fieldLabel}>المساهمة لكل لاعب (درهم - اختياري):</Text>
+                <Text style={styles.fieldLabel}>{tr(tr('المساهمة لكل لاعب (درهم - اختياري):'))}</Text>
                 <TextInput
                   style={styles.textInput}
-                  placeholder="مثال: 25"
+                  placeholder={tr('مثال: 25')}
                   placeholderTextColor="#94A3B8"
                   keyboardType="numeric"
                   value={pricePerPlayer}
@@ -622,10 +623,10 @@ export default function CreateMatchScreen(): React.JSX.Element {
               </View>
 
               <View style={[styles.inputGroup, { marginTop: 12 }]}>
-                <Text style={styles.fieldLabel}>ملاحظات للمنافس (اختياري):</Text>
+                <Text style={styles.fieldLabel}>{tr(tr('ملاحظات للمنافس (اختياري):'))}</Text>
                 <TextInput
                   style={[styles.textInput, styles.textArea]}
-                  placeholder="مثال: المرجو الحضور قبل 15 دقيقة من موعد المباراة..."
+                  placeholder={tr('مثال: المرجو الحضور قبل 15 دقيقة من موعد المباراة...')}
                   placeholderTextColor="#94A3B8"
                   multiline
                   value={notes}
@@ -650,8 +651,8 @@ export default function CreateMatchScreen(): React.JSX.Element {
                 <Check size={22} color="#FFFFFF" strokeWidth={3} />
                 <Text style={styles.submitBtnText}>
                   {requestMode === 'direct_challenge'
-                    ? 'إرسال التحدي المباشر للفريق'
-                    : 'نشر طلب المباراة الودية'}
+                    ? tr('إرسال التحدي المباشر للفريق')
+                    : tr('نشر طلب المباراة الودية')}
                 </Text>
               </>
             )}

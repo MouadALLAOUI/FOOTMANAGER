@@ -9,6 +9,7 @@ import { persistentStorage } from '@/services/storage/persistent-storage';
 import { post } from '@/api/client';
 import { q } from '@/api/query-keys';
 import { useAuth } from '@/auth/AuthProvider';
+import { tr } from '@/i18n/tr';
 
 // Pitch owner tabs that get the bottom bar. The global header is rendered by the root layout.
 // Detail pages (bookings/[id], fields/[id], settings, notifications) keep their own back navigation.
@@ -47,8 +48,8 @@ export default function TerrainLayout(): React.JSX.Element {
         void post('/register-terrain-details', {
           user_id: user?.id,
           phone: user?.phone,
-          name: pendingStadium?.name || 'ملعب أجيال',
-          city: pendingStadium?.city || 'الدار البيضاء',
+          name: pendingStadium?.name || tr('ملعب أجيال'),
+          city: pendingStadium?.city || tr('الدار البيضاء'),
           address: pendingStadium?.address || '',
           price_per_hour: parseFloat(pendingStadium?.pricePerHour || '300'),
           open_time: pendingStadium?.openTime || '08:00',

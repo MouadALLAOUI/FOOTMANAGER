@@ -180,7 +180,7 @@ export function StatWidget({ icon: Icon, label, value, hint, tone = 'green' }) {
   return body
 }
 
-export function Field({ label, children, hint, required }) {
+export function Field({ label, children, hint, required, error }) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-xs font-bold text-slate-700">
@@ -188,6 +188,7 @@ export function Field({ label, children, hint, required }) {
         {required && <span className="text-rose-500"> *</span>}
       </span>
       {children}
+      {error && <span role="alert" className="mt-1 block text-[11px] font-semibold text-rose-600">{error}</span>}
       {hint && <span className="mt-1 block text-[11px] text-slate-500">{hint}</span>}
     </label>
   )

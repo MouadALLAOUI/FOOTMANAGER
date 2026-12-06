@@ -1,3 +1,5 @@
+import { LiveDot } from '@/components/ui/LiveDot';
+import { PageBackdrop } from '@/components/ui/PageBackdrop';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
 import React, { useMemo, useState } from 'react';
@@ -8,6 +10,7 @@ import { Calendar, Clock, MapPin, Trophy, type LucideIcon } from '@/components/i
 import { TeamLogo } from '@/components/tournament/TeamLogo';
 import { useTournamentDetail, useTournamentFixtures, type TournamentFixtureItem } from '@/api/publicTournaments';
 import { useTheme } from '@/theme/ThemeProvider';
+import { tr } from '@/i18n/tr';
 
 type MatchFilter = 'all' | 'today' | 'upcoming' | 'finished';
 
@@ -128,7 +131,7 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
     const groups = new Map<string, { label: string; items: TournamentFixtureItem[] }>();
     filtered.forEach((f) => {
       const key = f.scheduled_at ? localDayKey(new Date(f.scheduled_at)) : 'no-date';
-      const label = f.scheduled_at ? formatDayHeader(new Date(f.scheduled_at)) : 'بدون موعد';
+      const label = f.scheduled_at ? formatDayHeader(new Date(f.scheduled_at)) : tr('بدون موعد');
       const entry = groups.get(key) ?? { label, items: [] };
       entry.items.push(f);
       groups.set(key, entry);
@@ -136,18 +139,19 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
     return Array.from(groups.values());
   }, [fixtures, activeFilter, selectedGroup]);
 
-  const title = tournament?.name ?? (isDetailLoading ? 'جاري التحميل...' : '');
+  const title = tournament?.name ?? (isDetailLoading ? tr('جاري التحميل...') : '');
   const locationText = [tournament?.location, tournament?.stadium?.name].filter(Boolean).join(' - ') || null;
   const datesText = tournament?.start_date
-    ? `من ${new Date(tournament.start_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short' })}${
+    ? `${tr('من')} ${new Date(tournament.start_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short' })}${
         tournament.end_date
-          ? ` إلى ${new Date(tournament.end_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short', year: 'numeric' })}`
+          ? tr(' إلى {0}', [new Date(tournament.end_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short', year: 'numeric' })])
           : ''
       }`
     : null;
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      <PageBackdrop />
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         {/* Tournament summary: only the facts the API returned */}
         {/* Hidden until the tournament has something to show */}
@@ -155,8 +159,8 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
           <View style={[styles.summary, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             {tournament?.status === 'in_progress' ? (
               <View style={[styles.livePill, { backgroundColor: colors.primaryMuted }]}>
-                <View style={[styles.liveDot, { backgroundColor: colors.primary }]} />
-                <Text style={[styles.livePillText, { color: colors.text }]}>جارية</Text>
+                <LiveDot color={colors.primary} size={7} />
+                <Text style={[styles.livePillText, { color: colors.text }]}>{tr(tr('جارية'))}</Text>
               </View>
             ) : null}
             <Text style={[styles.summaryTitle, { color: colors.text }]}>{title}</Text>
@@ -180,7 +184,7 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
         {/* Group filters, shown only when the fixtures name their groups */}
         {availableGroups.length > 0 ? (
           <View style={styles.filterRow}>
-            <FilterChip label="جميع المجموعات" selected={selectedGroup === 'all'} onPress={() => setSelectedGroup('all')} />
+            <FilterChip label={tr('جميع المجموعات')} selected={selectedGroup === 'all'} onPress={() => setSelectedGroup('all')} />
             {availableGroups.map((name) => (
               <FilterChip
                 key={name}
@@ -230,7 +234,7 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
                       <View style={styles.teamColumn}>
                         <TeamLogo logoUrl={m.home_team?.logo_url} />
                         <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={2}>
-                          {m.home_team?.name || 'لم يحدد بعد'}
+                          {m.home_team?.name || tr('لم يحدد بعد')}
                         </Text>
                       </View>
 
@@ -247,14 +251,14 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
                             <Text style={[styles.timeText, { color: colors.text }]}>{formatTime(when)}</Text>
                           </View>
                         ) : (
-                          <Text style={[styles.noTimeText, { color: colors.textSubtle }]}>موعد غير محدد</Text>
+                          <Text style={[styles.noTimeText, { color: colors.textSubtle }]}>{tr(tr('موعد غير محدد'))}</Text>
                         )}
                       </View>
 
                       <View style={styles.teamColumn}>
                         <TeamLogo logoUrl={m.away_team?.logo_url} />
                         <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={2}>
-                          {m.away_team?.name || 'لم يحدد بعد'}
+                          {m.away_team?.name || tr('لم يحدد بعد')}
                         </Text>
                       </View>
                     </View>
@@ -275,7 +279,7 @@ export default function TournamentMatchesScreen(): React.JSX.Element {
         ) : (
           <View style={[styles.emptyCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <Trophy size={32} color={colors.textSubtle} />
-            <Text style={[styles.emptyText, { color: colors.textMuted }]}>لا توجد مباريات تطابق هذا التصنيف</Text>
+            <Text style={[styles.emptyText, { color: colors.textMuted }]}>{tr(tr('لا توجد مباريات تطابق هذا التصنيف'))}</Text>
           </View>
         )}
       </ScrollView>
@@ -298,10 +302,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 12,
   },
-  liveDot: { width: 6, height: 6, borderRadius: 3 },
   livePillText: { fontSize: 11, fontFamily: fontFamily.extrabold },
   summaryTitle: { fontSize: 17, fontFamily: fontFamily.black, textAlign: 'right' },
-  infoLine: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
+  infoLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   infoText: { fontSize: 12, fontFamily: fontFamily.semibold, textAlign: 'right' },
 
   filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
@@ -316,7 +319,7 @@ const styles = StyleSheet.create({
   chipText: { fontSize: 13, fontFamily: fontFamily.bold },
 
   dayBlock: { marginTop: 18, gap: 10 },
-  dayHeader: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
+  dayHeader: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dayHeaderText: { fontSize: 14, fontFamily: fontFamily.extrabold, textAlign: 'right' },
 
   matchCard: { borderRadius: 12, borderWidth: 1, padding: 14, gap: 10 },
@@ -339,7 +342,7 @@ const styles = StyleSheet.create({
   timeText: { fontSize: 12, fontFamily: fontFamily.extrabold },
   noTimeText: { fontSize: 11, fontFamily: fontFamily.semibold, textAlign: 'center' },
   stadiumRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,

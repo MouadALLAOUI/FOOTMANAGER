@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Manager;
 
+use App\Domains\Invitation\Services\PlayerInvitationService;
 use App\Domains\Match\Models\MatchRequest;
 use App\Domains\Match\Models\PlayerMatchRequest;
 use App\Domains\Match\Services\PlayerMatchGuard;
@@ -52,7 +53,8 @@ class PlayerRecruitController extends Controller
             ->orderByDesc('points')
             ->paginate(20);
 
-        $players->getCollection()->transform(fn ($p) => tap($p, fn ($x) => $x->user?->makeVisible('phone')));
+        // Phone only when the player made contact details public.
+        $players->getCollection()->transform(fn ($p) => tap($p, fn ($x) => $x->contact_visibility === PlayerProfile::CONTACT_VISIBILITY_PUBLIC ? $x->user?->makeVisible('phone') : null));
 
         return response()->json([
             'players' => $players->items(),
@@ -73,50 +75,23 @@ class PlayerRecruitController extends Controller
 
         $validated = $request->validate([
             'match_request_id' => 'required|exists:match_requests,id',
-            'message' => 'nullable|string|max:1000',
+            'message' => 'nullable|string|max:'.(int) config('invitations.note_max_length'),
         ]);
 
-        $player = User::with('playerProfile')
-            ->where('role', 'player')
-            ->where('status', 'approved')
-            ->findOrFail($playerId);
+        User::query()->where('role', 'player')->where('status', 'approved')->findOrFail($playerId);
 
-        $match = MatchRequest::with('hostTeam')
-            ->where('id', $validated['match_request_id'])
-            ->firstOrFail();
+        // Same checks as the batch call-up: ownership, consent, availability, duplicates, quota.
+        $service = app(PlayerInvitationService::class);
+        $match = $service->matchFor($user, (int) $validated['match_request_id']);
+        $result = $service->send($user, $match, [$playerId], $validated['message'] ?? null, null);
 
-        if ($match->host_team_id !== $user->team->id) {
-            return response()->json(['message' => 'لا يمكنك دعوة لاعب لهذه المباراة'], 403);
+        if ($result['sent'] === []) {
+            return response()->json(['message' => $result['skipped'][$playerId] ?? 'تعذر إرسال الدعوة'], 409);
         }
-
-        $exists = PlayerMatchRequest::where('player_id', $playerId)
-            ->where('match_request_id', $match->id)
-            ->exists();
-
-        if ($exists) {
-            return response()->json(['message' => 'تم التواصل مع هذا اللاعب من قبل لهذه المباراة'], 409);
-        }
-
-        $request_ = PlayerMatchRequest::create([
-            'player_id' => $playerId,
-            'match_request_id' => $match->id,
-            'type' => 'invite',
-            'status' => 'pending',
-            'message' => $validated['message'] ?? null,
-        ]);
-
-        NotificationService::push(
-            (int) $playerId,
-            'player_invite_received',
-            'دعوة للانضمام لمباراة',
-            "فريق {$user->team->name} يدعوك للانضمام لمباراته",
-            ['player_match_request_id' => $request_->id, 'match_request_id' => $match->id],
-            '/player/applications',
-        );
 
         return response()->json([
             'message' => 'تم إرسال الدعوة للاعب بنجاح',
-            'request' => $request_,
+            'request' => PlayerMatchRequest::find($result['sent'][0]),
         ], 201);
     }
 
@@ -137,7 +112,8 @@ class PlayerRecruitController extends Controller
             ->orderBy('created_at', 'asc')
             ->get();
 
-        $applications->transform(fn ($app) => tap($app, fn ($x) => $x->player?->makeVisible('phone')));
+        // Phone only when the player made contact details public.
+        $applications->transform(fn ($app) => tap($app, fn ($x) => $x->player?->playerProfile?->contact_visibility === PlayerProfile::CONTACT_VISIBILITY_PUBLIC ? $x->player->makeVisible('phone') : null));
 
         return response()->json([
             'match_request' => $match->load(['hostTeam', 'stadium']),

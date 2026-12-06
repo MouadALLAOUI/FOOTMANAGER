@@ -24,15 +24,19 @@ export function DateStrip({ days, value, onChange }: { days: Date[]; value: stri
   const { colors } = useTheme();
   const { t, locale } = useI18n();
   const language = locale === 'ar' ? 'ar-MA' : locale;
+  const today = isoDate(new Date());
+  const next = new Date();
+  next.setDate(next.getDate() + 1);
+  const tomorrow = isoDate(next);
 
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.strip}>
-      {days.map((day, index) => {
+      {days.map((day) => {
         const iso = isoDate(day);
         const selected = iso === value;
         const color = selected ? colors.textOnPrimary : colors.text;
         const name =
-          index === 0 ? t('pitch.today') : index === 1 ? t('pitch.tomorrow') : day.toLocaleDateString(language, { weekday: 'long' });
+          iso === today ? t('pitch.today') : iso === tomorrow ? t('pitch.tomorrow') : day.toLocaleDateString(language, { weekday: 'long' });
         return (
           <Pressable
             key={iso}

@@ -47,3 +47,25 @@
 - Tab bar height is fixed (70) in admin, committee and terrain tab layouts; check the gesture-bar inset on a device.
 - Manager screens still hardcode light colors and Arabic strings.
 - "AJI NQSSRO" is used in text; the wordmark reads "Aji n9sro".
+
+## Backend: new groups_knockout tournaments had no groups (fixed locally, 2026-12-04)
+
+`cleanupEmptyGroups` deleted the empty groups before the draw could fill them. Fixed with an early return in
+`TournamentSetupService` (owner approved). Not deployed.
+
+## Backend: third-place match wiped the final (fixed locally, 2026-12-04)
+
+`TournamentBracketService::resolveOddFolds` read the one-match third-place round as an odd round, so finishing it
+deleted the final's teams (starting the final answered 500). The round is now skipped. Not deployed. Found during
+the organizer walkthrough; changes server code that the web uses too.
+
+## Backend: notes from the match screens (open)
+
+- A finished result cannot be undone (`DELETE .../result` always answers 422); it can only be corrected.
+- Clearing penalties on a corrected result stores 0-0 instead of null; the app hides 0-0.
+- Event minutes are per half; the app converts from the match minute.
+## Homepage (phase 1)
+- No Android SDK or emulator on the development machine: no device screenshots yet.
+- LTR not testable: the app ships Arabic only. The hero title is placed on the artwork's physical right in every language.
+- Hero artwork is 410px wide from the contact sheet and looks soft on dense screens; 1080px text-free files would fix it.
+- The reference grid shows الفرق, المباريات and الحجوزات; a visitor has no such screens, so the grid uses التحديات, الملاعب and مباشر instead.

@@ -1,0 +1,3458 @@
+{
+"8 أحرف على الأقل": {
+"en": "At least 8 characters",
+"fr": "Au moins 8 caractères"
+},
+"أحداث المباراة": {
+"en": "Match events",
+"fr": "Événements"
+},
+"أدخل اسمك": {
+"en": "Enter your name",
+"fr": "Entrez votre nom"
+},
+"إزالة": {
+"en": "Remove",
+"fr": "Supprimer"
+},
+"إزالة الصورة": {
+"en": "Remove avatar",
+"fr": "Supprimer l'avatar"
+},
+"إعادة المحاولة": {
+"en": "Retry",
+"fr": "Réessayer"
+},
+"إغلاق": {
+"en": "Close",
+"fr": "Fermer"
+},
+"إقصاء مباشر": {
+"en": "Knockout",
+"fr": "Élimination directe"
+},
+"إلغاء": {
+"en": "Cancel",
+"fr": "Annuler"
+},
+"إنشاء مباراة": {
+"en": "Create match",
+"fr": "Créer un match"
+},
+"ابدأ الآن": {
+"en": "Get started",
+"fr": "Commencer"
+},
+"احجز ملعباً": {
+"en": "Book a field",
+"fr": "Réserver un terrain"
+},
+"اختر المدينة": {
+"en": "Select city",
+"fr": "Choisir une ville"
+},
+"استراحة": {
+"en": "Half-time",
+"fr": "Mi-temps"
+},
+"اسم اللاعب": {
+"en": "Player name",
+"fr": "Nom du joueur"
+},
+"اعتراض": {
+"en": "Dispute",
+"fr": "Contester"
+},
+"الأحد": {
+"en": "Sun",
+"fr": "Dim"
+},
+"الأحداث": {
+"en": "Events",
+"fr": "Événements"
+},
+"الأخبار": {
+"en": "News",
+"fr": "Actualités"
+},
+"الأخطاء": {
+"en": "Fouls",
+"fr": "Fautes"
+},
+"الأربعاء": {
+"en": "Wed",
+"fr": "Mer"
+},
+"الأهداف": {
+"en": "Goals",
+"fr": "Buts"
+},
+"الإحصائيات": {
+"en": "Stats",
+"fr": "Stats"
+},
+"الإشعارات": {
+"en": "Notifications",
+"fr": "Notifications"
+},
+"الإقصائيات": {
+"en": "Knockout",
+"fr": "Élimination"
+},
+"الاسم الكامل": {
+"en": "Full Name",
+"fr": "Nom complet"
+},
+"الاعتراض على النتيجة؟": {
+"en": "Dispute the score?",
+"fr": "Contester le score ?"
+},
+"البطاقات الحمراء": {
+"en": "Red cards",
+"fr": "Cartons rouges"
+},
+"البطاقات الصفراء": {
+"en": "Yellow cards",
+"fr": "Cartons jaunes"
+},
+"البطولات": {
+"en": "Tournaments",
+"fr": "Tournois"
+},
+"البطولة": {
+"en": "Tournament",
+"fr": "Tournoi"
+},
+"التاريخ": {
+"en": "Date",
+"fr": "Date"
+},
+"التالي": {
+"en": "Next",
+"fr": "Suivant"
+},
+"التحديات": {
+"en": "Challenges",
+"fr": "Défis"
+},
+"الترتيب": {
+"en": "Standings",
+"fr": "Classement"
+},
+"التسجيل مغلق": {
+"en": "Registration closed",
+"fr": "Inscriptions fermées"
+},
+"التشكيلة": {
+"en": "Roster",
+"fr": "Effectif"
+},
+"التفاصيل": {
+"en": "Details",
+"fr": "Détails"
+},
+"الثلاثاء": {
+"en": "Tue",
+"fr": "Mar"
+},
+"الجدول": {
+"en": "Schedule",
+"fr": "Planning"
+},
+"الجمعة": {
+"en": "Fri",
+"fr": "Ven"
+},
+"الحالة": {
+"en": "Status",
+"fr": "Statut"
+},
+"الحجوزات": {
+"en": "Bookings",
+"fr": "Réservations"
+},
+"الحجوزات القادمة": {
+"en": "Upcoming Bookings",
+"fr": "Prochaines réservations"
+},
+"الخميس": {
+"en": "Thu",
+"fr": "Jeu"
+},
+"الدعوات": {
+"en": "Invitations",
+"fr": "Invitations"
+},
+"الرئيسية": {
+"en": "Home",
+"fr": "Accueil"
+},
+"السبت": {
+"en": "Sat",
+"fr": "Sam"
+},
+"الشوط الأول": {
+"en": "First half",
+"fr": "1re mi-temps"
+},
+"الشوط الثاني": {
+"en": "Second half",
+"fr": "2e mi-temps"
+},
+"الصفحة غير موجودة": {
+"en": "Page not found",
+"fr": "Page introuvable"
+},
+"الفئة": {
+"en": "Category",
+"fr": "Catégorie"
+},
+"الفرق": {
+"en": "Teams",
+"fr": "Équipes"
+},
+"الفريق": {
+"en": "Team",
+"fr": "Équipe"
+},
+"الفريق الأول": {
+"en": "First team",
+"fr": "Première équipe"
+},
+"الفريق الثاني": {
+"en": "Second team",
+"fr": "Deuxième équipe"
+},
+"القائمة": {
+"en": "Roster",
+"fr": "Effectif"
+},
+"القادم": {
+"en": "Upcoming",
+"fr": "À venir"
+},
+"القادمة": {
+"en": "Upcoming",
+"fr": "À venir"
+},
+"الكل": {
+"en": "All",
+"fr": "Tous"
+},
+"اللاعبون": {
+"en": "Players",
+"fr": "Joueurs"
+},
+"اللجنة المنظمة": {
+"en": "Committee",
+"fr": "Comité"
+},
+"المباريات": {
+"en": "Matches",
+"fr": "Matchs"
+},
+"المباريات القادمة": {
+"en": "Upcoming Matches",
+"fr": "Prochains matchs"
+},
+"المجموعة": {
+"en": "Group",
+"fr": "Groupe"
+},
+"المدينة": {
+"en": "City",
+"fr": "Ville"
+},
+"المركز": {
+"en": "Position",
+"fr": "Poste"
+},
+"المكان": {
+"en": "Location",
+"fr": "Lieu"
+},
+"الملاعب": {
+"en": "Fields",
+"fr": "Terrains"
+},
+"الملعب": {
+"en": "Venue",
+"fr": "Lieu"
+},
+"المنتهية": {
+"en": "Completed",
+"fr": "Terminées"
+},
+"اليوم": {
+"en": "Today",
+"fr": "Aujourd'hui"
+},
+"انتهت": {
+"en": "Finished",
+"fr": "Terminé"
+},
+"انتهى الاشتراك": {
+"en": "Subscription ended",
+"fr": "Abonnement terminé"
+},
+"بانتظار تأكيد الدفع": {
+"en": "Waiting for payment confirmation",
+"fr": "En attente de confirmation du paiement"
+},
+"بدء المباراة": {
+"en": "Start match",
+"fr": "Démarrer le match"
+},
+"بدء المباراة؟": {
+"en": "Start the match?",
+"fr": "Démarrer le match ?"
+},
+"بطاقة حمراء": {
+"en": "Red",
+"fr": "Carton rouge"
+},
+"بطاقة صفراء": {
+"en": "Yellow",
+"fr": "Carton jaune"
+},
+"بيانات الدخول غير صحيحة": {
+"en": "Invalid credentials",
+"fr": "Identifiants incorrects"
+},
+"ت": {
+"en": "D",
+"fr": "N"
+},
+"تأكيد": {
+"en": "Confirm",
+"fr": "Confirmer"
+},
+"تأكيد الإلغاء": {
+"en": "Confirm cancellation",
+"fr": "Confirmer l'annulation"
+},
+"تأكيد كلمة المرور": {
+"en": "Confirm Password",
+"fr": "Confirmer le mot de passe"
+},
+"تاريخ الانضمام": {
+"en": "Joined",
+"fr": "Adhésion"
+},
+"تخطي": {
+"en": "Skip",
+"fr": "Passer"
+},
+"تراجع": {
+"en": "Undo",
+"fr": "Annuler"
+},
+"تسجيل الخروج": {
+"en": "Log Out",
+"fr": "Déconnexion"
+},
+"تسجيل الدخول": {
+"en": "Sign in",
+"fr": "Connexion"
+},
+"تعديل الملف الشخصي": {
+"en": "Edit Profile",
+"fr": "Modifier le profil"
+},
+"تعذر تحميل المباراة": {
+"en": "Could not load match",
+"fr": "Impossible de charger le match"
+},
+"تعذّر الدفع، المزايا متوقفة مؤقتاً": {
+"en": "Payment failed, benefits paused",
+"fr": "Paiement échoué, avantages suspendus"
+},
+"تغيير": {
+"en": "Change",
+"fr": "Changer"
+},
+"تغيير كلمة المرور": {
+"en": "Change Password",
+"fr": "Changer le mot de passe"
+},
+"تفاصيل المباراة": {
+"en": "Match Details",
+"fr": "Détails du match"
+},
+"تم إلغاء الاشتراك": {
+"en": "Subscription cancelled",
+"fr": "Abonnement annulé"
+},
+"تم تقييد نشاط حسابك": {
+"en": "Your activity is restricted",
+"fr": "Votre activité est restreinte"
+},
+"تم حظر حسابك من قبل الإدارة": {
+"en": "Your account has been blocked",
+"fr": "Votre compte a été bloqué"
+},
+"تم رفض الطلب": {
+"en": "Request declined",
+"fr": "Demande refusée"
+},
+"تم رفض طلب الانضمام الخاص بك": {
+"en": "Your registration has been rejected",
+"fr": "Votre inscription a été refusée"
+},
+"تم قبول الدعوة": {
+"en": "Invitation accepted",
+"fr": "Invitation acceptée"
+},
+"جارية": {
+"en": "In progress",
+"fr": "En cours"
+},
+"حارس المرمى": {
+"en": "Goalkeeper",
+"fr": "Gardien"
+},
+"حارس مرمى": {
+"en": "Goalkeeper",
+"fr": "Gardien"
+},
+"حجوزات اليوم": {
+"en": "Today's Bookings",
+"fr": "Réservations du jour"
+},
+"حساب جديد": {
+"en": "New account",
+"fr": "Nouveau compte"
+},
+"حسابك قيد المراجعة من قبل الإدارة": {
+"en": "Your account is pending admin approval",
+"fr": "Votre compte est en attente d'approbation"
+},
+"حسابي": {
+"en": "Profile",
+"fr": "Profil"
+},
+"حفظ": {
+"en": "Save",
+"fr": "Enregistrer"
+},
+"خ": {
+"en": "L",
+"fr": "P"
+},
+"خطأ": {
+"en": "Foul",
+"fr": "Faute"
+},
+"دخول": {
+"en": "Login",
+"fr": "Connexion"
+},
+"دعوة الفرق": {
+"en": "Invite teams",
+"fr": "Inviter des équipes"
+},
+"دعوة لاعبين": {
+"en": "Invite players",
+"fr": "Inviter des joueurs"
+},
+"دوري": {
+"en": "League",
+"fr": "Championnat"
+},
+"رجوع": {
+"en": "Back",
+"fr": "Retour"
+},
+"رفض": {
+"en": "Decline",
+"fr": "Refuser"
+},
+"رقم الهاتف": {
+"en": "Phone",
+"fr": "Téléphone"
+},
+"ركلات الترجيح": {
+"en": "Penalties",
+"fr": "Tirs au but"
+},
+"سيتم تسجيل خروجك بعد تغيير كلمة المرور.": {
+"en": "You will be signed out after changing password.",
+"fr": "Vous serez déconnecté après le changement."
+},
+"صاحب ملعب": {
+"en": "Terrain Owner",
+"fr": "Propriétaire"
+},
+"عشب طبيعي": {
+"en": "Grass",
+"fr": "Gazon"
+},
+"غداً": {
+"en": "Tomorrow",
+"fr": "Demain"
+},
+"غير متاح": {
+"en": "unavailable",
+"fr": "indisponible"
+},
+"ف": {
+"en": "W",
+"fr": "G"
+},
+"فريقي": {
+"en": "My team",
+"fr": "Mon équipe"
+},
+"قاعة مغطاة": {
+"en": "Indoor / Hall",
+"fr": "Salle couverte"
+},
+"قبول": {
+"en": "Accept",
+"fr": "Accepter"
+},
+"قيد المراجعة": {
+"en": "Pending",
+"fr": "En attente"
+},
+"كلمة المرور الجديدة": {
+"en": "New Password",
+"fr": "Nouveau mot de passe"
+},
+"كلمة المرور الحالية": {
+"en": "Current password",
+"fr": "Mot de passe actuel"
+},
+"لا توجد أحداث مسجلة": {
+"en": "No events recorded yet",
+"fr": "Aucun événement enregistré"
+},
+"لا توجد أوقات متاحة في هذا اليوم": {
+"en": "No times available on this day",
+"fr": "Aucune heure disponible ce jour"
+},
+"لا يوجد اتصال بالإنترنت": {
+"en": "No internet connection",
+"fr": "Aucune connexion internet"
+},
+"لاعب": {
+"en": "Player",
+"fr": "Joueur"
+},
+"مؤجلة": {
+"en": "Postponed",
+"fr": "Reporté"
+},
+"مؤكدة": {
+"en": "Confirmed",
+"fr": "Confirmé"
+},
+"مباراة": {
+"en": "Match",
+"fr": "Match"
+},
+"مباشر": {
+"en": "Live",
+"fr": "En direct"
+},
+"متابعة": {
+"en": "Continue",
+"fr": "Continuer"
+},
+"متابعة الدعوات": {
+"en": "Track invitations",
+"fr": "Suivre les invitations"
+},
+"متاح": {
+"en": "Free",
+"fr": "Libre"
+},
+"مجموعات ثم إقصاء": {
+"en": "Groups then knockout",
+"fr": "Poules puis élimination"
+},
+"مجموعات فقط": {
+"en": "Groups only",
+"fr": "Poules seulement"
+},
+"محجوز": {
+"en": "Booked",
+"fr": "Réservé"
+},
+"مدافع": {
+"en": "Defender",
+"fr": "Défenseur"
+},
+"مدير النظام": {
+"en": "Admin",
+"fr": "Admin"
+},
+"مدير فريق": {
+"en": "Team Manager",
+"fr": "Manager d'équipe"
+},
+"مسؤول فرعي": {
+"en": "Sub-Admin",
+"fr": "Sous-admin"
+},
+"مسير فريق": {
+"en": "Manager",
+"fr": "Manager"
+},
+"معلومات الفريق": {
+"en": "Team Information",
+"fr": "Informations de l'équipe"
+},
+"مغطى": {
+"en": "Indoor",
+"fr": "Intérieur"
+},
+"مفتوحة للتسجيل": {
+"en": "Open for registration",
+"fr": "Ouvert aux inscriptions"
+},
+"مقبولة": {
+"en": "Accepted",
+"fr": "Acceptée"
+},
+"ملاحظات (اختياري)": {
+"en": "Notes (optional)",
+"fr": "Notes (facultatif)"
+},
+"ملغاة": {
+"en": "Cancelled",
+"fr": "Annulée"
+},
+"منتهية": {
+"en": "Completed",
+"fr": "Terminée"
+},
+"مهاجم": {
+"en": "Forward",
+"fr": "Attaquant"
+},
+"نقاط": {
+"en": "Pts",
+"fr": "Pts"
+},
+"نهاية الشوط الأول": {
+"en": "End first half",
+"fr": "Fin de la 1re mi-temps"
+},
+"هدف": {
+"en": "Goal",
+"fr": "But"
+},
+"هدف عكسي": {
+"en": "Own goal",
+"fr": "But contre son camp"
+},
+"هذا الرقم واتساب": {
+"en": "This number is WhatsApp",
+"fr": "Ce numéro est un WhatsApp"
+},
+"وسط": {
+"en": "Midfielder",
+"fr": "Milieu"
+},
+" (تمريرة: {0})": {
+"en": "(assist: {0})",
+"fr": "(passe : {0})"
+},
+" إلى {0}": {
+"en": "to {0}",
+"fr": "au {0}"
+},
+"/ ساعة": {
+"en": "/ hour",
+"fr": "/ heure"
+},
+"1. نوع المباراة": {
+"en": "1. Match type",
+"fr": "1. Type de match"
+},
+"10 سبتمبر": {
+"en": "10 September",
+"fr": "10 septembre"
+},
+"12 شتنبر": {
+"en": "12 September",
+"fr": "12 septembre"
+},
+"2. الملعب وصيغة اللعب": {
+"en": "2. Pitch and play format",
+"fr": "2. Terrain et format de jeu"
+},
+"3. التاريخ والتوقيت": {
+"en": "3. Date and time",
+"fr": "3. Date et heure"
+},
+"4. تعزيز الصفوف وملاحظات": {
+"en": "4. Squad needs and notes",
+"fr": "4. Renfort de l’équipe et remarques"
+},
+"phase15-قيمة-✓-123": {
+"en": "phase15-قيمة-✓-123",
+"fr": "phase15-قيمة-✓-123"
+},
+"{0} (ضيف)": {
+"en": "{0} (guest)",
+"fr": "{0} (invité)"
+},
+"{0} DH / ساعة": {
+"en": "{0} DH / hour",
+"fr": "{0} DH / heure"
+},
+"{0} انتصارات": {
+"en": "{0} wins",
+"fr": "{0} victoires"
+},
+"{0} تعادلات": {
+"en": "{0} draws",
+"fr": "{0} nuls"
+},
+"{0} درهم / فريق": {
+"en": "{0} MAD / team",
+"fr": "{0} MAD / équipe"
+},
+"{0} سم": {
+"en": "{0} cm",
+"fr": "{0} cm"
+},
+"{0} ضد {1}": {
+"en": "{0} vs {1}",
+"fr": "{0} contre {1}"
+},
+"{0} فرق": {
+"en": "{0} teams",
+"fr": "{0} équipes"
+},
+"{0} فريق": {
+"en": "{0} team",
+"fr": "{0} équipe"
+},
+"{0} فريق مختار": {
+"en": "{0} teams selected",
+"fr": "{0} équipes sélectionnées"
+},
+"{0} فريق: {1}{2}": {
+"en": "{0} teams: {1}{2}",
+"fr": "{0} équipes : {1}{2}"
+},
+"{0} كغ": {
+"en": "{0} kg",
+"fr": "{0} kg"
+},
+"{0} لاعب": {
+"en": "{0} player",
+"fr": "{0} joueur"
+},
+"{0} لاعب: {1}{2}": {
+"en": "{0} players: {1}{2}",
+"fr": "{0} joueurs : {1}{2}"
+},
+"{0} لاعباً": {
+"en": "{0} players",
+"fr": "{0} joueurs"
+},
+"{0} مباريات": {
+"en": "{0} matches",
+"fr": "{0} matchs"
+},
+"{0} مختار": {
+"en": "{0} selected",
+"fr": "{0} sélectionné(s)"
+},
+"{0} ملاعب": {
+"en": "{0} pitches",
+"fr": "{0} terrains"
+},
+"{0} من {1} فرق": {
+"en": "{0} of {1} teams",
+"fr": "{0} sur {1} équipes"
+},
+"{0} نقطة": {
+"en": "{0} pts",
+"fr": "{0} pts"
+},
+"{0} هزيمة": {
+"en": "{0} losses",
+"fr": "{0} défaites"
+},
+"، ": {
+"en": ", ",
+"fr": ", "
+},
+"آخر أجل للتسجيل {0}": {
+"en": "Registration deadline {0}",
+"fr": "Date limite d’inscription {0}"
+},
+"آخر أجل للرد {0}": {
+"en": "Reply deadline {0}",
+"fr": "Date limite de réponse {0}"
+},
+"آخر المباريات": {
+"en": "Latest matches",
+"fr": "Derniers matchs"
+},
+"آخر النتائج": {
+"en": "Latest results",
+"fr": "Derniers résultats"
+},
+"آخر تحديث {0}": {
+"en": "Last updated {0}",
+"fr": "Dernière mise à jour {0}"
+},
+"آخر تحديث {0}:{1}": {
+"en": "Last updated {0}:{1}",
+"fr": "Dernière mise à jour {0}:{1}"
+},
+"أبدي اهتمامي بالمشاركة": {
+"en": "I’m interested in taking part",
+"fr": "Je suis intéressé(e) par la participation"
+},
+"أبريل": {
+"en": "April",
+"fr": "Avril"
+},
+"أجي نقصرو": {
+"en": "Aji Nqssro",
+"fr": "Aji Nqssro"
+},
+"أجي نقصروا": {
+"en": "Aji Nqssro",
+"fr": "Aji Nqssro"
+},
+"أخبار البطولات المنشورة": {
+"en": "Published tournament news",
+"fr": "Actualités des tournois publiées"
+},
+"أخبار البطولات تظهر هنا فور نشرها من اللجنة المنظمة.": {
+"en": "Tournament news appears here as soon as the organizers publish it.",
+"fr": "Les actualités des tournois apparaissent ici dès leur publication par les organisateurs."
+},
+"أصدقاء جدد": {
+"en": "New friends",
+"fr": "Nouveaux amis"
+},
+"أضف لاعباً إلى فريقك": {
+"en": "Add a player to your team",
+"fr": "Ajoutez un joueur à votre équipe"
+},
+"أكتوبر": {
+"en": "October",
+"fr": "Octobre"
+},
+"أكمل تسجيل فريقك ليراجعه المنظمون. يمكنك العودة لاحقاً قبل انتهاء أجل التسجيل.": {
+"en": "Finish registering your team for the organizers to review. You can come back before the deadline.",
+"fr": "Terminez l’inscription de votre équipe pour que les organisateurs l’examinent. Vous pouvez revenir avant la date limite."
+},
+"ألغت اللجنة هذه الدعوة.": {
+"en": "The committee cancelled this invitation.",
+"fr": "Le comité a annulé cette invitation."
+},
+"ألغى الفريق هذه الدعوة.": {
+"en": "The team cancelled this invitation.",
+"fr": "L’équipe a annulé cette invitation."
+},
+"أنشئ طلب مباراة ودية أو تحدَّ فريقاً آخر لبدء المنافسة.": {
+"en": "Create a friendly match request or challenge another team to start competing.",
+"fr": "Créez une demande de match amical ou défiez une autre équipe pour commencer à jouer."
+},
+"أنشئ فريقك وأدره باحتراف": {
+"en": "Create your team and run it like a pro",
+"fr": "Créez votre équipe et gérez-la comme un pro"
+},
+"أو": {
+"en": "or",
+"fr": "ou"
+},
+"أو دخل معلوماتك كضيف": {
+"en": "Or enter your details as a guest",
+"fr": "Ou saisissez vos informations en tant qu’invité"
+},
+"أول فريق يقبل التحدي يصبح الخصم": {
+"en": "The first team to accept the challenge becomes the opponent",
+"fr": "La première équipe qui accepte le défi devient l’adversaire"
+},
+"أي تاريخ": {
+"en": "Any date",
+"fr": "N’importe quelle date"
+},
+"أي تفاصيل أخرى حول فريقكم أو توقيت الحضور": {
+"en": "Any other details about your team or arrival time",
+"fr": "Tout autre détail sur votre équipe ou l’heure d’arrivée"
+},
+"أُرسل طلب التسجيل وهو الآن قيد المراجعة": {
+"en": "Registration request sent and now under review",
+"fr": "Demande d’inscription envoyée, en cours d’examen"
+},
+"أُرسل طلب المشاركة إلى المنظمين": {
+"en": "Participation request sent to the organizers",
+"fr": "Demande de participation envoyée aux organisateurs"
+},
+"أُرسلت {0}": {
+"en": "{0} sent",
+"fr": "{0} envoyée(s)"
+},
+"أُرسلت {0} دعوة": {
+"en": "{0} invitation sent",
+"fr": "{0} invitation envoyée"
+},
+"أُرسلت {0} دعوة، وتعذّر {1}": {
+"en": "{0} invitations sent, {1} failed",
+"fr": "{0} invitations envoyées, {1} échec(s)"
+},
+"أُزيل الفريق": {
+"en": "Team removed",
+"fr": "Équipe retirée"
+},
+"أُزيل فريقك من البطولة": {
+"en": "Your team was removed from the tournament",
+"fr": "Votre équipe a été retirée du tournoi"
+},
+"أُقصي الفريق": {
+"en": "Team eliminated",
+"fr": "Équipe éliminée"
+},
+"أُقصي فريقك من البطولة": {
+"en": "Your team was eliminated from the tournament",
+"fr": "Votre équipe a été éliminée du tournoi"
+},
+"أُلغي التسجيل": {
+"en": "Registration cancelled",
+"fr": "Inscription annulée"
+},
+"إجراءات اللاعب: {0}": {
+"en": "Player actions: {0}",
+"fr": "Actions du joueur : {0}"
+},
+"إحصائيات المباراة": {
+"en": "Match statistics",
+"fr": "Statistiques du match"
+},
+"إدارة\nالتشكيلة": {
+"en": "Manage\nsquad",
+"fr": "Gérer\nl’effectif"
+},
+"إدارة\nاللاعبين": {
+"en": "Manage\nplayers",
+"fr": "Gérer\nles joueurs"
+},
+"إدارة اللاعبين": {
+"en": "Manage players",
+"fr": "Gérer les joueurs"
+},
+"إدارة المواجهة، النتيجة، وطلبات اللاعبين": {
+"en": "Manage the match, the score and player requests",
+"fr": "Gérer le match, le score et les demandes des joueurs"
+},
+"إدارة حالة المباراة والنتيجة": {
+"en": "Manage match status and score",
+"fr": "Gérer l’état du match et le score"
+},
+"إدارة لاعبي فريقك وبياناتهم": {
+"en": "Manage your team’s players and their details",
+"fr": "Gérer les joueurs de votre équipe et leurs informations"
+},
+"إرسال": {
+"en": "Send",
+"fr": "Envoyer"
+},
+"إرسال التحدي المباشر للفريق": {
+"en": "Send the direct challenge to the team",
+"fr": "Envoyer le défi direct à l’équipe"
+},
+"إرسال الدعوات": {
+"en": "Send invitations",
+"fr": "Envoyer les invitations"
+},
+"إرسال دعوات": {
+"en": "Send invitations",
+"fr": "Envoyer des invitations"
+},
+"إرسال دعوة مباشرة لفريق": {
+"en": "Send a direct invitation to a team",
+"fr": "Envoyer une invitation directe à une équipe"
+},
+"إرسال طلب التسجيل؟": {
+"en": "Send the registration request?",
+"fr": "Envoyer la demande d’inscription ?"
+},
+"إرسال طلب المشاركة؟": {
+"en": "Send the participation request?",
+"fr": "Envoyer la demande de participation ?"
+},
+"إزالة من الفريق": {
+"en": "Remove from team",
+"fr": "Retirer de l’équipe"
+},
+"إزالة من المفضلة": {
+"en": "Remove from favorites",
+"fr": "Retirer des favoris"
+},
+"إسمنت": {
+"en": "Concrete",
+"fr": "Béton"
+},
+"إصابة": {
+"en": "Injury",
+"fr": "Blessure"
+},
+"إضافة إلى المفضلة": {
+"en": "Add to favorites",
+"fr": "Ajouter aux favoris"
+},
+"إضافة اللاعب": {
+"en": "Add player",
+"fr": "Ajouter le joueur"
+},
+"إضافة لاعب جديد": {
+"en": "Add a new player",
+"fr": "Ajouter un nouveau joueur"
+},
+"إعلان": {
+"en": "Announcement",
+"fr": "Annonce"
+},
+"إعلان: {0}": {
+"en": "Announcement: {0}",
+"fr": "Annonce : {0}"
+},
+"إعلانات الفريق": {
+"en": "Team announcements",
+"fr": "Annonces de l’équipe"
+},
+"إلغاء الدعوة": {
+"en": "Cancel invitation",
+"fr": "Annuler l’invitation"
+},
+"إلغاء الدعوة؟": {
+"en": "Cancel the invitation?",
+"fr": "Annuler l’invitation ?"
+},
+"إلغاء المباراة المؤكدة": {
+"en": "Cancel the confirmed match",
+"fr": "Annuler le match confirmé"
+},
+"إلغاء بطلب من مسير الفريق": {
+"en": "Cancelled at the team manager’s request",
+"fr": "Annulé à la demande du responsable de l’équipe"
+},
+"إلغاء متابعة الفريق": {
+"en": "Unfollow team",
+"fr": "Ne plus suivre l’équipe"
+},
+"إنذار ثانٍ": {
+"en": "Second yellow card",
+"fr": "Deuxième avertissement"
+},
+"إنشاء تحدٍّ جديد": {
+"en": "Create a new challenge",
+"fr": "Créer un nouveau défi"
+},
+"إنشاء حساب جديد": {
+"en": "Create a new account",
+"fr": "Créer un nouveau compte"
+},
+"إنشاء مباراة / تحدي": {
+"en": "Create match / challenge",
+"fr": "Créer un match / défi"
+},
+"إنشاء مباراة / تحدي جديد": {
+"en": "Create a new match / challenge",
+"fr": "Créer un nouveau match / défi"
+},
+"ابحث باسم اللاعب": {
+"en": "Search by player name",
+"fr": "Rechercher par nom de joueur"
+},
+"ابحث عن الفرق في مدينة وادعُها للمشاركة.": {
+"en": "Find teams in a city and invite them to take part.",
+"fr": "Trouvez des équipes dans une ville et invitez-les à participer."
+},
+"ابحث عن بطولة أو مدينة": {
+"en": "Search for a tournament or city",
+"fr": "Rechercher un tournoi ou une ville"
+},
+"ابحث عن بطولة أو مدينة...": {
+"en": "Search for a tournament or city...",
+"fr": "Rechercher un tournoi ou une ville..."
+},
+"ابحث عن ملعب بالاسم": {
+"en": "Search for a pitch by name",
+"fr": "Rechercher un terrain par nom"
+},
+"ابحث عن ملعبك واحجز وقتك": {
+"en": "Find your pitch and book your slot",
+"fr": "Trouvez votre terrain et réservez votre créneau"
+},
+"ابدأ بإضافة لاعبي فريقك لتنظيم التشكيلة": {
+"en": "Start by adding your players to organize the squad",
+"fr": "Commencez par ajouter vos joueurs pour organiser l’effectif"
+},
+"ابدأ بالمدينة": {
+"en": "Start with the city",
+"fr": "Commencez par la ville"
+},
+"ابدأ دابا": {
+"en": "Start now",
+"fr": "Commencer maintenant"
+},
+"اتصل بالدعم": {
+"en": "Contact support",
+"fr": "Contacter le support"
+},
+"احجز ملعبك الآن": {
+"en": "Book your pitch now",
+"fr": "Réservez votre terrain maintenant"
+},
+"احجز ملعبك بسهولة": {
+"en": "Book your pitch easily",
+"fr": "Réservez votre terrain facilement"
+},
+"اختر الإجراء المطلوب:": {
+"en": "Choose the action:",
+"fr": "Choisissez l’action :"
+},
+"اختر الساعة": {
+"en": "Choose the hour",
+"fr": "Choisissez l’heure"
+},
+"اختر الفريق المنافس:": {
+"en": "Choose the opposing team:",
+"fr": "Choisissez l’équipe adverse :"
+},
+"اختر المباراة": {
+"en": "Choose the match",
+"fr": "Choisissez le match"
+},
+"اختر النهار": {
+"en": "Choose the day",
+"fr": "Choisissez le jour"
+},
+"اختر ساعة البداية:": {
+"en": "Choose the start time:",
+"fr": "Choisissez l’heure de début :"
+},
+"اختر مركز اللاعب": {
+"en": "Choose the player’s position",
+"fr": "Choisissez le poste du joueur"
+},
+"اختر يوم المباراة:": {
+"en": "Choose the match day:",
+"fr": "Choisissez le jour du match :"
+},
+"اختيار\nالموعد المناسب": {
+"en": "Choose\na suitable time",
+"fr": "Choisir\nun horaire adapté"
+},
+"اختيار المتاحين": {
+"en": "Select available",
+"fr": "Choisir les disponibles"
+},
+"ادعُ لاعبين لهذه المباراة لتتابع ردودهم.": {
+"en": "Invite players to this match to follow their replies.",
+"fr": "Invitez des joueurs à ce match pour suivre leurs réponses."
+},
+"ادعُ لاعبين من مدينتك للمشاركة في مبارياتك.": {
+"en": "Invite players from your city to join your matches.",
+"fr": "Invitez des joueurs de votre ville à participer à vos matchs."
+},
+"استخدم 8 أحرف مع أرقام ورموز لحماية أفضل": {
+"en": "Use 8 characters with numbers and symbols for better protection",
+"fr": "Utilisez 8 caractères avec chiffres et symboles pour une meilleure protection"
+},
+"استقبال دعوات البطولات": {
+"en": "Receive tournament invitations",
+"fr": "Recevoir les invitations aux tournois"
+},
+"اسم الفريق أو المسؤول": {
+"en": "Team or manager name",
+"fr": "Nom de l’équipe ou du responsable"
+},
+"اسم الفريق: {0}\nالتصنيف: #{1}\nالفئة: {2}\nالنقاط: {3}": {
+"en": "Team name: {0}\nRanking: #{1}\nCategory: {2}\nPoints: {3}",
+"fr": "Nom de l’équipe : {0}\nClassement : #{1}\nCatégorie : {2}\nPoints : {3}"
+},
+"اسم الملعب الخارجي:": {
+"en": "External pitch name:",
+"fr": "Nom du terrain extérieur :"
+},
+"اسم فريقك *": {
+"en": "Your team name *",
+"fr": "Nom de votre équipe *"
+},
+"اسمك أو اسم المسؤول *": {
+"en": "Your name or the manager’s name *",
+"fr": "Votre nom ou celui du responsable *"
+},
+"اضغط على أي فريق لعرض تفاصيله ولاعبيه وإحصائياته": {
+"en": "Tap a team to see its details, players and stats",
+"fr": "Appuyez sur une équipe pour voir ses détails, ses joueurs et ses statistiques"
+},
+"اضغط للتنقل، اضغط مطولاً لفتح سجل الأخطاء": {
+"en": "Tap to navigate, long-press to open the error log",
+"fr": "Appuyez pour naviguer, appui long pour ouvrir le journal des erreurs"
+},
+"اعتذار": {
+"en": "Decline",
+"fr": "Décliner"
+},
+"اعتذر": {
+"en": "Decline",
+"fr": "Décliner"
+},
+"اعتذرت عن هذه الدعوة.": {
+"en": "You declined this invitation.",
+"fr": "Vous avez décliné cette invitation."
+},
+"اعتماد هذا الفريق كمنافس": {
+"en": "Approve this team as the opponent",
+"fr": "Valider cette équipe comme adversaire"
+},
+"اكتب اسم اللاعب...": {
+"en": "Type the player’s name...",
+"fr": "Saisissez le nom du joueur..."
+},
+"اكتب اسم المدينة لعرض الفرق التي تقبل دعوات البطولات.": {
+"en": "Type a city name to see the teams that accept tournament invitations.",
+"fr": "Saisissez le nom d’une ville pour voir les équipes qui acceptent les invitations aux tournois."
+},
+"اكتشاف\nالدوريات": {
+"en": "Discover\nleagues",
+"fr": "Découvrir\nles ligues"
+},
+"اكتشاف\nالملاعب": {
+"en": "Discover\npitches",
+"fr": "Découvrir\nles terrains"
+},
+"اكتشف البطولة": {
+"en": "Discover the tournament",
+"fr": "Découvrir le tournoi"
+},
+"اكتشف الدوريات والبطولات المحلية، سجّل فريقك عبر التطبيق، وتابع المجموعات والمباريات والترتيب.": {
+"en": "Discover local leagues and tournaments, register your team in the app, and follow groups, matches and standings.",
+"fr": "Découvrez les ligues et tournois locaux, inscrivez votre équipe dans l’application et suivez les groupes, les matchs et le classement."
+},
+"اكتشف الملاعب المتاحة، اختر الملعب والموعد المناسب، وأنجز حجز فريقك من التطبيق.": {
+"en": "Discover available pitches, pick the pitch and time that suit you, and book for your team from the app.",
+"fr": "Découvrez les terrains disponibles, choisissez le terrain et l’horaire qui vous conviennent, et réservez pour votre équipe depuis l’application."
+},
+"اكتشف المنافسات وكن جزءاً من التحدي": {
+"en": "Discover competitions and be part of the challenge",
+"fr": "Découvrez les compétitions et relevez le défi"
+},
+"الإثنين": {
+"en": "Monday",
+"fr": "Lundi"
+},
+"الإحماء": {
+"en": "Warm-up",
+"fr": "Échauffement"
+},
+"الإذن مطلوب للوصول إلى الصور": {
+"en": "Permission is required to access photos",
+"fr": "L’autorisation est nécessaire pour accéder aux photos"
+},
+"الاستحواذ": {
+"en": "Possession",
+"fr": "Possession"
+},
+"الاسم مطلوب": {
+"en": "Name is required",
+"fr": "Le nom est obligatoire"
+},
+"الاعتذار": {
+"en": "Declined",
+"fr": "Déclinée"
+},
+"الاعتذار عن الدعوة؟": {
+"en": "Decline the invitation?",
+"fr": "Décliner l’invitation ?"
+},
+"البحث عن لاعب (الاسم أو الرقم)...": {
+"en": "Search for a player (name or number)...",
+"fr": "Rechercher un joueur (nom ou numéro)..."
+},
+"البريد الإلكتروني (اختياري)": {
+"en": "Email (optional)",
+"fr": "E-mail (facultatif)"
+},
+"البطولات الجارية": {
+"en": "Ongoing tournaments",
+"fr": "Tournois en cours"
+},
+"البطولة الجارية": {
+"en": "Ongoing tournament",
+"fr": "Tournoi en cours"
+},
+"البطولة المميزة": {
+"en": "Featured tournament",
+"fr": "Tournoi à la une"
+},
+"البطولة تقبل فرقاً جديدة": {
+"en": "The tournament accepts new teams",
+"fr": "Le tournoi accepte de nouvelles équipes"
+},
+"التاريخ غير محدد": {
+"en": "Date not set",
+"fr": "Date non définie"
+},
+"التحديات المفتوحة": {
+"en": "Open challenges",
+"fr": "Défis ouverts"
+},
+"التسجيل غير مفتوح حالياً في هذه البطولة.": {
+"en": "Registration is not currently open for this tournament.",
+"fr": "Les inscriptions ne sont pas ouvertes pour ce tournoi."
+},
+"التسجيل مفتوح": {
+"en": "Registration open",
+"fr": "Inscriptions ouvertes"
+},
+"التسديدات": {
+"en": "Shots",
+"fr": "Tirs"
+},
+"التشكيلة الأساسية": {
+"en": "Starting lineup",
+"fr": "Composition de départ"
+},
+"التصنيف": {
+"en": "Ranking",
+"fr": "Classement"
+},
+"التوقيت": {
+"en": "Time",
+"fr": "Horaire"
+},
+"الجدول الكامل للمباريات والنتائج": {
+"en": "Full schedule of matches and results",
+"fr": "Calendrier complet des matchs et résultats"
+},
+"الحساب غير مسجل لدينا، يرجى التأكد من البيانات المدخلة": {
+"en": "This account is not registered with us, please check the details entered",
+"fr": "Ce compte n’est pas enregistré, vérifiez les informations saisies"
+},
+"الحكم": {
+"en": "Referee",
+"fr": "Arbitre"
+},
+"الخدمة مقفلة مؤقتًا": {
+"en": "Service temporarily closed",
+"fr": "Service temporairement fermé"
+},
+"الخريطة متاحة في تطبيق الهاتف فقط": {
+"en": "The map is only available in the mobile app",
+"fr": "La carte n’est disponible que dans l’application mobile"
+},
+"الخطوة {0} من {1}": {
+"en": "Step {0} of {1}",
+"fr": "Étape {0} sur {1}"
+},
+"الدار البيضاء": {
+"en": "Casablanca",
+"fr": "Casablanca"
+},
+"الدخول إلى لوحة التحكم": {
+"en": "Go to the dashboard",
+"fr": "Accéder au tableau de bord"
+},
+"الدعوة مرتبطة بمباراة. أنشئ مباراة أولاً ثم ادعُ اللاعبين إليها.": {
+"en": "The invitation is tied to a match. Create a match first, then invite players to it.",
+"fr": "L’invitation est liée à un match. Créez d’abord un match, puis invitez-y des joueurs."
+},
+"الدور التمهيدي": {
+"en": "Preliminary round",
+"fr": "Tour préliminaire"
+},
+"الذهاب إلى مبارياتي": {
+"en": "Go to my matches",
+"fr": "Aller à mes matchs"
+},
+"الراعي {0}": {
+"en": "Sponsor {0}",
+"fr": "Sponsor {0}"
+},
+"الرد {0}": {
+"en": "Reply {0}",
+"fr": "Réponse {0}"
+},
+"الركنيات": {
+"en": "Corners",
+"fr": "Corners"
+},
+"السابقة والمنتهية": {
+"en": "Past and finished",
+"fr": "Passés et terminés"
+},
+"الشجرة كاملة": {
+"en": "Full bracket",
+"fr": "Tableau complet"
+},
+"الصادرة": {
+"en": "Sent",
+"fr": "Envoyées"
+},
+"الطول": {
+"en": "Height",
+"fr": "Taille"
+},
+"العودة إلى الرئيسية": {
+"en": "Back to home",
+"fr": "Retour à l’accueil"
+},
+"الفرق ({0})": {
+"en": "Teams ({0})",
+"fr": "Équipes ({0})"
+},
+"الفرق المشاركة": {
+"en": "Participating teams",
+"fr": "Équipes participantes"
+},
+"الفريق المتحدي": {
+"en": "Challenging team",
+"fr": "Équipe challenger"
+},
+"الفريق المدعو: {0}": {
+"en": "Invited team: {0}",
+"fr": "Équipe invitée : {0}"
+},
+"الفريق المنافس": {
+"en": "Opposing team",
+"fr": "Équipe adverse"
+},
+"الفريق المنظم": {
+"en": "Organizing team",
+"fr": "Équipe organisatrice"
+},
+"الفريق مسجل رسمياً": {
+"en": "Team officially registered",
+"fr": "Équipe officiellement inscrite"
+},
+"الفريق مكتمل": {
+"en": "Team full",
+"fr": "Équipe complète"
+},
+"الفلاتر": {
+"en": "Filters",
+"fr": "Filtres"
+},
+"القائد": {
+"en": "Captain",
+"fr": "Capitaine"
+},
+"القادمة والنشطة": {
+"en": "Upcoming and active",
+"fr": "À venir et en cours"
+},
+"القبول يعني أنك مهتم بالمشاركة. تسجيل الفريق رسمياً خطوة منفصلة بعد القبول.": {
+"en": "Accepting means you are interested in taking part. Registering the team officially is a separate step after accepting.",
+"fr": "Accepter signifie que vous êtes intéressé. L’inscription officielle de l’équipe est une étape distincte après l’acceptation."
+},
+"القبول يعني الاهتمام فقط، والتسجيل الرسمي يبقى خطوة منفصلة.": {
+"en": "Accepting only means interest; official registration remains a separate step.",
+"fr": "Accepter indique seulement un intérêt ; l’inscription officielle reste une étape distincte."
+},
+"القدم المفضلة": {
+"en": "Preferred foot",
+"fr": "Pied préféré"
+},
+"الكرة تجمعنا": {
+"en": "Football brings us together",
+"fr": "Le football nous réunit"
+},
+"اللاعب غير موجود في فريقك": {
+"en": "The player is not in your team",
+"fr": "Le joueur n’est pas dans votre équipe"
+},
+"اللاعبون المقبولون في المباراة ({0}):": {
+"en": "Players accepted in the match ({0}):",
+"fr": "Joueurs acceptés dans le match ({0}) :"
+},
+"المباراة": {
+"en": "Match",
+"fr": "Match"
+},
+"المباراة القادمة": {
+"en": "Next match",
+"fr": "Prochain match"
+},
+"المباراة لم تبدأ بعد، ستظهر الأحداث مباشرة عند انطلاقها": {
+"en": "The match has not started yet, events will appear live once it kicks off",
+"fr": "Le match n’a pas encore commencé, les événements apparaîtront en direct dès le coup d’envoi"
+},
+"المباريات التي تُلعب الآن": {
+"en": "Matches being played now",
+"fr": "Matchs en cours"
+},
+"المباريات والتحديات": {
+"en": "Matches and challenges",
+"fr": "Matchs et défis"
+},
+"المتابعة": {
+"en": "Follow",
+"fr": "Suivre"
+},
+"المدرب": {
+"en": "Coach",
+"fr": "Entraîneur"
+},
+"المدينة: {0}": {
+"en": "City: {0}",
+"fr": "Ville : {0}"
+},
+"المدينة، مثلاً {0}": {
+"en": "City, e.g. {0}",
+"fr": "Ville, par exemple {0}"
+},
+"المرحلة الحالية: {0}": {
+"en": "Current stage: {0}",
+"fr": "Phase actuelle : {0}"
+},
+"المركز {0}": {
+"en": "Rank {0}",
+"fr": "Rang {0}"
+},
+"المركز الثالث": {
+"en": "Third place",
+"fr": "Troisième place"
+},
+"المركز: {0}": {
+"en": "Position: {0}",
+"fr": "Poste : {0}"
+},
+"المساهمة لكل لاعب (درهم - اختياري):": {
+"en": "Contribution per player (MAD - optional):",
+"fr": "Contribution par joueur (MAD - facultatif) :"
+},
+"المطلوب {0} · المختار {1}": {
+"en": "Needed {0} · Selected {1}",
+"fr": "Requis {0} · Sélectionnés {1}"
+},
+"المعتذر عنها": {
+"en": "Declined ones",
+"fr": "Déclinées"
+},
+"المغرب": {
+"en": "Morocco",
+"fr": "Maroc"
+},
+"المفضلون": {
+"en": "Favorites",
+"fr": "Favoris"
+},
+"المقبولة": {
+"en": "Accepted",
+"fr": "Acceptées"
+},
+"المكان غير محدد": {
+"en": "Place not set",
+"fr": "Lieu non défini"
+},
+"الملاعب والتحديات والبطولات في مكان واحد.": {
+"en": "Pitches, challenges and tournaments in one place.",
+"fr": "Terrains, défis et tournois au même endroit."
+},
+"الملف الشخصي": {
+"en": "Profile",
+"fr": "Profil"
+},
+"المنافس": {
+"en": "Opponent",
+"fr": "Adversaire"
+},
+"المنظم": {
+"en": "Organizer",
+"fr": "Organisateur"
+},
+"المورد غير موجود": {
+"en": "Resource not found",
+"fr": "Ressource introuvable"
+},
+"المورد غير موجود أو غير مسجل": {
+"en": "Resource not found or not registered",
+"fr": "Ressource introuvable ou non enregistrée"
+},
+"النتائج": {
+"en": "Results",
+"fr": "Résultats"
+},
+"النتيجة المسجلة ({0} - {1}) بانتظار التأكيد النهائي.": {
+"en": "The recorded score ({0} - {1}) is awaiting final confirmation.",
+"fr": "Le score enregistré ({0} - {1}) attend la confirmation finale."
+},
+"النقاط": {
+"en": "Points",
+"fr": "Points"
+},
+"النهائي": {
+"en": "Final",
+"fr": "Finale"
+},
+"الواردة": {
+"en": "Received",
+"fr": "Reçues"
+},
+"الوداد": {
+"en": "Wydad",
+"fr": "Wydad"
+},
+"الوزن": {
+"en": "Weight",
+"fr": "Poids"
+},
+"الوقت الإضافي": {
+"en": "Extra time",
+"fr": "Prolongations"
+},
+"اليسرى": {
+"en": "Left",
+"fr": "Gauche"
+},
+"اليمنى": {
+"en": "Right",
+"fr": "Droit"
+},
+"انتهت البطولة": {
+"en": "Tournament ended",
+"fr": "Tournoi terminé"
+},
+"انتهت الجلسة، يرجى تسجيل الدخول مجدداً": {
+"en": "Session expired, please log in again",
+"fr": "Session expirée, veuillez vous reconnecter"
+},
+"انتهت مهلة الرد على هذه الدعوة.": {
+"en": "The time to reply to this invitation has run out.",
+"fr": "Le délai de réponse à cette invitation est écoulé."
+},
+"انتهت مهلة الطلب، حاول مرة أخرى": {
+"en": "Request timed out, try again",
+"fr": "Délai de la requête dépassé, réessayez"
+},
+"انسحب الفريق": {
+"en": "The team withdrew",
+"fr": "L’équipe s’est retirée"
+},
+"انسحب فريقك من البطولة": {
+"en": "Your team withdrew from the tournament",
+"fr": "Votre équipe s’est retirée du tournoi"
+},
+"انضم إلى الدوريات المحلية بسرعة": {
+"en": "Join local leagues quickly",
+"fr": "Rejoignez rapidement les ligues locales"
+},
+"بانتظار الخصم": {
+"en": "Waiting for an opponent",
+"fr": "En attente d’un adversaire"
+},
+"بانتظار الرد": {
+"en": "Waiting for a reply",
+"fr": "En attente de réponse"
+},
+"بانتظار الفريق": {
+"en": "Waiting for the team",
+"fr": "En attente de l’équipe"
+},
+"بانتظار تأكيد النتيجة": {
+"en": "Waiting for score confirmation",
+"fr": "En attente de confirmation du score"
+},
+"بحث...": {
+"en": "Search...",
+"fr": "Rechercher..."
+},
+"بدء المباراة الآن (مباشر)": {
+"en": "Start the match now (live)",
+"fr": "Démarrer le match maintenant (en direct)"
+},
+"بدأت المباراة بنجاح!": {
+"en": "The match started successfully!",
+"fr": "Le match a bien démarré !"
+},
+"بداية الشوط الثاني": {
+"en": "Second half kick-off",
+"fr": "Début de la seconde période"
+},
+"بداية المباراة": {
+"en": "Kick-off",
+"fr": "Début du match"
+},
+"بدون موعد": {
+"en": "No date",
+"fr": "Sans date"
+},
+"برعاية": {
+"en": "Sponsored by",
+"fr": "Avec le soutien de"
+},
+"بطولات قادمة": {
+"en": "Upcoming tournaments",
+"fr": "Tournois à venir"
+},
+"بطولات منتهية": {
+"en": "Finished tournaments",
+"fr": "Tournois terminés"
+},
+"بعد 30 يوماً": {
+"en": "In 30 days",
+"fr": "Dans 30 jours"
+},
+"بقي مكان واحد": {
+"en": "One spot left",
+"fr": "Il reste une place"
+},
+"بقيت {0} أماكن من {1}": {
+"en": "{0} spots left out of {1}",
+"fr": "Il reste {0} places sur {1}"
+},
+"تأكيد إلغاء المباراة": {
+"en": "Confirm match cancellation",
+"fr": "Confirmer l’annulation du match"
+},
+"تأكيد الاهتمام بالمشاركة؟": {
+"en": "Confirm your interest in taking part?",
+"fr": "Confirmer votre intérêt à participer ?"
+},
+"تأكيد الحضور؟": {
+"en": "Confirm attendance?",
+"fr": "Confirmer votre présence ?"
+},
+"تأكيد النتيجة": {
+"en": "Confirm the score",
+"fr": "Confirmer le score"
+},
+"تأكيد النتيجة النهائية؟": {
+"en": "Confirm the final score?",
+"fr": "Confirmer le score final ?"
+},
+"تأكيد كلمة المرور غير متطابق": {
+"en": "Password confirmation does not match",
+"fr": "La confirmation du mot de passe ne correspond pas"
+},
+"تأكيد وإرسال التحدي": {
+"en": "Confirm and send the challenge",
+"fr": "Confirmer et envoyer le défi"
+},
+"تأكيد وقبول التحدي": {
+"en": "Confirm and accept the challenge",
+"fr": "Confirmer et accepter le défi"
+},
+"تأكيدك يعتمد نتيجة المباراة رسمياً في ترتيب الفرق.": {
+"en": "Your confirmation makes the match result official in the team standings.",
+"fr": "Votre confirmation rend le résultat du match officiel dans le classement des équipes."
+},
+"تأهل مباشر": {
+"en": "Direct qualification",
+"fr": "Qualification directe"
+},
+"تاريخ البداية": {
+"en": "Start date",
+"fr": "Date de début"
+},
+"تبديل": {
+"en": "Substitution",
+"fr": "Remplacement"
+},
+"تتابعه": {
+"en": "Following",
+"fr": "Suivi"
+},
+"تحداك في مباراة على ملعبك": {
+"en": "challenged you to a match on your pitch",
+"fr": "vous a défié pour un match sur votre terrain"
+},
+"تحدي فريق محدد": {
+"en": "Challenge a specific team",
+"fr": "Défier une équipe précise"
+},
+"تحدي مباشر": {
+"en": "Direct challenge",
+"fr": "Défi direct"
+},
+"تحدي مفتوح": {
+"en": "Open challenge",
+"fr": "Défi ouvert"
+},
+"تحديات متاحة ({0})": {
+"en": "Available challenges ({0})",
+"fr": "Défis disponibles ({0})"
+},
+"تحديات واردة ({0})": {
+"en": "Incoming challenges ({0})",
+"fr": "Défis reçus ({0})"
+},
+"تحدٍّ مفتوح": {
+"en": "Open challenge",
+"fr": "Défi ouvert"
+},
+"تحقق من EXPO_PUBLIC_API_URL في .env": {
+"en": "Check EXPO_PUBLIC_API_URL in .env",
+"fr": "Vérifiez EXPO_PUBLIC_API_URL dans .env"
+},
+"تذكير": {
+"en": "Reminder",
+"fr": "Rappel"
+},
+"تذكير بمباراة اليوم: الرجاء ضد الوداد الساعة 18:00 على ملعب Oasis": {
+"en": "Reminder for today’s match: Raja vs Wydad at 18:00 at Oasis pitch",
+"fr": "Rappel du match du jour : Raja contre Wydad à 18:00 au terrain Oasis"
+},
+"تذكير تجريبي من لوحة المشرف: تم حجز ملعب Oasis اليوم الساعة 18:00": {
+"en": "Test reminder from the admin panel: the Oasis pitch is booked today at 18:00",
+"fr": "Rappel de test depuis le panneau d’administration : le terrain Oasis est réservé aujourd’hui à 18:00"
+},
+"ترتيب {0}": {
+"en": "Rank {0}",
+"fr": "Rang {0}"
+},
+"ترتيب المجموعة": {
+"en": "Group standings",
+"fr": "Classement du groupe"
+},
+"تسجيل\nفريقك": {
+"en": "Register\nyour team",
+"fr": "Inscrire\nvotre équipe"
+},
+"تسجيل / تحديث نتيجة المباراة": {
+"en": "Record / update the match score",
+"fr": "Enregistrer / modifier le score du match"
+},
+"تسجيل اعتراض": {
+"en": "Record an objection",
+"fr": "Enregistrer une réclamation"
+},
+"تسجيل الفريق": {
+"en": "Register the team",
+"fr": "Inscrire l’équipe"
+},
+"تسجيل بالرقم الهاتفي": {
+"en": "Sign up with phone number",
+"fr": "S’inscrire avec le numéro de téléphone"
+},
+"تسجيل نتيجة المباراة": {
+"en": "Record the match score",
+"fr": "Enregistrer le score du match"
+},
+"تسديدات على المرمى": {
+"en": "Shots on target",
+"fr": "Tirs cadrés"
+},
+"تصفية حسب المركز": {
+"en": "Filter by position",
+"fr": "Filtrer par poste"
+},
+"تطبيق": {
+"en": "App",
+"fr": "Application"
+},
+"تظهر فقط الفرق التي يقبل مسؤولوها دعوات البطولات.": {
+"en": "Only teams whose managers accept tournament invitations are shown.",
+"fr": "Seules les équipes dont les responsables acceptent les invitations aux tournois sont affichées."
+},
+"تظهر هنا دعوات اللجان المنظمة للمشاركة في البطولات.": {
+"en": "Invitations from organizing committees to take part in tournaments appear here.",
+"fr": "Les invitations des comités organisateurs à participer à des tournois apparaissent ici."
+},
+"تعادل": {
+"en": "Draw",
+"fr": "Match nul"
+},
+"تعديل المركز": {
+"en": "Edit position",
+"fr": "Modifier le poste"
+},
+"تعديل مركز اللاعب": {
+"en": "Edit the player’s position",
+"fr": "Modifier le poste du joueur"
+},
+"تعذر إتمام الطلب": {
+"en": "Could not complete the request",
+"fr": "Impossible de terminer la demande"
+},
+"تعذر إضافة اللاعب حالياً، يرجى المحاولة لاحقاً.": {
+"en": "Could not add the player right now, please try again later.",
+"fr": "Impossible d’ajouter le joueur pour le moment, réessayez plus tard."
+},
+"تعذر التعيين": {
+"en": "Could not assign",
+"fr": "Impossible d’attribuer"
+},
+"تعذر الحضور لظروف طارئة": {
+"en": "Unable to attend due to an emergency",
+"fr": "Impossible de venir en raison d’un imprévu"
+},
+"تعذر تحديث المركز، يرجى المحاولة مرة أخرى.": {
+"en": "Could not update the position, please try again.",
+"fr": "Impossible de mettre à jour le poste, réessayez."
+},
+"تعذر تحديث رقم القميص، يرجى المحاولة مرة أخرى.": {
+"en": "Could not update the shirt number, please try again.",
+"fr": "Impossible de mettre à jour le numéro de maillot, réessayez."
+},
+"تعذر تهيئة التطبيق": {
+"en": "Could not initialize the app",
+"fr": "Impossible d’initialiser l’application"
+},
+"تعذر حذف اللاعب من الفريق.": {
+"en": "Could not remove the player from the team.",
+"fr": "Impossible de retirer le joueur de l’équipe."
+},
+"تعذر رفع الشعار": {
+"en": "Could not upload the logo",
+"fr": "Impossible de téléverser le logo"
+},
+"تعذر فتح تطبيق واتساب للمشاركة": {
+"en": "Could not open WhatsApp to share",
+"fr": "Impossible d’ouvrir WhatsApp pour partager"
+},
+"تعذر معالجة الصورة": {
+"en": "Could not process the image",
+"fr": "Impossible de traiter l’image"
+},
+"تعذّر إرسال الدعوات": {
+"en": "Could not send the invitations",
+"fr": "Impossible d’envoyer les invitations"
+},
+"تعذّر إرسال الرد": {
+"en": "Could not send the reply",
+"fr": "Impossible d’envoyer la réponse"
+},
+"تعذّر إرسال الطلب": {
+"en": "Could not send the request",
+"fr": "Impossible d’envoyer la demande"
+},
+"تعذّر تحديث المتابعة، حاول مجدداً": {
+"en": "Could not update following, try again",
+"fr": "Impossible de mettre à jour le suivi, réessayez"
+},
+"تعذّر تحميل الأخبار": {
+"en": "Could not load the news",
+"fr": "Impossible de charger les actualités"
+},
+"تعذّر تحميل البطولات": {
+"en": "Could not load the tournaments",
+"fr": "Impossible de charger les tournois"
+},
+"تعذّر تحميل التحديات": {
+"en": "Could not load the challenges",
+"fr": "Impossible de charger les défis"
+},
+"تعذّر تحميل الخبر": {
+"en": "Could not load the article",
+"fr": "Impossible de charger l’article"
+},
+"تعذّر تحميل الشجرة الإقصائية": {
+"en": "Could not load the knockout bracket",
+"fr": "Impossible de charger le tableau à élimination"
+},
+"تعذّر تحميل المباراة": {
+"en": "Could not load the match",
+"fr": "Impossible de charger le match"
+},
+"تعذّر تحميل المباريات المباشرة": {
+"en": "Could not load the live matches",
+"fr": "Impossible de charger les matchs en direct"
+},
+"تعذّر تحميل الملاعب": {
+"en": "Could not load the pitches",
+"fr": "Impossible de charger les terrains"
+},
+"تعذّر تحميل صفحة الفريق": {
+"en": "Could not load the team page",
+"fr": "Impossible de charger la page de l’équipe"
+},
+"تعذّر تسجيل الفريق": {
+"en": "Could not register the team",
+"fr": "Impossible d’inscrire l’équipe"
+},
+"تعذّر تنفيذ الإجراء": {
+"en": "Could not perform the action",
+"fr": "Impossible d’effectuer l’action"
+},
+"تعذّر حفظ الإعداد": {
+"en": "Could not save the setting",
+"fr": "Impossible d’enregistrer le réglage"
+},
+"تعيين كقائد الفريق": {
+"en": "Make team captain",
+"fr": "Nommer capitaine de l’équipe"
+},
+"تغيير الصورة": {
+"en": "Change photo",
+"fr": "Changer la photo"
+},
+"تغيير رقم القميص": {
+"en": "Change shirt number",
+"fr": "Changer le numéro de maillot"
+},
+"تغيير شعار الفريق": {
+"en": "Change team logo",
+"fr": "Changer le logo de l’équipe"
+},
+"تفاصيل الدعوة": {
+"en": "Invitation details",
+"fr": "Détails de l’invitation"
+},
+"تم إرسال اعتذارك": {
+"en": "Your decline was sent",
+"fr": "Votre refus a été envoyé"
+},
+"تم إرسال التحدي المباشر للفريق بنجاح!": {
+"en": "The direct challenge was sent to the team!",
+"fr": "Le défi direct a bien été envoyé à l’équipe !"
+},
+"تم إرسال التذكير": {
+"en": "Reminder sent",
+"fr": "Rappel envoyé"
+},
+"تم إرسال النتيجة بنجاح": {
+"en": "Score sent successfully",
+"fr": "Score envoyé avec succès"
+},
+"تم إلغاء الدعوة": {
+"en": "Invitation cancelled",
+"fr": "Invitation annulée"
+},
+"تم إلغاء المباراة بنجاح": {
+"en": "Match cancelled successfully",
+"fr": "Match annulé avec succès"
+},
+"تم إلغاء طلب المباراة بنجاح": {
+"en": "Match request cancelled successfully",
+"fr": "Demande de match annulée avec succès"
+},
+"تم التعيين": {
+"en": "Assigned",
+"fr": "Attribué"
+},
+"تم بنجاح": {
+"en": "Done",
+"fr": "Terminé"
+},
+"تم تأكيد الفريق المنافس بنجاح!": {
+"en": "Opposing team confirmed successfully!",
+"fr": "Équipe adverse confirmée avec succès !"
+},
+"تم تأكيد المباراة بنجاح": {
+"en": "Match confirmed successfully",
+"fr": "Match confirmé avec succès"
+},
+"تم تأكيد المباراة! 🎉": {
+"en": "Match confirmed! 🎉",
+"fr": "Match confirmé ! 🎉"
+},
+"تم تأكيد النتيجة بنجاح": {
+"en": "Score confirmed successfully",
+"fr": "Score confirmé avec succès"
+},
+"تم تأكيد اهتمامك بالمشاركة": {
+"en": "Your interest in taking part was confirmed",
+"fr": "Votre intérêt à participer a été confirmé"
+},
+"تم تحديث الصورة": {
+"en": "Photo updated",
+"fr": "Photo mise à jour"
+},
+"تم تحديث الملف الشخصي": {
+"en": "Profile updated",
+"fr": "Profil mis à jour"
+},
+"تم تحديث حالة التحدي": {
+"en": "Challenge status updated",
+"fr": "État du défi mis à jour"
+},
+"تم تحديث شعار الفريق": {
+"en": "Team logo updated",
+"fr": "Logo de l’équipe mis à jour"
+},
+"تم تحديث مركز اللاعب داخل الفريق.": {
+"en": "The player’s position in the team was updated.",
+"fr": "Le poste du joueur dans l’équipe a été mis à jour."
+},
+"تم تسجيل الاعتراض على النتيجة": {
+"en": "Your objection to the score was recorded",
+"fr": "Votre réclamation sur le score a été enregistrée"
+},
+"تم تعيين {0} قائداً للفريق.": {
+"en": "{0} was named team captain.",
+"fr": "{0} a été nommé capitaine de l’équipe."
+},
+"تم تعيين رقم القميص ({0}) للاعب.": {
+"en": "Shirt number ({0}) assigned to the player.",
+"fr": "Numéro de maillot ({0}) attribué au joueur."
+},
+"تم تغيير كلمة المرور، يرجى تسجيل الدخول مجدداً": {
+"en": "Password changed, please log in again",
+"fr": "Mot de passe modifié, veuillez vous reconnecter"
+},
+"تم حذف اللاعب من الفريق بنجاح.": {
+"en": "Player removed from the team successfully.",
+"fr": "Joueur retiré de l’équipe avec succès."
+},
+"تم رفض التحدي": {
+"en": "Challenge declined",
+"fr": "Défi refusé"
+},
+"تم رفض الوصول": {
+"en": "Access denied",
+"fr": "Accès refusé"
+},
+"تم قبول التحدي": {
+"en": "Challenge accepted",
+"fr": "Défi accepté"
+},
+"تم قبول التحدي بنجاح.": {
+"en": "Challenge accepted successfully.",
+"fr": "Défi accepté avec succès."
+},
+"تم قبول التحدي وتأكيد المباراة!": {
+"en": "Challenge accepted and match confirmed!",
+"fr": "Défi accepté et match confirmé !"
+},
+"تم قبول اللاعب": {
+"en": "Player accepted",
+"fr": "Joueur accepté"
+},
+"تم نشر طلب المباراة الودية بنجاح!": {
+"en": "Friendly match request published successfully!",
+"fr": "Demande de match amical publiée avec succès !"
+},
+"تمت إزالة الصورة": {
+"en": "Photo removed",
+"fr": "Photo supprimée"
+},
+"تمت إضافة اللاعب {0} إلى فريقك بنجاح.": {
+"en": "Player {0} was added to your team successfully.",
+"fr": "Le joueur {0} a été ajouté à votre équipe avec succès."
+},
+"تمت الإزالة": {
+"en": "Removed",
+"fr": "Supprimé"
+},
+"تمت الإضافة بنجاح": {
+"en": "Added successfully",
+"fr": "Ajouté avec succès"
+},
+"تمت المشاهدة": {
+"en": "Viewed",
+"fr": "Vu"
+},
+"تمريرة حاسمة": {
+"en": "Assist",
+"fr": "Passe décisive"
+},
+"تنبيه": {
+"en": "Alert",
+"fr": "Alerte"
+},
+"تنتظر الخصم": {
+"en": "Waiting for an opponent",
+"fr": "En attente d’un adversaire"
+},
+"تنطلق {0}": {
+"en": "Starts {0}",
+"fr": "Début {0}"
+},
+"جاري التحميل...": {
+"en": "Loading...",
+"fr": "Chargement..."
+},
+"جاري تحميل المباريات...": {
+"en": "Loading matches...",
+"fr": "Chargement des matchs..."
+},
+"جاري تحميل تفاصيل المباراة...": {
+"en": "Loading match details...",
+"fr": "Chargement des détails du match..."
+},
+"جارية حالياً": {
+"en": "Ongoing",
+"fr": "En cours"
+},
+"جدول الترتيب الكامل": {
+"en": "Full standings table",
+"fr": "Classement complet"
+},
+"جرب البحث برقم أو اسم آخر": {
+"en": "Try searching with another number or name",
+"fr": "Essayez avec un autre numéro ou nom"
+},
+"جميع الحقول مطلوبة": {
+"en": "All fields are required",
+"fr": "Tous les champs sont obligatoires"
+},
+"جميع المجموعات": {
+"en": "All groups",
+"fr": "Tous les groupes"
+},
+"جميع المراكز (الكل)": {
+"en": "All positions (all)",
+"fr": "Tous les postes (tous)"
+},
+"جناح": {
+"en": "Winger",
+"fr": "Ailier"
+},
+"جناح أيسر": {
+"en": "Left winger",
+"fr": "Ailier gauche"
+},
+"جناح أيمن": {
+"en": "Right winger",
+"fr": "Ailier droit"
+},
+"جيدة، أضف أرقاماً أو رموزاً لتصبح قوية": {
+"en": "Good, add numbers or symbols to make it strong",
+"fr": "Bon, ajoutez des chiffres ou symboles pour le renforcer"
+},
+"حارس": {
+"en": "Goalkeeper",
+"fr": "Gardien"
+},
+"حارس مرمى (Goalkeeper)": {
+"en": "Goalkeeper",
+"fr": "Gardien de but"
+},
+"حاول مرة أخرى.": {
+"en": "Try again.",
+"fr": "Réessayez."
+},
+"حجز الملعب القادم": {
+"en": "Next pitch booking",
+"fr": "Prochaine réservation de terrain"
+},
+"حجز سريع\nومضمون": {
+"en": "Fast and\nguaranteed booking",
+"fr": "Réservation rapide\net garantie"
+},
+"حجز موعد": {
+"en": "Book a slot",
+"fr": "Réserver un créneau"
+},
+"حجوزات الملعب": {
+"en": "Pitch bookings",
+"fr": "Réservations du terrain"
+},
+"حدث": {
+"en": "Event",
+"fr": "Événement"
+},
+"حدث خطأ غير متوقع": {
+"en": "An unexpected error occurred",
+"fr": "Une erreur inattendue s’est produite"
+},
+"حدد الملعب والتوقيت وادعُ الفرق للمنافسة": {
+"en": "Choose the pitch and time and invite teams to compete",
+"fr": "Choisissez le terrain et l’horaire et invitez des équipes à jouer"
+},
+"حدد الملعب والوقت، وانتظر فريقاً يقبل التحدي": {
+"en": "Choose the pitch and time, then wait for a team to accept the challenge",
+"fr": "Choisissez le terrain et l’horaire, puis attendez qu’une équipe accepte le défi"
+},
+"حذف / إلغاء طلب المباراة": {
+"en": "Delete / cancel the match request",
+"fr": "Supprimer / annuler la demande de match"
+},
+"حراسة المرمى": {
+"en": "Goalkeeping",
+"fr": "Gardien de but"
+},
+"حسناً": {
+"en": "OK",
+"fr": "OK"
+},
+"حفظ وإرسال النتيجة": {
+"en": "Save and send the score",
+"fr": "Enregistrer et envoyer le score"
+},
+"خريطة": {
+"en": "Map",
+"fr": "Carte"
+},
+"خسارة": {
+"en": "Loss",
+"fr": "Défaite"
+},
+"خسر": {
+"en": "Lost",
+"fr": "Perdu"
+},
+"خط الدفاع": {
+"en": "Defense line",
+"fr": "Ligne défensive"
+},
+"خط الهجوم (مهاجم)": {
+"en": "Attack line (forward)",
+"fr": "Ligne d’attaque (attaquant)"
+},
+"خط الوسط": {
+"en": "Midfield",
+"fr": "Milieu de terrain"
+},
+"خطأ في الإضافة": {
+"en": "Error while adding",
+"fr": "Erreur lors de l’ajout"
+},
+"خطأ في الخادم، حاول لاحقاً": {
+"en": "Server error, try again later",
+"fr": "Erreur du serveur, réessayez plus tard"
+},
+"خلال 30 يوماً": {
+"en": "Within 30 days",
+"fr": "Dans les 30 jours"
+},
+"دجنبر": {
+"en": "December",
+"fr": "Décembre"
+},
+"دعوة لاعبين آخرين": {
+"en": "Invite more players",
+"fr": "Inviter d’autres joueurs"
+},
+"دعوة للمشاركة في بطولة": {
+"en": "Invitation to take part in a tournament",
+"fr": "Invitation à participer à un tournoi"
+},
+"دعوة للمشاركة في مباراة": {
+"en": "Invitation to take part in a match",
+"fr": "Invitation à participer à un match"
+},
+"دور الـ16": {
+"en": "Round of 16",
+"fr": "Huitièmes de finale"
+},
+"ذهاب وإياب ثم إقصاء": {
+"en": "Home and away then knockout",
+"fr": "Aller-retour puis élimination directe"
+},
+"راسل الدعم": {
+"en": "Message support",
+"fr": "Écrire au support"
+},
+"ربع النهائي": {
+"en": "Quarter-final",
+"fr": "Quart de finale"
+},
+"رسالة الفريق": {
+"en": "Team message",
+"fr": "Message de l’équipe"
+},
+"رسالة اللجنة": {
+"en": "Committee message",
+"fr": "Message du comité"
+},
+"رفض التحدي": {
+"en": "Decline the challenge",
+"fr": "Refuser le défi"
+},
+"رقم القميص": {
+"en": "Shirt number",
+"fr": "Numéro de maillot"
+},
+"رقم القميص (من 0 إلى 99)": {
+"en": "Shirt number (0 to 99)",
+"fr": "Numéro de maillot (de 0 à 99)"
+},
+"رقم الهاتف للتواصل *": {
+"en": "Contact phone number *",
+"fr": "Numéro de téléphone de contact *"
+},
+"رقم الهاتف مطلوب": {
+"en": "Phone number is required",
+"fr": "Le numéro de téléphone est obligatoire"
+},
+"ركلة جزاء ضائعة": {
+"en": "Missed penalty",
+"fr": "Penalty manqué"
+},
+"رُفض التسجيل": {
+"en": "Registration rejected",
+"fr": "Inscription refusée"
+},
+"رُفض طلب التسجيل": {
+"en": "Registration request rejected",
+"fr": "Demande d’inscription refusée"
+},
+"رُفض طلب مشاركة فريقك": {
+"en": "Your team’s participation request was rejected",
+"fr": "La demande de participation de votre équipe a été refusée"
+},
+"سبب الإلغاء...": {
+"en": "Reason for cancellation...",
+"fr": "Motif de l’annulation..."
+},
+"ستصلك إشعارات عن مباريات هذا الفريق": {
+"en": "You will receive notifications about this team’s matches",
+"fr": "Vous recevrez des notifications sur les matchs de cette équipe"
+},
+"ستعلم اللجنة أنك لن تشارك.": {
+"en": "The committee will be told you will not take part.",
+"fr": "Le comité sera informé que vous ne participerez pas."
+},
+"ستعلم اللجنة أنك مهتم. لن يُسجَّل فريقك تلقائياً.": {
+"en": "The committee will be told you are interested. Your team will not be registered automatically.",
+"fr": "Le comité sera informé de votre intérêt. Votre équipe ne sera pas inscrite automatiquement."
+},
+"سجل أخطاء وعمليات التطبيق (Logs & Bugs)": {
+"en": "App logs and errors (Logs & Bugs)",
+"fr": "Journal et erreurs de l’application (Logs & Bugs)"
+},
+"سجل الدخول أو أنشئ حساباً جديداً لحجز الملاعب وتحدي الفرق": {
+"en": "Log in or create a new account to book pitches and challenge teams",
+"fr": "Connectez-vous ou créez un compte pour réserver des terrains et défier des équipes"
+},
+"سجل دخول باش يتقبل التحدي باسم فريقك الرسمي": {
+"en": "Log in to accept the challenge on behalf of your official team",
+"fr": "Connectez-vous pour accepter le défi au nom de votre équipe officielle"
+},
+"سجّل فريقك في البطولات": {
+"en": "Register your team in tournaments",
+"fr": "Inscrivez votre équipe aux tournois"
+},
+"سجّل لمتابعته": {
+"en": "Sign in to follow",
+"fr": "Connectez-vous pour suivre"
+},
+"سنرسل لك رمز التحقق عبر SMS": {
+"en": "We will send you a verification code by SMS",
+"fr": "Nous vous enverrons un code de vérification par SMS"
+},
+"سيتم إرجاع النتيجة للمراجعة وإشعار الفريق المنظم.": {
+"en": "The score will be sent back for review and the organizing team will be notified.",
+"fr": "Le score sera renvoyé pour vérification et l’équipe organisatrice sera avertie."
+},
+"سيتم تحويل حالة المباراة إلى مباشرة الآن.": {
+"en": "The match status will now change to live.",
+"fr": "L’état du match va passer en direct."
+},
+"سيتوقف {0} عن رؤية هذه الدعوة.": {
+"en": "{0} will stop seeing this invitation.",
+"fr": "{0} ne verra plus cette invitation."
+},
+"سيراجع المنظمون طلب فريقك ويصلك إشعار بالقرار.": {
+"en": "The organizers will review your team’s request and you will be notified of the decision.",
+"fr": "Les organisateurs examineront la demande de votre équipe et vous serez informé de la décision."
+},
+"سيراجع المنظمون طلبك. البطولة برسوم تسجيل يؤكدها المنظم بعد الدفع.": {
+"en": "The organizers will review your request. The tournament has a registration fee confirmed by the organizer after payment.",
+"fr": "Les organisateurs examineront votre demande. Le tournoi a des frais d’inscription confirmés par l’organisateur après paiement."
+},
+"سيعلم الفريق أنك ستشارك في المباراة.": {
+"en": "The team will be told you will play in the match.",
+"fr": "L’équipe sera informée que vous jouerez le match."
+},
+"سيعلم الفريق أنك لن تشارك.": {
+"en": "The team will be told you will not take part.",
+"fr": "L’équipe sera informée que vous ne participerez pas."
+},
+"سيُرسل طلب تسجيل {0} للمراجعة حسب شروط البطولة.": {
+"en": "A registration request for {0} will be sent for review according to the tournament’s rules.",
+"fr": "Une demande d’inscription pour {0} sera envoyée pour examen selon les règles du tournoi."
+},
+"شارك في البطولات الرسمية ونافس على الألقاب": {
+"en": "Take part in official tournaments and compete for titles",
+"fr": "Participez aux tournois officiels et visez les titres"
+},
+"شتنبر": {
+"en": "September",
+"fr": "Septembre"
+},
+"شنو باغي دير؟": {
+"en": "What do you want to do?",
+"fr": "Que voulez-vous faire ?"
+},
+"صانع ألعاب": {
+"en": "Playmaker",
+"fr": "Meneur de jeu"
+},
+"صفحة البطولة": {
+"en": "Tournament page",
+"fr": "Page du tournoi"
+},
+"صيغة اللعب:": {
+"en": "Play format:",
+"fr": "Format de jeu :"
+},
+"ضد": {
+"en": "vs",
+"fr": "contre"
+},
+"ضعيفة": {
+"en": "Weak",
+"fr": "Faible"
+},
+"طلب التسجيل قيد المراجعة": {
+"en": "Registration request under review",
+"fr": "Demande d’inscription en cours d’examen"
+},
+"طلب المشاركة": {
+"en": "Participation request",
+"fr": "Demande de participation"
+},
+"طلب المشاركة قيد مراجعة المنظمين": {
+"en": "Participation request is under review by the organizers",
+"fr": "La demande de participation est en cours d’examen par les organisateurs"
+},
+"طلب تسجيل قيد المراجعة": {
+"en": "Registration request under review",
+"fr": "Demande d’inscription en cours d’examen"
+},
+"طلبات الفرق لمواجهتك ({0})": {
+"en": "Teams requesting to face you ({0})",
+"fr": "Équipes demandant à vous affronter ({0})"
+},
+"طلبات انضمام اللاعبين ({0})": {
+"en": "Player join requests ({0})",
+"fr": "Demandes d’inscription des joueurs ({0})"
+},
+"ظهير أيسر": {
+"en": "Left back",
+"fr": "Arrière gauche"
+},
+"ظهير أيمن": {
+"en": "Right back",
+"fr": "Arrière droit"
+},
+"عدد اللاعبين": {
+"en": "Number of players",
+"fr": "Nombre de joueurs"
+},
+"عدد اللاعبين المطلوبين:": {
+"en": "Number of players needed:",
+"fr": "Nombre de joueurs recherchés :"
+},
+"عدد كبير من الطلبات، حاول لاحقاً": {
+"en": "Too many requests, try later",
+"fr": "Trop de requêtes, réessayez plus tard"
+},
+"عرض {0}": {
+"en": "View {0}",
+"fr": "Voir {0}"
+},
+"عرض الأوقات": {
+"en": "View times",
+"fr": "Voir les horaires"
+},
+"عرض البطولة": {
+"en": "View the tournament",
+"fr": "Voir le tournoi"
+},
+"عرض الشجرة الإقصائية": {
+"en": "View the knockout bracket",
+"fr": "Voir le tableau à élimination"
+},
+"عرض الكل": {
+"en": "View all",
+"fr": "Tout voir"
+},
+"عرض الكل: {0}": {
+"en": "View all: {0}",
+"fr": "Tout voir : {0}"
+},
+"عرض الملعب": {
+"en": "View the pitch",
+"fr": "Voir le terrain"
+},
+"عرض الملف الشخصي": {
+"en": "View profile",
+"fr": "Voir le profil"
+},
+"عرض تفاصيل المباراة": {
+"en": "View match details",
+"fr": "Voir les détails du match"
+},
+"عرض جميع المباريات": {
+"en": "View all matches",
+"fr": "Voir tous les matchs"
+},
+"عرض سجل الأخطاء (Inspect Logs & Bugs)": {
+"en": "View logs (Inspect Logs & Bugs)",
+"fr": "Voir le journal (Inspect Logs & Bugs)"
+},
+"عرض وقبول التحدي": {
+"en": "View and accept the challenge",
+"fr": "Voir et accepter le défi"
+},
+"عشب صناعي": {
+"en": "Artificial turf",
+"fr": "Gazon synthétique"
+},
+"عند الإيقاف لن يظهر فريقك للجان المنظمة.": {
+"en": "When turned off, your team will not be shown to organizing committees.",
+"fr": "Une fois désactivé, votre équipe ne sera pas visible pour les comités organisateurs."
+},
+"عندك حساب مسيّر فريق؟": {
+"en": "Do you have a team manager account?",
+"fr": "Avez-vous un compte de responsable d’équipe ?"
+},
+"عندما تنطلق مباراة في بطولة ستظهر هنا بالنتيجة والدقيقة.": {
+"en": "When a tournament match starts it will appear here with the score and minute.",
+"fr": "Quand un match de tournoi commence, il apparaîtra ici avec le score et la minute."
+},
+"عيش شغف الكرة المغربية مع مجتمع واحد": {
+"en": "Live the passion of Moroccan football in one community",
+"fr": "Vivez la passion du football marocain dans une seule communauté"
+},
+"غشت": {
+"en": "August",
+"fr": "Août"
+},
+"غير محدد": {
+"en": "Not set",
+"fr": "Non défini"
+},
+"فاز": {
+"en": "Won",
+"fr": "Gagné"
+},
+"فبراير": {
+"en": "February",
+"fr": "Février"
+},
+"فتح صفحة {0}": {
+"en": "Open page {0}",
+"fr": "Ouvrir la page {0}"
+},
+"فريق {0}": {
+"en": "Team {0}",
+"fr": "Équipe {0}"
+},
+"فريق التحدي": {
+"en": "Challenging team",
+"fr": "Équipe challenger"
+},
+"فريق كرة قدم": {
+"en": "Football team",
+"fr": "Équipe de football"
+},
+"فريق مستضيف": {
+"en": "Host team",
+"fr": "Équipe recevante"
+},
+"فريق مسجل": {
+"en": "Registered team",
+"fr": "Équipe inscrite"
+},
+"فريقك": {
+"en": "Your team",
+"fr": "Votre équipe"
+},
+"فريقك ما زال في انتظار موافقة الإدارة. ستتمكن من استخدام هذه الخدمة بعد قبول الطلب.": {
+"en": "Your team is still awaiting admin approval. You can use this service once the request is accepted.",
+"fr": "Votre équipe attend encore l’approbation de l’administration. Vous pourrez utiliser ce service après acceptation de la demande."
+},
+"فريقك مسجل في هذه البطولة": {
+"en": "Your team is registered in this tournament",
+"fr": "Votre équipe est inscrite à ce tournoi"
+},
+"فريقنا": {
+"en": "Our team",
+"fr": "Notre équipe"
+},
+"فشل تحميل المدن": {
+"en": "Failed to load cities",
+"fr": "Échec du chargement des villes"
+},
+"فوز": {
+"en": "Win",
+"fr": "Victoire"
+},
+"في الهواء": {
+"en": "Outdoor",
+"fr": "En plein air"
+},
+"في انتظار المنافس": {
+"en": "Waiting for an opponent",
+"fr": "En attente d’un adversaire"
+},
+"في انتظار منافس": {
+"en": "Waiting for an opponent",
+"fr": "En attente d’un adversaire"
+},
+"قائمة": {
+"en": "List",
+"fr": "Liste"
+},
+"قادمة": {
+"en": "Upcoming",
+"fr": "À venir"
+},
+"قبلت هذه الدعوة.": {
+"en": "You accepted this invitation.",
+"fr": "Vous avez accepté cette invitation."
+},
+"قبول التحدي": {
+"en": "Accept the challenge",
+"fr": "Accepter le défi"
+},
+"قبول التحدي المباشر": {
+"en": "Accept the direct challenge",
+"fr": "Accepter le défi direct"
+},
+"قبول التحدي كضيف": {
+"en": "Accept the challenge as a guest",
+"fr": "Accepter le défi en tant qu’invité"
+},
+"قبول التحدي ومواجهة الفريق": {
+"en": "Accept the challenge and face the team",
+"fr": "Accepter le défi et affronter l’équipe"
+},
+"قبول التحدي ⚽": {
+"en": "Accept the challenge ⚽",
+"fr": "Accepter le défi ⚽"
+},
+"قبول الدعوة": {
+"en": "Accept the invitation",
+"fr": "Accepter l’invitation"
+},
+"قلب دفاع": {
+"en": "Centre back",
+"fr": "Défenseur central"
+},
+"قوية": {
+"en": "Strong",
+"fr": "Fort"
+},
+"كل الفرق": {
+"en": "All teams",
+"fr": "Toutes les équipes"
+},
+"كل المباريات": {
+"en": "All matches",
+"fr": "Tous les matchs"
+},
+"كل المدن": {
+"en": "All cities",
+"fr": "Toutes les villes"
+},
+"كل ما تحتاجه لإدارة فريقك في مكان واحد بشكل سهل ومنظم.": {
+"en": "Everything you need to run your team in one place, simple and organized.",
+"fr": "Tout ce qu’il faut pour gérer votre équipe au même endroit, simplement et de façon organisée."
+},
+"كلتاهما": {
+"en": "Both",
+"fr": "Les deux"
+},
+"كلمة المرور 8 أحرف على الأقل": {
+"en": "Password must be at least 8 characters",
+"fr": "Le mot de passe doit contenir au moins 8 caractères"
+},
+"كلمة مرور قوية ومحمية بنجاح ✓": {
+"en": "Strong, protected password ✓",
+"fr": "Mot de passe fort et protégé ✓"
+},
+"كن أول من يبادر بإنشاء تحدٍّ في منطقتك": {
+"en": "Be the first to create a challenge in your area",
+"fr": "Soyez le premier à créer un défi dans votre région"
+},
+"لا تتوفر مواقع على الخريطة لهذه الملاعب": {
+"en": "No map locations are available for these pitches",
+"fr": "Aucun emplacement sur la carte pour ces terrains"
+},
+"لا توجد أحداث بعد": {
+"en": "No events yet",
+"fr": "Aucun événement pour le moment"
+},
+"لا توجد أخبار منشورة بعد": {
+"en": "No news published yet",
+"fr": "Aucune actualité publiée pour le moment"
+},
+"لا توجد إحصائيات بعد": {
+"en": "No statistics yet",
+"fr": "Aucune statistique pour le moment"
+},
+"لا توجد بطولات تطابق بحثك أو فلاترك": {
+"en": "No tournaments match your search or filters",
+"fr": "Aucun tournoi ne correspond à votre recherche ou vos filtres"
+},
+"لا توجد بطولات معروضة حالياً": {
+"en": "No tournaments to show right now",
+"fr": "Aucun tournoi à afficher pour le moment"
+},
+"لا توجد تحديات مفتوحة حالياً": {
+"en": "No open challenges right now",
+"fr": "Aucun défi ouvert pour le moment"
+},
+"لا توجد تحديات مفتوحة من فرق أخرى حالياً": {
+"en": "No open challenges from other teams right now",
+"fr": "Aucun défi ouvert d’autres équipes pour le moment"
+},
+"لا توجد تحديات واردة لفريقك حالياً": {
+"en": "No incoming challenges for your team right now",
+"fr": "Aucun défi reçu pour votre équipe pour le moment"
+},
+"لا توجد دعوات بعد": {
+"en": "No invitations yet",
+"fr": "Aucune invitation pour le moment"
+},
+"لا توجد دعوات هنا": {
+"en": "No invitations here",
+"fr": "Aucune invitation ici"
+},
+"لا توجد دعوات واردة": {
+"en": "No incoming invitations",
+"fr": "Aucune invitation reçue"
+},
+"لا توجد طلبات انضمام معلقة من لاعبين حالياً.": {
+"en": "No pending join requests from players right now.",
+"fr": "Aucune demande d’inscription de joueur en attente pour le moment."
+},
+"لا توجد فرق مسجلة في البطولة بعد": {
+"en": "No teams registered in the tournament yet",
+"fr": "Aucune équipe inscrite au tournoi pour le moment"
+},
+"لا توجد فرق هنا": {
+"en": "No teams here",
+"fr": "Aucune équipe ici"
+},
+"لا توجد مباراة قادمة": {
+"en": "No upcoming match",
+"fr": "Aucun match à venir"
+},
+"لا توجد مباراة مفتوحة": {
+"en": "No open match",
+"fr": "Aucun match ouvert"
+},
+"لا توجد مباريات تطابق هذا التصنيف": {
+"en": "No matches match this category",
+"fr": "Aucun match dans cette catégorie"
+},
+"لا توجد مباريات قادمة مبرمجة حالياً": {
+"en": "No upcoming matches scheduled right now",
+"fr": "Aucun match à venir programmé pour le moment"
+},
+"لا توجد مباريات مباشرة الآن": {
+"en": "No live matches right now",
+"fr": "Aucun match en direct pour le moment"
+},
+"لا توجد مباريات مسجلة حالياً": {
+"en": "No matches registered right now",
+"fr": "Aucun match enregistré pour le moment"
+},
+"لا توجد ملاعب تطابق بحثك": {
+"en": "No pitches match your search",
+"fr": "Aucun terrain ne correspond à votre recherche"
+},
+"لا توجد ملاعب مسجلة حالياً — يمكنك اختيار \"ملعب خارجي آخر\".": {
+"en": "No pitches registered right now — you can choose \"Another external pitch\".",
+"fr": "Aucun terrain enregistré pour le moment — vous pouvez choisir « Autre terrain extérieur »."
+},
+"لا توجد ملاعب معروضة حالياً": {
+"en": "No pitches to show right now",
+"fr": "Aucun terrain à afficher pour le moment"
+},
+"لا توجد نتائج": {
+"en": "No results",
+"fr": "Aucun résultat"
+},
+"لا توجد نتائج مسجلة بعد": {
+"en": "No results recorded yet",
+"fr": "Aucun résultat enregistré pour le moment"
+},
+"لا توجد نتائج مطابقة للبحث": {
+"en": "No results match the search",
+"fr": "Aucun résultat ne correspond à la recherche"
+},
+"لا يوجد تحدٍّ مفتوح حالياً. كن أول من ينشئ تحدياً!": {
+"en": "No open challenge right now. Be the first to create one!",
+"fr": "Aucun défi ouvert pour le moment. Soyez le premier à en créer un !"
+},
+"لا يوجد حجز قادم": {
+"en": "No upcoming booking",
+"fr": "Aucune réservation à venir"
+},
+"لا يوجد لاعبون متاحون": {
+"en": "No players available",
+"fr": "Aucun joueur disponible"
+},
+"لا يوجد لاعبين مضافين حالياً": {
+"en": "No players added yet",
+"fr": "Aucun joueur ajouté pour le moment"
+},
+"لا يوجد مفضلون هنا": {
+"en": "No favorites here",
+"fr": "Aucun favori ici"
+},
+"لاعب {0}": {
+"en": "Player {0}",
+"fr": "Joueur {0}"
+},
+"لاعب متقدم": {
+"en": "Advanced player",
+"fr": "Joueur avancé"
+},
+"لعب": {
+"en": "Played",
+"fr": "Joué"
+},
+"لم تتم دعوتهم": {
+"en": "Not invited",
+"fr": "Non invités"
+},
+"لم ترسل دعوات بعد": {
+"en": "No invitations sent yet",
+"fr": "Aucune invitation envoyée pour le moment"
+},
+"لم تكتمل أي مباراة في البطولة بعد": {
+"en": "No match of the tournament has been completed yet",
+"fr": "Aucun match du tournoi n’est encore terminé"
+},
+"لم تُحدَّد الشجرة الإقصائية بعد": {
+"en": "The knockout bracket has not been set yet",
+"fr": "Le tableau à élimination n’est pas encore défini"
+},
+"لم تُضف قائمة اللاعبين بعد": {
+"en": "The squad list has not been added yet",
+"fr": "La liste des joueurs n’a pas encore été ajoutée"
+},
+"لم يبدأ التسجيل": {
+"en": "Registration has not started",
+"fr": "Les inscriptions n’ont pas commencé"
+},
+"لم يتم تحديد جدول الترتيب بعد": {
+"en": "The standings table has not been set yet",
+"fr": "Le classement n’est pas encore défini"
+},
+"لم يتم تحديد جدول الترتيب لهذه البطولة بعد": {
+"en": "The standings table for this tournament has not been set yet",
+"fr": "Le classement de ce tournoi n’est pas encore défini"
+},
+"لم يحدد بعد": {
+"en": "Not set yet",
+"fr": "Pas encore défini"
+},
+"لم يسجل بعد": {
+"en": "Not registered yet",
+"fr": "Pas encore inscrit"
+},
+"لن يتمكن {0} من الرد على هذه الدعوة.": {
+"en": "{0} will not be able to reply to this invitation.",
+"fr": "{0} ne pourra plus répondre à cette invitation."
+},
+"ليس لديك صلاحية لهذا الإجراء": {
+"en": "You do not have permission for this action",
+"fr": "Vous n’avez pas l’autorisation pour cette action"
+},
+"مؤكّد": {
+"en": "Confirmed",
+"fr": "Confirmé"
+},
+"مارس": {
+"en": "March",
+"fr": "Mars"
+},
+"ماي": {
+"en": "May",
+"fr": "Mai"
+},
+"مباراة اليوم": {
+"en": "Today’s match",
+"fr": "Match du jour"
+},
+"مباراة تحدي": {
+"en": "Challenge match",
+"fr": "Match défi"
+},
+"مباراة جديدة": {
+"en": "New match",
+"fr": "Nouveau match"
+},
+"مباراة قادمة": {
+"en": "Upcoming match",
+"fr": "Match à venir"
+},
+"مباراة مؤكدة": {
+"en": "Confirmed match",
+"fr": "Match confirmé"
+},
+"مباراة منتهية": {
+"en": "Finished match",
+"fr": "Match terminé"
+},
+"مباراة ودية": {
+"en": "Friendly match",
+"fr": "Match amical"
+},
+"مباريات حية": {
+"en": "Live matches",
+"fr": "Matchs en direct"
+},
+"مبارياتي ({0})": {
+"en": "My matches ({0})",
+"fr": "Mes matchs ({0})"
+},
+"مباشر الآن": {
+"en": "Live now",
+"fr": "En direct maintenant"
+},
+"متابعة\nالمجموعات والنتائج": {
+"en": "Follow\ngroups and results",
+"fr": "Suivre\ngroupes et résultats"
+},
+"متابعة\nنشاط الفريق": {
+"en": "Follow\nteam activity",
+"fr": "Suivre\nl’activité de l’équipe"
+},
+"متابعة الفريق": {
+"en": "Follow the team",
+"fr": "Suivre l’équipe"
+},
+"متاح الآن": {
+"en": "Available now",
+"fr": "Disponible maintenant"
+},
+"متاح لجميع الفرق المعتمدة": {
+"en": "Open to all approved teams",
+"fr": "Ouvert à toutes les équipes approuvées"
+},
+"متصل الآن": {
+"en": "Online now",
+"fr": "En ligne maintenant"
+},
+"متوسطة": {
+"en": "Medium",
+"fr": "Moyen"
+},
+"مثال: 25": {
+"en": "e.g. 25",
+"fr": "ex. 25"
+},
+"مثال: المرجو الحضور قبل 15 دقيقة من موعد المباراة...": {
+"en": "e.g. Please arrive 15 minutes before the match time...",
+"fr": "ex. Merci d’arriver 15 minutes avant l’heure du match..."
+},
+"مثال: شباب تنغير": {
+"en": "e.g. Tinghir Youth",
+"fr": "ex. Jeunesse de Tinghir"
+},
+"مثال: ملعب القرب الحي الحسني": {
+"en": "e.g. Hay Hassani neighborhood pitch",
+"fr": "ex. Terrain de proximité Hay Hassani"
+},
+"مثال: يوسف العلوي": {
+"en": "e.g. Youssef Alaoui",
+"fr": "ex. Youssef Alaoui"
+},
+"مدافع (Defender)": {
+"en": "Defender",
+"fr": "Défenseur"
+},
+"مراجعة الدعوة": {
+"en": "Review the invitation",
+"fr": "Examiner l’invitation"
+},
+"مراجعة الفيديو": {
+"en": "Video review",
+"fr": "Assistance vidéo (VAR)"
+},
+"مرحبا بك": {
+"en": "Welcome",
+"fr": "Bienvenue"
+},
+"مرحبا، نحتاج إلى مشاركتك معنا في المباراة القادمة. المرجو تأكيد الحضور.": {
+"en": "Hello, we need you with us in the next match. Please confirm your attendance.",
+"fr": "Bonjour, nous avons besoin de vous pour le prochain match. Merci de confirmer votre présence."
+},
+"مرحباً {0}": {
+"en": "Hello {0}",
+"fr": "Bonjour {0}"
+},
+"مرحباً {0}!": {
+"en": "Hello {0}!",
+"fr": "Bonjour {0} !"
+},
+"مرحباً المدير {0}": {
+"en": "Hello manager {0}",
+"fr": "Bonjour responsable {0}"
+},
+"مرحباً بك في أجي نقصرو!": {
+"en": "Welcome to Aji Nqssro!",
+"fr": "Bienvenue sur Aji Nqssro !"
+},
+"مسؤول المنصة": {
+"en": "Platform admin",
+"fr": "Administrateur de la plateforme"
+},
+"مسجل رسمياً": {
+"en": "Officially registered",
+"fr": "Officiellement inscrit"
+},
+"مسجل في AJI NQSSRO": {
+"en": "Registered on AJI NQSSRO",
+"fr": "Inscrit sur AJI NQSSRO"
+},
+"مسح البحث": {
+"en": "Clear search",
+"fr": "Effacer la recherche"
+},
+"مسح الفلاتر": {
+"en": "Clear filters",
+"fr": "Effacer les filtres"
+},
+"مسح الفلاتر والبحث": {
+"en": "Clear filters and search",
+"fr": "Effacer les filtres et la recherche"
+},
+"مسيّر الفريق": {
+"en": "Team manager",
+"fr": "Responsable d’équipe"
+},
+"مشاركة الفريق": {
+"en": "Share the team",
+"fr": "Partager l’équipe"
+},
+"مشاركة النتيجة": {
+"en": "Share the score",
+"fr": "Partager le score"
+},
+"مشاركة رابط التحدي عبر WhatsApp": {
+"en": "Share the challenge link on WhatsApp",
+"fr": "Partager le lien du défi sur WhatsApp"
+},
+"مشاركة مجانية": {
+"en": "Free to take part",
+"fr": "Participation gratuite"
+},
+"مطلوب تعزيز: {0} / {1} لاعبين": {
+"en": "Reinforcement needed: {0} / {1} players",
+"fr": "Renfort nécessaire : {0} / {1} joueurs"
+},
+"معاينة جميع أخطاء التطبيق وطلبات الـ API لحظياً وتصديرها للتحليل": {
+"en": "Preview all app errors and API requests live and export them for analysis",
+"fr": "Consultez en direct toutes les erreurs de l’application et les requêtes API et exportez-les pour analyse"
+},
+"معتمد من الإدارة": {
+"en": "Approved by the admin",
+"fr": "Approuvé par l’administration"
+},
+"معلومات المباراة": {
+"en": "Match information",
+"fr": "Informations du match"
+},
+"مكتمل العدد": {
+"en": "Full squad",
+"fr": "Effectif complet"
+},
+"ملاحظات المنظم:": {
+"en": "Organizer notes:",
+"fr": "Remarques de l’organisateur :"
+},
+"ملاحظات للمنافس (اختياري):": {
+"en": "Notes for the opponent (optional):",
+"fr": "Remarques pour l’adversaire (facultatif) :"
+},
+"ملاحظة الدعوة": {
+"en": "Invitation note",
+"fr": "Note de l’invitation"
+},
+"ملاحظة خاصة (اختياري)": {
+"en": "Private note (optional)",
+"fr": "Note privée (facultatif)"
+},
+"ملاعب قريبة منك": {
+"en": "Pitches near you",
+"fr": "Terrains près de chez vous"
+},
+"ملعب أجيال": {
+"en": "Ajyal pitch",
+"fr": "Terrain Ajyal"
+},
+"ملعب خارجي آخر": {
+"en": "Another external pitch",
+"fr": "Autre terrain extérieur"
+},
+"ملعب كرة القدم": {
+"en": "Football pitch",
+"fr": "Terrain de football"
+},
+"ملعب محلي": {
+"en": "Local pitch",
+"fr": "Terrain local"
+},
+"ملعب مصغر": {
+"en": "Mini pitch",
+"fr": "Mini-terrain"
+},
+"ملعب معتمد بالمنصة": {
+"en": "Platform-approved pitch",
+"fr": "Terrain agréé par la plateforme"
+},
+"مميزة": {
+"en": "Featured",
+"fr": "À la une"
+},
+"من": {
+"en": "From",
+"fr": "De"
+},
+"من {0}": {
+"en": "From {0}",
+"fr": "De {0}"
+},
+"من اللجنة المنظمة · {0}": {
+"en": "From the organizing committee · {0}",
+"fr": "Du comité organisateur · {0}"
+},
+"منظم بطولات": {
+"en": "Tournament organizer",
+"fr": "Organisateur de tournois"
+},
+"مهاجم (Forward)": {
+"en": "Forward",
+"fr": "Attaquant"
+},
+"مهاجم متقدم": {
+"en": "Advanced forward",
+"fr": "Attaquant avancé"
+},
+"مهتم بالمشاركة": {
+"en": "Interested in taking part",
+"fr": "Intéressé par la participation"
+},
+"موعد غير محدد": {
+"en": "Time not set",
+"fr": "Horaire non défini"
+},
+"نتيجة مباراة {0}:\n⚽ {1}\nتابع التفاصيل الكاملة على أجي نقصرو!": {
+"en": "Result of match {0}:\n⚽ {1}\nFollow the full details on Aji Nqssro!",
+"fr": "Résultat du match {0} :\n⚽ {1}\nSuivez tous les détails sur Aji Nqssro !"
+},
+"نشر طلب المباراة الودية": {
+"en": "Publish the friendly match request",
+"fr": "Publier la demande de match amical"
+},
+"نصف النهائي": {
+"en": "Semi-final",
+"fr": "Demi-finale"
+},
+"نظام المسابقة": {
+"en": "Competition format",
+"fr": "Format de la compétition"
+},
+"نظم مباريات فريقك الودية واقبل تحديات الفرق": {
+"en": "Organize your team’s friendly matches and accept challenges from teams",
+"fr": "Organisez les matchs amicaux de votre équipe et acceptez les défis des équipes"
+},
+"نعتذر، حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.": {
+"en": "Sorry, an unexpected error occurred. Please try again.",
+"fr": "Désolé, une erreur inattendue s’est produite. Veuillez réessayer."
+},
+"نعم، أحتاج لاعبين": {
+"en": "Yes, I need players",
+"fr": "Oui, j’ai besoin de joueurs"
+},
+"نعم، قبول": {
+"en": "Yes, accept",
+"fr": "Oui, accepter"
+},
+"نقاط الفريق": {
+"en": "Team points",
+"fr": "Points de l’équipe"
+},
+"نهاية المباراة": {
+"en": "Full time",
+"fr": "Fin du match"
+},
+"نوع المسابقة": {
+"en": "Competition type",
+"fr": "Type de compétition"
+},
+"نونبر": {
+"en": "November",
+"fr": "Novembre"
+},
+"هدف من ركلة جزاء": {
+"en": "Penalty goal",
+"fr": "But sur penalty"
+},
+"هذا التحدي غير متاح": {
+"en": "This challenge is not available",
+"fr": "Ce défi n’est pas disponible"
+},
+"هذا التحدي لا يقبل طلبات الزوار. سجل الدخول للقبول.": {
+"en": "This challenge does not accept guest requests. Log in to accept.",
+"fr": "Ce défi n’accepte pas les demandes des visiteurs. Connectez-vous pour accepter."
+},
+"هذا التحدي لم يعد متاحاً": {
+"en": "This challenge is no longer available",
+"fr": "Ce défi n’est plus disponible"
+},
+"هذه الصفحة غير موجودة": {
+"en": "This page does not exist",
+"fr": "Cette page n’existe pas"
+},
+"هل أنت متأكد من رغبتك في إزالة اللاعب \"{0}\" من قائمة الفريق؟": {
+"en": "Are you sure you want to remove player \"{0}\" from the team list?",
+"fr": "Voulez-vous vraiment retirer le joueur « {0} » de la liste de l’équipe ?"
+},
+"هل أنت متأكد من رفض تحدي فريق \"{0}\"؟": {
+"en": "Are you sure you want to decline the challenge from team \"{0}\"?",
+"fr": "Voulez-vous vraiment refuser le défi de l’équipe « {0} » ?"
+},
+"هل أنت متأكد؟": {
+"en": "Are you sure?",
+"fr": "Êtes-vous sûr ?"
+},
+"هل تؤكد قبول التحدي المرسل من فريق \"{0}\"؟": {
+"en": "Do you confirm accepting the challenge sent by team \"{0}\"?",
+"fr": "Confirmez-vous l’acceptation du défi envoyé par l’équipe « {0} » ?"
+},
+"هل تحتاج لاعبين إضافيين؟": {
+"en": "Do you need extra players?",
+"fr": "Avez-vous besoin de joueurs supplémentaires ?"
+},
+"هل تريد قبول مواجهة فريق \"{0}\" في هذا التوقيت؟": {
+"en": "Do you want to accept facing team \"{0}\" at this time?",
+"fr": "Voulez-vous accepter d’affronter l’équipe « {0} » à cet horaire ?"
+},
+"واتساب الدعم": {
+"en": "Support WhatsApp",
+"fr": "WhatsApp du support"
+},
+"وسط (Midfielder)": {
+"en": "Midfielder",
+"fr": "Milieu de terrain"
+},
+"وسط أيسر": {
+"en": "Left midfielder",
+"fr": "Milieu gauche"
+},
+"وسط أيمن": {
+"en": "Right midfielder",
+"fr": "Milieu droit"
+},
+"وسط دفاعي": {
+"en": "Defensive midfielder",
+"fr": "Milieu défensif"
+},
+"وسط ميدان": {
+"en": "Central midfielder",
+"fr": "Milieu central"
+},
+"وقت مستقطع": {
+"en": "Timeout",
+"fr": "Temps mort"
+},
+"يبحث عن منافس": {
+"en": "Looking for an opponent",
+"fr": "Cherche un adversaire"
+},
+"يتم اعتماد التشكيلة الرسمية من طرف مدربي الفريقين قبل صافرة البداية": {
+"en": "The official lineup is approved by both teams’ coaches before kick-off",
+"fr": "La composition officielle est validée par les entraîneurs des deux équipes avant le coup d’envoi"
+},
+"يجب أن تحتوي على 6 أحرف أو أرقام على الأقل": {
+"en": "Must contain at least 6 letters or numbers",
+"fr": "Doit contenir au moins 6 lettres ou chiffres"
+},
+"يرجى إدخال اسم اللاعب أو اختياره من القائمة.": {
+"en": "Please enter the player’s name or pick one from the list.",
+"fr": "Veuillez saisir le nom du joueur ou en choisir un dans la liste."
+},
+"يرجى إدخال اسم فريقك": {
+"en": "Please enter your team name",
+"fr": "Veuillez saisir le nom de votre équipe"
+},
+"يرجى إدخال اسمك أو اسم المسؤول": {
+"en": "Please enter your name or the manager’s name",
+"fr": "Veuillez saisir votre nom ou celui du responsable"
+},
+"يرجى إدخال رقم قميص صالح بين 0 و 99.": {
+"en": "Please enter a valid shirt number between 0 and 99.",
+"fr": "Veuillez saisir un numéro de maillot valide entre 0 et 99."
+},
+"يرجى إدخال رقم هاتف صحيح للتواصل": {
+"en": "Please enter a valid contact phone number",
+"fr": "Veuillez saisir un numéro de téléphone de contact valide"
+},
+"يرجى اختيار الفريق المنافس الذي ترغب في تحديه.": {
+"en": "Please choose the opposing team you want to challenge.",
+"fr": "Veuillez choisir l’équipe adverse que vous souhaitez défier."
+},
+"يرجى اختيار الملعب أولاً أو التبديل إلى ملعب خارجي.": {
+"en": "Please choose the pitch first or switch to an external pitch.",
+"fr": "Veuillez d’abord choisir le terrain ou passer à un terrain extérieur."
+},
+"يرجى اختيار مركز اللاعب.": {
+"en": "Please choose the player’s position.",
+"fr": "Veuillez choisir le poste du joueur."
+},
+"يرجى التحقق من الاتصال والمحاولة مجدداً.": {
+"en": "Please check your connection and try again.",
+"fr": "Veuillez vérifier votre connexion et réessayer."
+},
+"يرجى المحاولة لاحقاً": {
+"en": "Please try again later",
+"fr": "Veuillez réessayer plus tard"
+},
+"يرجى تحديد سبب الإلغاء لإشعار الفريق الآخر:": {
+"en": "Please give the reason for cancelling so the other team is informed:",
+"fr": "Veuillez indiquer le motif de l’annulation pour informer l’autre équipe :"
+},
+"يرجى كتابة اسم الملعب الخارجي.": {
+"en": "Please write the external pitch name.",
+"fr": "Veuillez saisir le nom du terrain extérieur."
+},
+"يسر اللجنة المنظمة دعوتكم للمشاركة في البطولة. نرجو تأكيد اهتمامكم بالمشاركة.": {
+"en": "The organizing committee is pleased to invite you to take part in the tournament. Please confirm your interest in taking part.",
+"fr": "Le comité organisateur a le plaisir de vous inviter à participer au tournoi. Merci de confirmer votre intérêt."
+},
+"يظهر فقط اللاعبون الذين يقبلون الدعوات في هذه المدينة.": {
+"en": "Only players who accept invitations in this city are shown.",
+"fr": "Seuls les joueurs qui acceptent les invitations dans cette ville sont affichés."
+},
+"يمكنك نشر طلب مباراة جديد ليظهر للفرق الأخرى في منطقتك.": {
+"en": "You can publish a new match request to show it to other teams in your area.",
+"fr": "Vous pouvez publier une nouvelle demande de match pour la montrer aux autres équipes de votre région."
+},
+"يناير": {
+"en": "January",
+"fr": "Janvier"
+},
+"يوليوز": {
+"en": "July",
+"fr": "Juillet"
+},
+"يونيو": {
+"en": "June",
+"fr": "Juin"
+},
+"⚽🔥 تحدي مباراة ودية من فريق \"{0}\" على منصة أجي نقصرو!\n🏟️ الملعب: {1}\nاقبل التحدي من هنا:\n{2}": {
+"en": "⚽🔥 Friendly match challenge from team \"{0}\" on the Aji Nqssro platform!\n🏟️ Pitch: {1}\nAccept the challenge here:\n{2}",
+"fr": "⚽🔥 Défi de match amical de l’équipe « {0} » sur la plateforme Aji Nqssro !\n🏟️ Terrain : {1}\nAcceptez le défi ici :\n{2}"
+},
+"جارٍ الإرسال...": {
+"en": "Sending...",
+"fr": "Envoi en cours..."
+},
+"تم الإرسال": {
+"en": "Sent",
+"fr": "Envoyé"
+},
+"تعذّر الإرسال": {
+"en": "Could not send",
+"fr": "Échec de l’envoi"
+},
+"قيّم الملعب": {
+"en": "Rate the pitch",
+"fr": "Noter le terrain"
+},
+"رأيك يساعد الفرق الأخرى على الاختيار.": {
+"en": "Your opinion helps other teams choose.",
+"fr": "Votre avis aide les autres équipes à choisir."
+},
+"تعليق (اختياري)": {
+"en": "Comment (optional)",
+"fr": "Commentaire (facultatif)"
+},
+"إرسال التقييم": {
+"en": "Send review",
+"fr": "Envoyer l’avis"
+},
+"تعذّر تحديث المفضلة": {
+"en": "Could not update favorites",
+"fr": "Impossible de mettre à jour les favoris"
+}
+}

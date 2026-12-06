@@ -857,9 +857,10 @@ class TournamentFoulRuleService
             return null;
         }
 
-        $elapsed = (int) max(0, floor((now()->getTimestamp() - $start->getTimestamp()) / 60));
+        $until = $match->clock_paused_at ?? now();
+        $elapsed = (int) max(0, floor(($until->getTimestamp() - $start->getTimestamp()) / 60));
 
-        $max = $tournament->halfDurationMinutes() + $tournament->extraMinutesForHalf($half);
+        $max = $tournament->halfDurationMinutes() + ($match->{"{$half}_half_added_minutes"} ?? $tournament->extraMinutesForHalf($half));
 
         return min($max, $elapsed + 1);
     }

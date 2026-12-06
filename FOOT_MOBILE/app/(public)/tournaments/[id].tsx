@@ -1,19 +1,11 @@
+import { LiveDot } from '@/components/ui/LiveDot';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
 import React, { useMemo, useState } from 'react';
 import { ActivityIndicator, Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import {
-  Calendar,
-  ChevronLeft,
-  Clock,
-  Info,
-  Layers,
-  MapPin,
-  Trophy,
-  Users,
-  type LucideIcon,
-} from '@/components/icons';
+import { Calendar, ChevronLeft, Clock, Info, Layers, MapPin, Trophy, Users, type LucideIcon } from '@/components/icons';
+import { SectionTitleBanner } from '@/components/home/SectionTitleBanner';
 
 import {
   useTournamentBracket,
@@ -23,9 +15,13 @@ import {
   useTournamentTeams,
   type TournamentFixtureItem,
 } from '@/api/publicTournaments';
+import { JoinRequestCard } from '@/components/tournament/JoinRequestCard';
+import { SponsorsStrip } from '@/components/tournament/SponsorsStrip';
 import { TeamLogo } from '@/components/tournament/TeamLogo';
+import { TournamentCover } from '@/components/art/variants';
 import { useTheme } from '@/theme/ThemeProvider';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 type Tab = 'matches' | 'standings' | 'teams' | 'results';
 
@@ -76,21 +72,31 @@ function formatScore(home: number | null, away: number | null): string {
 }
 
 const helperStyles = StyleSheet.create({
-  metaItem: { flexDirection: 'row', alignItems: 'center', gap: 6, maxWidth: '100%' },
-  metaItemText: { fontSize: 12, fontFamily: fontFamily.semibold },
+  factTile: { flexBasis: '48%', flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 10 },
+  factIcon: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  factText: { flex: 1, gap: 2, alignItems: 'flex-start' },
+  factLabel: { fontSize: 11, fontFamily: fontFamily.semibold, textAlign: 'right', alignSelf: 'stretch' },
+  factValue: { fontSize: 13, fontFamily: fontFamily.extrabold, textAlign: 'right', alignSelf: 'stretch' },
   emptyCard: { alignItems: 'center', gap: 10, padding: 24, borderRadius: 16, borderWidth: 1 },
   emptyText: { fontSize: 13, fontFamily: fontFamily.semibold, textAlign: 'center' },
 });
 
-function MetaItem({ icon: Icon, text }: { icon: LucideIcon; text: string | null }): React.JSX.Element | null {
-  const { colors, isDark } = useTheme();
-  if (!text) return null;
+// One fact of the information grid: a lime icon, a small label, the value the API gave.
+function FactTile({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }): React.JSX.Element {
+  const { colors } = useTheme();
   return (
-    <View style={helperStyles.metaItem}>
-      <Icon size={14} color={isDark ? colors.primary : colors.text} />
-      <Text style={[helperStyles.metaItemText, { color: colors.textMuted }]} numberOfLines={1}>
-        {text}
-      </Text>
+    <View style={[helperStyles.factTile, { backgroundColor: colors.bgMuted }]}>
+      <View style={[helperStyles.factIcon, { backgroundColor: colors.primary }]}>
+        <Icon size={16} color={colors.charcoal} />
+      </View>
+      <View style={helperStyles.factText}>
+        <Text style={[helperStyles.factLabel, { color: colors.textMuted }]} numberOfLines={1}>
+          {label}
+        </Text>
+        <Text style={[helperStyles.factValue, { color: colors.text }]} numberOfLines={2}>
+          {value}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -131,83 +137,85 @@ export default function TournamentDetailScreen(): React.JSX.Element {
   const finishedMatches = fixtures.filter(isFinishedFixture);
 
   // Only values the API returned: no invented location, dates, fee, format or counts.
-  const title = tournament?.name ?? (isDetailLoading ? 'جاري التحميل...' : '');
+  const title = tournament?.name ?? (isDetailLoading ? tr('جاري التحميل...') : '');
   const subtitle = [tournament?.category, tournament?.edition].filter(Boolean).join(' - ') || null;
   const locationText = [tournament?.location, tournament?.stadium?.name].filter(Boolean).join(' - ') || null;
   const datesText = tournament?.start_date
-    ? `من ${formatDayShort(tournament.start_date)}${
+    ? `${tr('من')} ${formatDayShort(tournament.start_date)}${
         tournament.end_date
-          ? ` إلى ${new Date(tournament.end_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short', year: 'numeric' })}`
+          ? tr(' إلى {0}', [new Date(tournament.end_date).toLocaleDateString('ar-MA', { day: 'numeric', month: 'short', year: 'numeric' })])
           : ''
       }`
     : null;
   const teamsCount = tournament?.teams_count ?? (teamsResponse ? tournamentTeams.length : null);
-  const teamsCountText = teamsCount != null ? `${teamsCount} فريق` : null;
+  const teamsCountText = teamsCount != null ? tr('{0} فريق', [teamsCount]) : null;
   const formatText = tournament?.tournament_format
     ? (FORMAT_LABELS[tournament.tournament_format] ?? tournament.tournament_format)
     : null;
   const fee = tournament?.registration_fee != null ? Number(tournament.registration_fee) : null;
-  const feeText = fee == null ? null : fee > 0 ? `${fee} درهم / فريق` : 'مشاركة مجانية';
+  const feeText = fee == null ? null : fee > 0 ? tr('{0} درهم / فريق', [fee]) : tr('مشاركة مجانية');
   const rulesText = tournament?.rules || null;
-  const coverUri = resolveImageUrl(tournament?.cover_url || tournament?.logo_url);
   const statusLabel =
     tournament?.status === 'in_progress'
-      ? 'جارية'
+      ? tr('جارية')
       : tournament?.status === 'finished' || tournament?.status === 'completed'
-        ? 'منتهية'
+        ? tr('منتهية')
         : null;
 
   const styles = useMemo(() => createStyles(colors), [colors]);
 
+  // Horizontal tab bar: the active tab has a lime indicator under it.
   const tabsSection = (
-    <View style={styles.tabsRow}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabsScroll} contentContainerStyle={styles.tabsRow}>
       {TABS.map((tab) => {
         const selected = activeTab === tab.key;
         return (
           <TouchableOpacity
             key={tab.key}
-            style={[
-              styles.tabButton,
-              { borderColor: colors.border, backgroundColor: colors.surface },
-              selected && { backgroundColor: colors.primary, borderColor: colors.primary },
-            ]}
+            style={styles.tabButton}
             onPress={() => setActiveTab(tab.key)}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
-            accessibilityLabel={tab.key === 'teams' ? `الفرق (${tournamentTeams.length})` : tab.label}
+            accessibilityLabel={tab.key === 'teams' ? tr('الفرق ({0})', [tournamentTeams.length]) : tab.label}
             activeOpacity={0.85}
           >
-            <Text
-              style={[
-                styles.tabButtonText,
-                { color: colors.textMuted },
-                selected && { color: colors.textOnPrimary, fontFamily: fontFamily.extrabold },
-              ]}
-            >
+            <Text style={[styles.tabButtonText, { color: selected ? colors.text : colors.textMuted }, selected && styles.tabButtonTextActive]}>
               {tab.key === 'teams' ? `${tab.label} (${tournamentTeams.length})` : tab.label}
             </Text>
+            <View style={[styles.tabIndicator, { backgroundColor: selected ? colors.primary : 'transparent' }]} />
           </TouchableOpacity>
         );
       })}
-    </View>
+    </ScrollView>
   );
+
+  // Facts only where the API gave a value; organizer shown when the API names one.
+  const facts: { icon: LucideIcon; label: string; value: string }[] = [
+    teamsCountText ? { icon: Users, label: tr('الفرق المشاركة'), value: teamsCountText } : null,
+    datesText ? { icon: Calendar, label: tr('تاريخ البداية'), value: datesText } : null,
+    formatText ? { icon: Layers, label: tr('نظام المسابقة'), value: formatText } : null,
+    locationText ? { icon: MapPin, label: tr('المكان'), value: locationText } : null,
+    tournament?.organizer?.name ? { icon: Trophy, label: tr('المنظم'), value: tournament.organizer.name } : null,
+  ].filter((f): f is { icon: LucideIcon; label: string; value: string } => f !== null);
 
   return (
     <View style={[styles.screen]}>
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         {/* Cover: the tournament's own image, or a neutral panel. No stock photo. */}
         <View style={[styles.hero, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          {coverUri ? (
-            <Image source={{ uri: coverUri }} style={styles.heroImage} resizeMode="cover" />
-          ) : (
-            <View style={[styles.heroImage, styles.heroFallback]}>
-              <Trophy size={48} color={colors.textSubtle} />
+          <View style={styles.heroImage}>
+            {/* the official logo is its own badge below, so the cover stays the organizer's artwork */}
+            {tournament ? <TournamentCover id={tournament.id} cover={tournament.cover_url} withLogo={false} /> : null}
+          </View>
+          {tournament?.logo_url ? (
+            <View style={[styles.logoBadge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <Image source={{ uri: resolveImageUrl(tournament.logo_url) ?? undefined }} style={styles.logoImage} resizeMode="contain" accessibilityIgnoresInvertColors />
             </View>
-          )}
+          ) : null}
           {statusLabel ? (
             <View style={[styles.statusPill, { backgroundColor: colors.bg }]}>
               {tournament?.status === 'in_progress' ? (
-                <View style={[styles.liveDot, { backgroundColor: colors.primary }]} />
+                <LiveDot color={colors.primary} size={7} />
               ) : null}
               <Text style={[styles.statusPillText, { color: colors.text }]}>{statusLabel}</Text>
             </View>
@@ -219,12 +227,13 @@ export default function TournamentDetailScreen(): React.JSX.Element {
           <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
           {subtitle ? <Text style={[styles.subtitle, { color: accent }]}>{subtitle}</Text> : null}
 
-          <View style={[styles.metaGrid, { borderTopColor: colors.border }]}>
-            <MetaItem icon={MapPin} text={locationText} />
-            <MetaItem icon={Calendar} text={datesText} />
-            <MetaItem icon={Users} text={teamsCountText} />
-            <MetaItem icon={Layers} text={formatText} />
-          </View>
+          {facts.length > 0 ? (
+            <View style={styles.factGrid}>
+              {facts.map((f) => (
+                <FactTile key={f.label} icon={f.icon} label={f.label} value={f.value} />
+              ))}
+            </View>
+          ) : null}
 
           {feeText || rulesText ? (
             <View style={[styles.rulesBox, { backgroundColor: colors.primaryMuted, borderColor: colors.border }]}>
@@ -237,6 +246,10 @@ export default function TournamentDetailScreen(): React.JSX.Element {
           ) : null}
         </View>
 
+        {/* Managers: ask to join while the tournament still has free places */}
+        {params.id ? <JoinRequestCard tournamentId={params.id} /> : null}
+        {params.id ? <SponsorsStrip tournamentId={params.id} /> : null}
+
         {bracketRounds.length > 0 ? (
           <View style={styles.tabSection}>
             <TouchableOpacity
@@ -245,7 +258,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
               activeOpacity={0.88}
               accessibilityRole="button"
             >
-              <Text style={[styles.bracketLinkText, { color: colors.text }]}>عرض الشجرة الإقصائية</Text>
+              <Text style={[styles.bracketLinkText, { color: colors.text }]}>{tr(tr('عرض الشجرة الإقصائية'))}</Text>
             </TouchableOpacity>
           </View>
         ) : null}
@@ -255,17 +268,11 @@ export default function TournamentDetailScreen(): React.JSX.Element {
         {/* ─── المباريات: upcoming fixtures ─── */}
         {activeTab === 'matches' && (
           <View style={styles.tabSection}>
-            <View style={styles.sectionHeader}>
-              <TouchableOpacity
-                style={styles.linkButton}
-                onPress={() => router.push(`/(public)/tournaments/${params.id}/matches` as any)}
-                activeOpacity={0.8}
-              >
-                <ChevronLeft size={16} color={accent} />
-                <Text style={[styles.linkButtonText, { color: accent }]}>عرض الكل</Text>
-              </TouchableOpacity>
-              <Text style={[styles.sectionTitle, { color: colors.text }]}>المباريات القادمة</Text>
-            </View>
+            <SectionTitleBanner
+              title={tr('المباريات القادمة')}
+              Icon={Calendar}
+              onSeeAll={() => router.push(`/(public)/tournaments/${params.id}/matches` as any)}
+            />
 
             {isFixturesLoading ? (
               <ActivityIndicator color={accent} style={styles.loader} />
@@ -292,7 +299,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                       <View style={styles.teamSide}>
                         <TeamLogo logoUrl={m.home_team?.logo_url} />
                         <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
-                          {m.home_team?.name || 'لم يحدد بعد'}
+                          {m.home_team?.name || tr('لم يحدد بعد')}
                         </Text>
                       </View>
 
@@ -306,13 +313,13 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                             </View>
                           </>
                         ) : (
-                          <Text style={[styles.dateText, { color: colors.textMuted }]}>موعد غير محدد</Text>
+                          <Text style={[styles.dateText, { color: colors.textMuted }]}>{tr(tr('موعد غير محدد'))}</Text>
                         )}
                       </View>
 
                       <View style={[styles.teamSide, styles.teamSideEnd]}>
                         <Text style={[styles.teamName, styles.teamNameEnd, { color: colors.text }]} numberOfLines={1}>
-                          {m.away_team?.name || 'لم يحدد بعد'}
+                          {m.away_team?.name || tr('لم يحدد بعد')}
                         </Text>
                         <TeamLogo logoUrl={m.away_team?.logo_url} />
                       </View>
@@ -321,7 +328,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                 );
               })
             ) : (
-              <EmptyCard icon={Calendar} text="لا توجد مباريات قادمة مبرمجة حالياً" />
+              <EmptyCard icon={Calendar} text={tr('لا توجد مباريات قادمة مبرمجة حالياً')} />
             )}
 
             <TouchableOpacity
@@ -331,7 +338,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
             >
               <ChevronLeft size={16} color={accent} />
               <Text style={[styles.fullScheduleText, { color: colors.text }]}>
-                الجدول الكامل للمباريات والنتائج
+                {tr('الجدول الكامل للمباريات والنتائج')}
               </Text>
               <Trophy size={16} color={accent} />
             </TouchableOpacity>
@@ -357,12 +364,12 @@ export default function TournamentDetailScreen(): React.JSX.Element {
 
                   <View style={[styles.tableHeaderRow, { backgroundColor: colors.bgMuted }]}>
                     <Text style={[styles.colRank, styles.colHeader, { color: colors.textMuted }]}>#</Text>
-                    <Text style={[styles.colTeam, styles.colHeader, { color: colors.textMuted }]}>الفريق</Text>
-                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>لعب</Text>
-                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>فاز</Text>
-                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>تعادل</Text>
-                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>خسر</Text>
-                    <Text style={[styles.colPoints, styles.colHeader, { color: colors.textMuted }]}>نقاط</Text>
+                    <Text style={[styles.colTeam, styles.colHeader, { color: colors.textMuted }]}>{tr(tr('الفريق'))}</Text>
+                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>{tr(tr('لعب'))}</Text>
+                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>{tr(tr('فاز'))}</Text>
+                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>{tr(tr('تعادل'))}</Text>
+                    <Text style={[styles.colStat, styles.colHeader, { color: colors.textMuted }]}>{tr(tr('خسر'))}</Text>
+                    <Text style={[styles.colPoints, styles.colHeader, { color: colors.textMuted }]}>{tr(tr('نقاط'))}</Text>
                   </View>
 
                   {group.rows?.map((row, rIdx) => (
@@ -378,7 +385,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                       <View style={[styles.colTeam, styles.teamCell]}>
                         <TeamLogo logoUrl={row.team?.logo_url} size={24} />
                         <Text style={[styles.standingName, { color: colors.text }]} numberOfLines={1}>
-                          {row.team?.name || `فريق ${row.team_id}`}
+                          {row.team?.name || tr('فريق {0}', [row.team_id])}
                         </Text>
                       </View>
                       <Text style={[styles.colStat, styles.dataText, { color: colors.textMuted }]}>{row.played}</Text>
@@ -402,12 +409,12 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                 </View>
               ))
             ) : (
-              <EmptyCard icon={Trophy} text="لم يتم تحديد جدول الترتيب لهذه البطولة بعد" />
+              <EmptyCard icon={Trophy} text={tr('لم يتم تحديد جدول الترتيب لهذه البطولة بعد')} />
             )}
 
             {finishedMatches.length > 0 ? (
               <View style={styles.recentSection}>
-                <Text style={[styles.sectionTitle, { color: colors.text }]}>آخر المباريات</Text>
+                <SectionTitleBanner title={tr('آخر المباريات')} Icon={Trophy} />
 
                 {finishedMatches.slice(0, 3).map((m) => {
                   const { home, away } = scoreOf(m);
@@ -435,13 +442,13 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                       </View>
                       <View style={styles.recentRow}>
                         <Text style={[styles.teamName, { color: colors.text, flex: 1 }]} numberOfLines={1}>
-                          {m.home_team?.name || 'لم يحدد بعد'}
+                          {m.home_team?.name || tr('لم يحدد بعد')}
                         </Text>
                         <View style={[styles.scorePill, { backgroundColor: colors.bgMuted }]}>
                           <Text style={[styles.scoreText, { color: colors.text }]}>{formatScore(home, away)}</Text>
                         </View>
                         <Text style={[styles.teamName, styles.teamNameEnd, { color: colors.text, flex: 1 }]} numberOfLines={1}>
-                          {m.away_team?.name || 'لم يحدد بعد'}
+                          {m.away_team?.name || tr('لم يحدد بعد')}
                         </Text>
                       </View>
                     </TouchableOpacity>
@@ -454,7 +461,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                   activeOpacity={0.88}
                 >
                   <ChevronLeft size={16} color={accent} />
-                  <Text style={[styles.linkButtonText, { color: accent }]}>عرض جميع المباريات</Text>
+                  <Text style={[styles.linkButtonText, { color: accent }]}>{tr(tr('عرض جميع المباريات'))}</Text>
                 </TouchableOpacity>
               </View>
             ) : null}
@@ -480,7 +487,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                     <ChevronLeft size={18} color={colors.textSubtle} />
                     <View style={styles.teamRowInfo}>
                       <Text style={[styles.teamRowName, { color: colors.text }]} numberOfLines={1}>
-                        {tt.team?.name || 'فريق مسجل'}
+                        {tt.team?.name || tr('فريق مسجل')}
                       </Text>
                       {details ? (
                         <Text style={[styles.dateText, { color: colors.textMuted }]} numberOfLines={1}>
@@ -493,14 +500,14 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                 );
               })
             ) : (
-              <EmptyCard icon={Users} text="لا توجد فرق مسجلة في البطولة بعد" />
+              <EmptyCard icon={Users} text={tr('لا توجد فرق مسجلة في البطولة بعد')} />
             )}
 
             {tournamentTeams.length > 0 ? (
               <View style={[styles.tipBox, { backgroundColor: colors.primaryMuted }]}>
                 <Info size={16} color={accent} />
                 <Text style={[styles.tipText, { color: colors.textMuted }]}>
-                  اضغط على أي فريق لعرض تفاصيله ولاعبيه وإحصائياته
+                  {tr('اضغط على أي فريق لعرض تفاصيله ولاعبيه وإحصائياته')}
                 </Text>
               </View>
             ) : null}
@@ -525,7 +532,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                   >
                     <View style={styles.recentTop}>
                       <View style={[styles.pill, { backgroundColor: colors.bgMuted }]}>
-                        <Text style={[styles.pillText, { color: colors.textMuted }]}>انتهت</Text>
+                        <Text style={[styles.pillText, { color: colors.textMuted }]}>{tr(tr('انتهت'))}</Text>
                       </View>
                       <Text style={[styles.dateText, { color: colors.textSubtle }]} numberOfLines={1}>
                         {m.round_name || m.group_name || ''}
@@ -537,7 +544,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                       <View style={styles.teamSide}>
                         <TeamLogo logoUrl={m.home_team?.logo_url} />
                         <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
-                          {m.home_team?.name || 'لم يحدد بعد'}
+                          {m.home_team?.name || tr('لم يحدد بعد')}
                         </Text>
                       </View>
 
@@ -549,7 +556,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
 
                       <View style={[styles.teamSide, styles.teamSideEnd]}>
                         <Text style={[styles.teamName, styles.teamNameEnd, { color: colors.text }]} numberOfLines={1}>
-                          {m.away_team?.name || 'لم يحدد بعد'}
+                          {m.away_team?.name || tr('لم يحدد بعد')}
                         </Text>
                         <TeamLogo logoUrl={m.away_team?.logo_url} />
                       </View>
@@ -558,7 +565,7 @@ export default function TournamentDetailScreen(): React.JSX.Element {
                 );
               })
             ) : (
-              <EmptyCard icon={Trophy} text="لم تكتمل أي مباراة في البطولة بعد" />
+              <EmptyCard icon={Trophy} text={tr('لم تكتمل أي مباراة في البطولة بعد')} />
             )}
           </View>
         )}
@@ -585,7 +592,6 @@ function createStyles(colors: ThemeColors) {
       overflow: 'hidden',
     },
     heroImage: { width: '100%', height: '100%' },
-    heroFallback: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bgMuted },
     statusPill: {
       position: 'absolute',
       top: 12,
@@ -598,8 +604,7 @@ function createStyles(colors: ThemeColors) {
       borderRadius: 12,
     },
     statusPillText: { fontSize: 11, fontFamily: fontFamily.extrabold },
-    liveDot: { width: 6, height: 6, borderRadius: 3 },
-
+  
     infoCard: {
       marginHorizontal: 16,
       marginTop: 14,
@@ -632,21 +637,26 @@ function createStyles(colors: ThemeColors) {
     rulesTitle: { fontSize: 13, fontFamily: fontFamily.extrabold, textAlign: 'right' },
     rulesBody: { fontSize: 12, lineHeight: 18, fontFamily: fontFamily.regular, textAlign: 'right' },
 
-    tabsRow: {
-      flexDirection: 'row',
-      marginHorizontal: 16,
-      marginTop: 16,
-      gap: 6,
-    },
-    tabButton: {
-      flex: 1,
-      paddingVertical: 10,
-      borderRadius: 12,
+    tabsScroll: { flexGrow: 0, marginTop: 16 },
+    tabsRow: { paddingHorizontal: 16, gap: 4 },
+    tabButton: { paddingHorizontal: 12, paddingTop: 8, gap: 8, alignItems: 'center' },
+    tabButtonText: { fontSize: 13, fontFamily: fontFamily.bold },
+    tabButtonTextActive: { fontFamily: fontFamily.extrabold },
+    tabIndicator: { alignSelf: 'stretch', height: 3, borderRadius: 3 },
+    logoBadge: {
+      position: 'absolute',
+      bottom: 12,
+      start: 12,
+      width: 64,
+      height: 64,
+      borderRadius: 16,
       borderWidth: 1,
+      padding: 6,
       alignItems: 'center',
       justifyContent: 'center',
     },
-    tabButtonText: { fontSize: 12, fontFamily: fontFamily.bold },
+    logoImage: { width: '100%', height: '100%' },
+    factGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 14 },
 
     tabSection: { marginHorizontal: 16, marginTop: 18, gap: 10 },
     bracketLink: { borderRadius: 16, borderWidth: 1, paddingVertical: 14, paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' },

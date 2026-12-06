@@ -10,6 +10,8 @@ class CommitteeMemberProfileController extends Controller
 {
     public function show(int $memberId): JsonResponse
     {
+        abort_unless(request()->user('sanctum') !== null, 403, 'سجّل الدخول لعرض هذه الصفحة');
+
         $member = User::where('id', $memberId)
             ->where('role', 'committee')
             ->where('status', 'approved')

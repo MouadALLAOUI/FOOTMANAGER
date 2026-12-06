@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { TabShellContext } from '@/components/shell/TabShellContext';
+import { PageBackdrop } from '@/components/ui/PageBackdrop';
 import { layout } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -21,6 +22,7 @@ export function Screen({ children, padded = true, scroll = false, style }: Props
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]} edges={inShell ? [] : ['bottom']}>
+      <PageBackdrop />
       {scroll ? (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           {content}

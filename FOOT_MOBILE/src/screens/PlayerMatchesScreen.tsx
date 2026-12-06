@@ -10,6 +10,8 @@ import { Screen } from '@/components/ui/Screen';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/spacing';
+import { SignatureHero } from '@/components/ui/SignatureHero';
+import { tr } from '@/i18n/tr';
 
 export default function PlayerMatchesScreen(): React.JSX.Element {
   const { t } = useI18n();
@@ -53,6 +55,7 @@ export default function PlayerMatchesScreen(): React.JSX.Element {
         keyExtractor={(item) => String(item.id)}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         contentContainerStyle={styles.content}
+        ListHeaderComponent={<SignatureHero title={tr('المباريات')} art="matches" style={styles.hero} />}
         style={{ flex: 1 }}
         loading={initialLoading || (isFetchingNextPage && matches.length > 0)}
         error={isError ? error : null}
@@ -74,5 +77,6 @@ export default function PlayerMatchesScreen(): React.JSX.Element {
 const styles = StyleSheet.create({
   item: { marginHorizontal: spacing.md },
   separator: { height: spacing.md },
+  hero: { marginHorizontal: -spacing.lg, marginTop: -spacing.lg, marginBottom: spacing.md },
   content: { paddingVertical: spacing.md, paddingBottom: spacing['3xl'] },
 });

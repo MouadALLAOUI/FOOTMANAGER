@@ -13,6 +13,8 @@ class PublicManagerController extends Controller
 {
     public function show(Request $request, int $managerId): JsonResponse
     {
+        abort_unless(request()->user('sanctum') !== null, 403, 'سجّل الدخول لعرض هذه الصفحة');
+
         $manager = User::where('id', $managerId)
             ->where('role', 'manager')
             ->where('status', 'approved')

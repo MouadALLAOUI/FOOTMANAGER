@@ -13,6 +13,7 @@ import { useToast } from '@/components/ui/Toast';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useI18n } from '@/i18n/I18nProvider';
 import { spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 interface Props {
   visible: boolean;
@@ -45,11 +46,11 @@ export function EditProfileModal({ visible, onClose }: Props): React.JSX.Element
 
   const handleSave = async (): Promise<void> => {
     if (!name.trim()) {
-      show(isRTL ? 'الاسم مطلوب' : 'Name is required', 'error');
+      show(isRTL ? tr('الاسم مطلوب') : 'Name is required', 'error');
       return;
     }
     if (!phone.trim()) {
-      show(isRTL ? 'رقم الهاتف مطلوب' : 'Phone is required', 'error');
+      show(isRTL ? tr('رقم الهاتف مطلوب') : 'Phone is required', 'error');
       return;
     }
     setLoading(true);
@@ -67,7 +68,7 @@ export function EditProfileModal({ visible, onClose }: Props): React.JSX.Element
       }
       const res = await updateProfile(payload as never);
       updateCachedUser(res.user);
-      show(isRTL ? 'تم تحديث الملف الشخصي' : 'Profile updated', 'success');
+      show(isRTL ? tr('تم تحديث الملف الشخصي') : 'Profile updated', 'success');
       onClose();
     } catch (e) {
       const fieldErrors = getValidationErrors(e);
@@ -79,18 +80,18 @@ export function EditProfileModal({ visible, onClose }: Props): React.JSX.Element
   };
 
   return (
-    <Modal visible={visible} onClose={onClose} title={isRTL ? 'تعديل الملف الشخصي' : 'Edit Profile'}>
+    <Modal visible={visible} onClose={onClose} title={isRTL ? tr('تعديل الملف الشخصي') : 'Edit Profile'}>
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.form}>
           <Input
-            label={isRTL ? 'الاسم الكامل' : 'Full name'}
+            label={isRTL ? tr('الاسم الكامل') : 'Full name'}
             value={name}
             onChangeText={setName}
-            placeholder={isRTL ? 'أدخل اسمك' : 'Enter your name'}
+            placeholder={isRTL ? tr('أدخل اسمك') : 'Enter your name'}
             error={errors.name?.[0]}
           />
           <Input
-            label={isRTL ? 'رقم الهاتف' : 'Phone'}
+            label={isRTL ? tr('رقم الهاتف') : 'Phone'}
             value={phone}
             onChangeText={setPhone}
             placeholder="06XXXXXXXX"
@@ -99,7 +100,7 @@ export function EditProfileModal({ visible, onClose }: Props): React.JSX.Element
             error={errors.phone?.[0]}
           />
           <Input
-            label={isRTL ? 'البريد الإلكتروني (اختياري)' : 'Email (optional)'}
+            label={isRTL ? tr('البريد الإلكتروني (اختياري)') : 'Email (optional)'}
             value={email}
             onChangeText={setEmail}
             placeholder="email@example.com"
@@ -110,16 +111,16 @@ export function EditProfileModal({ visible, onClose }: Props): React.JSX.Element
           />
           <View style={[styles.switchRow, { backgroundColor: colors.bgMuted, borderColor: colors.border }]}>
             <Text style={[styles.switchLabel, { color: colors.text }]}>
-              {isRTL ? 'هذا الرقم واتساب' : 'This number is WhatsApp'}
+              {isRTL ? tr('هذا الرقم واتساب') : 'This number is WhatsApp'}
             </Text>
             <Switch value={isWhatsapp} onValueChange={setIsWhatsapp} trackColor={{ true: colors.primary }} />
           </View>
           {errors.is_whatsapp ? <Text style={[styles.fieldError, { color: colors.danger }]}>{errors.is_whatsapp[0]}</Text> : null}
 
           <View style={styles.actions}>
-            <Button title={isRTL ? 'إلغاء' : 'Cancel'} variant="ghost" onPress={onClose} disabled={loading} />
+            <Button title={isRTL ? tr('إلغاء') : 'Cancel'} variant="ghost" onPress={onClose} disabled={loading} />
             <View style={styles.saveWrap}>
-              <Button title={isRTL ? 'حفظ' : 'Save'} onPress={() => void handleSave()} loading={loading} disabled={loading} fullWidth />
+              <Button title={isRTL ? tr('حفظ') : 'Save'} onPress={() => void handleSave()} loading={loading} disabled={loading} fullWidth />
             </View>
           </View>
         </View>

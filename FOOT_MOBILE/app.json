@@ -51,6 +51,8 @@
     ],
     "extra": {
       "appEnv": "development",
+      "supportsRTL": true,
+      "forcesRTL": true,
       "router": {},
       "eas": {
         "projectId": "31eed485-ac01-45f1-bf7a-467e5700634e"

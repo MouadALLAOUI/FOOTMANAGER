@@ -3,6 +3,7 @@
 namespace App\Domains\Tournament\Resources;
 
 use App\Domains\Tournament\Models\TournamentTeam;
+use App\Http\Controllers\Committee\TournamentTeamController;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -11,6 +12,9 @@ class TournamentTeamResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        // this resource also serves the public team list, which carries no contacts
+        $contacts = $request->route()?->getControllerClass() === TournamentTeamController::class;
+
         return [
             'id' => $this->id,
             'tournament_id' => $this->tournament_id,
@@ -25,8 +29,8 @@ class TournamentTeamResource extends JsonResource
                 'level' => $this->team->level,
                 'is_free' => (bool) $this->team->is_free,
                 'is_deleted' => (bool) ($this->team->deleted_at !== null),
-                'manager_name' => $this->team->manager?->name,
-                'manager_phone' => $this->team->manager?->phone,
+                'manager_name' => $this->when($contacts, fn () => $this->team->manager?->name),
+                'manager_phone' => $this->when($contacts, fn () => $this->team->manager?->phone),
                 'players_count' => $this->team->players()->count(),
             ] : null),
             'group' => $this->whenLoaded('group', fn () => $this->group ? [
@@ -53,6 +57,7 @@ class TournamentTeamResource extends JsonResource
                         'city' => $b->terrain->city,
                     ] : null,
                 ]) : [],
+            'contact_phone' => $this->when($contacts, fn () => $this->contact_phone),
             'group_position' => $this->group_position,
             'status' => $this->status,
             'payment_status' => $this->payment_status,

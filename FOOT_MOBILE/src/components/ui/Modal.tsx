@@ -13,19 +13,21 @@ interface Props {
   title?: string;
   children: ReactNode;
   style?: ViewStyle;
+  /** a sheet from the bottom edge whose children lay themselves out */
+  bottom?: boolean;
 }
 
-export function Modal({ visible, onClose, title, children, style }: Props): React.JSX.Element {
+export function Modal({ visible, onClose, title, children, style, bottom }: Props): React.JSX.Element {
   const { colors } = useTheme();
   return (
-    <RNModal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
+    <RNModal visible={visible} transparent animationType={bottom ? 'slide' : 'fade'} onRequestClose={onClose} statusBarTranslucent>
       <Pressable style={[styles.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose} />
-      <View style={styles.centered} pointerEvents="box-none">
-        <View style={[styles.sheet, { backgroundColor: colors.surface }, shadows.lg, style]}>
+      <View style={[styles.centered, bottom && styles.bottom]} pointerEvents="box-none">
+        <View style={[styles.sheet, { backgroundColor: colors.surface }, shadows.lg, bottom && styles.bottomSheet, style]}>
           {title ? (
             <Text style={[styles.title, { color: colors.text, borderBottomColor: colors.border }]}>{title}</Text>
           ) : null}
-          <View style={styles.content}>{children}</View>
+          {bottom ? children : <View style={styles.content}>{children}</View>}
         </View>
       </View>
     </RNModal>
@@ -35,6 +37,8 @@ export function Modal({ visible, onClose, title, children, style }: Props): Reac
 const styles = StyleSheet.create({
   backdrop: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: spacing.xl },
+  bottom: { justifyContent: 'flex-end', padding: 0 },
+  bottomSheet: { borderBottomLeftRadius: 0, borderBottomRightRadius: 0, maxHeight: '92%' },
   sheet: {
     width: '100%',
     maxWidth: 480,

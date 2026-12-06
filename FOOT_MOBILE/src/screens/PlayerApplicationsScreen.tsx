@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, View, type ListRenderItem } from 'react-native';
+import { Pressable, StyleSheet, View, type ListRenderItem } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Inbox } from '@/components/icons';
 
 import {
@@ -18,6 +19,7 @@ import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 type Row =
   | { kind: 'section'; title: string }
@@ -27,6 +29,7 @@ export default function PlayerApplicationsScreen(): React.JSX.Element {
   const { t } = useI18n();
   const { colors } = useTheme();
   const toast = useToast();
+  const router = useRouter();
   const [refreshing, setRefreshing] = useState(false);
   const [busyId, setBusyId] = useState<number | null>(null);
   const [cancelTarget, setCancelTarget] = useState<PlayerApplication | null>(null);
@@ -125,16 +128,27 @@ export default function PlayerApplicationsScreen(): React.JSX.Element {
       }
       const application = item.application;
       return (
-        <ApplicationCard
-          application={application}
-          responding={busyId === application.id}
-          onAccept={() => handleAccept(application)}
-          onDecline={() => handleDecline(application)}
-          onCancel={() => setCancelTarget(application)}
-        />
+        <View style={styles.cardWrap}>
+          <ApplicationCard
+            application={application}
+            responding={busyId === application.id}
+            onAccept={() => handleAccept(application)}
+            onDecline={() => handleDecline(application)}
+            onCancel={() => setCancelTarget(application)}
+          />
+          {application.type === 'invite' ? (
+            <Pressable
+              onPress={() => router.push({ pathname: '/(player)/invitations/[id]', params: { id: String(application.id) } } as never)}
+              accessibilityRole="button"
+              style={styles.detailsLink}
+            >
+              <AppText variant="bodyBold" style={{ color: colors.text, textDecorationLine: 'underline' }}>{tr(tr('تفاصيل الدعوة'))}</AppText>
+            </Pressable>
+          ) : null}
+        </View>
       );
     },
-    [busyId, handleAccept, handleDecline, colors.border],
+    [busyId, handleAccept, handleDecline, colors.border, colors.text, router],
   );
 
   if (isLoading) {
@@ -182,6 +196,8 @@ export default function PlayerApplicationsScreen(): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
+  cardWrap: { gap: 4 },
+  detailsLink: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', paddingHorizontal: 4 },
   content: { padding: spacing.lg, paddingBottom: spacing['3xl'] },
   separator: { height: spacing.sm },
   sectionHeader: {

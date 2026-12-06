@@ -18,6 +18,8 @@ import { Screen } from '@/components/ui/Screen';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
+import { SignatureHero } from '@/components/ui/SignatureHero';
+import { tr } from '@/i18n/tr';
 
 export function ProfileScreen(): React.JSX.Element {
   const { user, isActivityLocked, refreshUser, role, logout } = useAuth();
@@ -58,6 +60,8 @@ export function ProfileScreen(): React.JSX.Element {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void onRefresh()} tintColor={colors.primary} />}
       >
+        <SignatureHero size="compact" title={tr('حسابي')} art="account" style={{ marginHorizontal: -spacing.lg, marginTop: -spacing.lg }} />
+
         {/* ── Header: avatar + name + role ── */}
         <View style={[styles.headerCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <AvatarPicker editable={canEdit} />
@@ -87,7 +91,7 @@ export function ProfileScreen(): React.JSX.Element {
             <View style={[styles.teamChip, { backgroundColor: colors.bgMuted }]}>
               <Building2 size={12} color={colors.textMuted} />
               <Text style={[styles.teamText, { color: colors.textMuted }]}>
-                {isRTL ? `${terrainsCount} ملاعب` : `${terrainsCount} fields`}
+                {isRTL ? tr('{0} ملاعب', [terrainsCount]) : `${terrainsCount} fields`}
               </Text>
             </View>
           ) : null}

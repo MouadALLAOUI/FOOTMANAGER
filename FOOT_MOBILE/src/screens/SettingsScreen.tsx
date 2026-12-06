@@ -4,12 +4,13 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
-import { ArrowLeftRight, ChevronRight, ChevronLeft, Globe, Info, LogOut, UserCircle } from '@/components/icons';
+import { ArrowLeftRight, ChevronRight, ChevronLeft, Heart, Info, LogOut, UserCircle } from '@/components/icons';
 
 import { useAuth } from '@/auth/AuthProvider';
 import { Card } from '@/components/ui/Card';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { MyPlanCard } from '@/components/settings/MyPlanCard';
 import { Screen } from '@/components/ui/Screen';
 import { Button } from '@/components/ui/Button';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -36,23 +37,6 @@ export function SettingsScreen(): React.JSX.Element {
     <Screen scroll={false} padded={false}>
       {/* Detail page: back header, no bottom bar */}
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Language */}
-        <Card>
-          <View style={styles.cardHeader}>
-            <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
-              <Globe size={18} color={colors.text} />
-            </View>
-            <View style={styles.cardHeaderText}>
-              <Text style={[styles.cardTitle, { color: colors.text }]}>{t('settings.language', 'اللغة')}</Text>
-              <Text style={[styles.cardSubtitle, { color: colors.textMuted }]}>{t('settings.languageHint', 'اختر لغة التطبيق')}</Text>
-            </View>
-          </View>
-          <View style={styles.languageWrap}>
-            <LanguageSwitcher />
-          </View>
-          <Text style={[styles.persistHint, { color: colors.textSubtle }]}>{t('settings.languagePersist', 'يتم حفظ اختيارك تلقائياً.')}</Text>
-        </Card>
-
         {/* Account */}
         <Card>
           <Pressable
@@ -73,6 +57,34 @@ export function SettingsScreen(): React.JSX.Element {
             <Chevron size={18} color={colors.textMuted} />
           </Pressable>
         </Card>
+
+        {role === 'player' ? (
+          <Card>
+            <Pressable
+              onPress={() => router.push('/(player)/favorites' as never)}
+              style={({ pressed }) => [styles.accountRow, pressed && { opacity: 0.7 }]}
+              accessibilityRole="button"
+              accessibilityLabel={t('player.favorites', 'المفضلة')}
+            >
+              <View style={[styles.iconBox, { backgroundColor: colors.primaryMuted }]}>
+                <Heart size={18} color={colors.text} />
+              </View>
+              <View style={styles.accountText}>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{t('player.favorites', 'المفضلة')}</Text>
+              </View>
+              <Chevron size={18} color={colors.textMuted} />
+            </Pressable>
+          </Card>
+        ) : null}
+
+        {/* Language */}
+        <Card>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{t('settings.language', 'اللغة')}</Text>
+          <Text style={[styles.cardSubtitle, { color: colors.textMuted, marginBottom: spacing.sm }]}>{t('settings.languageHint', 'اختر لغة التطبيق')}</Text>
+          <LanguageSwitcher />
+        </Card>
+
+        <MyPlanCard />
 
         {/* About */}
         <Card>

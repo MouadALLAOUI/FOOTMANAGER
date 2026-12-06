@@ -28,6 +28,13 @@ class PermissionSeeder extends Seeder
             ['slug' => 'plans.manage', 'name' => 'إدارة الخطط', 'group' => 'plans'],
             ['slug' => 'activity.view', 'name' => 'عرض النشاط', 'group' => 'activity'],
             ['slug' => 'admin.manage', 'name' => 'إدارة المسؤولين', 'group' => 'admin'],
+            ['slug' => 'ads.view', 'name' => 'عرض الإعلانات والمعلنين', 'group' => 'ads'],
+            ['slug' => 'ads.manage', 'name' => 'إدارة الإعلانات والمعلنين', 'group' => 'ads'],
+            ['slug' => 'ads.review', 'name' => 'مراجعة الحملات الإعلانية وقبولها', 'group' => 'ads'],
+            ['slug' => 'commissions.view', 'name' => 'عرض العمولات والمحاكاة', 'group' => 'commissions'],
+            ['slug' => 'commissions.manage', 'name' => 'إدارة قواعد العمولة', 'group' => 'commissions'],
+            ['slug' => 'finance.view', 'name' => 'عرض اللوحة المالية التجريبية', 'group' => 'finance'],
+            ['slug' => 'finance.export', 'name' => 'تصدير التقارير المالية', 'group' => 'finance'],
         ];
 
         foreach ($permissions as $perm) {

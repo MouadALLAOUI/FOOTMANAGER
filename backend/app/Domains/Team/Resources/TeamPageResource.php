@@ -25,7 +25,7 @@ class TeamPageResource extends JsonResource
                 'description' => $team->description,
                 'primary_color' => $team->primary_color,
                 'secondary_color' => $team->secondary_color,
-                'manager' => $team->manager?->name,
+                'manager' => $request->user('sanctum') !== null ? $team->manager?->name : null,
                 'primary_stadium' => $team->primaryStadium ? [
                     'id' => $team->primaryStadium->id,
                     'name' => $team->primaryStadium->name,

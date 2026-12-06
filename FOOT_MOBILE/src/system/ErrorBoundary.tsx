@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { tr } from '@/i18n/tr';
 
 interface Props {
   children: ReactNode;
@@ -55,9 +56,9 @@ function ErrorFallback({ error, onReset }: { error: Error | null; onReset: () =>
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: FALLBACK_COLORS.bg }]}>
       <View style={[styles.card, { backgroundColor: FALLBACK_COLORS.surface, borderColor: FALLBACK_COLORS.border }]}>
-        <Text style={[styles.title, { color: FALLBACK_COLORS.text }]}>حدث خطأ غير متوقع</Text>
+        <Text style={[styles.title, { color: FALLBACK_COLORS.text }]}>{tr(tr('حدث خطأ غير متوقع'))}</Text>
         <Text style={[styles.message, { color: FALLBACK_COLORS.muted }]}>
-          نعتذر، حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.
+          {tr('نعتذر، حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.')}
         </Text>
         {__DEV__ && error ? (
           <View style={[styles.devBox, { backgroundColor: FALLBACK_COLORS.bgMuted, borderColor: FALLBACK_COLORS.border }]}>
@@ -69,13 +70,13 @@ function ErrorFallback({ error, onReset }: { error: Error | null; onReset: () =>
         <Pressable
           onPress={onReset}
           accessibilityRole="button"
-          accessibilityLabel="إعادة المحاولة"
+          accessibilityLabel={tr('إعادة المحاولة')}
           style={({ pressed }) => [
             styles.button,
             { backgroundColor: FALLBACK_COLORS.primary, opacity: pressed ? 0.9 : 1 },
           ]}
         >
-          <Text style={[styles.buttonText, { color: FALLBACK_COLORS.textOnPrimary }]}>إعادة المحاولة</Text>
+          <Text style={[styles.buttonText, { color: FALLBACK_COLORS.textOnPrimary }]}>{tr(tr('إعادة المحاولة'))}</Text>
         </Pressable>
       </View>
     </SafeAreaView>

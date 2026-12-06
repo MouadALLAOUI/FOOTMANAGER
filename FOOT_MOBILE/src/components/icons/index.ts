@@ -14,6 +14,7 @@ export {
   LiveGlyph as Radio,
   StatsGlyph as BarChart3,
   BookingGlyph as CalendarCheck,
+  WhistleGlyph as Whistle,
 } from './glyphs';
 
 export { AjiIcon } from './AjiIcon';

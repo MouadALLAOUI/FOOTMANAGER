@@ -20,6 +20,7 @@ import { useToast } from '@/components/ui/Toast';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 function StatusBadge({ status }: { status?: string | null }): React.JSX.Element {
   const { colors } = useTheme();
@@ -188,7 +189,7 @@ export default function PlayerBookingDetailScreen(): React.JSX.Element {
             <DetailRow
               icon={<Clock size={18} color={colors.text} />}
               label={t('player.bookings.duration', 'المدة')}
-              value={`${booking.duration_minutes} ${t('player.bookings.minutes', 'دقيقة')}`}
+              value={tr('{0} {1}', [booking.duration_minutes, t('player.bookings.minutes', 'دقيقة')])}
             />
           ) : null}
           {ownerName ? (

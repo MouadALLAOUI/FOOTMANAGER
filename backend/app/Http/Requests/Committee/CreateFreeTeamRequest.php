@@ -15,12 +15,14 @@ class CreateFreeTeamRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:60',
+            'manager_phone' => ['nullable', 'string', 'max:30', 'regex:/^\+?[0-9][0-9\s\-]{4,}$/'],
         ];
     }
 
     public function messages(): array
     {
         return [
+            'manager_phone.regex' => 'رقم الهاتف غير صالح',
             'name.required' => 'اسم الفريق مطلوب',
             'name.max' => 'اسم الفريق يجب ألا يتجاوز 60 حرفاً',
         ];

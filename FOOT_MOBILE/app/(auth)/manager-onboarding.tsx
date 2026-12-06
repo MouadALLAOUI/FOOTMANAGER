@@ -29,6 +29,10 @@ import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
 import { useI18n } from '@/i18n/I18nProvider';
 
+import type { SceneName } from '@/components/art/Art';
+import { ThemedArt } from '@/components/art/variants';
+import { tr } from '@/i18n/tr';
+
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const HERO_HEIGHT = Math.min(270, Math.round(SCREEN_HEIGHT * 0.35));
 
@@ -62,7 +66,7 @@ interface FeatureBadge {
 
 interface ManagerSlide {
   id: string;
-  heroImage: number;
+  scene: SceneName;
   title: string;
   description: string;
   badges: FeatureBadge[];
@@ -71,7 +75,7 @@ interface ManagerSlide {
 const SLIDES: ManagerSlide[] = [
   {
     id: 'team',
-    heroImage: require('../../assets/manager-hero-team.png'),
+    scene: 'onboardingTeam',
     title: 'أنشئ فريقك وأدره باحتراف',
     description: 'كل ما تحتاجه لإدارة فريقك في مكان واحد بشكل سهل ومنظم.',
     badges: [
@@ -94,7 +98,7 @@ const SLIDES: ManagerSlide[] = [
   },
   {
     id: 'booking',
-    heroImage: require('../../assets/manager-hero-booking.png'),
+    scene: 'onboardingBooking',
     title: 'احجز ملعبك بسهولة',
     description: 'اكتشف الملاعب المتاحة، اختر الملعب والموعد المناسب، وأنجز حجز فريقك من التطبيق.',
     badges: [
@@ -117,7 +121,7 @@ const SLIDES: ManagerSlide[] = [
   },
   {
     id: 'leagues',
-    heroImage: require('../../assets/manager-hero-leagues.png'),
+    scene: 'onboardingLeagues',
     title: 'انضم إلى الدوريات المحلية بسرعة',
     description: 'اكتشف الدوريات والبطولات المحلية، سجّل فريقك عبر التطبيق، وتابع المجموعات والمباريات والترتيب.',
     badges: [
@@ -221,9 +225,9 @@ export default function TeamManagerOnboardingScreen(): React.JSX.Element {
           ]}
           hitSlop={16}
           accessibilityRole="button"
-          accessibilityLabel="تخطي"
+          accessibilityLabel={tr('تخطي')}
         >
-          <Text style={styles.skipText}>تخطي</Text>
+          <Text style={styles.skipText}>{tr(tr('تخطي'))}</Text>
         </Pressable>
       </View>
 
@@ -245,11 +249,7 @@ export default function TeamManagerOnboardingScreen(): React.JSX.Element {
           <View style={[styles.slide, { width: SCREEN_WIDTH }]}>
             {/* 1. Hero Artwork Illustration */}
             <View style={styles.heroWrap}>
-              <Image
-                source={item.heroImage}
-                style={styles.heroImage}
-                resizeMode="contain"
-              />
+              <ThemedArt scene={item.scene} width="100%" height="100%" />
             </View>
 
             {/* 2. Text Content */}
@@ -290,10 +290,10 @@ export default function TeamManagerOnboardingScreen(): React.JSX.Element {
           ]}
           hitSlop={12}
           accessibilityRole="button"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={tr('رجوع')}
         >
           <BackChevron size={18} color="#0B192C" strokeWidth={2.6} />
-          <Text style={styles.backText}>رجوع</Text>
+          <Text style={styles.backText}>{tr(tr('رجوع'))}</Text>
         </Pressable>
 
         {/* 3 Pagination Dots */}
@@ -324,9 +324,9 @@ export default function TeamManagerOnboardingScreen(): React.JSX.Element {
               },
             ]}
             accessibilityRole="button"
-            accessibilityLabel="ابدأ الآن"
+            accessibilityLabel={tr('ابدأ الآن')}
           >
-            <Text style={styles.startNowText}>ابدأ الآن</Text>
+            <Text style={styles.startNowText}>{tr(tr('ابدأ الآن'))}</Text>
           </Pressable>
         ) : (
           <Pressable
@@ -339,7 +339,7 @@ export default function TeamManagerOnboardingScreen(): React.JSX.Element {
               },
             ]}
             accessibilityRole="button"
-            accessibilityLabel="التالي"
+            accessibilityLabel={tr('التالي')}
           >
             <NextChevron size={22} color="#FFFFFF" strokeWidth={3} />
           </Pressable>
@@ -401,10 +401,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 6,
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
   },
   contentWrap: {
     width: '100%',

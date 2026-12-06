@@ -47,6 +47,9 @@ class FootballMatch extends Model
         'started_at',
         'kicked_off_at',
         'second_half_started_at',
+        'clock_paused_at',
+        'first_half_added_minutes',
+        'second_half_added_minutes',
         'ended_at',
     ];
 
@@ -100,6 +103,9 @@ class FootballMatch extends Model
             'started_at' => 'datetime',
             'kicked_off_at' => 'datetime',
             'second_half_started_at' => 'datetime',
+            'clock_paused_at' => 'datetime',
+            'first_half_added_minutes' => 'integer',
+            'second_half_added_minutes' => 'integer',
             'ended_at' => 'datetime',
         ];
     }

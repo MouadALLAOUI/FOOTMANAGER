@@ -9,6 +9,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
+import { tr } from '@/i18n/tr';
 
 interface Props {
   label?: string;
@@ -65,7 +66,7 @@ export function CitySelect({ label, value, onChange, error, placeholder }: Props
         ]}
       >
         <Text style={[styles.fieldText, { color: displayValue ? colors.text : colors.textSubtle }]} numberOfLines={1}>
-          {displayValue || placeholder || (isRTL ? 'اختر المدينة' : locale === 'fr' ? 'Choisir une ville' : 'Select city')}
+          {displayValue || placeholder || (isRTL ? tr('اختر المدينة') : locale === 'fr' ? 'Choisir une ville' : 'Select city')}
         </Text>
         <View style={styles.fieldRight}>
           {value ? (
@@ -83,7 +84,7 @@ export function CitySelect({ label, value, onChange, error, placeholder }: Props
         <View style={styles.centered} pointerEvents="box-none">
           <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
             <View style={[styles.sheetHeader, { borderBottomColor: colors.border }]}>
-              <Text style={[styles.sheetTitle, { color: colors.text }]}>{isRTL ? 'اختر المدينة' : locale === 'fr' ? 'Choisir une ville' : 'Select city'}</Text>
+              <Text style={[styles.sheetTitle, { color: colors.text }]}>{isRTL ? tr('اختر المدينة') : locale === 'fr' ? 'Choisir une ville' : 'Select city'}</Text>
               <Pressable onPress={() => setOpen(false)} hitSlop={8} accessibilityLabel={t('common.close', 'Close')}>
                 <X size={18} color={colors.textMuted} />
               </Pressable>
@@ -94,7 +95,7 @@ export function CitySelect({ label, value, onChange, error, placeholder }: Props
               <TextInput
                 value={query}
                 onChangeText={setQuery}
-                placeholder={isRTL ? 'بحث...' : locale === 'fr' ? 'Rechercher...' : 'Search...'}
+                placeholder={isRTL ? tr('بحث...') : locale === 'fr' ? 'Rechercher...' : 'Search...'}
                 placeholderTextColor={colors.textSubtle}
                 style={[styles.searchInput, { color: colors.text, textAlign: isRTL ? 'right' : 'left' }]}
                 autoCapitalize="none"
@@ -110,18 +111,18 @@ export function CitySelect({ label, value, onChange, error, placeholder }: Props
             {isLoading ? (
               <View style={styles.stateBox}>
                 <ActivityIndicator color={colors.text} />
-                <Text style={[styles.stateText, { color: colors.textMuted }]}>{isRTL ? 'جاري التحميل...' : 'Loading...'}</Text>
+                <Text style={[styles.stateText, { color: colors.textMuted }]}>{isRTL ? tr('جاري التحميل...') : 'Loading...'}</Text>
               </View>
             ) : isError ? (
               <View style={styles.stateBox}>
-                <Text style={[styles.stateText, { color: colors.danger }]}>{isRTL ? 'فشل تحميل المدن' : 'Failed to load cities'}</Text>
+                <Text style={[styles.stateText, { color: colors.danger }]}>{isRTL ? tr('فشل تحميل المدن') : 'Failed to load cities'}</Text>
                 <Pressable onPress={() => void refetch()} style={[styles.retryBtn, { backgroundColor: colors.primary }]}>
-                  <Text style={[styles.retryText, { color: colors.textOnPrimary }]}>{isRTL ? 'إعادة المحاولة' : 'Retry'}</Text>
+                  <Text style={[styles.retryText, { color: colors.textOnPrimary }]}>{isRTL ? tr('إعادة المحاولة') : 'Retry'}</Text>
                 </Pressable>
               </View>
             ) : filtered.length === 0 ? (
               <View style={styles.stateBox}>
-                <Text style={[styles.stateText, { color: colors.textMuted }]}>{isRTL ? 'لا توجد نتائج' : 'No results'}</Text>
+                <Text style={[styles.stateText, { color: colors.textMuted }]}>{isRTL ? tr('لا توجد نتائج') : 'No results'}</Text>
               </View>
             ) : (
               <FlatList
@@ -146,7 +147,7 @@ export function CitySelect({ label, value, onChange, error, placeholder }: Props
 
             <View style={[styles.footer, { borderTopColor: colors.border }]}>
               <Pressable onPress={() => setOpen(false)} style={[styles.footerBtn, { backgroundColor: colors.bgMuted }]}>
-                <Text style={[styles.footerText, { color: colors.textMuted }]}>{isRTL ? 'إلغاء' : locale === 'fr' ? 'Annuler' : 'Cancel'}</Text>
+                <Text style={[styles.footerText, { color: colors.textMuted }]}>{isRTL ? tr('إلغاء') : locale === 'fr' ? 'Annuler' : 'Cancel'}</Text>
               </Pressable>
             </View>
           </View>

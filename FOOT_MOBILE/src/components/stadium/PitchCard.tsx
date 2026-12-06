@@ -1,13 +1,15 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Image as ImageIcon, MapPin, Users, Snowflake } from '@/components/icons';
+import { ChevronLeft, MapPin, Users, Snowflake } from '@/components/icons';
 
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
+import { ThemedArt } from '@/components/art/variants';
 import { useTheme } from '@/theme/ThemeProvider';
 import { resolveImageUrl } from '@/utils/image';
 import { stadiumTypeLabel, type StadiumData } from '@/components/stadium/StadiumCard';
+import { tr } from '@/i18n/tr';
 
 interface PitchCardProps {
   pitch: StadiumData;
@@ -18,7 +20,7 @@ interface PitchCardProps {
 // Discovery card. Every value shown comes from the API; a missing value is left out, never filled in.
 export function PitchCard({ pitch, onPress }: PitchCardProps): React.JSX.Element {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   const open = () => {
     if (onPress) onPress(pitch);
@@ -37,7 +39,7 @@ export function PitchCard({ pitch, onPress }: PitchCardProps): React.JSX.Element
       accessibilityLabel={pitch.name}
       style={({ pressed }) => [
         styles.card,
-        { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.92 : 1 },
+        { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.94 : 1, transform: [{ scale: pressed ? 0.99 : 1 }] },
       ]}
     >
       <View style={[styles.media, { backgroundColor: colors.bgMuted }]}>
@@ -45,16 +47,29 @@ export function PitchCard({ pitch, onPress }: PitchCardProps): React.JSX.Element
           <Image source={{ uri: cover }} style={styles.image} resizeMode="cover" accessibilityIgnoresInvertColors />
         ) : (
           <View style={styles.placeholder}>
-            <ImageIcon size={28} color={colors.textMuted} />
+            <ThemedArt scene="noPhotoPitch" width="100%" height="100%" />
           </View>
         )}
+
+        {/* availability: lime when it can be booked now, quiet otherwise */}
         {pitch.isAvailable === true ? (
-          <View style={[styles.badge, { backgroundColor: colors.charcoal }]}>
-            <Text style={[styles.badgeText, { color: colors.primary }]}>متاح الآن</Text>
+          <View style={[styles.badge, { backgroundColor: colors.primary }]}>
+            <View style={[styles.dot, { backgroundColor: colors.charcoal }]} />
+            <Text style={[styles.badgeText, { color: colors.charcoal }]}>{tr(tr('متاح الآن'))}</Text>
           </View>
         ) : pitch.isAvailable === false ? (
-          <View style={[styles.badge, { backgroundColor: colors.surface }]}>
-            <Text style={[styles.badgeText, { color: colors.textMuted }]}>غير متاح</Text>
+          <View style={[styles.badge, { backgroundColor: isDark ? colors.surfaceCard : colors.surface, borderColor: colors.border, borderWidth: 1 }]}>
+            <Text style={[styles.badgeText, { color: colors.textMuted }]}>{tr(tr('غير متاح'))}</Text>
+          </View>
+        ) : null}
+
+        {/* price sits on the picture, so the card reads from across the list */}
+        {pitch.pricePerHour != null ? (
+          <View style={[styles.pricePill, { backgroundColor: colors.charcoal }]}>
+            <Text style={[styles.priceText, { color: colors.textOnDark }]}>
+              {pitch.pricePerHour} DH
+            </Text>
+            <Text style={[styles.priceUnit, { color: colors.primary }]}>{tr(tr('/ ساعة'))}</Text>
           </View>
         ) : null}
       </View>
@@ -77,24 +92,18 @@ export function PitchCard({ pitch, onPress }: PitchCardProps): React.JSX.Element
           {typeLabel ? <Chip label={typeLabel} /> : null}
           {formatLabel ? <Chip label={formatLabel} /> : null}
           {pitch.capacity != null ? (
-            <Chip icon={<Users size={12} color={colors.textMuted} />} label={`${pitch.capacity} لاعب`} />
+            <Chip icon={<Users size={12} color={colors.textMuted} />} label={tr('{0} لاعب', [pitch.capacity])} />
           ) : null}
           {pitch.isCovered === true ? (
-            <Chip icon={<Snowflake size={12} color={colors.textMuted} />} label="مغطى" />
+            <Chip icon={<Snowflake size={12} color={colors.textMuted} />} label={tr('مغطى')} />
           ) : null}
         </View>
 
-        <View style={styles.footer}>
-          {pitch.pricePerHour != null ? (
-            <Text style={[styles.price, { color: colors.text }]}>
-              {pitch.pricePerHour} DH <Text style={[styles.priceUnit, { color: colors.textMuted }]}>/ ساعة</Text>
-            </Text>
-          ) : (
-            <Text style={[styles.meta, { color: colors.textMuted }]}>السعر غير متوفر</Text>
-          )}
-          {pitch.isAvailable == null ? (
-            <Text style={[styles.meta, { color: colors.textMuted }]}>التوفر غير معروف</Text>
-          ) : null}
+        <View style={[styles.footer, { borderTopColor: colors.border }]}>
+          <Text style={[styles.footerText, { color: colors.text }]}>{tr(tr('عرض الملعب'))}</Text>
+          <View style={[styles.arrow, { backgroundColor: colors.primary }]}>
+            <ChevronLeft size={16} color={colors.charcoal} />
+          </View>
         </View>
       </View>
     </Pressable>
@@ -104,7 +113,7 @@ export function PitchCard({ pitch, onPress }: PitchCardProps): React.JSX.Element
 function Chip({ label, icon }: { label: string; icon?: React.ReactNode }): React.JSX.Element {
   const { colors } = useTheme();
   return (
-    <View style={[styles.chip, { borderColor: colors.border }]}>
+    <View style={[styles.chip, { backgroundColor: colors.bgMuted }]}>
       {icon}
       <Text style={[styles.chipText, { color: colors.textMuted }]}>{label}</Text>
     </View>
@@ -113,12 +122,12 @@ function Chip({ label, icon }: { label: string; icon?: React.ReactNode }): React
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1,
     overflow: 'hidden',
   },
   media: {
-    height: 150,
+    height: 170,
     width: '100%',
   },
   image: {
@@ -132,66 +141,85 @@ const styles = StyleSheet.create({
   },
   badge: {
     position: 'absolute',
-    top: 10,
-    start: 10,
+    top: 12,
+    start: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 999,
   },
+  dot: { width: 6, height: 6, borderRadius: 3 },
   badgeText: {
     fontSize: 12,
     fontFamily: fontFamily.bold,
   },
+  pricePill: {
+    position: 'absolute',
+    bottom: 12,
+    end: 12,
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  priceText: { fontSize: 15, fontFamily: fontFamily.black },
+  priceUnit: { fontSize: 11, fontFamily: fontFamily.semibold },
   body: {
-    padding: 14,
-    gap: 8,
+    padding: 16,
+    gap: 10,
   },
   name: {
-    fontSize: 16,
-    fontFamily: fontFamily.bold,
+    fontSize: 18,
+    lineHeight: 26,
+    fontFamily: fontFamily.black,
     textAlign: 'right',
   },
   row: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
   meta: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontFamily.regular,
     textAlign: 'right',
     flexShrink: 1,
   },
   chips: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
   },
   chip: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    borderWidth: 1,
     borderRadius: 999,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
   },
   chipText: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: fontFamily.semibold,
   },
   footer: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    paddingTop: 12,
     marginTop: 2,
+    borderTopWidth: 1,
   },
-  price: {
-    fontSize: 16,
-    fontFamily: fontFamily.black,
-  },
-  priceUnit: {
-    fontSize: 12,
-    fontFamily: fontFamily.regular,
+  footerText: { fontSize: 14, fontFamily: fontFamily.bold },
+  arrow: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

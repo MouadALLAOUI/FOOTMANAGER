@@ -7,6 +7,7 @@ import { Bell, ChevronLeft } from '@/components/icons';
 
 import { useNotifications } from '@/api/notifications';
 import { useTheme } from '@/theme/ThemeProvider';
+import { tr } from '@/i18n/tr';
 
 export interface ManagerFloatingHeaderProps {
   /** Optional unread badge override; defaults to live useNotifications() count */
@@ -17,7 +18,7 @@ export interface ManagerFloatingHeaderProps {
 
 export function ManagerFloatingHeader({
   unreadCountOverride,
-  roleLabel = 'مسيّر الفريق',
+  roleLabel = tr('مسيّر الفريق'),
 }: ManagerFloatingHeaderProps): React.JSX.Element {
   const router = useRouter();
   const { colors } = useTheme();
@@ -32,7 +33,7 @@ export function ManagerFloatingHeader({
         onPress={() => router.push('/(manager)/notifications')}
         activeOpacity={0.8}
         accessibilityRole="button"
-        accessibilityLabel="الإشعارات"
+        accessibilityLabel={tr('الإشعارات')}
       >
         <Bell size={22} color={colors.charcoal} />
         {unreadCount > 0 && (
@@ -60,10 +61,10 @@ export function ManagerFloatingHeader({
         onPress={() => router.push('/(manager)/profile')}
         activeOpacity={0.85}
         accessibilityRole="button"
-        accessibilityLabel="الملف الشخصي"
+        accessibilityLabel={tr('الملف الشخصي')}
       >
         <View style={styles.coachGreetingTexts}>
-          <Text style={[styles.greetingPrefix, { color: colors.textMuted }]}>مرحبا بك</Text>
+          <Text style={[styles.greetingPrefix, { color: colors.textMuted }]}>{tr(tr('مرحبا بك'))}</Text>
           <Text style={[styles.greetingManagerRole, { color: colors.text }]}>{roleLabel}</Text>
         </View>
         <Image
@@ -116,7 +117,7 @@ export function ManagerPageTitle({
             onPress={onBackPress ?? (() => router.back())}
             activeOpacity={0.85}
             accessibilityRole="button"
-            accessibilityLabel="رجوع"
+            accessibilityLabel={tr('رجوع')}
           >
             <ChevronLeft size={24} color={colors.charcoal} />
           </TouchableOpacity>
@@ -186,7 +187,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   coachGreetingWrap: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },

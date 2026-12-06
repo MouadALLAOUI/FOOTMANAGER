@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MapPin } from '@/components/icons';
 
@@ -8,13 +7,14 @@ import {
   type TerrainType,
   useOwnerTerrains,
 } from '@/api/ownerTerrains';
-import { type BadgeVariant } from '@/components/ui/Badge';
-import { Card } from '@/components/ui/Card';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
+import { TileCard } from '@/components/ui/TileCard';
 import { useI18n } from '@/i18n/I18nProvider';
+import { ThemedArt } from '@/components/art/variants';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 function money(value: string | number | null | undefined): string {
   const n = Number(value);
@@ -24,23 +24,27 @@ function money(value: string | number | null | undefined): string {
 function FieldCard({ terrain }: { terrain: OwnerTerrain }): React.JSX.Element {
   const { t } = useI18n();
   const router = useRouter();
+  const { colors } = useTheme();
   const isAvailable = !!terrain.is_open && terrain.is_available !== false;
 
   const typeKey = (terrain.type as TerrainType) ?? 'salle';
-  const statusVariant: BadgeVariant = isAvailable ? 'success' : 'danger';
 
   return (
-    <Card
+    <TileCard
       onPress={() => router.push({ pathname: '/(terrain)/fields/[id]', params: { id: String(terrain.id) } })}
-      imageUri={terrain.cover_image_url ?? undefined}
+      image={terrain.cover_image_url}
+      placeholder={<ThemedArt scene="noPhotoPitch" width="100%" height="100%" />}
       title={terrain.name ?? t('field.unnamed', 'Field')}
-      statusLabel={isAvailable ? t('fields.open', 'Open') : t('fields.closed', 'Closed')}
-      statusVariant={statusVariant}
-      subtitle={`${t(`field.type.${typeKey}`, typeKey)} · ${terrain.player_format ?? '-'}`}
-      metadata={[
+      tag={{
+        label: isAvailable ? t('fields.open', 'Open') : t('fields.closed', 'Closed'),
+        color: isAvailable ? colors.primary : colors.bgMuted,
+        ink: isAvailable ? colors.textOnPrimary : colors.danger,
+      }}
+      lines={[
+        `${t(`field.type.${typeKey}`, typeKey)} - ${terrain.player_format ?? '-'}`,
         terrain.city,
-        `${money(terrain.price_per_hour || terrain.price_per_team)} ${t('terrain.mad', 'د.م')} ${t('terrain.priceHour', 'في الساعة')}`,
-      ].filter(Boolean).join(' · ')}
+        tr('{0} {1} {2}', [money(terrain.price_per_hour || terrain.price_per_team), t('terrain.mad', 'د.م'), t('terrain.priceHour', 'في الساعة')]),
+      ]}
     />
   );
 }
@@ -70,7 +74,9 @@ export default function FieldsListScreen(): React.JSX.Element {
         emptyIcon={<MapPin size={36} color={colors.textMuted} />}
         emptyTitle={t('fields.empty', 'No fields')}
         emptyDescription={t('fields.emptyDesc', 'Create a field to manage bookings and operations here.')}
-        ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
+        numColumns={2}
+        columnWrapperStyle={{ gap: spacing.sm }}
+        contentContainerStyle={{ padding: spacing.md, gap: spacing.sm }}
       />
     </Screen>
   );

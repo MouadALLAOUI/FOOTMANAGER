@@ -5,6 +5,7 @@ import { CairoText as Text } from '@/components/ui/CairoText';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 interface Props {
   current: number;
@@ -15,7 +16,7 @@ interface Props {
 export function ProgressIndicator({ current, total = 4, label }: Props): React.JSX.Element {
   const { colors } = useTheme();
   const { isRTL } = useI18n();
-  const stepText = isRTL ? `الخطوة ${current} من ${total}` : `Step ${current} of ${total}`;
+  const stepText = isRTL ? tr('الخطوة {0} من {1}', [current, total]) : `Step ${current} of ${total}`;
   // fallback: if label provided use it else step text
   return (
     <View style={styles.container} accessibilityRole="progressbar" accessibilityValue={{ now: current, min: 1, max: total }}>

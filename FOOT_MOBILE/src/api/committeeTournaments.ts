@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { del, get, post } from '@/api/client';
+import { del, get, post, put } from '@/api/client';
 import { q } from '@/api/query-keys';
 
 export type TournamentStatus =
@@ -60,6 +60,8 @@ export interface CommitteeTournament {
 
 export interface CommitteeTournamentDetail extends CommitteeTournament {
   edition?: string | null;
+  settings_editable?: boolean;
+  max_players_per_team?: number | null;
   category?: string | null;
   rules?: string | null;
   group_mode?: string | null;
@@ -85,9 +87,11 @@ export interface CommitteeTournamentDetail extends CommitteeTournament {
 export interface CommitteeTournamentTeam {
   id?: number;
   tournament_id?: number;
-  team?: CommitteeTeamBrief | null;
+  team?: (CommitteeTeamBrief & { manager_name?: string | null; manager_phone?: string | null }) | null;
   group?: { id: number; name: string } | null;
   group_position?: number | null;
+  /** given by the committee for a team it registered itself */
+  contact_phone?: string | null;
   status?: TournamentRegistrationStatus;
   payment_status?: string | null;
   created_at?: string | null;
@@ -219,7 +223,7 @@ function markPaid(id: number | string, teamId: number | string): Promise<{ data:
   return post<{ data: CommitteeTournamentTeam[] }>(`/committee/tournaments/${id}/teams/${teamId}/payment`);
 }
 
-function getFixtures(
+export function getFixtures(
   id: number | string,
   filter?: { matchday?: number; round_id?: number; stage?: string },
 ): Promise<{ data: CommitteeFixture[] }> {
@@ -230,52 +234,6 @@ function getFixtures(
 
 function getStandings(id: number | string): Promise<{ data: CommitteeStandings }> {
   return get<{ data: CommitteeStandings }>(`/committee/tournaments/${id}/standings`);
-}
-
-export interface ResultPayload {
-  home_score: number;
-  away_score: number;
-  home_penalties?: number;
-  away_penalties?: number;
-  extra_time?: boolean;
-  notes?: string;
-}
-
-function storeResult(
-  tournamentId: number | string,
-  fixtureId: number | string,
-  payload: ResultPayload,
-): Promise<{ data: CommitteeFixture; message?: string }> {
-  return post<{ data: CommitteeFixture; message?: string }>(
-    `/committee/tournaments/${tournamentId}/fixtures/${fixtureId}/result`,
-    payload,
-  );
-}
-
-function deleteResult(tournamentId: number | string, fixtureId: number | string): Promise<{ message?: string }> {
-  return del<{ message?: string }>(`/committee/tournaments/${tournamentId}/fixtures/${fixtureId}/result`);
-}
-
-function getFixtureEvents(
-  tournamentId: number | string,
-  fixtureId: number | string,
-): Promise<{ data: MatchEventPayload[] }> {
-  return get<{ data: MatchEventPayload[] }>(
-    `/committee/tournaments/${tournamentId}/fixtures/${fixtureId}/events`,
-  );
-}
-
-export interface MatchEventPayload {
-  id: number;
-  type?: string | null;
-  icon?: string | null;
-  minute?: number | null;
-  added_time?: number | null;
-  period?: string | null;
-  description?: string | null;
-  metadata?: unknown;
-  team?: { id: number; name: string } | null;
-  player?: { id: number; name: string; number?: number } | null;
 }
 
 export function useCommitteeTournaments(status?: TournamentStatus) {
@@ -386,128 +344,48 @@ export function useTournamentMarkPaid() {
   });
 }
 
-export function useTournamentStoreResult() {
+/** Any committee write; every committee query shares the ['committee','tournaments'] prefix. */
+export function useCommitteeAction() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({
-      tournamentId,
-      fixtureId,
-      payload,
-    }: {
-      tournamentId: number | string;
-      fixtureId: number | string;
-      payload: ResultPayload;
-    }) => storeResult(tournamentId, fixtureId, payload),
-    onSuccess: (_data, { tournamentId }) => {
-      void queryClient.invalidateQueries({ queryKey: q.tournamentFixtures(tournamentId) });
-      void queryClient.invalidateQueries({ queryKey: q.committeeTournamentStandings(tournamentId) });
-      void queryClient.invalidateQueries({ queryKey: q.committeeTournament(tournamentId) });
-    },
+    mutationFn: (run: () => Promise<unknown>) => run(),
+    onSettled: () => void queryClient.invalidateQueries({ queryKey: ['committee', 'tournaments'] }),
   });
 }
 
-export function useTournamentDeleteResult() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ tournamentId, fixtureId }: { tournamentId: number | string; fixtureId: number | string }) =>
-      deleteResult(tournamentId, fixtureId),
-    onSuccess: (_data, { tournamentId }) => {
-      void queryClient.invalidateQueries({ queryKey: q.tournamentFixtures(tournamentId) });
-      void queryClient.invalidateQueries({ queryKey: q.committeeTournamentStandings(tournamentId) });
-      void queryClient.invalidateQueries({ queryKey: q.committeeTournament(tournamentId) });
-    },
-  });
-}
-
-export function useTournamentFixtureEvents(
-  tournamentId: number | string | undefined,
-  fixtureId: number | string | undefined,
-) {
+export function useTournamentDraw(id: number | string, enabled = true) {
   return useQuery({
-    queryKey: ['committee', 'tournaments', tournamentId, 'fixtures', fixtureId, 'events'],
-    queryFn: () => getFixtureEvents(tournamentId as number | string, fixtureId as number | string),
-    enabled: tournamentId != null && fixtureId != null,
+    enabled,
+    queryKey: ['committee', 'tournaments', id, 'draw'],
+    queryFn: () => get<{ data: DrawGroup[] }>(`/committee/tournaments/${id}/draw`),
   });
 }
-/* ── Match events (goals, cards, own goals…) — mirrors the web control room ── */
 
-export interface StoreMatchEventPayload {
-  type: string;
-  team_id?: number | string;
-  player_id?: number | string;
-  minute?: number;
-  description?: string;
-}
-
-export interface CommitteeTeamPlayer {
-  id: number;
+export interface DrawGroup {
+  group_id: number;
   name: string;
-  number?: number | null;
-  position?: string | null;
-  is_essential?: boolean;
+  team_count: number;
 }
 
-export function storeFixtureEvent(
-  tournamentId: number | string,
-  fixtureId: number | string,
-  payload: StoreMatchEventPayload,
-): Promise<{ data: MatchEventPayload; message?: string }> {
-  return post<{ data: MatchEventPayload; message?: string }>(
-    `/committee/tournaments/${tournamentId}/fixtures/${fixtureId}/events`,
-    payload,
-  );
-}
+const base = (id: number | string) => `/committee/tournaments/${id}`;
 
-export function deleteFixtureEvent(
-  tournamentId: number | string,
-  fixtureId: number | string,
-  eventId: number | string,
-): Promise<{ message?: string }> {
-  return del<{ message?: string }>(
-    `/committee/tournaments/${tournamentId}/fixtures/${fixtureId}/events/${eventId}`,
-  );
-}
-
-export function useTournamentStoreEvent(tournamentId: number | string, fixtureId: number | string) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (payload: StoreMatchEventPayload) => storeFixtureEvent(tournamentId, fixtureId, payload),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: ['committee', 'tournaments', String(tournamentId), 'fixtures', String(fixtureId), 'events'],
-      });
-      void queryClient.invalidateQueries({ queryKey: q.committeeTournament(String(tournamentId)) });
-    },
-  });
-}
-
-export function useTournamentDeleteEvent(tournamentId: number | string, fixtureId: number | string) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (eventId: number | string) => deleteFixtureEvent(tournamentId, fixtureId, eventId),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: ['committee', 'tournaments', String(tournamentId), 'fixtures', String(fixtureId), 'events'],
-      });
-      void queryClient.invalidateQueries({ queryKey: q.committeeTournament(String(tournamentId)) });
-    },
-  });
-}
-
-
-export function getCommitteeTeamPlayers(
-  teamId: number | string,
-  search?: string,
-): Promise<{ data: CommitteeTeamPlayer[] }> {
-  return get<{ data: CommitteeTeamPlayer[] }>(`/committee/teams/${teamId}/players`, {
-    params: { search },
-  });
-}
-
-export function useCommitteeTeamPlayers(teamId: number | string | undefined, search?: string) {
-  return useQuery({
-    queryKey: ['committee', 'team-players', String(teamId ?? ''), search ?? ''],
-    queryFn: () => getCommitteeTeamPlayers(teamId as number | string, search),
-    enabled: teamId != null && teamId !== '',
-  });
-}
+export const committeeApi = {
+  create: (body: object) => post<{ data: CommitteeTournamentDetail }>('/committee/tournaments', body),
+  update: (id: number | string, body: object) => put(base(id), body),
+  addTeams: (id: number | string, names: string[]) => post(`${base(id)}/teams/free/bulk`, { names }),
+  removeTeam: (id: number | string, teamId: number) => del(`${base(id)}/teams/${teamId}`),
+  approve: (id: number | string, teamId: number) =>
+    post<{ whatsapp_url?: string | null; team_name?: string | null }>(`${base(id)}/teams/${teamId}/approve`),
+  reject: (id: number | string, teamId: number) => post(`${base(id)}/teams/${teamId}/reject`),
+  markPaid: (id: number | string, teamId: number) => post(`${base(id)}/teams/${teamId}/payment`),
+  unmarkPaid: (id: number | string, teamId: number) => post(`${base(id)}/teams/${teamId}/payment/unmark`),
+  autoDraw: (id: number | string) => post(`${base(id)}/draw`),
+  moveTeam: (id: number | string, teamId: number, groupId: number | null) =>
+    put(`${base(id)}/draw/team`, { team_id: teamId, group_id: groupId }),
+  confirmDraw: (id: number | string) => post(`${base(id)}/draw/confirm`),
+  unconfirmDraw: (id: number | string) => del(`${base(id)}/draw/confirm`),
+  saveDraw: (id: number | string, teams: { team_id: number; group_id: number }[]) => put(`${base(id)}/draw/teams`, { teams }),
+  resetDraw: (id: number | string) => del(`${base(id)}/draw`),
+  renameGroup: (id: number | string, groupId: number, name: string) => put(`${base(id)}/draw/groups/${groupId}`, { name }),
+  generateFixtures: (id: number | string, stage: 'group' | 'league') => post(`${base(id)}/fixtures`, { stage }),
+};

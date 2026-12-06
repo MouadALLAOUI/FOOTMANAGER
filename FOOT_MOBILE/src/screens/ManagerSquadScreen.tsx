@@ -16,14 +16,18 @@ import { CairoText as Text } from '@/components/ui/CairoText';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import Svg, { Path } from 'react-native-svg';
-import { Filter, MoreVertical, Shield, UserPlus, Users, X, Shirt, CircleDot, Goal, Search } from '@/components/icons';
+import { Filter, UserPlus, Users, X, Search } from '@/components/icons';
 
 import { useAuth } from '@/auth/AuthProvider';
 import { useAssignCaptain, useTeamMembers, useTeamProfile } from '@/api/managerTeam';
-import { Avatar } from '@/components/ui/Avatar';
+import { ThemedArt } from '@/components/art/variants';
+import { CardGrid, TileCard } from '@/components/ui/TileCard';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Loading } from '@/components/ui/Loading';
 import { persistentStorage } from '@/services/storage/persistent-storage';
+import { SignatureHero } from '@/components/ui/SignatureHero';
+import { useI18n } from '@/i18n/I18nProvider';
+import { tr } from '@/i18n/tr';
 
 // ── Preset Team Logos Map ──────────────────────────────────────────
 const PRESET_LOGOS: Record<number, ImageSourcePropType> = {
@@ -83,48 +87,10 @@ function posKey(position?: string | null): PosKey | null {
   return null;
 }
 
-function PositionPill({ position }: { position?: string | null }) {
-  const key = posKey(position);
-  if (!key) return null;
-
-  if (key === 'gk') {
-    return (
-      <View style={[styles.positionPill, styles.posPillGk]}>
-        <Shirt size={12} color="#B45309" />
-        <Text style={[styles.posPillText, styles.posTextGk]}>حارس مرمى</Text>
-      </View>
-    );
-  }
-
-  if (key === 'def') {
-    return (
-      <View style={[styles.positionPill, styles.posPillDef]}>
-        <Shield size={12} color="#0369A1" />
-        <Text style={[styles.posPillText, styles.posTextDef]}>مدافع</Text>
-      </View>
-    );
-  }
-
-  if (key === 'mid') {
-    return (
-      <View style={[styles.positionPill, styles.posPillMid]}>
-        <CircleDot size={12} color="#4B5563" />
-        <Text style={[styles.posPillText, styles.posTextMid]}>وسط</Text>
-      </View>
-    );
-  }
-
-  return (
-    <View style={[styles.positionPill, styles.posPillFwd]}>
-      <Goal size={12} color="#15803D" />
-      <Text style={[styles.posPillText, styles.posTextFwd]}>مهاجم</Text>
-    </View>
-  );
-}
-
 export default function ManagerSquadScreen(): React.JSX.Element {
   const router = useRouter();
   const { user, refreshUser } = useAuth();
+  const { t } = useI18n();
 
   // Queries
   const { data: teamData, refetch: refetchProfile } = useTeamProfile();
@@ -181,13 +147,13 @@ export default function ManagerSquadScreen(): React.JSX.Element {
     if (teamData?.team?.name) return teamData.team.name;
     if (step1Data.name?.trim()) return step1Data.name.trim();
     if (typeof user?.team?.name === 'string') return user.team.name;
-    return 'فريقي';
+    return tr('فريقي');
   }, [teamData, step1Data, user]);
 
   const teamCategory: string = useMemo(() => {
     if (teamData?.team?.category) return teamData.team.category;
     if (step3Data.category?.trim()) return step3Data.category.trim();
-    return 'فريق كرة قدم';
+    return tr('فريق كرة قدم');
   }, [teamData, step3Data]);
 
   const teamLogoSource: ImageSourcePropType = useMemo(() => {
@@ -226,22 +192,22 @@ export default function ManagerSquadScreen(): React.JSX.Element {
   // More Actions Handler
   const handlePlayerActions = (playerId: number, playerName: string) => {
     Alert.alert(
-      `إجراءات اللاعب: ${playerName}`,
-      'اختر الإجراء المطلوب:',
+      tr('إجراءات اللاعب: {0}', [playerName]),
+      tr('اختر الإجراء المطلوب:'),
       [
         {
-          text: 'عرض الملف الشخصي',
+          text: tr('عرض الملف الشخصي'),
           onPress: () => router.push(`/(manager)/team/${playerId}`),
         },
         {
-          text: 'تعيين كقائد الفريق',
+          text: tr('تعيين كقائد الفريق'),
           onPress: () =>
             assignCaptain.mutate(playerId, {
-              onSuccess: () => Alert.alert('تم التعيين', `تم تعيين ${playerName} قائداً للفريق.`),
-              onError: (e) => Alert.alert('تعذر التعيين', (e as { message?: string }).message ?? 'حاول مرة أخرى.'),
+              onSuccess: () => Alert.alert(tr('تم التعيين'), tr('تم تعيين {0} قائداً للفريق.', [playerName])),
+              onError: (e) => Alert.alert(tr('تعذر التعيين'), (e as { message?: string }).message ?? tr('حاول مرة أخرى.')),
             }),
         },
-        { text: 'إلغاء', style: 'cancel' },
+        { text: tr('إلغاء'), style: 'cancel' },
       ],
       { cancelable: true }
     );
@@ -254,24 +220,14 @@ export default function ManagerSquadScreen(): React.JSX.Element {
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingTop: 6, paddingBottom: 96 },
+          { paddingBottom: 96 },
         ]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#101418']} />
         }
       >
-        {/* ─── B. Screen Title Block ─── */}
-        <View style={styles.screenTitleRow}>
-          {/* Title & Subtitle */}
-          <View style={styles.screenTitleTexts}>
-            <View style={styles.titleWithIcon}>
-              <Users size={24} color="#101418" />
-              <Text style={styles.screenTitleText}>إدارة الفريق</Text>
-            </View>
-            <Text style={styles.screenSubtitleText}>إدارة لاعبي فريقك وبياناتهم</Text>
-          </View>
-        </View>
+        <SignatureHero title={tr('فريقي')} subtitle={tr('إدارة لاعبي فريقك وبياناتهم')} art="teams" style={styles.hero} />
 
         {/* ─── C. Team Identity Card ─── */}
         <View style={styles.teamIdentityCard}>
@@ -282,14 +238,14 @@ export default function ManagerSquadScreen(): React.JSX.Element {
               <Text style={styles.teamNameTitle} numberOfLines={2}>
                 {teamName}
               </Text>
-              <Text style={styles.teamCategorySubtitle}>{teamCategory}</Text>
+              <Text style={styles.teamCategorySubtitle}>{t(`setup.category_${teamCategory}`, teamCategory)}</Text>
             </View>
           </View>
 
           {/* Player Count Cell (Right) */}
           <View style={styles.teamCardCountCell}>
             <Users size={26} color="#101418" />
-            <Text style={styles.countCellLabel}>عدد اللاعبين</Text>
+            <Text style={styles.countCellLabel}>{tr(tr('عدد اللاعبين'))}</Text>
             <Text style={styles.countCellValue}>{totalPlayersCount}</Text>
           </View>
         </View>
@@ -312,7 +268,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
           <View style={styles.searchBar}>
             <TextInput
               style={styles.searchInput}
-              placeholder="البحث عن لاعب (الاسم أو الرقم)..."
+              placeholder={tr('البحث عن لاعب (الاسم أو الرقم)...')}
               placeholderTextColor="#94A3B8"
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -329,40 +285,29 @@ export default function ManagerSquadScreen(): React.JSX.Element {
             ) : isError && !squadData ? (
               <ErrorState error={error} onRetry={() => void refetchMembers()} />
             ) : filteredPlayers.length > 0 ? (
-              filteredPlayers.map((player) => (
-                <View key={player.id} style={styles.playerCard}>
-                  <Pressable
-                    onPress={() => router.push(`/(manager)/team/${player.id}`)}
-                    style={styles.playerCardRight}
-                  >
-                    <Avatar uri={player.avatar_url} name={player.name} size="md" />
-                    <View style={styles.playerInfoCol}>
-                      <Text style={styles.playerNameTitle} numberOfLines={1}>{player.name}</Text>
-                      <PositionPill position={player.pos} />
-                    </View>
-                    <JerseyBadge number={player.number ?? '—'} isGoalkeeper={player.pos === 'gk'} />
-                  </Pressable>
-                  <Pressable
+              <CardGrid>
+                {filteredPlayers.map((player) => (
+                  <TileCard
+                    key={player.id}
+                    columns={3}
+                    title={player.name}
+                    image={player.avatar_url}
+                    placeholder={<ThemedArt scene="noPhotoPlayer" width="100%" height="100%" />}
+                    corner={<JerseyBadge number={player.number ?? '—'} isGoalkeeper={player.pos === 'gk'} />}
                     onPress={() => handlePlayerActions(player.id, player.name)}
-                    style={styles.moreActionsBtn}
-                    accessibilityRole="button"
-                    accessibilityLabel={`إجراءات ${player.name}`}
-                    hitSlop={8}
-                  >
-                    <MoreVertical size={18} color="#64748B" />
-                  </Pressable>
-                </View>
-              ))
+                  />
+                ))}
+              </CardGrid>
             ) : (
               <View style={styles.emptySquadCard}>
                 <Users size={36} color="#94A3B8" />
                 <Text style={styles.emptySquadTitle}>
-                  {searchQuery ? 'لا توجد نتائج مطابقة للبحث' : 'لا يوجد لاعبين مضافين حالياً'}
+                  {searchQuery ? tr('لا توجد نتائج مطابقة للبحث') : tr('لا يوجد لاعبين مضافين حالياً')}
                 </Text>
                 <Text style={styles.emptySquadSubtitle}>
                   {searchQuery
-                    ? 'جرب البحث برقم أو اسم آخر'
-                    : 'ابدأ بإضافة لاعبي فريقك لتنظيم التشكيلة'}
+                    ? tr('جرب البحث برقم أو اسم آخر')
+                    : tr('ابدأ بإضافة لاعبي فريقك لتنظيم التشكيلة')}
                 </Text>
               </View>
             )}
@@ -373,7 +318,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
           onPress={() => router.push('/(manager)/team/add-player')}
           style={({ pressed }) => [styles.addPlayerBigBtn, pressed && styles.btnPressed]}
         >
-          <Text style={styles.addPlayerBigBtnText}>إضافة لاعب جديد</Text>
+          <Text style={styles.addPlayerBigBtnText}>{tr(tr('إضافة لاعب جديد'))}</Text>
           <UserPlus size={22} color="#101418" strokeWidth={2.5} />
         </Pressable>
       </ScrollView>
@@ -386,7 +331,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
               <Pressable onPress={() => setShowFilterModal(false)}>
                 <X size={20} color="#64748B" />
               </Pressable>
-              <Text style={styles.filterModalTitle}>تصفية حسب المركز</Text>
+              <Text style={styles.filterModalTitle}>{tr(tr('تصفية حسب المركز'))}</Text>
             </View>
 
             <View style={styles.filterOptionsCol}>
@@ -406,7 +351,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === null && styles.filterOptionTextActive,
                   ]}
                 >
-                  جميع المراكز (الكل)
+                  {tr('جميع المراكز (الكل)')}
                 </Text>
               </Pressable>
 
@@ -426,7 +371,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'fwd' && styles.filterOptionTextActive,
                   ]}
                 >
-                  خط الهجوم (مهاجم)
+                  {tr('خط الهجوم (مهاجم)')}
                 </Text>
               </Pressable>
 
@@ -446,7 +391,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'mid' && styles.filterOptionTextActive,
                   ]}
                 >
-                  خط الوسط
+                  {tr('خط الوسط')}
                 </Text>
               </Pressable>
 
@@ -466,7 +411,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'def' && styles.filterOptionTextActive,
                   ]}
                 >
-                  خط الدفاع
+                  {tr('خط الدفاع')}
                 </Text>
               </Pressable>
 
@@ -486,7 +431,7 @@ export default function ManagerSquadScreen(): React.JSX.Element {
                     filterPosition === 'gk' && styles.filterOptionTextActive,
                   ]}
                 >
-                  حراسة المرمى
+                  {tr('حراسة المرمى')}
                 </Text>
               </Pressable>
             </View>
@@ -503,6 +448,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F2F4F5',
   },
+  hero: { marginHorizontal: -16, marginBottom: 8 },
   scrollContent: {
     paddingHorizontal: 16,
   },
@@ -520,7 +466,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   titleWithIcon: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
@@ -680,7 +626,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   positionPill: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
     paddingHorizontal: 10,

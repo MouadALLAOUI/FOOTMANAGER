@@ -13,12 +13,14 @@ import {
   Clock,
   Edit2,
   Landmark,
+  Mail,
   Minus,
   MapPin,
   Shield,
   ShieldCheck,
   Star,
   Trophy,
+  UserPlus,
   Users,
   X,
   type LucideIcon,
@@ -34,6 +36,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { Button } from '@/components/ui/Button';
 import { persistentStorage } from '@/services/storage/persistent-storage';
 import { useTheme } from '@/theme/ThemeProvider';
+import { tr } from '@/i18n/tr';
 
 type Colors = ReturnType<typeof useTheme>['colors'];
 
@@ -131,13 +134,13 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
     if (profileData?.team?.name) return profileData.team.name;
     if (step1Data.name?.trim()) return step1Data.name.trim();
     if (typeof user?.team?.name === 'string') return user.team.name;
-    return 'فريقي';
+    return tr('فريقي');
   }, [profileData, step1Data, user]);
 
   const teamCategory: string = useMemo(() => {
     if (profileData?.team?.category) return profileData.team.category;
     if (step3Data.category?.trim()) return step3Data.category.trim();
-    return 'فريق كرة قدم';
+    return tr('فريق كرة قدم');
   }, [profileData, step3Data]);
 
   const teamLogoSource: ImageSourcePropType = useMemo(() => {
@@ -184,7 +187,7 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
     if (!upcoming) return null;
     return {
       hostName: upcoming.host_team?.name || teamName,
-      opponentName: upcoming.opponent_team?.name || 'في انتظار منافس',
+      opponentName: upcoming.opponent_team?.name || tr('في انتظار منافس'),
       dateStr: upcoming.match_datetime
         ? new Date(upcoming.match_datetime).toLocaleDateString('ar-MA', {
             weekday: 'long',
@@ -220,7 +223,7 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
                 onPress={() => router.push('/(manager)/profile')}
                 style={styles.editLogoBtn}
                 accessibilityRole="button"
-                accessibilityLabel="تعديل الملف الشخصي"
+                accessibilityLabel={tr('تعديل الملف الشخصي')}
               >
                 <Edit2 size={11} color={colors.text} />
               </Pressable>
@@ -230,12 +233,12 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
               <Text style={styles.teamNameText} numberOfLines={2}>
                 {teamName}
               </Text>
-              <Text style={styles.teamCategoryText}>{teamCategory}</Text>
+              <Text style={styles.teamCategoryText}>{t(`setup.category_${teamCategory}`, teamCategory)}</Text>
               {user?.status === 'approved' || user?.status === 'pending' ? (
                 <View style={styles.approvedBadge}>
                   {user.status === 'approved' ? <Check size={11} color={colors.text} strokeWidth={3} /> : null}
                   <Text style={styles.approvedBadgeText}>
-                    {user.status === 'approved' ? 'معتمد من الإدارة' : 'قيد المراجعة'}
+                    {user.status === 'approved' ? tr('معتمد من الإدارة') : tr('قيد المراجعة')}
                   </Text>
                 </View>
               ) : null}
@@ -244,14 +247,14 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
 
           <View style={styles.rankingCard}>
             <View style={styles.rankingTopRow}>
-              <Text style={styles.rankingTitle}>التصنيف</Text>
+              <Text style={styles.rankingTitle}>{tr(tr('التصنيف'))}</Text>
               <Text style={styles.rankingNumber}>#{orDash(rankNumber)}</Text>
             </View>
             <View style={styles.rankingDivider} />
             <View style={styles.rankingBottomRow}>
               <Star size={16} color={colors.text} />
               <View style={styles.rankingPointsTexts}>
-                <Text style={styles.rankingPointsLabel}>نقاط الفريق</Text>
+                <Text style={styles.rankingPointsLabel}>{tr(tr('نقاط الفريق'))}</Text>
                 <Text style={styles.rankingPointsValue}>{orDash(teamPoints)}</Text>
               </View>
             </View>
@@ -260,15 +263,15 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
 
         {/* ─── Statistics ─── */}
         <View style={styles.statsBar}>
-          <StatCell icon={Users} value={playersCount === null ? '—' : `${playersCount} لاعباً`} colors={colors} />
+          <StatCell icon={Users} value={playersCount === null ? '—' : tr('{0} لاعباً', [playersCount])} colors={colors} />
           <View style={styles.statDivider} />
-          <StatCell icon={Activity} value={`${orDash(matchesCount)} مباريات`} colors={colors} />
+          <StatCell icon={Activity} value={tr('{0} مباريات', [orDash(matchesCount)])} colors={colors} />
           <View style={styles.statDivider} />
-          <StatCell icon={Trophy} value={`${orDash(winsCount)} انتصارات`} colors={colors} />
+          <StatCell icon={Trophy} value={tr('{0} انتصارات', [orDash(winsCount)])} colors={colors} />
           <View style={styles.statDivider} />
-          <StatCell icon={Minus} value={`${orDash(drawsCount)} تعادلات`} colors={colors} />
+          <StatCell icon={Minus} value={tr('{0} تعادلات', [orDash(drawsCount)])} colors={colors} />
           <View style={styles.statDivider} />
-          <StatCell icon={X} value={`${orDash(lossesCount)} هزيمة`} colors={colors} />
+          <StatCell icon={X} value={tr('{0} هزيمة', [orDash(lossesCount)])} colors={colors} />
         </View>
 
         {/* ─── Next match and next booking ─── */}
@@ -279,8 +282,8 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
             accessibilityRole="button"
           >
             <View style={styles.infoCardHeader}>
-              <Calendar size={14} color={colors.textOnDark} />
-              <Text style={styles.infoCardHeaderTitle}>المباراة القادمة</Text>
+              <Calendar size={14} color={colors.text} />
+              <Text style={styles.infoCardHeaderTitle}>{tr(tr('المباراة القادمة'))}</Text>
             </View>
 
             {upcomingMatch ? (
@@ -313,7 +316,7 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
               </View>
             ) : (
               <View style={styles.emptyBody}>
-                <Text style={styles.emptyText}>لا توجد مباراة قادمة</Text>
+                <Text style={styles.emptyText}>{tr(tr('لا توجد مباراة قادمة'))}</Text>
               </View>
             )}
           </Pressable>
@@ -324,8 +327,8 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
             accessibilityRole="button"
           >
             <View style={styles.infoCardHeader}>
-              <Landmark size={14} color={colors.textOnDark} />
-              <Text style={styles.infoCardHeaderTitle}>حجز الملعب القادم</Text>
+              <Landmark size={14} color={colors.text} />
+              <Text style={styles.infoCardHeaderTitle}>{tr(tr('حجز الملعب القادم'))}</Text>
             </View>
 
             {upcomingBooking ? (
@@ -345,12 +348,12 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
 
                 <View style={styles.confirmedPill}>
                   <Check size={11} color={colors.textOnPrimary} strokeWidth={3} />
-                  <Text style={styles.confirmedPillText}>مؤكّد</Text>
+                  <Text style={styles.confirmedPillText}>{tr(tr('مؤكّد'))}</Text>
                 </View>
               </View>
             ) : (
               <View style={styles.emptyBody}>
-                <Text style={styles.emptyText}>لا يوجد حجز قادم</Text>
+                <Text style={styles.emptyText}>{tr(tr('لا يوجد حجز قادم'))}</Text>
               </View>
             )}
           </Pressable>
@@ -361,21 +364,21 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
           <View style={styles.servicesRow}>
             <ServiceCard
               icon={Trophy}
-              title="البطولات"
+              title={tr('البطولات')}
               onPress={() => router.push('/(public)/tournaments')}
               styles={styles}
               colors={colors}
             />
             <ServiceCard
               icon={Activity}
-              title="المباريات والتحديات"
+              title={tr('المباريات والتحديات')}
               onPress={() => router.push('/(manager)/matches')}
               styles={styles}
               colors={colors}
             />
             <ServiceCard
               icon={Users}
-              title="إدارة اللاعبين"
+              title={tr('إدارة اللاعبين')}
               highlighted
               onPress={() => router.push('/(manager)/team')}
               styles={styles}
@@ -386,7 +389,7 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
           <View style={styles.servicesRow}>
             <ServiceCard
               icon={Bell}
-              title="الإشعارات"
+              title={tr('الإشعارات')}
               badge={unreadCount > 0 ? unreadCount : undefined}
               onPress={() => router.push('/(manager)/notifications')}
               styles={styles}
@@ -394,20 +397,37 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
             />
             <ServiceCard
               icon={Calendar}
-              title="حجوزات الملعب"
+              title={tr('حجوزات الملعب')}
               onPress={() => router.push('/(public)/stadiums')}
               styles={styles}
               colors={colors}
             />
             <ServiceCard
               icon={ShieldCheck}
-              title="معلومات الفريق"
+              title={tr('معلومات الفريق')}
               onPress={() => {
                 Alert.alert(
-                  'معلومات الفريق',
-                  `اسم الفريق: ${teamName}\nالتصنيف: #${orDash(rankNumber)}\nالفئة: ${teamCategory}\nالنقاط: ${orDash(teamPoints)}`
+                  tr('معلومات الفريق'),
+                  tr('اسم الفريق: {0}\nالتصنيف: #{1}\nالفئة: {2}\nالنقاط: {3}', [teamName, orDash(rankNumber), t(`setup.category_${teamCategory}`, teamCategory), orDash(teamPoints)])
                 );
               }}
+              styles={styles}
+              colors={colors}
+            />
+          </View>
+
+          <View style={styles.servicesRow}>
+            <ServiceCard
+              icon={Mail}
+              title={tr('الدعوات')}
+              onPress={() => router.push('/(manager)/invitations' as never)}
+              styles={styles}
+              colors={colors}
+            />
+            <ServiceCard
+              icon={UserPlus}
+              title={tr('دعوة لاعبين')}
+              onPress={() => router.push('/(manager)/invitations/new' as never)}
               styles={styles}
               colors={colors}
             />
@@ -425,8 +445,8 @@ export default function ManagerDashboardScreen(): React.JSX.Element {
           </View>
 
           <View style={styles.bannerTextsWrap}>
-            <Text style={styles.bannerTitleText}>سجّل فريقك في البطولات</Text>
-            <Text style={styles.bannerSubtitleText}>شارك في البطولات الرسمية ونافس على الألقاب</Text>
+            <Text style={styles.bannerTitleText}>{tr(tr('سجّل فريقك في البطولات'))}</Text>
+            <Text style={styles.bannerSubtitleText}>{tr(tr('شارك في البطولات الرسمية ونافس على الألقاب'))}</Text>
           </View>
 
           <View style={styles.bannerActionCircle}>
@@ -535,7 +555,7 @@ function makeStyles(c: Colors) {
     teamIdentityRow: { flexDirection: 'row', gap: 10, marginBottom: 10 },
     teamCard: {
       flex: 1.6,
-      flexDirection: 'row-reverse',
+      flexDirection: 'row',
       alignItems: 'center',
       backgroundColor: c.surface,
       borderRadius: 12,
@@ -596,18 +616,18 @@ function makeStyles(c: Colors) {
       borderColor: c.border,
       justifyContent: 'space-between',
     },
-    rankingTopRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' },
+    rankingTopRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     rankingTitle: { fontSize: 11, fontFamily: fontFamily.semibold, color: c.textMuted },
     rankingNumber: { fontSize: 17, fontFamily: fontFamily.black, color: c.text },
     rankingDivider: { height: 1, backgroundColor: c.border, marginVertical: 4 },
-    rankingBottomRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
+    rankingBottomRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     rankingPointsTexts: { alignItems: 'flex-end' },
     rankingPointsLabel: { fontSize: 9, fontFamily: fontFamily.semibold, color: c.textMuted },
     rankingPointsValue: { fontSize: 13, fontFamily: fontFamily.black, color: c.text },
 
     // Statistics
     statsBar: {
-      flexDirection: 'row-reverse',
+      flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-around',
       backgroundColor: c.surface,
@@ -625,26 +645,26 @@ function makeStyles(c: Colors) {
     infoCard: {
       flex: 1,
       backgroundColor: c.surface,
-      borderRadius: 12,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: c.border,
       overflow: 'hidden',
     },
     infoCardHeader: {
-      backgroundColor: c.charcoal,
-      paddingVertical: 8,
+      backgroundColor: c.primaryMuted,
+      paddingVertical: 10,
       paddingHorizontal: 8,
-      flexDirection: 'row-reverse',
+      flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
       gap: 6,
     },
-    infoCardHeaderTitle: { fontSize: 12, fontFamily: fontFamily.extrabold, color: c.textOnDark },
+    infoCardHeaderTitle: { fontSize: 12, fontFamily: fontFamily.extrabold, color: c.text },
     infoCardBody: { padding: 10, gap: 8 },
     emptyBody: { padding: 14, minHeight: 120, alignItems: 'center', justifyContent: 'center' },
     emptyText: { fontSize: 12, fontFamily: fontFamily.semibold, color: c.textMuted, textAlign: 'center' },
 
-    matchVsRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' },
+    matchVsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     matchTeamCol: { flex: 1, alignItems: 'center', gap: 4 },
     matchTeamLogo: { width: 32, height: 32 },
     opponentLogoTile: {
@@ -659,7 +679,7 @@ function makeStyles(c: Colors) {
     vsBadge: { fontSize: 11, fontFamily: fontFamily.black, color: c.textMuted, paddingHorizontal: 4 },
     matchDetailsBlock: { gap: 4, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 8 },
     bookingDetailsBlock: { gap: 4 },
-    detailRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5 },
+    detailRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     detailText: { fontSize: 10, color: c.textMuted, fontFamily: fontFamily.medium, flexShrink: 1 },
     detailTextBold: { fontSize: 10, color: c.text, fontFamily: fontFamily.extrabold, flexShrink: 1 },
 
@@ -697,6 +717,7 @@ function makeStyles(c: Colors) {
       borderWidth: 1,
       borderColor: c.border,
       minHeight: 112,
+      overflow: 'hidden',
       gap: 6,
     },
     serviceCardHighlighted: { borderColor: c.primary, borderWidth: 1.5, backgroundColor: c.primaryMuted },

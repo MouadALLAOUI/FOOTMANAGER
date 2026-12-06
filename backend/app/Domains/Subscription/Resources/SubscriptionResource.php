@@ -18,6 +18,7 @@ class SubscriptionResource extends JsonResource
             'price_at_start' => $this->price_at_start,
             'currency' => $this->currency,
             'billing_interval' => $this->billing_interval->value,
+            'is_test' => (bool) $this->is_test,
             'is_active' => $this->isActive(),
         ];
     }

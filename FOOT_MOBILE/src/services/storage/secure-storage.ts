@@ -7,7 +7,9 @@
  * - iOS: Keychain (kSecClassGenericPassword), persists across reinstall w/ same bundle id.
  * - Android: EncryptedSharedPreferences via Keystore.
  * - Web: NOT supported — we throw instead of silently downgrading to
- *   localStorage. Secrets never touch non-secure storage.
+ *   localStorage. Secrets never touch non-secure storage. The one exception is
+ *   a development build with EXPO_PUBLIC_DEV_PASSWORD (local test accounts),
+ *   where values live in memory only and are gone on reload.
  *
  * Keys may contain alphanumerics, '.', '-', '_' (per v57 docs).
  * Keep values small (< ~2KB) — tokens only, never user payloads.
@@ -23,6 +25,9 @@ export function isSecureStorageSupported(): boolean {
   return Platform.OS === 'ios' || Platform.OS === 'android';
 }
 
+const devWebMemory =
+  __DEV__ && Platform.OS === 'web' && !!process.env.EXPO_PUBLIC_DEV_PASSWORD ? new Map<string, string>() : null;
+
 function assertAvailable(): void {
   if (!isSecureStorageSupported()) {
     throw new Error(
@@ -36,16 +41,25 @@ export const secureStorage = {
   isSupported: isSecureStorageSupported,
 
   async getItemAsync(key: SecureKey | string): Promise<string | null> {
+    if (devWebMemory) return devWebMemory.get(key) ?? null;
     assertAvailable();
     return SecureStore.getItemAsync(key);
   },
 
   async setItemAsync(key: SecureKey | string, value: string): Promise<void> {
+    if (devWebMemory) {
+      devWebMemory.set(key, value);
+      return;
+    }
     assertAvailable();
     await SecureStore.setItemAsync(key, value);
   },
 
   async deleteItemAsync(key: SecureKey | string): Promise<void> {
+    if (devWebMemory) {
+      devWebMemory.delete(key);
+      return;
+    }
     assertAvailable();
     await SecureStore.deleteItemAsync(key);
   },

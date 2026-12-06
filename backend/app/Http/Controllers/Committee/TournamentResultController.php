@@ -12,6 +12,7 @@ use App\Domains\Tournament\Services\TournamentResultService;
 use App\Domains\Tournament\Services\TournamentSuspensionService;
 use App\Http\Requests\Committee\StoreFixtureResultRequest;
 use App\Http\Requests\Committee\UpdateFixtureResultRequest;
+use App\Http\Requests\Committee\UpdateMatchClockRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -94,6 +95,20 @@ class TournamentResultController extends Controller
         return response()->json([
             'data' => new TournamentFixtureResource($fixture->load(['round', 'group', 'homeTeam', 'awayTeam', 'stadium', 'match'])),
             'message' => 'تم بدء الشوط الثاني',
+        ]);
+    }
+
+    public function clock(UpdateMatchClockRequest $request, Tournament $tournament, Fixture $fixture): JsonResponse
+    {
+        $this->authorize('manage', $tournament);
+
+        $this->assertBelongsToTournament($tournament, $fixture);
+
+        $fixture = $this->results->updateClock($fixture, $request->validated(), $request->user()->id);
+
+        return response()->json([
+            'data' => new TournamentFixtureResource($fixture->load(['round', 'group', 'homeTeam', 'awayTeam', 'stadium', 'match'])),
+            'message' => 'تم تحديث ساعة المباراة',
         ]);
     }
 

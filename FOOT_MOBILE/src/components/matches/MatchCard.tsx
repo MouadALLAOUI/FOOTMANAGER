@@ -9,6 +9,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatTime } from '@/utils/format';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 export function MatchCard({
   match,
@@ -34,7 +35,7 @@ export function MatchCard({
 
   const spotsLabel = isFull
     ? t('match.full', 'مكتمل')
-    : `${spots} ${t('match.spotsLeftShort', 'أماكن متاحة')}`;
+    : tr('{0} {1}', [spots, t('match.spotsLeftShort', 'أماكن متاحة')]);
 
   return (
     <TouchableOpacity
@@ -92,7 +93,7 @@ export function MatchCard({
         ) : (
           <View style={styles.challengePill}>
             <Flame size={14} color="#EA580C" />
-            <Text style={styles.challengePillText}>مباراة ودية</Text>
+            <Text style={styles.challengePillText}>{tr(tr('مباراة ودية'))}</Text>
           </View>
         )}
       </View>
@@ -115,7 +116,7 @@ export function MatchCard({
           <Text style={[styles.teamName, { color: colors.text }]} numberOfLines={1}>
             {hostTeamName}
           </Text>
-          <Text style={[styles.teamRoleLabel, { color: colors.textMuted }]}>المنظم</Text>
+          <Text style={[styles.teamRoleLabel, { color: colors.textMuted }]}>{tr(tr('المنظم'))}</Text>
         </View>
 
         {/* VS Badge */}
@@ -157,9 +158,9 @@ export function MatchCard({
             ]}
             numberOfLines={1}
           >
-            {opponentTeamName ?? 'في انتظار المنافس'}
+            {opponentTeamName ?? tr('في انتظار المنافس')}
           </Text>
-          <Text style={[styles.teamRoleLabel, { color: colors.textMuted }]}>المنافس</Text>
+          <Text style={[styles.teamRoleLabel, { color: colors.textMuted }]}>{tr(tr('المنافس'))}</Text>
         </View>
       </View>
 
@@ -270,7 +271,7 @@ const styles = StyleSheet.create({
     color: '#EA580C',
   },
   teamsRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,

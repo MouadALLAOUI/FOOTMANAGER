@@ -145,6 +145,22 @@ export function notificationTarget(
   notification: Pick<AppNotification, 'category' | 'data'>,
   role: Role | null,
 ): Href | null {
+  const invitationKind = notification.data?.invitation_kind;
+  if (invitationKind === 'player_match') {
+    const invitationId = idFrom(notification.data, ['invitation_id']);
+    const matchId = idFrom(notification.data, ['match_request_id']);
+    if (role === 'player' && invitationId != null) return `/(player)/invitations/${invitationId}` as Href;
+    if (role === 'manager' && matchId != null) return `/(manager)/invitations/match/${matchId}` as Href;
+  }
+  if (invitationKind === 'tournament_team') {
+    const invitationId = idFrom(notification.data, ['invitation_id']);
+    const tournamentId = idFrom(notification.data, ['tournament_id']);
+    if (role === 'manager' && invitationId != null) return `/(manager)/invitations/tournament/${invitationId}` as Href;
+    if (role === 'committee' && tournamentId != null) {
+      return { pathname: '/(committee)/tournaments/invitations', params: { id: String(tournamentId) } } as Href;
+    }
+  }
+
   const kind = notification.category;
   if (kind === 'match') {
     const id = idFrom(notification.data, ['match_request_id', 'match_id', 'fixture_id', 'id']);

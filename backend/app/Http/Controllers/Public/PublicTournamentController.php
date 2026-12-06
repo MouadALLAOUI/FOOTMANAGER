@@ -367,6 +367,8 @@ class PublicTournamentController extends Controller
         $tournament = $this->resolveTournament($tournament);
 
         $sponsors = $tournament->sponsors()
+            ->publicVisible()
+            ->with('advertiser:id,logo_path')
             ->orderBy('order_index')
             ->orderBy('id')
             ->get();

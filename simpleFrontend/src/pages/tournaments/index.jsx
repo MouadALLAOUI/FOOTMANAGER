@@ -36,7 +36,6 @@ export default function TournamentsIndex() {
       'public.tournaments.seoDesc',
       'تصفح دوريات وبطولات كرة القدم للهواة في المغرب عبر منصة أجي نقصرو. تابع جداول المباريات، المجموعات، نتائج المباريات والترتيب المباشر أو نظّم بطولتك باحترافية.',
     ),
-    canonical: 'https://ajin9essro.com/tournaments',
     keywords:
       'دوريات كرة القدم بالمغرب, بطولة أحياء المغرب, دوري الهواة, تنظيم بطولات كورة, ملاعب المغرب, أجي نقصرو, tournoi football maroc, ajin9essro',
   })

@@ -104,13 +104,6 @@ export default function PublicTournamentDetail() {
     }
   }, [tour, recordedViews])
 
-  useSeo({
-    title: tour?.name ? `${tour.name} — بطولة كرة قدم` : 'تفاصيل البطولة',
-    description: tour?.description || 'تابع جدول المباريات وترتيب الفرق ونتائج البطولة على منصة أجي نقصرو.',
-    canonical: `https://ajin9essro.com/tournaments/${slug ? decodeURIComponent(slug) : ''}`,
-    image: tour?.cover_image_url,
-  })
-
   const teamsActive = ['overview', 'participating_teams', 'teams', 'groups'].includes(active)
   const fixturesActive = ['overview', 'matches', 'results'].includes(active)
   const standingsActive = ['overview', 'participating_teams', 'teams', 'groups', 'standings'].includes(active)

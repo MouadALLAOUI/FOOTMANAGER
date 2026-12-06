@@ -7,6 +7,7 @@ import { isStandalone, isBannerDismissed } from './pwaHelper'
 import HeroSection from './hero'
 import StatsBar from './statsBar'
 import CommercialAd from './commercialAd'
+import AdSlot from '../../components/public/AdSlot'
 import LiveTournamentCard from './liveTournamentCard'
 import Tournaments from './tournaments'
 import AvailableFields from './availableFields'
@@ -43,7 +44,6 @@ export default function Landing() {
       <SEO
         title="أجي نقصرو | الكرة تجمعنا... مباريات محلية بنكهة احترافية"
         description="أجي نقصرو — كل ما يحتاجه المنظّم واللاعب في مكان واحد، وبأداء احترافي. احجز ملاعب القرب، ونظّم البطولات المحلية، وتابع نتائج المباريات الرياضية في الدار البيضاء، الرباط، مراكش، طنجة وكافة المدن المغربية."
-        canonical="https://ajin9essro.com/"
         keywords="أجي نقصرو, aji nqssro, حجز ملاعب القرب بالمغرب, تنظيم دوريات كرة القدم, بطولات محلية, مباريات ودية, ملاعب الدار البيضاء, ملاعب الرباط, ملاعب مراكش, ملاعب طنجة, دوري رمضان, كرة قدم الهواة"
       />
 
@@ -64,6 +64,7 @@ export default function Landing() {
           />
         </div>
 
+        <AdSlot placement="HOME_TOP_BANNER" className="py-4" />
         <StatsBar />
 
         <section aria-label="المباراة القادمة" className="bg-band py-6 sm:py-10">
@@ -72,6 +73,7 @@ export default function Landing() {
         </section>
 
         <Tournaments theme={theme} />
+        <AdSlot placement="HOME_SECTION_BANNER" className="py-6" />
         <AvailableFields theme={theme} />
         <NearbyMatches />
         <ChallengesWall />

@@ -1,3 +1,4 @@
+import { PageBackdrop } from '@/components/ui/PageBackdrop';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
 import React from 'react';
@@ -9,6 +10,7 @@ import { useTournamentNewsDetail } from '@/api/publicNews';
 import { useTournamentDetail } from '@/api/publicTournaments';
 import { useTheme } from '@/theme/ThemeProvider';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 function formatDate(value: string | null | undefined): string {
   if (!value) return '';
@@ -27,15 +29,16 @@ export default function NewsDetailScreen(): React.JSX.Element {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
+      <PageBackdrop />
             {isLoading ? (
         <View style={styles.center}>
           <ActivityIndicator color={colors.primary} />
         </View>
       ) : isError || !news ? (
         <View style={styles.center}>
-          <Text style={[styles.message, { color: colors.textMuted }]}>تعذّر تحميل الخبر</Text>
+          <Text style={[styles.message, { color: colors.textMuted }]}>{tr(tr('تعذّر تحميل الخبر'))}</Text>
           <Text style={[styles.retry, { color: colors.text }]} onPress={() => void refetch()} accessibilityRole="button">
-            إعادة المحاولة
+            {tr('إعادة المحاولة')}
           </Text>
         </View>
       ) : (

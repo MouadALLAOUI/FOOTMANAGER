@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { CairoText as Text } from '@/components/ui/CairoText';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { tr } from '@/i18n/tr';
 
 interface AjiNqssroLogoProps {
   size?: number;
@@ -71,7 +72,7 @@ export function AjiNqssroLogo({
               { color: textColor ?? color, fontSize: Math.max(18, Math.round(size * 0.42)) },
             ]}
           >
-            أجي نقصرو
+            {tr('أجي نقصرو')}
           </Text>
           <Text
             style={[

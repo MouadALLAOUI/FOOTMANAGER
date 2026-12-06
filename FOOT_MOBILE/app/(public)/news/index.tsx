@@ -1,13 +1,18 @@
+import { PageBackdrop } from '@/components/ui/PageBackdrop';
 import { CairoText as Text } from '@/components/ui/CairoText';
+import { SignatureHero } from '@/components/ui/SignatureHero';
 import { fontFamily } from '@/theme/fonts';
 import React from 'react';
 import { ActivityIndicator, FlatList, Image, RefreshControl, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Newspaper, Trophy } from '@/components/icons';
+import { Trophy } from '@/components/icons';
+import { EmptyState } from '@/components/ui/EmptyState';
 
 import { useNewsFeed, type NewsFeedItem } from '@/api/publicNews';
+import { ThemedArt } from '@/components/art/variants';
 import { useTheme } from '@/theme/ThemeProvider';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 function formatDate(value: string | null | undefined): string {
   if (!value) return '';
@@ -19,29 +24,41 @@ export default function NewsFeedScreen(): React.JSX.Element {
   const { colors } = useTheme();
   const { items, isLoading, isFetching, isError, refetch } = useNewsFeed();
 
+  const hero = <SignatureHero title={tr('الأخبار')} subtitle={tr('أخبار البطولات المنشورة')} art="news" />;
+
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
-            {isLoading ? (
-        <View style={styles.center}>
-          <ActivityIndicator color={colors.primary} />
-        </View>
+      <PageBackdrop />
+      {isLoading ? (
+        <>
+          {hero}
+          <View style={styles.center}>
+            <ActivityIndicator color={colors.primary} />
+          </View>
+        </>
       ) : isError && items.length === 0 ? (
-        <View style={styles.center}>
-          <Text style={[styles.message, { color: colors.textMuted }]}>تعذّر تحميل الأخبار</Text>
-          <Text style={[styles.retry, { color: colors.text }]} onPress={() => refetch()} accessibilityRole="button">
-            إعادة المحاولة
-          </Text>
-        </View>
+        <>
+          {hero}
+          <View style={styles.center}>
+            <Text style={[styles.message, { color: colors.textMuted }]}>{tr(tr('تعذّر تحميل الأخبار'))}</Text>
+            <Text style={[styles.retry, { color: colors.text }]} onPress={() => refetch()} accessibilityRole="button">
+              {tr('إعادة المحاولة')}
+            </Text>
+          </View>
+        </>
       ) : items.length === 0 ? (
-        <View style={styles.center}>
-          <Newspaper size={40} color={colors.textMuted} />
-          <Text style={[styles.message, { color: colors.textMuted }]}>لا توجد أخبار منشورة بعد</Text>
-        </View>
+        <>
+          {hero}
+          <View style={[styles.emptyCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <EmptyState icon="news" title={tr('لا توجد أخبار منشورة بعد')} description={tr('أخبار البطولات تظهر هنا فور نشرها من اللجنة المنظمة.')} />
+          </View>
+        </>
       ) : (
         <FlatList
           data={items}
           keyExtractor={(item) => `${item.tournamentId}-${item.id}`}
           contentContainerStyle={styles.list}
+          ListHeaderComponent={<View style={styles.hero}>{hero}</View>}
           showsVerticalScrollIndicator={false}
           refreshControl={<RefreshControl refreshing={isFetching} onRefresh={refetch} tintColor={colors.text} />}
           renderItem={({ item }) => (
@@ -73,7 +90,7 @@ function NewsCard({ item, onPress }: { item: NewsFeedItem; onPress: () => void }
         {image ? (
           <Image source={{ uri: image }} style={styles.coverImage} resizeMode="cover" />
         ) : (
-          <Newspaper size={28} color={colors.textMuted} />
+          <ThemedArt scene="news" width="100%" height="100%" />
         )}
       </View>
 
@@ -100,9 +117,11 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
   message: { fontSize: 14, fontFamily: fontFamily.regular, textAlign: 'center' },
   retry: { fontSize: 14, fontFamily: fontFamily.bold, textDecorationLine: 'underline' },
-  list: { paddingHorizontal: 16, paddingBottom: 32, paddingTop: 8, gap: 12 },
+  list: { paddingHorizontal: 16, paddingBottom: 32, gap: 12 },
+  hero: { marginHorizontal: -16 },
+  emptyCard: { borderRadius: 16, borderWidth: 1, marginHorizontal: 16, marginTop: 8 },
 
-  card: { borderRadius: 12, borderWidth: 1, overflow: 'hidden' },
+  card: { borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
   cover: { height: 160, alignItems: 'center', justifyContent: 'center' },
   coverImage: { width: '100%', height: '100%' },
   body: { padding: 14, gap: 8 },

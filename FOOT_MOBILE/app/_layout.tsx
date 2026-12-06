@@ -25,10 +25,10 @@ import { ThemedStatusBar } from '@/system/ThemedStatusBar';
 import { useAppBootstrap } from '@/system/useAppBootstrap';
 import { AppHeader } from '@/components/ui/AppHeader';
 import { ModeSwitchFAB } from '@/components/navigation/ModeSwitchFAB';
-import { PreviewFloatingPill } from '@/preview/PreviewFloatingPill';
 import { appLogger } from '@/services/logger/app-logger';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { cairoFontAssets } from '@/theme/fonts';
+import { tr } from '@/i18n/tr';
 
 function BootstrapGate({ children }: { children: React.ReactNode }): React.JSX.Element {
   const { isReady, error, retry } = useAppBootstrap();
@@ -36,11 +36,11 @@ function BootstrapGate({ children }: { children: React.ReactNode }): React.JSX.E
   if (error) {
     return (
       <View style={bootstrapStyles.container}>
-        <Text style={bootstrapStyles.title}>تعذر تهيئة التطبيق</Text>
+        <Text style={bootstrapStyles.title}>{tr(tr('تعذر تهيئة التطبيق'))}</Text>
         <Text style={bootstrapStyles.message}>{error}</Text>
-        <Text style={bootstrapStyles.hint}>تحقق من EXPO_PUBLIC_API_URL في .env</Text>
+        <Text style={bootstrapStyles.hint}>{tr(tr('تحقق من EXPO_PUBLIC_API_URL في .env'))}</Text>
         <Pressable onPress={retry} style={bootstrapStyles.button} accessibilityRole="button">
-          <Text style={bootstrapStyles.buttonText}>إعادة المحاولة</Text>
+          <Text style={bootstrapStyles.buttonText}>{tr(tr('إعادة المحاولة'))}</Text>
         </Pressable>
       </View>
     );
@@ -99,7 +99,6 @@ export default function RootLayout(): React.JSX.Element | null {
                       </AuthGuard>
                     </MaintenanceGate>
                     <ModeSwitchFAB />
-                    <PreviewFloatingPill />
                   </ToastProvider>
                   </SessionRestoreGate>
                 </AuthProvider>

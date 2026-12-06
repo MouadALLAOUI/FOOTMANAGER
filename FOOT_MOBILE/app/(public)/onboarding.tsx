@@ -13,6 +13,7 @@ import { fontFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/spacing';
 import { markOnboardingSeen } from '@/services/onboarding';
+import { tr } from '@/i18n/tr';
 
 // Brand assets from the approved design package: the mascot is used as-is (never recoloured or redrawn).
 const MASCOT = require('../../assets/brand/aji-mascot.jpg');
@@ -71,7 +72,7 @@ export default function OnboardingScreen(): React.JSX.Element {
 
           <Wordmark size={32} />
 
-          <Text style={[styles.tagline, { color: colors.text }]}>الكرة تجمعنا</Text>
+          <Text style={[styles.tagline, { color: colors.text }]}>{tr(tr('الكرة تجمعنا'))}</Text>
 
           <View style={styles.highlights}>
             {HIGHLIGHTS.map(({ key, label, icon: Icon }) => (
@@ -85,13 +86,13 @@ export default function OnboardingScreen(): React.JSX.Element {
           </View>
 
           <Text style={[styles.subline, { color: colors.textMuted }]}>
-            عيش شغف الكرة المغربية مع مجتمع واحد
+            {tr('عيش شغف الكرة المغربية مع مجتمع واحد')}
           </Text>
         </ScrollView>
 
         <View style={styles.footer}>
           <Button
-            title="ابدأ دابا"
+            title={tr('ابدأ دابا')}
             onPress={() => finish('/(public)')}
             size="lg"
             fullWidth
@@ -99,18 +100,18 @@ export default function OnboardingScreen(): React.JSX.Element {
 
           <View style={styles.orRow}>
             <View style={[styles.orLine, { backgroundColor: colors.border }]} />
-            <Text style={[styles.orText, { color: colors.textMuted }]}>أو</Text>
+            <Text style={[styles.orText, { color: colors.textMuted }]}>{tr(tr('أو'))}</Text>
             <View style={[styles.orLine, { backgroundColor: colors.border }]} />
           </View>
 
           <Button
-            title="تسجيل بالرقم الهاتفي"
+            title={tr('تسجيل بالرقم الهاتفي')}
             onPress={() => finish('/(auth)/account-type')}
             variant="outline"
             size="lg"
             fullWidth
           />
-          <Text style={[styles.smsNote, { color: colors.textSubtle }]}>سنرسل لك رمز التحقق عبر SMS</Text>
+          <Text style={[styles.smsNote, { color: colors.textSubtle }]}>{tr(tr('سنرسل لك رمز التحقق عبر SMS'))}</Text>
         </View>
       </View>
     </Screen>

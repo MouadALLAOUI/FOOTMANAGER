@@ -40,57 +40,68 @@ const TOP_LEVEL = new Set([
 
 // Titles for internal pages, keyed by route path (dynamic segments as written in the file name).
 const INTERNAL_TITLES: Record<string, string> = {
-  '(public)/book-match': 'حجز ملعب',
-  '(public)/booking-confirm': 'تأكيد الحجز',
-  '(public)/challenges/[id]': 'تفاصيل التحدي',
-  '(public)/challenges/created/[id]': 'التحدي المنشور',
-  '(public)/live': 'مباشر',
-  '(public)/live/[id]': 'مباشر',
-  '(public)/news': 'الأخبار',
-  '(public)/news/[tournamentId]/[newsId]': 'الخبر',
-  '(public)/tournaments/[id]': 'البطولة',
-  '(public)/tournaments/[id]/matches': 'المباريات',
-  '(public)/tournaments/[id]/match/[matchId]': 'تفاصيل المباراة',
-  '(public)/tournaments/[id]/team/[teamId]': 'الفريق',
-  '(public)/tournaments/[id]/bracket': 'الشجرة الإقصائية',
-  '(player)/applications': 'طلباتي',
-  '(player)/bookings/[id]': 'تفاصيل الحجز',
-  '(player)/matches/[id]': 'تفاصيل المباراة',
-  '(player)/settings': 'الإعدادات',
-  '(player)/notifications': 'الإشعارات',
-  '(manager)/bookings': 'الحجوزات',
-  '(manager)/bookings/[id]': 'تفاصيل الحجز',
-  '(manager)/matches/create': 'إنشاء مباراة',
-  '(manager)/matches/[id]': 'تفاصيل المباراة',
-  '(manager)/team/[id]': 'عضو الفريق',
-  '(manager)/terrain': 'الملاعب',
-  '(manager)/terrain/[id]': 'حجز ملعب',
-  '(manager)/team-setup': 'إعداد الفريق',
-  '(manager)/settings': 'الإعدادات',
-  '(manager)/notifications': 'الإشعارات',
-  '(terrain)/bookings/[id]': 'تفاصيل الحجز',
-  '(terrain)/fields/[id]': 'تفاصيل الملعب',
-  '(terrain)/setup': 'إعداد الملعب',
-  '(terrain)/settings': 'الإعدادات',
-  '(terrain)/notifications': 'الإشعارات',
-  '(committee)/tournaments': 'البطولات',
-  '(committee)/tournaments/[id]': 'تفاصيل البطولة',
-  '(committee)/settings': 'الإعدادات',
-  '(committee)/notifications': 'الإشعارات',
-  '(admin)/approvals': 'طلبات التسجيل',
-  '(admin)/users': 'المستخدمون',
-  '(admin)/settings': 'الإعدادات',
-  '(admin)/notifications': 'الإشعارات',
+  '(public)/book-match': 'header.book',
+  '(public)/booking-confirm': 'header.bookingConfirm',
+  '(public)/challenges/[id]': 'header.challengeDetail',
+  '(public)/challenges/created/[id]': 'header.challengeCreated',
+  '(public)/live': 'header.live',
+  '(public)/live/[id]': 'header.live',
+  '(public)/news': 'header.news',
+  '(public)/news/[tournamentId]/[newsId]': 'header.newsItem',
+  '(public)/tournaments/[id]': 'header.tournament',
+  '(public)/tournaments/[id]/matches': 'header.matches',
+  '(public)/tournaments/[id]/match/[matchId]': 'header.matchDetail',
+  '(public)/tournaments/[id]/team/[teamId]': 'header.team',
+  '(public)/tournaments/[id]/bracket': 'header.bracket',
+  '(player)/applications': 'header.myApplications',
+  '(player)/invitations/[id]': 'header.matchInvite',
+  '(manager)/invitations': 'header.invitations',
+  '(manager)/invitations/new': 'header.inviteTeam',
+  '(manager)/invitations/match/[id]': 'header.trackInvites',
+  '(manager)/invitations/tournament/[id]': 'header.tournamentInvite',
+  '(committee)/tournaments/invitations': 'header.inviteTeams',
+  '(player)/bookings/[id]': 'header.bookingDetail',
+  '(player)/matches/[id]': 'header.matchDetail',
+  '(player)/settings': 'header.settings',
+  '(player)/favorites': 'header.favorites',
+  '(player)/notifications': 'header.notifications',
+  '(manager)/bookings': 'header.bookings',
+  '(manager)/bookings/[id]': 'header.bookingDetail',
+  '(manager)/matches/create': 'header.createMatch',
+  '(manager)/matches/[id]': 'header.matchDetail',
+  '(manager)/team/[id]': 'header.squadMember',
+  '(manager)/terrain': 'header.fields',
+  '(manager)/terrain/[id]': 'header.book',
+  '(manager)/team-setup': 'header.teamSetup',
+  '(manager)/settings': 'header.settings',
+  '(manager)/notifications': 'header.notifications',
+  '(terrain)/bookings/[id]': 'header.bookingDetail',
+  '(terrain)/fields/[id]': 'header.fieldDetail',
+  '(terrain)/setup': 'header.fieldSetup',
+  '(terrain)/settings': 'header.settings',
+  '(terrain)/notifications': 'header.notifications',
+  '(committee)/tournaments': 'header.tournaments',
+  '(committee)/tournaments/[id]': 'header.tournamentDetail',
+  '(committee)/tournaments/new': 'header.newTournament',
+  '(committee)/tournaments/edit': 'header.editTournament',
+  '(committee)/tournaments/match': 'header.manageMatch',
+  '(committee)/tournaments/squad': 'header.squad',
+  '(committee)/settings': 'header.settings',
+  '(committee)/notifications': 'header.notifications',
+  '(admin)/approvals': 'header.approvals',
+  '(admin)/users': 'header.users',
+  '(admin)/settings': 'header.settings',
+  '(admin)/notifications': 'header.notifications',
 };
 
 const MENU_LINKS: { label: string; path: string }[] = [
-  { label: 'الرئيسية', path: '/(public)' },
-  { label: 'الملاعب', path: '/(public)/stadiums' },
-  { label: 'التحديات', path: '/(public)/challenges' },
-  { label: 'البطولات', path: '/(public)/tournaments' },
-  { label: 'الأخبار', path: '/(public)/news' },
-  { label: 'المباريات المباشرة', path: '/(public)/live' },
-  { label: 'حسابي', path: '/(public)/profile' },
+  { label: 'header.home', path: '/(public)' },
+  { label: 'header.fields', path: '/(public)/stadiums' },
+  { label: 'header.challenges', path: '/(public)/challenges' },
+  { label: 'header.tournaments', path: '/(public)/tournaments' },
+  { label: 'header.news', path: '/(public)/news' },
+  { label: 'header.liveMatches', path: '/(public)/live' },
+  { label: 'header.myAccount', path: '/(public)/profile' },
 ];
 
 function initialsOf(name: string): string {
@@ -123,7 +134,7 @@ export function AppHeader(): React.JSX.Element | null {
   if (segments.length === 0 || segments[0] === 'index' || routePath === '(public)/onboarding') return null;
 
   const isTopLevel = TOP_LEVEL.has(routePath);
-  const title = isTopLevel ? '' : routePath === '(public)/stadiums/[id]' ? t('pitch.title') : (INTERNAL_TITLES[routePath] ?? '');
+  const title = isTopLevel ? '' : routePath === '(public)/stadiums/[id]' ? t('pitch.title') : (INTERNAL_TITLES[routePath] ? t(INTERNAL_TITLES[routePath]) : '');
 
   const handleBack = () => {
     if (router.canGoBack()) router.back();
@@ -143,7 +154,7 @@ export function AppHeader(): React.JSX.Element | null {
         onPress={() => setMenuOpen(true)}
         style={[styles.avatar, { backgroundColor: colors.primary }]}
         accessibilityRole="button"
-        accessibilityLabel="القائمة"
+        accessibilityLabel={t('header.menu')}
       >
         <Text style={[styles.avatarText, { color: colors.charcoal }]}>{initialsOf(user.name)}</Text>
       </TouchableOpacity>
@@ -152,7 +163,7 @@ export function AppHeader(): React.JSX.Element | null {
         onPress={() => setMenuOpen(true)}
         style={[styles.iconBtn, { backgroundColor: colors.primary }]}
         accessibilityRole="button"
-        accessibilityLabel="القائمة"
+        accessibilityLabel={t('header.menu')}
       >
         <Menu size={22} color={colors.charcoal} />
       </TouchableOpacity>
@@ -162,7 +173,7 @@ export function AppHeader(): React.JSX.Element | null {
       onPress={handleBack}
       style={[styles.iconBtn, { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1 }]}
       accessibilityRole="button"
-      accessibilityLabel="رجوع"
+      accessibilityLabel={t('header.back')}
     >
       <BackIcon size={22} color={colors.text} />
     </TouchableOpacity>
@@ -198,7 +209,7 @@ export function AppHeader(): React.JSX.Element | null {
                 onPress={() => setMenuOpen(false)}
                 style={[styles.iconBtn, { backgroundColor: colors.bgMuted }]}
                 accessibilityRole="button"
-                accessibilityLabel="إغلاق"
+                accessibilityLabel={t('header.close')}
               >
                 <X size={22} color={colors.text} />
               </TouchableOpacity>
@@ -208,7 +219,7 @@ export function AppHeader(): React.JSX.Element | null {
             <View style={styles.menuList}>
               {(user ? [{ label: t('nav.goToDashboard', 'لوحة التحكم'), path: homeForRole(user.role) as string }, ...MENU_LINKS] : MENU_LINKS).map((item) => (
                 <TouchableOpacity key={item.path} style={styles.menuItem} onPress={() => go(item.path)}>
-                  <Text style={[styles.menuText, { color: colors.text }]}>{item.label}</Text>
+                  <Text style={[styles.menuText, { color: colors.text }]}>{t(item.label)}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -219,13 +230,13 @@ export function AppHeader(): React.JSX.Element | null {
                   style={[styles.loginBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}
                   onPress={() => go('/(auth)')}
                 >
-                  <Text style={[styles.loginText, { color: colors.text }]}>تسجيل الدخول</Text>
+                  <Text style={[styles.loginText, { color: colors.text }]}>{t('header.login')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.registerBtn, { backgroundColor: colors.primary }]}
                   onPress={() => go('/(auth)/register')}
                 >
-                  <Text style={[styles.registerText, { color: colors.charcoal }]}>حساب جديد</Text>
+                  <Text style={[styles.registerText, { color: colors.charcoal }]}>{t('header.register')}</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -239,7 +250,7 @@ export function AppHeader(): React.JSX.Element | null {
 const styles = StyleSheet.create({
   bar: {
     paddingHorizontal: 16,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
   },
   row: {
     flexDirection: 'row',

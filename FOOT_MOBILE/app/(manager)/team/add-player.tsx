@@ -25,6 +25,7 @@ import Svg, { Rect, Line, Circle } from 'react-native-svg';
 import { useCreatePlayer } from '@/api/managerTeam';
 import { get, post } from '@/api/client';
 import { Avatar } from '@/components/ui/Avatar';
+import { tr } from '@/i18n/tr';
 
 // ── Football Pitch Tactics Icon ──
 function PitchIcon({ size = 20, color = '#101418' }: { size?: number; color?: string }) {
@@ -94,7 +95,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
         (res?.players ?? []).slice(0, 5).map((p) => ({
           id: p.id,
           user_id: p.user?.id || p.user_id,
-          name: p.user?.name || `لاعب ${p.id}`,
+          name: p.user?.name || tr('لاعب {0}', [p.id]),
           position: p.position,
           avatar_url: p.user?.avatar_url,
         })),
@@ -134,12 +135,12 @@ export default function AddPlayerScreen(): React.JSX.Element {
     const finalName = selectedPlayer?.name || searchQuery.trim();
 
     if (!finalName) {
-      Alert.alert('تنبيه', 'يرجى إدخال اسم اللاعب أو اختياره من القائمة.');
+      Alert.alert(tr('تنبيه'), tr('يرجى إدخال اسم اللاعب أو اختياره من القائمة.'));
       return;
     }
 
     if (!selectedPosition) {
-      Alert.alert('تنبيه', 'يرجى اختيار مركز اللاعب.');
+      Alert.alert(tr('تنبيه'), tr('يرجى اختيار مركز اللاعب.'));
       return;
     }
 
@@ -160,18 +161,18 @@ export default function AddPlayerScreen(): React.JSX.Element {
       }
 
       Alert.alert(
-        'تمت الإضافة بنجاح',
-        `تمت إضافة اللاعب ${finalName} إلى فريقك بنجاح.`,
+        tr('تمت الإضافة بنجاح'),
+        tr('تمت إضافة اللاعب {0} إلى فريقك بنجاح.', [finalName]),
         [
           {
-            text: 'حسناً',
+            text: tr('حسناً'),
             onPress: () => router.back(),
           },
         ]
       );
     } catch (err: unknown) {
-      const msg = (err as { message?: string })?.message || 'تعذر إضافة اللاعب حالياً، يرجى المحاولة لاحقاً.';
-      Alert.alert('خطأ في الإضافة', msg);
+      const msg = (err as { message?: string })?.message || tr('تعذر إضافة اللاعب حالياً، يرجى المحاولة لاحقاً.');
+      Alert.alert(tr('خطأ في الإضافة'), msg);
     } finally {
       setSubmitting(false);
     }
@@ -196,16 +197,16 @@ export default function AddPlayerScreen(): React.JSX.Element {
           <View style={styles.titleTextsCol}>
             <View style={styles.titleRow}>
               <UserPlus size={24} color="#101418" />
-              <Text style={styles.titleText}>إضافة لاعب جديد</Text>
+              <Text style={styles.titleText}>{tr(tr('إضافة لاعب جديد'))}</Text>
             </View>
-            <Text style={styles.subtitleText}>أضف لاعباً إلى فريقك</Text>
+            <Text style={styles.subtitleText}>{tr(tr('أضف لاعباً إلى فريقك'))}</Text>
           </View>
         </View>
 
         {/* ─── C. Card 1: Player Name Search with Autocomplete ─── */}
         <View style={styles.cardContainer}>
           <Text style={styles.fieldLabel}>
-            <Text style={styles.asterisk}>* </Text>اسم اللاعب
+            <Text style={styles.asterisk}>* </Text>{tr(tr('اسم اللاعب'))}
           </Text>
 
           {/* Search Input Box */}
@@ -222,7 +223,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
             {/* Input (RTL) */}
             <TextInput
               style={styles.searchInput}
-              placeholder="اكتب اسم اللاعب..."
+              placeholder={tr('اكتب اسم اللاعب...')}
               placeholderTextColor="#94A3B8"
               value={searchQuery}
               onChangeText={(text) => {
@@ -274,7 +275,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
                         {item.name}
                       </Text>
                       <Text style={styles.suggestionSubtitle}>
-                        مسجل في AJI NQSSRO
+                        {tr('مسجل في AJI NQSSRO')}
                       </Text>
                     </View>
 
@@ -292,7 +293,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
         {/* ─── E. Card 3: Position Selector ─── */}
         <View style={styles.cardContainer}>
           <Text style={styles.fieldLabel}>
-            <Text style={styles.asterisk}>* </Text>المركز
+            <Text style={styles.asterisk}>* </Text>{tr(tr('المركز'))}
           </Text>
 
           {/* Position Selector Trigger */}
@@ -313,7 +314,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
               >
                 {selectedPosition
                   ? POSITION_OPTIONS.find((o) => o.key === selectedPosition)?.label || selectedPosition
-                  : 'اختر مركز اللاعب'}
+                  : tr('اختر مركز اللاعب')}
               </Text>
               <PitchIcon size={22} color="#101418" />
             </View>
@@ -334,7 +335,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
             <ActivityIndicator size="small" color="#101418" />
           ) : (
             <>
-              <Text style={styles.addPlayerCTAText}>إضافة اللاعب</Text>
+              <Text style={styles.addPlayerCTAText}>{tr(tr('إضافة اللاعب'))}</Text>
               <UserPlus size={22} color="#101418" strokeWidth={2.5} />
             </>
           )}
@@ -349,7 +350,7 @@ export default function AddPlayerScreen(): React.JSX.Element {
               <Pressable onPress={() => setShowPositionPicker(false)}>
                 <X size={20} color="#64748B" />
               </Pressable>
-              <Text style={styles.pickerModalTitle}>اختر مركز اللاعب</Text>
+              <Text style={styles.pickerModalTitle}>{tr(tr('اختر مركز اللاعب'))}</Text>
             </View>
 
             <View style={styles.pickerOptionsList}>
@@ -412,7 +413,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   titleRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },

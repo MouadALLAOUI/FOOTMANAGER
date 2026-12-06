@@ -1,4 +1,5 @@
 import type { SupportedLocale } from '@/types';
+import { tr } from '@/i18n/tr';
 
 const localeTag: Record<SupportedLocale, string> = {
   ar: 'ar-MA',
@@ -144,9 +145,9 @@ export function getPasswordStrength(password: string): PasswordStrength {
   if (length < 6) {
     return {
       score: 1,
-      labelAr: 'ضعيفة',
+      labelAr: tr('ضعيفة'),
       color: '#EF4444',
-      feedbackAr: 'يجب أن تحتوي على 6 أحرف أو أرقام على الأقل',
+      feedbackAr: tr('يجب أن تحتوي على 6 أحرف أو أرقام على الأقل'),
     };
   }
 
@@ -159,25 +160,25 @@ export function getPasswordStrength(password: string): PasswordStrength {
   if (points >= 3 && length >= 8) {
     return {
       score: 3,
-      labelAr: 'قوية',
+      labelAr: tr('قوية'),
       color: '#10B981',
-      feedbackAr: 'كلمة مرور قوية ومحمية بنجاح ✓',
+      feedbackAr: tr('كلمة مرور قوية ومحمية بنجاح ✓'),
     };
   }
 
   if (points >= 2) {
     return {
       score: 2,
-      labelAr: 'متوسطة',
+      labelAr: tr('متوسطة'),
       color: '#F59E0B',
-      feedbackAr: 'جيدة، أضف أرقاماً أو رموزاً لتصبح قوية',
+      feedbackAr: tr('جيدة، أضف أرقاماً أو رموزاً لتصبح قوية'),
     };
   }
 
   return {
     score: 1,
-    labelAr: 'ضعيفة',
+    labelAr: tr('ضعيفة'),
     color: '#EF4444',
-    feedbackAr: 'استخدم 8 أحرف مع أرقام ورموز لحماية أفضل',
+    feedbackAr: tr('استخدم 8 أحرف مع أرقام ورموز لحماية أفضل'),
   };
 }

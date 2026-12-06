@@ -1,4 +1,5 @@
-export type ApiErrorKind =
+
+import { tr } from '@/i18n/tr';export type ApiErrorKind =
   | 'network'
   | 'timeout'
   | 'validation'
@@ -110,16 +111,16 @@ export function getFirstValidationMessage(
   return Array.isArray(first) ? (first[0] ?? fallback) : String(first);
 }
 
-export function getUserMessage(error: unknown, fallback = 'حدث خطأ غير متوقع'): string {
+export function getUserMessage(error: unknown, fallback = tr('حدث خطأ غير متوقع')): string {
   if (error instanceof ApiError) {
-    if (error.kind === 'network') return 'لا يوجد اتصال بالإنترنت';
-    if (error.kind === 'timeout') return 'انتهت مهلة الطلب، حاول مرة أخرى';
-    if (error.kind === 'unauthorized') return 'انتهت الجلسة، يرجى تسجيل الدخول مجدداً';
-    if (error.kind === 'forbidden') return 'ليس لديك صلاحية لهذا الإجراء';
+    if (error.kind === 'network') return tr('لا يوجد اتصال بالإنترنت');
+    if (error.kind === 'timeout') return tr('انتهت مهلة الطلب، حاول مرة أخرى');
+    if (error.kind === 'unauthorized') return tr('انتهت الجلسة، يرجى تسجيل الدخول مجدداً');
+    if (error.kind === 'forbidden') return tr('ليس لديك صلاحية لهذا الإجراء');
     if (error.message && error.message !== 'Not Found' && !error.message.startsWith('Request failed')) return error.message;
-    if (error.kind === 'notFound') return 'المورد غير موجود أو غير مسجل';
-    if (error.kind === 'rateLimit') return 'عدد كبير من الطلبات، حاول لاحقاً';
-    if (error.kind === 'server') return 'خطأ في الخادم، حاول لاحقاً';
+    if (error.kind === 'notFound') return tr('المورد غير موجود أو غير مسجل');
+    if (error.kind === 'rateLimit') return tr('عدد كبير من الطلبات، حاول لاحقاً');
+    if (error.kind === 'server') return tr('خطأ في الخادم، حاول لاحقاً');
     if (error.kind === 'validation') {
       const msg = getFirstValidationMessage(error);
       if (msg) return msg;
@@ -130,6 +131,6 @@ export function getUserMessage(error: unknown, fallback = 'حدث خطأ غير 
   return fallback;
 }
 
-export function getApiErrorMessage(error: unknown, fallback = 'حدث خطأ غير متوقع'): string {
+export function getApiErrorMessage(error: unknown, fallback = tr('حدث خطأ غير متوقع')): string {
   return getUserMessage(error, fallback);
 }

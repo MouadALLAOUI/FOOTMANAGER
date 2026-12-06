@@ -1,12 +1,22 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 
-import { useTheme } from '@/theme/ThemeProvider';
+import type { SceneName } from '@/components/art/Art';
+import { ThemedArt } from '@/components/art/variants';
 import { spacing } from '@/theme/spacing';
-import { AjiIcon, ICONS, type IconName } from '@/components/icons';
+import type { IconName } from '@/components/icons';
 import { AppText } from './AppText';
 import { Button, type ButtonVariant } from './Button';
-import { GoalpostEmptyIllustration } from './illustrations';
+
+/** The empty-state drawing that matches what is missing. */
+function sceneFor(icon: unknown): SceneName {
+  const name = typeof icon === 'string' ? icon : '';
+  if (/tournament|trophy|ranking/.test(name)) return 'emptyTrophy';
+  if (/booking|calendar|fixtures|reservation|availability/.test(name)) return 'emptyCalendar';
+  if (/team|player|squad|profile|users/.test(name)) return 'emptyTeam';
+  if (/news|messages|announce|notification/.test(name)) return 'news';
+  return 'emptyGoal';
+}
 
 interface Props {
   title?: string;
@@ -37,25 +47,9 @@ export function EmptyState({
   style,
   actionLoading = false,
 }: Props): React.JSX.Element {
-  const { colors } = useTheme();
-
-  const renderVisual = () => {
-    if (illustration) return <View style={styles.illustrationNode}>{illustration}</View>;
-    if (icon && typeof icon !== 'string') return <View style={styles.iconNode}>{icon}</View>;
-    if (typeof icon === 'string' && icon in ICONS) {
-      return (
-        <View style={styles.iconNode}>
-          <AjiIcon name={icon as IconName} size={40} color={colors.textSubtle} />
-        </View>
-      );
-    }
-    // Default: Shared flat goalpost illustration
-    return (
-      <View style={styles.illustrationNode}>
-        <GoalpostEmptyIllustration />
-      </View>
-    );
-  };
+  const renderVisual = () => (
+    <View style={styles.illustrationNode}>{illustration ?? <ThemedArt scene={sceneFor(icon)} width={180} />}</View>
+  );
 
   return (
     <View style={[styles.container, style]} accessibilityRole="summary">
@@ -112,7 +106,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  iconNode: { marginBottom: spacing.xs, justifyContent: 'center', alignItems: 'center' },
   title: { textAlign: 'center', fontWeight: '700' },
   desc: { textAlign: 'center', lineHeight: 22, maxWidth: 300 },
   actions: { marginTop: spacing.md },

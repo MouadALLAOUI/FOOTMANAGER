@@ -34,9 +34,10 @@ import {
   useRespondToChallenge,
   type ManagerMatchRequest,
 } from '@/api/managerMatches';
-import { ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
 import { getApiErrorMessage } from '@/api/errors';
 import { resolveImageUrl } from '@/utils/image';
+import { SignatureHero } from '@/components/ui/SignatureHero';
+import { tr } from '@/i18n/tr';
 
 type TopSectionTab = 'my_matches' | 'open_feed' | 'received_challenges';
 type MyMatchesFilter = 'all' | 'upcoming' | 'completed';
@@ -52,25 +53,25 @@ function getStatusBadge(status?: string | null): StatusBadgeInfo {
   switch (status) {
     case 'live':
     case 'in_progress':
-      return { label: 'مباشر الآن', bg: '#FEE2E2', fg: '#DC2626', border: '#FCA5A5' };
+      return { label: tr('مباشر الآن'), bg: '#FEE2E2', fg: '#DC2626', border: '#FCA5A5' };
     case 'accepted':
     case 'matched':
-      return { label: 'مؤكدة', bg: '#DCFCE7', fg: '#101418', border: '#86EFAC' };
+      return { label: tr('مؤكدة'), bg: '#DCFCE7', fg: '#101418', border: '#86EFAC' };
     case 'open':
-      return { label: 'تنتظر الخصم', bg: '#FEF3C7', fg: '#D97706', border: '#FDE68A' };
+      return { label: tr('تنتظر الخصم'), bg: '#FEF3C7', fg: '#D97706', border: '#FDE68A' };
     case 'completed':
-      return { label: 'منتهية', bg: '#EAF7FF', fg: '#0284C7', border: '#BAE6FD' };
+      return { label: tr('منتهية'), bg: '#EAF7FF', fg: '#0284C7', border: '#BAE6FD' };
     case 'cancelled':
     case 'declined':
-      return { label: 'ملغاة', bg: '#F1F5F9', fg: '#64748B', border: '#CBD5E1' };
+      return { label: tr('ملغاة'), bg: '#F1F5F9', fg: '#64748B', border: '#CBD5E1' };
     default:
-      return { label: status ?? 'مباراة', bg: '#F1F5F9', fg: '#475569', border: '#CBD5E1' };
+      return { label: status ?? tr('مباراة'), bg: '#F1F5F9', fg: '#475569', border: '#CBD5E1' };
   }
 }
 
 function formatArabicDateTime(datetime?: string | null): { date: string; time: string } {
   if (!datetime) {
-    return { date: 'غير محدد', time: '--:--' };
+    return { date: tr('غير محدد'), time: '--:--' };
   }
   const d = new Date(datetime);
   if (Number.isNaN(d.getTime())) {
@@ -141,25 +142,25 @@ export default function MatchesListScreen(): React.JSX.Element {
   }, [myMatchesQuery, feedQuery, challengesQuery]);
 
   const handleAcceptOpenMatch = (match: ManagerMatchRequest) => {
-    const hostName = match.host_team?.name ?? 'الفريق المنظم';
+    const hostName = match.host_team?.name ?? tr('الفريق المنظم');
     Alert.alert(
-      'قبول التحدي ⚽',
-      `هل تريد قبول مواجهة فريق "${hostName}" في هذا التوقيت؟`,
+      tr('قبول التحدي ⚽'),
+      tr('هل تريد قبول مواجهة فريق "{0}" في هذا التوقيت؟', [hostName]),
       [
-        { text: 'إلغاء', style: 'cancel' },
+        { text: tr('إلغاء'), style: 'cancel' },
         {
-          text: 'تأكيد وقبول التحدي',
+          text: tr('تأكيد وقبول التحدي'),
           onPress: async () => {
             try {
               const res = await acceptFeedMutation.mutateAsync({ id: match.id });
-              Alert.alert('تم تأكيد المباراة! 🎉', res.message || 'تم قبول التحدي بنجاح.', [
+              Alert.alert(tr('تم تأكيد المباراة! 🎉'), res.message || tr('تم قبول التحدي بنجاح.'), [
                 {
-                  text: 'عرض تفاصيل المباراة',
+                  text: tr('عرض تفاصيل المباراة'),
                   onPress: () => router.push(`/(manager)/matches/${match.id}` as never),
                 },
               ]);
             } catch (err) {
-              Alert.alert('تنبيه', getApiErrorMessage(err));
+              Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
             }
           },
         },
@@ -168,17 +169,17 @@ export default function MatchesListScreen(): React.JSX.Element {
   };
 
   const handleRespondToChallenge = (match: ManagerMatchRequest, action: 'accept' | 'decline') => {
-    const hostName = match.host_team?.name ?? 'الفريق المتحدي';
-    const title = action === 'accept' ? 'قبول التحدي المباشر' : 'رفض التحدي';
+    const hostName = match.host_team?.name ?? tr('الفريق المتحدي');
+    const title = action === 'accept' ? tr('قبول التحدي المباشر') : tr('رفض التحدي');
     const msg =
       action === 'accept'
-        ? `هل تؤكد قبول التحدي المرسل من فريق "${hostName}"؟`
-        : `هل أنت متأكد من رفض تحدي فريق "${hostName}"؟`;
+        ? tr('هل تؤكد قبول التحدي المرسل من فريق "{0}"؟', [hostName])
+        : tr('هل أنت متأكد من رفض تحدي فريق "{0}"؟', [hostName]);
 
     Alert.alert(title, msg, [
-      { text: 'تراجع', style: 'cancel' },
+      { text: tr('تراجع'), style: 'cancel' },
       {
-        text: action === 'accept' ? 'نعم، قبول' : 'رفض التحدي',
+        text: action === 'accept' ? tr('نعم، قبول') : tr('رفض التحدي'),
         style: action === 'decline' ? 'destructive' : 'default',
         onPress: async () => {
           try {
@@ -186,9 +187,9 @@ export default function MatchesListScreen(): React.JSX.Element {
               id: match.id,
               action,
             });
-            Alert.alert('تم بنجاح', res.message || (action === 'accept' ? 'تم قبول التحدي' : 'تم رفض التحدي'));
+            Alert.alert(tr('تم بنجاح'), res.message || (action === 'accept' ? tr('تم قبول التحدي') : tr('تم رفض التحدي')));
           } catch (err) {
-            Alert.alert('تنبيه', getApiErrorMessage(err));
+            Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
           }
         },
       },
@@ -197,7 +198,7 @@ export default function MatchesListScreen(): React.JSX.Element {
 
   const renderMatchCard = (item: ManagerMatchRequest, mode: TopSectionTab) => {
     const badge = getStatusBadge(item.status);
-    const hostName = item.host_team?.name ?? 'فريق مستضيف';
+    const hostName = item.host_team?.name ?? tr('فريق مستضيف');
     const oppName =
       item.opponent_team?.name ??
       item.guest_team_name ??
@@ -205,7 +206,7 @@ export default function MatchesListScreen(): React.JSX.Element {
       null;
     const hostLogo = resolveImageUrl(item.host_team?.logo_url);
     const oppLogo = resolveImageUrl(item.opponent_team?.logo_url ?? item.target_team?.logo_url);
-    const stadiumName = item.stadium?.name ?? item.custom_terrain_name ?? 'ملعب محلي';
+    const stadiumName = item.stadium?.name ?? item.custom_terrain_name ?? tr('ملعب محلي');
     const city = item.stadium?.city ?? item.host_team?.city ?? '';
     const { date, time } = formatArabicDateTime(item.match_datetime);
     const hasScore = item.host_score != null && item.opponent_score != null;
@@ -253,7 +254,7 @@ export default function MatchesListScreen(): React.JSX.Element {
             <Text style={styles.teamNameText} numberOfLines={1}>
               {hostName}
             </Text>
-            <Text style={styles.teamSubRole}>المنظم</Text>
+            <Text style={styles.teamSubRole}>{tr(tr('المنظم'))}</Text>
           </View>
 
           {/* Center Score or VS */}
@@ -272,7 +273,7 @@ export default function MatchesListScreen(): React.JSX.Element {
             {item.type === 'direct_challenge' && (
               <View style={styles.directChallengeTag}>
                 <Flame size={12} color="#EA580C" />
-                <Text style={styles.directChallengeTagText}>تحدي مباشر</Text>
+                <Text style={styles.directChallengeTagText}>{tr(tr('تحدي مباشر'))}</Text>
               </View>
             )}
           </View>
@@ -295,9 +296,9 @@ export default function MatchesListScreen(): React.JSX.Element {
               style={[styles.teamNameText, !oppName && styles.waitingOpponentText]}
               numberOfLines={1}
             >
-              {oppName ?? 'بانتظار الخصم'}
+              {oppName ?? tr('بانتظار الخصم')}
             </Text>
-            <Text style={styles.teamSubRole}>المنافس</Text>
+            <Text style={styles.teamSubRole}>{tr(tr('المنافس'))}</Text>
           </View>
         </View>
 
@@ -325,7 +326,7 @@ export default function MatchesListScreen(): React.JSX.Element {
             <View style={styles.recruitmentNotice}>
               <Users size={14} color="#0284C7" />
               <Text style={styles.recruitmentNoticeText}>
-                مطلوب تعزيز: {item.players_joined_count ?? 0} / {item.players_needed ?? 1} لاعبين
+                {tr('مطلوب تعزيز: {0} / {1} لاعبين', [item.players_joined_count ?? 0, item.players_needed ?? 1])}
               </Text>
             </View>
           )}
@@ -340,8 +341,8 @@ export default function MatchesListScreen(): React.JSX.Element {
               disabled={acceptFeedMutation.isPending}
               activeOpacity={0.88}
             >
-              <Flame size={18} color="#FFFFFF" />
-              <Text style={styles.acceptChallengeBtnText}>قبول التحدي ومواجهة الفريق</Text>
+              <Flame size={18} color="#101418" />
+              <Text style={styles.acceptChallengeBtnText}>{tr(tr('قبول التحدي ومواجهة الفريق'))}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -355,7 +356,7 @@ export default function MatchesListScreen(): React.JSX.Element {
               activeOpacity={0.85}
             >
               <X size={18} color="#DC2626" />
-              <Text style={styles.declineBtnText}>رفض</Text>
+              <Text style={styles.declineBtnText}>{tr(tr('رفض'))}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -364,8 +365,8 @@ export default function MatchesListScreen(): React.JSX.Element {
               disabled={respondChallengeMutation.isPending}
               activeOpacity={0.88}
             >
-              <Check size={18} color="#FFFFFF" />
-              <Text style={styles.acceptDirectBtnText}>قبول التحدي</Text>
+              <Check size={18} color="#101418" />
+              <Text style={styles.acceptDirectBtnText}>{tr(tr('قبول التحدي'))}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -403,23 +404,17 @@ export default function MatchesListScreen(): React.JSX.Element {
             />
           }
         >
-          {/* Page Title + Create Button */}
-          <ManagerPageTitle
-            title="المباريات والتحديات"
-            subtitle="نظم مباريات فريقك الودية واقبل تحديات الفرق"
-            icon={<Swords size={20} color="#101418" />}
-            leftAction={
-              <TouchableOpacity
-                style={styles.createHeaderBtn}
-                onPress={() => router.push('/(manager)/matches/create' as never)}
-                activeOpacity={0.88}
-                accessibilityRole="button"
-              >
-                <Plus size={18} color="#FFFFFF" strokeWidth={3} />
-                <Text style={styles.createHeaderBtnText}>مباراة جديدة</Text>
-              </TouchableOpacity>
-            }
-          />
+          <SignatureHero title={tr('المباريات')} subtitle={tr('نظم مباريات فريقك الودية واقبل تحديات الفرق')} art="matches" style={styles.hero} />
+
+          <TouchableOpacity
+            style={styles.createHeaderBtn}
+            onPress={() => router.push('/(manager)/matches/create' as never)}
+            activeOpacity={0.88}
+            accessibilityRole="button"
+          >
+            <Plus size={18} color="#101418" strokeWidth={3} />
+            <Text style={styles.createHeaderBtnText}>{tr(tr('مباراة جديدة'))}</Text>
+          </TouchableOpacity>
 
           {/* Top 3-Mode Section Tabs */}
           <View style={styles.modeTabsCard}>
@@ -437,7 +432,7 @@ export default function MatchesListScreen(): React.JSX.Element {
                   activeTab === 'my_matches' && styles.modeTabTextActive,
                 ]}
               >
-                مبارياتي ({myMatchesAll.length})
+                {tr('مبارياتي ({0})', [myMatchesAll.length])}
               </Text>
             </TouchableOpacity>
 
@@ -455,7 +450,7 @@ export default function MatchesListScreen(): React.JSX.Element {
                   activeTab === 'open_feed' && styles.modeTabTextActive,
                 ]}
               >
-                تحديات متاحة ({openFeedMatches.length})
+                {tr('تحديات متاحة ({0})', [openFeedMatches.length])}
               </Text>
             </TouchableOpacity>
 
@@ -473,7 +468,7 @@ export default function MatchesListScreen(): React.JSX.Element {
                   activeTab === 'received_challenges' && styles.modeTabTextActive,
                 ]}
               >
-                تحديات واردة ({receivedChallenges.length})
+                {tr('تحديات واردة ({0})', [receivedChallenges.length])}
               </Text>
             </TouchableOpacity>
           </View>
@@ -483,9 +478,9 @@ export default function MatchesListScreen(): React.JSX.Element {
             <View style={styles.subFilterRow}>
               {(
                 [
-                  { key: 'all', label: 'الكل' },
-                  { key: 'upcoming', label: 'القادمة والنشطة' },
-                  { key: 'completed', label: 'السابقة والمنتهية' },
+                  { key: 'all', label: tr('الكل') },
+                  { key: 'upcoming', label: tr('القادمة والنشطة') },
+                  { key: 'completed', label: tr('السابقة والمنتهية') },
                 ] as const
               ).map((f) => {
                 const isSelected = filter === f.key;
@@ -517,7 +512,7 @@ export default function MatchesListScreen(): React.JSX.Element {
           {isCurrentTabLoading ? (
             <View style={styles.stateCard}>
               <ActivityIndicator size="large" color="#101418" />
-              <Text style={styles.stateTitle}>جاري تحميل المباريات...</Text>
+              <Text style={styles.stateTitle}>{tr(tr('جاري تحميل المباريات...'))}</Text>
             </View>
           ) : activeList.length === 0 ? (
             /* Empty State */
@@ -527,23 +522,23 @@ export default function MatchesListScreen(): React.JSX.Element {
               </View>
               <Text style={styles.stateTitle}>
                 {activeTab === 'my_matches'
-                  ? 'لا توجد مباريات مسجلة حالياً'
+                  ? tr('لا توجد مباريات مسجلة حالياً')
                   : activeTab === 'open_feed'
-                    ? 'لا توجد تحديات مفتوحة من فرق أخرى حالياً'
-                    : 'لا توجد تحديات واردة لفريقك حالياً'}
+                    ? tr('لا توجد تحديات مفتوحة من فرق أخرى حالياً')
+                    : tr('لا توجد تحديات واردة لفريقك حالياً')}
               </Text>
               <Text style={styles.stateSubtitle}>
                 {activeTab === 'my_matches'
-                  ? 'أنشئ طلب مباراة ودية أو تحدَّ فريقاً آخر لبدء المنافسة.'
-                  : 'يمكنك نشر طلب مباراة جديد ليظهر للفرق الأخرى في منطقتك.'}
+                  ? tr('أنشئ طلب مباراة ودية أو تحدَّ فريقاً آخر لبدء المنافسة.')
+                  : tr('يمكنك نشر طلب مباراة جديد ليظهر للفرق الأخرى في منطقتك.')}
               </Text>
               <TouchableOpacity
                 style={styles.emptyActionBtn}
                 onPress={() => router.push('/(manager)/matches/create' as never)}
                 activeOpacity={0.88}
               >
-                <Plus size={20} color="#FFFFFF" strokeWidth={3} />
-                <Text style={styles.emptyActionBtnText}>إنشاء مباراة / تحدي جديد</Text>
+                <Plus size={20} color="#101418" strokeWidth={3} />
+                <Text style={styles.emptyActionBtnText}>{tr(tr('إنشاء مباراة / تحدي جديد'))}</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -573,6 +568,7 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
+  hero: { marginHorizontal: -16, marginTop: -14, marginBottom: 12 },
   scrollContent: {
     paddingHorizontal: 16,
     paddingTop: 14,
@@ -581,19 +577,15 @@ const styles = StyleSheet.create({
   createHeaderBtn: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#101418',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 16,
-    elevation: 3,
-    shadowColor: '#101418',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 5,
+    backgroundColor: '#A8FF24',
+    minHeight: 48,
+    borderRadius: 999,
+    marginBottom: 14,
   },
   createHeaderBtnText: {
-    color: '#FFFFFF',
+    color: '#101418',
     fontSize: 14,
     fontWeight: '900',
   },
@@ -626,7 +618,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   modeTabTextActive: {
-    color: '#FFFFFF',
+    color: '#101418',
     fontWeight: '900',
   },
   subFilterRow: {
@@ -842,14 +834,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#101418',
+    backgroundColor: '#A8FF24',
     paddingVertical: 12,
     borderRadius: 14,
   },
   acceptChallengeBtnText: {
     fontSize: 15,
     fontWeight: '900',
-    color: '#FFFFFF',
+    color: '#101418',
   },
   challengeRespondRow: {
     flexDirection: 'row',
@@ -883,14 +875,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#101418',
+    backgroundColor: '#A8FF24',
     paddingVertical: 11,
     borderRadius: 14,
   },
   acceptDirectBtnText: {
     fontSize: 15,
     fontWeight: '900',
-    color: '#FFFFFF',
+    color: '#101418',
   },
   stateCard: {
     backgroundColor: '#FFFFFF',
@@ -930,7 +922,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#101418',
+    backgroundColor: '#A8FF24',
     paddingHorizontal: 20,
     paddingVertical: 13,
     borderRadius: 16,
@@ -939,6 +931,6 @@ const styles = StyleSheet.create({
   emptyActionBtnText: {
     fontSize: 16,
     fontWeight: '900',
-    color: '#FFFFFF',
+    color: '#101418',
   },
 });

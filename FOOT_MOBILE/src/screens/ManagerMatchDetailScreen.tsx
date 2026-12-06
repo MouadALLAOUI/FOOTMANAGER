@@ -15,6 +15,7 @@ import {
 
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Button } from '@/components/ui/Button';
 import * as Linking from 'expo-linking';
 import {
   AlertTriangle,
@@ -57,24 +58,25 @@ import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { ManagerPageTitle } from '@/components/ui/ManagerFloatingHeader';
 import { useToast } from '@/components/ui/Toast';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 function getStatusBanner(status?: string | null): { label: string; bg: string; fg: string } {
   switch (status) {
     case 'live':
     case 'in_progress':
-      return { label: 'مباشر الآن', bg: '#FEE2E2', fg: '#DC2626' };
+      return { label: tr('مباشر الآن'), bg: '#FEE2E2', fg: '#DC2626' };
     case 'accepted':
     case 'matched':
-      return { label: 'مباراة مؤكدة', bg: '#DCFCE7', fg: '#101418' };
+      return { label: tr('مباراة مؤكدة'), bg: '#DCFCE7', fg: '#101418' };
     case 'open':
-      return { label: 'تنتظر الخصم', bg: '#FEF3C7', fg: '#D97706' };
+      return { label: tr('تنتظر الخصم'), bg: '#FEF3C7', fg: '#D97706' };
     case 'completed':
-      return { label: 'مباراة منتهية', bg: '#EAF7FF', fg: '#0284C7' };
+      return { label: tr('مباراة منتهية'), bg: '#EAF7FF', fg: '#0284C7' };
     case 'cancelled':
     case 'declined':
-      return { label: 'ملغاة', bg: '#F1F5F9', fg: '#64748B' };
+      return { label: tr('ملغاة'), bg: '#F1F5F9', fg: '#64748B' };
     default:
-      return { label: status ?? 'مباراة', bg: '#F1F5F9', fg: '#475569' };
+      return { label: status ?? tr('مباراة'), bg: '#F1F5F9', fg: '#475569' };
   }
 }
 
@@ -121,7 +123,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
   const [confirmScoreOpen, setConfirmScoreOpen] = useState(false);
   const [disputeScoreOpen, setDisputeScoreOpen] = useState(false);
   const [cancelModalOpen, setCancelModalOpen] = useState(false);
-  const [cancelReason, setCancelReason] = useState('تعذر الحضور لظروف طارئة');
+  const [cancelReason, setCancelReason] = useState(tr('تعذر الحضور لظروف طارئة'));
   const [hostScoreInput, setHostScoreInput] = useState('');
   const [oppScoreInput, setOppScoreInput] = useState('');
 
@@ -157,9 +159,9 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
     if (!match) return;
     const tokenOrId = match.invitation_token || match.id;
     const url = `https://ajn9essro.com/challenge/${tokenOrId}`;
-    const hostName = match.host_team?.name ?? 'فريقنا';
-    const venueName = match.stadium?.name ?? match.custom_terrain_name ?? 'ملعب كرة القدم';
-    const message = `⚽🔥 تحدي مباراة ودية من فريق "${hostName}" على منصة أجي نقصرو!\n🏟️ الملعب: ${venueName}\nاقبل التحدي من هنا:\n${url}`;
+    const hostName = match.host_team?.name ?? tr('فريقنا');
+    const venueName = match.stadium?.name ?? match.custom_terrain_name ?? tr('ملعب كرة القدم');
+    const message = tr('⚽🔥 تحدي مباراة ودية من فريق "{0}" على منصة أجي نقصرو!\n🏟️ الملعب: {1}\nاقبل التحدي من هنا:\n{2}', [hostName, venueName, url]);
 
     const waUrl = `whatsapp://send?text=${encodeURIComponent(message)}`;
     const canOpenWa = await Linking.canOpenURL(waUrl).catch(() => false);
@@ -174,10 +176,10 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
     if (!match) return;
     try {
       const res = await acceptMatchMutation.mutateAsync({ id: match.id });
-      toast.show(res.message || 'تم قبول التحدي وتأكيد المباراة!', 'success');
+      toast.show(res.message || tr('تم قبول التحدي وتأكيد المباراة!'), 'success');
       await refetch();
     } catch (err) {
-      Alert.alert('تنبيه', getApiErrorMessage(err));
+      Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
     }
   };
 
@@ -185,10 +187,10 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
     if (!match) return;
     try {
       const res = await respondChallengeMutation.mutateAsync({ id: match.id, action });
-      toast.show(res.message || 'تم تحديث حالة التحدي', 'success');
+      toast.show(res.message || tr('تم تحديث حالة التحدي'), 'success');
       await refetch();
     } catch (err) {
-      Alert.alert('تنبيه', getApiErrorMessage(err));
+      Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
     }
   };
 
@@ -199,11 +201,11 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
         matchId: match.id,
         proposalId,
       });
-      toast.show(res.message || 'تم تأكيد الفريق المنافس بنجاح!', 'success');
+      toast.show(res.message || tr('تم تأكيد الفريق المنافس بنجاح!'), 'success');
       await refetch();
       await proposalsQuery.refetch();
     } catch (err) {
-      Alert.alert('تنبيه', getApiErrorMessage(err));
+      Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
     }
   };
 
@@ -213,20 +215,20 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
       if (match.status === 'open' && isHost) {
         const res = await deleteOpenMutation.mutateAsync(match.id);
         setCancelModalOpen(false);
-        toast.show(res.message || 'تم إلغاء طلب المباراة بنجاح', 'success');
+        toast.show(res.message || tr('تم إلغاء طلب المباراة بنجاح'), 'success');
         router.back();
       } else {
         const res = await cancelMatchMutation.mutateAsync({
           id: match.id,
-          reason: cancelReason.trim() || 'إلغاء بطلب من مسير الفريق',
+          reason: cancelReason.trim() || tr('إلغاء بطلب من مسير الفريق'),
         });
         setCancelModalOpen(false);
-        toast.show(res.message || 'تم إلغاء المباراة بنجاح', 'success');
+        toast.show(res.message || tr('تم إلغاء المباراة بنجاح'), 'success');
         await refetch();
       }
     } catch (err) {
       setCancelModalOpen(false);
-      Alert.alert('تنبيه', getApiErrorMessage(err));
+      Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
     }
   };
 
@@ -235,11 +237,11 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
       { applicationId, action },
       {
         onSuccess: (res) => {
-          toast.show(res.message || (action === 'accept' ? 'تم قبول اللاعب' : 'تم رفض الطلب'), 'success');
+          toast.show(res.message || (action === 'accept' ? tr('تم قبول اللاعب') : tr('تم رفض الطلب')), 'success');
           void applicantsQuery.refetch();
         },
         onError: (err) => {
-          Alert.alert('تنبيه', getApiErrorMessage(err));
+          Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
         },
       },
     );
@@ -250,12 +252,12 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
     startMutation.mutate(match.id, {
       onSuccess: (res) => {
         setStartOpen(false);
-        toast.show(res.message || 'بدأت المباراة بنجاح!', 'success');
+        toast.show(res.message || tr('بدأت المباراة بنجاح!'), 'success');
         void refetch();
       },
       onError: (err) => {
         setStartOpen(false);
-        Alert.alert('تنبيه', getApiErrorMessage(err));
+        Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
       },
     });
   };
@@ -271,11 +273,11 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
       {
         onSuccess: (res) => {
           setScoreModalOpen(false);
-          toast.show(res.message || 'تم إرسال النتيجة بنجاح', 'success');
+          toast.show(res.message || tr('تم إرسال النتيجة بنجاح'), 'success');
           void refetch();
         },
         onError: (err) => {
-          Alert.alert('تنبيه', getApiErrorMessage(err));
+          Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
         },
       },
     );
@@ -286,12 +288,12 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
     confirmScoreMutation.mutate(match.id, {
       onSuccess: (res) => {
         setConfirmScoreOpen(false);
-        toast.show(res.message || 'تم تأكيد النتيجة بنجاح', 'success');
+        toast.show(res.message || tr('تم تأكيد النتيجة بنجاح'), 'success');
         void refetch();
       },
       onError: (err) => {
         setConfirmScoreOpen(false);
-        Alert.alert('تنبيه', getApiErrorMessage(err));
+        Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
       },
     });
   };
@@ -301,12 +303,12 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
     disputeScoreMutation.mutate(match.id, {
       onSuccess: (res) => {
         setDisputeScoreOpen(false);
-        toast.show(res.message || 'تم تسجيل الاعتراض على النتيجة', 'info');
+        toast.show(res.message || tr('تم تسجيل الاعتراض على النتيجة'), 'info');
         void refetch();
       },
       onError: (err) => {
         setDisputeScoreOpen(false);
-        Alert.alert('تنبيه', getApiErrorMessage(err));
+        Alert.alert(tr('تنبيه'), getApiErrorMessage(err));
       },
     });
   };
@@ -318,7 +320,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
         month: 'long',
         year: 'numeric',
       })
-    : 'غير محدد';
+    : tr('غير محدد');
 
   const formattedTime = match?.match_datetime
     ? new Date(match.match_datetime).toLocaleTimeString('ar-MA', {
@@ -327,17 +329,17 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
       })
     : '--:--';
 
-  const hostName = match?.host_team?.name ?? 'الفريق المنظم';
+  const hostName = match?.host_team?.name ?? tr('الفريق المنظم');
   const awayName =
     match?.opponent_team?.name ??
     match?.guest_team_name ??
     match?.target_team?.name ??
-    'بانتظار الخصم';
+    tr('بانتظار الخصم');
   const hostLogo = resolveImageUrl(match?.host_team?.logo_url);
   const awayLogo = resolveImageUrl(
     match?.opponent_team?.logo_url ?? match?.target_team?.logo_url,
   );
-  const venue = match?.stadium?.name ?? match?.custom_terrain_name ?? 'ملعب محلي';
+  const venue = match?.stadium?.name ?? match?.custom_terrain_name ?? tr('ملعب محلي');
   const city = match?.stadium?.city ?? match?.host_team?.city ?? '';
   const statusInfo = getStatusBanner(status);
 
@@ -350,25 +352,25 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
           showsVerticalScrollIndicator={false}
         >
           <ManagerPageTitle
-            title="تفاصيل المباراة"
-            subtitle="إدارة المواجهة، النتيجة، وطلبات اللاعبين"
+            title={tr('تفاصيل المباراة')}
+            subtitle={tr('إدارة المواجهة، النتيجة، وطلبات اللاعبين')}
             icon={<Trophy size={20} color="#101418" />}
           />
 
           {isLoading ? (
             <View style={styles.stateCard}>
               <ActivityIndicator size="large" color="#101418" />
-              <Text style={styles.stateTitle}>جاري تحميل تفاصيل المباراة...</Text>
+              <Text style={styles.stateTitle}>{tr(tr('جاري تحميل تفاصيل المباراة...'))}</Text>
             </View>
           ) : isError || !match ? (
             <View style={styles.stateCard}>
               <AlertTriangle size={36} color="#DC2626" />
-              <Text style={styles.stateTitle}>تعذر تحميل المباراة</Text>
+              <Text style={styles.stateTitle}>{tr(tr('تعذر تحميل المباراة'))}</Text>
               <Text style={styles.stateSubtitle}>
-                {error ? getApiErrorMessage(error) : 'يرجى التحقق من الاتصال والمحاولة مجدداً.'}
+                {error ? getApiErrorMessage(error) : tr('يرجى التحقق من الاتصال والمحاولة مجدداً.')}
               </Text>
               <TouchableOpacity style={styles.retryBtn} onPress={() => void refetch()}>
-                <Text style={styles.retryBtnText}>إعادة المحاولة</Text>
+                <Text style={styles.retryBtnText}>{tr(tr('إعادة المحاولة'))}</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -403,7 +405,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                     <Text style={styles.teamNameText} numberOfLines={2}>
                       {hostName}
                     </Text>
-                    <Text style={styles.teamRoleText}>الفريق المنظم</Text>
+                    <Text style={styles.teamRoleText}>{tr(tr('الفريق المنظم'))}</Text>
                   </View>
 
                   {/* Score or VS */}
@@ -421,7 +423,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                     )}
                     {scoreStatus === 'pending_confirmation' && (
                       <View style={styles.pendingScorePill}>
-                        <Text style={styles.pendingScorePillText}>بانتظار تأكيد النتيجة</Text>
+                        <Text style={styles.pendingScorePillText}>{tr(tr('بانتظار تأكيد النتيجة'))}</Text>
                       </View>
                     )}
                   </View>
@@ -446,7 +448,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                     <Text style={styles.teamNameText} numberOfLines={2}>
                       {awayName}
                     </Text>
-                    <Text style={styles.teamRoleText}>الفريق المنافس</Text>
+                    <Text style={styles.teamRoleText}>{tr(tr('الفريق المنافس'))}</Text>
                   </View>
                 </View>
 
@@ -461,7 +463,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                           disabled={respondChallengeMutation.isPending}
                         >
                           <X size={18} color="#DC2626" />
-                          <Text style={styles.declineChallengeBtnText}>رفض التحدي</Text>
+                          <Text style={styles.declineChallengeBtnText}>{tr(tr('رفض التحدي'))}</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                           style={styles.acceptChallengeBtn}
@@ -469,7 +471,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                           disabled={respondChallengeMutation.isPending}
                         >
                           <Check size={18} color="#FFFFFF" />
-                          <Text style={styles.acceptChallengeBtnText}>قبول التحدي المباشر</Text>
+                          <Text style={styles.acceptChallengeBtnText}>{tr(tr('قبول التحدي المباشر'))}</Text>
                         </TouchableOpacity>
                       </View>
                     ) : (
@@ -479,7 +481,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                         disabled={acceptMatchMutation.isPending}
                       >
                         <Flame size={20} color="#FFFFFF" />
-                        <Text style={styles.acceptChallengeBtnText}>قبول التحدي ومواجهة الفريق</Text>
+                        <Text style={styles.acceptChallengeBtnText}>{tr(tr('قبول التحدي ومواجهة الفريق'))}</Text>
                       </TouchableOpacity>
                     )}
                   </View>
@@ -495,18 +497,35 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                     >
                       <MessageCircle size={18} color="#FFFFFF" />
                       <Text style={styles.whatsAppShareBtnText}>
-                        مشاركة رابط التحدي عبر WhatsApp
+                        {tr('مشاركة رابط التحدي عبر WhatsApp')}
                       </Text>
                       <Share2 size={16} color="#FFFFFF" />
                     </TouchableOpacity>
                   </View>
                 )}
+
+                {/* Smart Invitation Center: call players from the city to this match */}
+                {status === 'open' && isHost && match ? (
+                  <View style={styles.inviteRow}>
+                    <Button
+                      title={tr('دعوة لاعبين')}
+                      onPress={() => router.push({ pathname: '/(manager)/invitations/new', params: { matchId: String(match.id) } } as never)}
+                      style={styles.inviteBtn}
+                    />
+                    <Button
+                      title={tr('متابعة الدعوات')}
+                      variant="outline"
+                      onPress={() => router.push({ pathname: '/(manager)/invitations/match/[id]', params: { id: String(match.id) } } as never)}
+                      style={styles.inviteBtn}
+                    />
+                  </View>
+                ) : null}
               </View>
 
               {/* ─── B. Match Information Section ─── */}
               <View style={styles.sectionCard}>
                 <View style={styles.sectionBanner}>
-                  <Text style={styles.sectionBannerTitle}>معلومات المباراة</Text>
+                  <Text style={styles.sectionBannerTitle}>{tr(tr('معلومات المباراة'))}</Text>
                   <Info size={20} color="#101418" />
                 </View>
 
@@ -514,7 +533,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                   <View style={styles.infoRow}>
                     <View style={styles.infoLabelWrap}>
                       <MapPin size={18} color="#101418" />
-                      <Text style={styles.infoLabelText}>الملعب</Text>
+                      <Text style={styles.infoLabelText}>{tr(tr('الملعب'))}</Text>
                     </View>
                     <Text style={styles.infoValueText}>
                       {[venue, city].filter(Boolean).join(' • ')}
@@ -526,7 +545,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                   <View style={styles.infoRow}>
                     <View style={styles.infoLabelWrap}>
                       <Calendar size={18} color="#101418" />
-                      <Text style={styles.infoLabelText}>التاريخ</Text>
+                      <Text style={styles.infoLabelText}>{tr(tr('التاريخ'))}</Text>
                     </View>
                     <Text style={styles.infoValueText}>{formattedDate}</Text>
                   </View>
@@ -536,7 +555,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                   <View style={styles.infoRow}>
                     <View style={styles.infoLabelWrap}>
                       <Clock size={18} color="#101418" />
-                      <Text style={styles.infoLabelText}>التوقيت</Text>
+                      <Text style={styles.infoLabelText}>{tr(tr('التوقيت'))}</Text>
                     </View>
                     <Text style={styles.infoValueText}>{formattedTime}</Text>
                   </View>
@@ -545,7 +564,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                     <>
                       <View style={styles.infoDivider} />
                       <View style={styles.notesBox}>
-                        <Text style={styles.notesLabel}>ملاحظات المنظم:</Text>
+                        <Text style={styles.notesLabel}>{tr(tr('ملاحظات المنظم:'))}</Text>
                         <Text style={styles.notesText}>{match.notes}</Text>
                       </View>
                     </>
@@ -558,7 +577,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                 <View style={styles.sectionCard}>
                   <View style={[styles.sectionBanner, { backgroundColor: '#EA580C' }]}>
                     <Text style={styles.sectionBannerTitle}>
-                      طلبات الفرق لمواجهتك ({pendingProposals.length})
+                      {tr('طلبات الفرق لمواجهتك ({0})', [pendingProposals.length])}
                     </Text>
                     <Flame size={20} color="#FFFFFF" />
                   </View>
@@ -567,8 +586,8 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                     {pendingProposals.map((prop) => {
                       const teamTitle =
                         prop.type === 'registered'
-                          ? prop.team?.name ?? 'فريق مسجل'
-                          : `${prop.guest_team_name ?? 'فريق ضيف'} (ضيف)`;
+                          ? prop.team?.name ?? tr('فريق مسجل')
+                          : tr('{0} (ضيف)', [prop.guest_team_name ?? 'فريق ضيف']);
                       const contactPhone =
                         prop.type === 'registered'
                           ? prop.team?.manager?.phone
@@ -594,7 +613,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                           >
                             <Check size={16} color="#FFFFFF" />
                             <Text style={styles.confirmProposalBtnText}>
-                              اعتماد هذا الفريق كمنافس
+                              {tr('اعتماد هذا الفريق كمنافس')}
                             </Text>
                           </TouchableOpacity>
                         </View>
@@ -608,7 +627,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
               {(canStart || isLiveOrFinished || status === 'open' || status === 'accepted') && (
                 <View style={styles.sectionCard}>
                   <View style={styles.sectionBanner}>
-                    <Text style={styles.sectionBannerTitle}>إدارة حالة المباراة والنتيجة</Text>
+                    <Text style={styles.sectionBannerTitle}>{tr(tr('إدارة حالة المباراة والنتيجة'))}</Text>
                     <Trophy size={20} color="#101418" />
                   </View>
 
@@ -620,7 +639,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                         activeOpacity={0.88}
                       >
                         <Trophy size={20} color="#FFFFFF" />
-                        <Text style={styles.startMatchBtnText}>بدء المباراة الآن (مباشر)</Text>
+                        <Text style={styles.startMatchBtnText}>{tr(tr('بدء المباراة الآن (مباشر)'))}</Text>
                       </TouchableOpacity>
                     )}
 
@@ -629,7 +648,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                         {scoreStatus === 'pending_confirmation' ? (
                           <View style={styles.pendingConfirmBox}>
                             <Text style={styles.pendingConfirmText}>
-                              النتيجة المسجلة ({match.host_score ?? 0} - {match.opponent_score ?? 0}) بانتظار التأكيد النهائي.
+                              {tr('النتيجة المسجلة ({0} - {1}) بانتظار التأكيد النهائي.', [match.host_score ?? 0, match.opponent_score ?? 0])}
                             </Text>
                             <View style={styles.confirmDisputeRow}>
                               <TouchableOpacity
@@ -638,7 +657,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                                 disabled={isFinished}
                               >
                                 <X size={16} color="#DC2626" />
-                                <Text style={styles.disputeBtnText}>اعتراض</Text>
+                                <Text style={styles.disputeBtnText}>{tr(tr('اعتراض'))}</Text>
                               </TouchableOpacity>
 
                               <TouchableOpacity
@@ -646,7 +665,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                                 onPress={() => setConfirmScoreOpen(true)}
                               >
                                 <Check size={16} color="#101418" />
-                                <Text style={styles.confirmScoreBtnText}>تأكيد النتيجة</Text>
+                                <Text style={styles.confirmScoreBtnText}>{tr(tr('تأكيد النتيجة'))}</Text>
                               </TouchableOpacity>
                             </View>
                           </View>
@@ -660,7 +679,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                             activeOpacity={0.88}
                           >
                             <Swords size={18} color="#FFFFFF" />
-                            <Text style={styles.submitScoreBtnText}>تسجيل / تحديث نتيجة المباراة</Text>
+                            <Text style={styles.submitScoreBtnText}>{tr(tr('تسجيل / تحديث نتيجة المباراة'))}</Text>
                           </TouchableOpacity>
                         ) : null}
                       </View>
@@ -675,7 +694,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                       >
                         <Trash2 size={16} color="#DC2626" />
                         <Text style={styles.cancelMatchBtnText}>
-                          {status === 'open' ? 'حذف / إلغاء طلب المباراة' : 'إلغاء المباراة المؤكدة'}
+                          {status === 'open' ? tr('حذف / إلغاء طلب المباراة') : tr('إلغاء المباراة المؤكدة')}
                         </Text>
                       </TouchableOpacity>
                     )}
@@ -687,7 +706,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
               <View style={styles.sectionCard}>
                 <View style={styles.sectionBanner}>
                   <Text style={styles.sectionBannerTitle}>
-                    طلبات انضمام اللاعبين ({pendingApplicants.length})
+                    {tr('طلبات انضمام اللاعبين ({0})', [pendingApplicants.length])}
                   </Text>
                   <Users size={20} color="#101418" />
                 </View>
@@ -695,7 +714,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                 <View style={styles.sectionBody}>
                   {pendingApplicants.length === 0 ? (
                     <Text style={styles.emptySectionText}>
-                      لا توجد طلبات انضمام معلقة من لاعبين حالياً.
+                      {tr('لا توجد طلبات انضمام معلقة من لاعبين حالياً.')}
                     </Text>
                   ) : (
                     pendingApplicants.map((app) => (
@@ -714,16 +733,16 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                             disabled={respondAppMutation.isPending}
                           >
                             <Check size={16} color="#FFFFFF" />
-                            <Text style={styles.appAcceptBtnText}>قبول</Text>
+                            <Text style={styles.appAcceptBtnText}>{tr(tr('قبول'))}</Text>
                           </TouchableOpacity>
                         </View>
 
                         <View style={styles.applicantInfo}>
                           <Text style={styles.applicantName}>
-                            {app.player?.name ?? 'لاعب متقدم'}
+                            {app.player?.name ?? tr('لاعب متقدم')}
                           </Text>
                           {app.position ? (
-                            <Text style={styles.applicantPosition}>المركز: {app.position}</Text>
+                            <Text style={styles.applicantPosition}>{tr('المركز: {0}', [app.position])}</Text>
                           ) : null}
                         </View>
                       </View>
@@ -733,14 +752,14 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                   {joinedPlayers.length > 0 && (
                     <View style={styles.joinedRosterBox}>
                       <Text style={styles.joinedRosterTitle}>
-                        اللاعبون المقبولون في المباراة ({joinedPlayers.length}):
+                        {tr('اللاعبون المقبولون في المباراة ({0}):', [joinedPlayers.length])}
                       </Text>
                       {joinedPlayers.map((p) => (
                         <View key={p.id} style={styles.joinedPlayerRow}>
-                          <Text style={styles.joinedPlayerPos}>{p.position || 'لاعب'}</Text>
+                          <Text style={styles.joinedPlayerPos}>{p.position || tr('لاعب')}</Text>
                           <View style={styles.joinedPlayerRight}>
                             <Text style={styles.joinedPlayerName}>
-                              {p.player?.name ?? 'لاعب'}
+                              {p.player?.name ?? tr('لاعب')}
                             </Text>
                             <UserCheck size={16} color="#101418" />
                           </View>
@@ -768,7 +787,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                 <TouchableOpacity onPress={() => setScoreModalOpen(false)}>
                   <X size={22} color="#64748B" />
                 </TouchableOpacity>
-                <Text style={styles.modalTitle}>تسجيل نتيجة المباراة</Text>
+                <Text style={styles.modalTitle}>{tr(tr('تسجيل نتيجة المباراة'))}</Text>
               </View>
 
               <View style={styles.scoreInputsRow}>
@@ -808,7 +827,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                 onPress={handleSubmitScore}
                 disabled={submitScoreMutation.isPending}
               >
-                <Text style={styles.modalPrimaryBtnText}>حفظ وإرسال النتيجة</Text>
+                <Text style={styles.modalPrimaryBtnText}>{tr(tr('حفظ وإرسال النتيجة'))}</Text>
               </TouchableOpacity>
             </Pressable>
           </Pressable>
@@ -827,17 +846,17 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                 <TouchableOpacity onPress={() => setCancelModalOpen(false)}>
                   <X size={22} color="#64748B" />
                 </TouchableOpacity>
-                <Text style={styles.modalTitle}>تأكيد إلغاء المباراة</Text>
+                <Text style={styles.modalTitle}>{tr(tr('تأكيد إلغاء المباراة'))}</Text>
               </View>
 
               {status !== 'open' && (
                 <>
-                  <Text style={styles.cancelPromptText}>يرجى تحديد سبب الإلغاء لإشعار الفريق الآخر:</Text>
+                  <Text style={styles.cancelPromptText}>{tr(tr('يرجى تحديد سبب الإلغاء لإشعار الفريق الآخر:'))}</Text>
                   <TextInput
                     style={styles.cancelReasonInput}
                     value={cancelReason}
                     onChangeText={setCancelReason}
-                    placeholder="سبب الإلغاء..."
+                    placeholder={tr('سبب الإلغاء...')}
                     textAlign="right"
                   />
                 </>
@@ -848,7 +867,7 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
                 onPress={() => void handleCancelOrDeleteMatch()}
                 disabled={deleteOpenMutation.isPending || cancelMatchMutation.isPending}
               >
-                <Text style={styles.modalPrimaryBtnText}>تأكيد الإلغاء</Text>
+                <Text style={styles.modalPrimaryBtnText}>{tr(tr('تأكيد الإلغاء'))}</Text>
               </TouchableOpacity>
             </Pressable>
           </Pressable>
@@ -856,10 +875,10 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
 
         <ConfirmationDialog
           visible={startOpen}
-          title="بدء المباراة؟"
-          description="سيتم تحويل حالة المباراة إلى مباشرة الآن."
-          confirmLabel="بدء المباراة"
-          cancelLabel="تراجع"
+          title={tr('بدء المباراة؟')}
+          description={tr('سيتم تحويل حالة المباراة إلى مباشرة الآن.')}
+          confirmLabel={tr('بدء المباراة')}
+          cancelLabel={tr('تراجع')}
           loading={startMutation.isPending}
           onConfirm={handleStart}
           onCancel={() => setStartOpen(false)}
@@ -867,10 +886,10 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
 
         <ConfirmationDialog
           visible={confirmScoreOpen}
-          title="تأكيد النتيجة النهائية؟"
-          description="تأكيدك يعتمد نتيجة المباراة رسمياً في ترتيب الفرق."
-          confirmLabel="تأكيد النتيجة"
-          cancelLabel="تراجع"
+          title={tr('تأكيد النتيجة النهائية؟')}
+          description={tr('تأكيدك يعتمد نتيجة المباراة رسمياً في ترتيب الفرق.')}
+          confirmLabel={tr('تأكيد النتيجة')}
+          cancelLabel={tr('تراجع')}
           loading={confirmScoreMutation.isPending}
           onConfirm={handleConfirmScore}
           onCancel={() => setConfirmScoreOpen(false)}
@@ -878,11 +897,11 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
 
         <ConfirmationDialog
           visible={disputeScoreOpen}
-          title="الاعتراض على النتيجة؟"
-          description="سيتم إرجاع النتيجة للمراجعة وإشعار الفريق المنظم."
+          title={tr('الاعتراض على النتيجة؟')}
+          description={tr('سيتم إرجاع النتيجة للمراجعة وإشعار الفريق المنظم.')}
           destructive
-          confirmLabel="تسجيل اعتراض"
-          cancelLabel="تراجع"
+          confirmLabel={tr('تسجيل اعتراض')}
+          cancelLabel={tr('تراجع')}
           loading={disputeScoreMutation.isPending}
           onConfirm={handleDisputeScore}
           onCancel={() => setDisputeScoreOpen(false)}
@@ -893,6 +912,8 @@ export default function ManagerMatchDetailScreen(): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
+  inviteRow: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  inviteBtn: { flex: 1 },
   screenBg: {
     backgroundColor: '#F2F4F5',
     flex: 1,

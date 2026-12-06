@@ -5,8 +5,10 @@ import { MapPin, Star } from '@/components/icons';
 
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
+import { ThemedArt } from '@/components/art/variants';
 import { useTheme } from '@/theme/ThemeProvider';
 import { resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 // Only fields the API returns. Anything missing is left out, never filled with a default.
 export interface StadiumData {
@@ -74,11 +76,7 @@ export function StadiumCard({ stadium, onPress, compact = false }: StadiumCardPr
       accessibilityLabel={stadium.name}
     >
       <View style={[styles.imageWrap, compact ? styles.imageWrapCompact : null, { backgroundColor: colors.bgMuted }]}>
-        <Image
-          source={cover ? { uri: cover } : require('../../../assets/stadium-thumbnail-default.png')}
-          style={styles.image}
-          resizeMode="cover"
-        />
+        {cover ? <Image source={{ uri: cover }} style={styles.image} resizeMode="cover" /> : <ThemedArt scene="noPhotoPitch" width="100%" height="100%" />}
         {typeLabel ? (
           <View style={[styles.typeBadge, { backgroundColor: colors.surface }]}>
             <Text style={[styles.typeBadgeText, { color: colors.text }]}>{typeLabel}</Text>
@@ -126,11 +124,11 @@ export function StadiumCard({ stadium, onPress, compact = false }: StadiumCardPr
                   </View>
                 ) : null}
                 {stadium.pricePerHour != null ? (
-                  <Text style={[styles.price, { color: colors.text }]}>{stadium.pricePerHour} DH / ساعة</Text>
+                  <Text style={[styles.price, { color: colors.text }]}>{tr('{0} DH / ساعة', [stadium.pricePerHour])}</Text>
                 ) : null}
               </View>
               <View style={[styles.cta, { backgroundColor: colors.primary }]}>
-                <Text style={styles.ctaText}>عرض الأوقات</Text>
+                <Text style={styles.ctaText}>{tr(tr('عرض الأوقات'))}</Text>
               </View>
             </View>
           </>

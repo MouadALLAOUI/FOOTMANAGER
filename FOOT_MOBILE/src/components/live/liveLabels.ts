@@ -1,4 +1,5 @@
 import type { LiveMatch } from '@/api/liveMatches';
+import { tr } from '@/i18n/tr';
 
 // Labels for the backend's enum values. Unknown values fall back to a neutral word, never the raw value.
 const STATUS_LABELS: Record<string, string> = {
@@ -36,11 +37,11 @@ const EVENT_LABELS: Record<string, string> = {
 };
 
 export function periodLabel(status: string | null | undefined): string {
-  return (status && STATUS_LABELS[status]) || 'مباشر';
+  return (status && STATUS_LABELS[status]) || tr('مباشر');
 }
 
 export function eventLabel(type: string | null | undefined): string {
-  return (type && EVENT_LABELS[type]) || 'حدث';
+  return (type && EVENT_LABELS[type]) || tr('حدث');
 }
 
 // Minute with added time, e.g. "45+2'". Empty when the feed has no minute yet.

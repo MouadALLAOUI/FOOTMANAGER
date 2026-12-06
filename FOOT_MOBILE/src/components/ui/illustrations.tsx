@@ -11,6 +11,7 @@ import Svg, {
 } from 'react-native-svg';
 
 import { palette } from '@/theme/colors';
+import { tr } from '@/i18n/tr';
 
 interface IllustrationProps {
   width?: number;
@@ -310,7 +311,7 @@ export function BrandLogoMark({
         />
       </G>
 
-      {/* Arabic Script: "أجي نقصروا" */}
+      {/* Arabic Script: tr('أجي نقصروا') */}
       <Path
         d="M35 52 Q40 45 46 54 T58 52 M62 48 L62 60 M75 52 Q85 46 95 56 T115 50 M120 48 L120 62 M130 52 Q140 46 148 54"
         stroke={textColor}

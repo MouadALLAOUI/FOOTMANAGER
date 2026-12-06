@@ -18,6 +18,7 @@ import { DebugLogsModal } from '@/components/debug/DebugLogsModal';
 import { useI18n } from '@/i18n/I18nProvider';
 import { palette } from '@/theme/colors';
 import { radius, sizes, spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 export function ModeSwitchFAB(): React.JSX.Element | null {
   const pathname = usePathname();
@@ -127,7 +128,7 @@ export function ModeSwitchFAB(): React.JSX.Element | null {
           onPress={handlePress}
           accessibilityRole="button"
           accessibilityLabel={label}
-          accessibilityHint="اضغط للتنقل، اضغط مطولاً لفتح سجل الأخطاء"
+          accessibilityHint={tr('اضغط للتنقل، اضغط مطولاً لفتح سجل الأخطاء')}
           style={({ pressed }) => [
             styles.fabButton,
             {

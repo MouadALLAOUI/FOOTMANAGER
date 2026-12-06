@@ -34,6 +34,7 @@ import { getApiErrorMessage } from '@/api/errors';
 import { resolveImageUrl } from '@/utils/image';
 import { useAuth } from '@/auth/useAuth';
 import { post } from '@/api/client';
+import { tr } from '@/i18n/tr';
 
 export default function ChallengeDetailScreen(): React.JSX.Element {
   const router = useRouter();
@@ -56,12 +57,12 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
   const acceptMatchMutation = useAcceptMatchRequest();
   const applyInvitationMutation = useApplyTeamToInvitation();
 
-  const challengerTeamName = match?.host_team?.name || 'فريق التحدي';
-  const opponentTeamName = confirmedOpponent || match?.opponent_team?.name || 'فريقك';
-  const stadiumName = match?.stadium?.name || match?.custom_terrain_name || 'ملعب كرة القدم';
+  const challengerTeamName = match?.host_team?.name || tr('فريق التحدي');
+  const opponentTeamName = confirmedOpponent || match?.opponent_team?.name || tr('فريقك');
+  const stadiumName = match?.stadium?.name || match?.custom_terrain_name || tr('ملعب كرة القدم');
   const locationText =
     [match?.stadium?.city, match?.stadium?.type].filter(Boolean).join(' - ') ||
-    'المكان غير محدد';
+    tr('المكان غير محدد');
   const matchDate = match?.match_datetime
     ? new Date(match.match_datetime).toLocaleDateString('ar-MA', {
         weekday: 'long',
@@ -69,7 +70,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
         month: 'long',
         year: 'numeric',
       })
-    : 'التاريخ غير محدد';
+    : tr('التاريخ غير محدد');
   const matchTime = match?.match_datetime
     ? new Date(match.match_datetime).toLocaleTimeString('ar-MA', {
         hour: '2-digit',
@@ -86,14 +87,14 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
     }
 
     if (!match?.id) {
-      Alert.alert('تنبيه', 'هذا التحدي لم يعد متاحاً');
+      Alert.alert(tr('تنبيه'), tr('هذا التحدي لم يعد متاحاً'));
       return;
     }
 
     setIsSubmitting(true);
     try {
       await acceptMatchMutation.mutateAsync({ id: match.id });
-      setConfirmedOpponent((user?.team?.name as string) || user?.name || 'فريقك');
+      setConfirmedOpponent((user?.team?.name as string) || user?.name || tr('فريقك'));
       setAccepted(true);
       void refetch();
     } catch (primaryErr) {
@@ -101,16 +102,16 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
       if (match.invitation_token) {
         try {
           await applyInvitationMutation.mutateAsync({ token: match.invitation_token });
-          setConfirmedOpponent((user?.team?.name as string) || user?.name || 'فريقك');
+          setConfirmedOpponent((user?.team?.name as string) || user?.name || tr('فريقك'));
           setAccepted(true);
           void refetch();
           return;
         } catch (fallbackErr) {
-          Alert.alert('تنبيه', getApiErrorMessage(fallbackErr));
+          Alert.alert(tr('تنبيه'), getApiErrorMessage(fallbackErr));
           return;
         }
       }
-      Alert.alert('تنبيه', getApiErrorMessage(primaryErr));
+      Alert.alert(tr('تنبيه'), getApiErrorMessage(primaryErr));
     } finally {
       setIsSubmitting(false);
     }
@@ -118,20 +119,20 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
 
   const handleGuestSubmit = async () => {
     if (!guestTeamName.trim()) {
-      setFormError('يرجى إدخال اسم فريقك');
+      setFormError(tr('يرجى إدخال اسم فريقك'));
       return;
     }
     if (!guestContactName.trim()) {
-      setFormError('يرجى إدخال اسمك أو اسم المسؤول');
+      setFormError(tr('يرجى إدخال اسمك أو اسم المسؤول'));
       return;
     }
     if (!guestPhone.trim() || guestPhone.trim().length < 8) {
-      setFormError('يرجى إدخال رقم هاتف صحيح للتواصل');
+      setFormError(tr('يرجى إدخال رقم هاتف صحيح للتواصل'));
       return;
     }
 
     if (!match?.invitation_token) {
-      setFormError('هذا التحدي لا يقبل طلبات الزوار. سجل الدخول للقبول.');
+      setFormError(tr('هذا التحدي لا يقبل طلبات الزوار. سجل الدخول للقبول.'));
       return;
     }
 
@@ -171,7 +172,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
   if (!match && !accepted) {
     return (
       <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
-        {isLoading ? <ActivityIndicator color="#00875A" /> : <Text>هذا التحدي غير متاح</Text>}
+        {isLoading ? <ActivityIndicator color="#00875A" /> : <Text>{tr(tr('هذا التحدي غير متاح'))}</Text>}
       </View>
     );
   }
@@ -202,7 +203,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
               <View style={styles.challengerContent}>
                 <Text style={styles.challengerName}>{challengerTeamName}</Text>
                 <Text style={styles.challengerSubtitle}>
-                  تحداك في مباراة على ملعبك
+                  {tr('تحداك في مباراة على ملعبك')}
                 </Text>
               </View>
             </View>
@@ -233,7 +234,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
                   </View>
 
                   <View style={styles.infoRow}>
-                    <Text style={styles.infoRowText}>مباراة تحدي</Text>
+                    <Text style={styles.infoRowText}>{tr(tr('مباراة تحدي'))}</Text>
                     <Trophy size={13} color="#00875A" />
                   </View>
                 </View>
@@ -252,7 +253,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
               ) : (
                 <>
                   <Flame size={20} color="#FFFFFF" />
-                  <Text style={styles.acceptButtonText}>قبول التحدي</Text>
+                  <Text style={styles.acceptButtonText}>{tr(tr('قبول التحدي'))}</Text>
                 </>
               )}
             </TouchableOpacity>
@@ -260,7 +261,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
             {/* Notice Footer */}
             <View style={styles.rulesNoticeRow}>
               <Text style={styles.rulesNoticeText}>
-                أول فريق يقبل التحدي يصبح الخصم
+                {tr('أول فريق يقبل التحدي يصبح الخصم')}
               </Text>
               <ShieldCheck size={16} color="#00875A" />
             </View>
@@ -272,8 +273,8 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
               <View style={styles.successCheckCircle}>
                 <Check size={32} color="#FFFFFF" strokeWidth={3.5} />
               </View>
-              <Text style={styles.acceptedTitle}>تم قبول التحدي</Text>
-              <Text style={styles.acceptedSubtitle}>تم تأكيد المباراة بنجاح</Text>
+              <Text style={styles.acceptedTitle}>{tr(tr('تم قبول التحدي'))}</Text>
+              <Text style={styles.acceptedSubtitle}>{tr(tr('تم تأكيد المباراة بنجاح'))}</Text>
             </View>
 
             {/* VS Matchup Card */}
@@ -293,7 +294,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
                     </View>
                   )}
                   <Text style={styles.vsTeamName}>{challengerTeamName}</Text>
-                  <Text style={styles.vsTeamRole}>الفريق المنافس</Text>
+                  <Text style={styles.vsTeamRole}>{tr(tr('الفريق المنافس'))}</Text>
                 </View>
 
                 {/* VS Badge */}
@@ -315,7 +316,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
                     </View>
                   )}
                   <Text style={styles.vsTeamName}>{opponentTeamName}</Text>
-                  <Text style={styles.vsTeamRole}>فريقك</Text>
+                  <Text style={styles.vsTeamRole}>{tr(tr('فريقك'))}</Text>
                 </View>
               </View>
 
@@ -335,7 +336,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
                 </View>
 
                 <View style={styles.matchChip}>
-                  <Text style={styles.matchChipText}>مباراة تحدي</Text>
+                  <Text style={styles.matchChipText}>{tr(tr('مباراة تحدي'))}</Text>
                   <Trophy size={13} color="#00875A" />
                 </View>
               </View>
@@ -348,7 +349,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
               activeOpacity={0.88}
             >
               <Calendar size={18} color="#00875A" />
-              <Text style={styles.myMatchesBtnText}>الذهاب إلى مبارياتي</Text>
+              <Text style={styles.myMatchesBtnText}>{tr(tr('الذهاب إلى مبارياتي'))}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -378,14 +379,14 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
               >
                 <X size={20} color="#64748B" />
               </TouchableOpacity>
-              <Text style={styles.modalHeaderTitle}>قبول التحدي كضيف</Text>
+              <Text style={styles.modalHeaderTitle}>{tr(tr('قبول التحدي كضيف'))}</Text>
             </View>
 
             {/* Quick Auth Banner */}
             <View style={styles.loginOfferCard}>
               <View style={styles.loginOfferTexts}>
-                <Text style={styles.loginOfferTitle}>عندك حساب مسيّر فريق؟</Text>
-                <Text style={styles.loginOfferSubtitle}>سجل دخول باش يتقبل التحدي باسم فريقك الرسمي</Text>
+                <Text style={styles.loginOfferTitle}>{tr(tr('عندك حساب مسيّر فريق؟'))}</Text>
+                <Text style={styles.loginOfferSubtitle}>{tr(tr('سجل دخول باش يتقبل التحدي باسم فريقك الرسمي'))}</Text>
               </View>
               <TouchableOpacity
                 style={styles.loginOfferBtn}
@@ -395,13 +396,13 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
                 }}
               >
                 <LogIn size={14} color="#FFFFFF" />
-                <Text style={styles.loginOfferBtnText}>دخول</Text>
+                <Text style={styles.loginOfferBtnText}>{tr(tr('دخول'))}</Text>
               </TouchableOpacity>
             </View>
 
             <View style={styles.orDividerRow}>
               <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>أو دخل معلوماتك كضيف</Text>
+              <Text style={styles.dividerText}>{tr(tr('أو دخل معلوماتك كضيف'))}</Text>
               <View style={styles.dividerLine} />
             </View>
 
@@ -413,10 +414,10 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
 
             {/* Inputs */}
             <View style={styles.formField}>
-              <Text style={styles.fieldLabel}>اسم فريقك *</Text>
+              <Text style={styles.fieldLabel}>{tr(tr('اسم فريقك *'))}</Text>
               <TextInput
                 style={styles.fieldInput}
-                placeholder="مثال: شباب تنغير"
+                placeholder={tr('مثال: شباب تنغير')}
                 placeholderTextColor="#94A3B8"
                 value={guestTeamName}
                 onChangeText={setGuestTeamName}
@@ -425,10 +426,10 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
             </View>
 
             <View style={styles.formField}>
-              <Text style={styles.fieldLabel}>اسمك أو اسم المسؤول *</Text>
+              <Text style={styles.fieldLabel}>{tr(tr('اسمك أو اسم المسؤول *'))}</Text>
               <TextInput
                 style={styles.fieldInput}
-                placeholder="مثال: يوسف العلوي"
+                placeholder={tr('مثال: يوسف العلوي')}
                 placeholderTextColor="#94A3B8"
                 value={guestContactName}
                 onChangeText={setGuestContactName}
@@ -437,7 +438,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
             </View>
 
             <View style={styles.formField}>
-              <Text style={styles.fieldLabel}>رقم الهاتف للتواصل *</Text>
+              <Text style={styles.fieldLabel}>{tr(tr('رقم الهاتف للتواصل *'))}</Text>
               <TextInput
                 style={styles.fieldInput}
                 placeholder="06XXXXXXXX"
@@ -450,10 +451,10 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
             </View>
 
             <View style={styles.formField}>
-              <Text style={styles.fieldLabel}>ملاحظات (اختياري)</Text>
+              <Text style={styles.fieldLabel}>{tr(tr('ملاحظات (اختياري)'))}</Text>
               <TextInput
                 style={[styles.fieldInput, { height: 60, textAlignVertical: 'top' }]}
-                placeholder="أي تفاصيل أخرى حول فريقكم أو توقيت الحضور"
+                placeholder={tr('أي تفاصيل أخرى حول فريقكم أو توقيت الحضور')}
                 placeholderTextColor="#94A3B8"
                 value={guestNotes}
                 onChangeText={setGuestNotes}
@@ -474,7 +475,7 @@ export default function ChallengeDetailScreen(): React.JSX.Element {
               ) : (
                 <>
                   <Flame size={18} color="#FFFFFF" />
-                  <Text style={styles.submitGuestBtnText}>تأكيد وإرسال التحدي</Text>
+                  <Text style={styles.submitGuestBtnText}>{tr(tr('تأكيد وإرسال التحدي'))}</Text>
                 </>
               )}
             </TouchableOpacity>
@@ -517,7 +518,7 @@ const styles = StyleSheet.create({
     padding: 14,
     borderWidth: 1,
     borderColor: '#E2E8F0',
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     marginBottom: 14,
@@ -561,7 +562,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   matchCardInner: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
@@ -582,7 +583,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   infoRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },
@@ -607,7 +608,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   rulesNoticeRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
@@ -709,7 +710,7 @@ const styles = StyleSheet.create({
     color: '#00875A',
   },
   matchChipsGrid: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     marginTop: 14,
@@ -719,7 +720,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   matchChip: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
     backgroundColor: '#F8FAFC',
@@ -739,7 +740,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: '#00875A',
     paddingVertical: 14,
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,

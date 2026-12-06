@@ -22,6 +22,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { sendLocalTestNotification } from '@/services/notifications/push-notifications';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, sizes } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 // Corner radius for dashboard cards and tiles (spec: 12px).
 const CARD_RADIUS = 12;
@@ -45,7 +46,7 @@ export default function AdminHome(): React.JSX.Element {
     try {
       const res = await sendLocalTestNotification(
         'FootMANAGER Test Notification',
-        'تذكير تجريبي من لوحة المشرف: تم حجز ملعب Oasis اليوم الساعة 18:00',
+        tr('تذكير تجريبي من لوحة المشرف: تم حجز ملعب Oasis اليوم الساعة 18:00'),
       );
 
       if (res.success) {
@@ -67,7 +68,7 @@ export default function AdminHome(): React.JSX.Element {
 
   const greeting = user?.name
     ? locale === 'ar'
-      ? `مرحباً المدير ${user.name}`
+      ? tr('مرحباً المدير {0}', [user.name])
       : `Welcome Admin ${user.name}`
     : t('admin.welcome', 'لوحة تحكم المشرف');
 
@@ -170,16 +171,16 @@ export default function AdminHome(): React.JSX.Element {
             </View>
             <View style={styles.panelTitleWrap}>
               <Text style={[styles.panelTitle, { color: colors.text }]}>
-                سجل أخطاء وعمليات التطبيق (Logs & Bugs)
+                {tr('سجل أخطاء وعمليات التطبيق (Logs & Bugs)')}
               </Text>
               <Text style={[styles.panelSubtitle, { color: colors.textMuted }]}>
-                معاينة جميع أخطاء التطبيق وطلبات الـ API لحظياً وتصديرها للتحليل
+                {tr('معاينة جميع أخطاء التطبيق وطلبات الـ API لحظياً وتصديرها للتحليل')}
               </Text>
             </View>
           </View>
 
           <Button
-            title="عرض سجل الأخطاء (Inspect Logs & Bugs)"
+            title={tr('عرض سجل الأخطاء (Inspect Logs & Bugs)')}
             variant="secondary"
             onPress={() => setShowLogsModal(true)}
             size="lg"

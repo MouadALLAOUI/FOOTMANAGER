@@ -14,19 +14,14 @@ interface TeamLogoProps {
 export function TeamLogo({ logoUrl, size = 36 }: TeamLogoProps): React.JSX.Element {
   const { colors } = useTheme();
   const uri = resolveImageUrl(logoUrl);
-  const box = { width: size, height: size, borderRadius: size * 0.3 };
+  const box = { width: size, height: size };
 
   if (uri) {
-    return <Image source={{ uri }} style={[box, { backgroundColor: colors.surface }]} resizeMode="cover" />;
+    return <Image source={{ uri }} style={box} resizeMode="contain" />;
   }
   return (
-    <View
-      style={[
-        box,
-        { backgroundColor: colors.bgMuted, alignItems: 'center', justifyContent: 'center' },
-      ]}
-    >
-      <Shield size={size * 0.5} color={colors.textSubtle} />
+    <View style={box}>
+      <Shield size={size} color={colors.textSubtle} />
     </View>
   );
 }

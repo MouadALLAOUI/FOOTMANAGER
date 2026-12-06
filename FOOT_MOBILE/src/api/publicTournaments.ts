@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { get } from '@/api/client';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { del, get, post } from '@/api/client';
 
 export interface PublicTournamentItem {
   id: number;
@@ -380,6 +380,12 @@ export interface TeamSquadMember {
   avatar_url?: string | null;
 }
 
+export interface TeamPageMatchTeam {
+  id: number;
+  name: string;
+  logo_url?: string | null;
+}
+
 export interface TeamPageData {
   team: {
     id: number;
@@ -389,7 +395,25 @@ export interface TeamPageData {
     city?: string | null;
     category?: string | null;
     manager?: string | null;
+    description?: string | null;
+    primary_stadium?: { id: number; name: string; city?: string | null } | null;
+    captain?: { id: number; name: string; number?: number | null; position?: string | null } | null;
   };
+  is_following?: boolean;
+  is_favorite?: boolean;
+  upcoming_matches?: {
+    id: number;
+    started_at?: string | null;
+    home_team?: TeamPageMatchTeam;
+    away_team?: TeamPageMatchTeam;
+    stadium?: { id: number; name: string; city?: string | null } | null;
+  }[];
+  announcements?: {
+    id: number;
+    title?: string | null;
+    message?: string | null;
+    published_at?: string | null;
+  }[];
   stats?: {
     points?: number;
     matches_played?: number;
@@ -407,8 +431,8 @@ export interface TeamPageData {
     away_score?: number | null;
     started_at?: string | null;
     ended_at?: string | null;
-    homeTeam?: { id: number; name: string; logo_path?: string | null };
-    awayTeam?: { id: number; name: string; logo_path?: string | null };
+    home_team?: TeamPageMatchTeam;
+    away_team?: TeamPageMatchTeam;
   }>;
 }
 
@@ -424,6 +448,18 @@ export function useTeamPage(teamId: number | string | undefined) {
     queryFn: () => getTeamPage(teamId!),
     enabled: Boolean(teamId),
     staleTime: 5 * 60 * 1000,
+  });
+}
+
+// Follow a team (signed-in users only). The team page refetches so is_following stays in step.
+export function useToggleTeamFollow(teamId: number | string | undefined) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (follow: boolean) =>
+      follow
+        ? post('/v1/follow', { target_type: 'team', target_id: Number(teamId) })
+        : del(`/v1/follow/team/${teamId}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['public', 'team-page', String(teamId)] }),
   });
 }
 

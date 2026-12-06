@@ -3,11 +3,12 @@ import { fontFamily } from '@/theme/fonts';
 import React from 'react';
 import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Calendar, Check, Clock, MinusCircle } from '@/components/icons';
+import { tr } from '@/i18n/tr';
 
 export interface DayOption {
   id: string;
-  label: string; // e.g. "اليوم" or "غداً" or "السبت"
-  dateFormatted: string; // e.g. "12 شتنبر" or "10 سبتمبر"
+  label: string; // e.g. tr('اليوم') or tr('غداً') or tr('السبت')
+  dateFormatted: string; // e.g. tr('12 شتنبر') or tr('10 سبتمبر')
   fullDate: string; // e.g. "2026-09-12"
 }
 
@@ -35,8 +36,8 @@ export function DaySlotPicker({
   slots,
   selectedSlotId,
   onSelectSlot,
-  titleDayStep = 'اختر النهار',
-  titleSlotStep = 'اختر الساعة',
+  titleDayStep = tr('اختر النهار'),
+  titleSlotStep = tr('اختر الساعة'),
 }: DaySlotPickerProps): React.JSX.Element {
   return (
     <View style={styles.container}>
@@ -118,7 +119,7 @@ export function DaySlotPicker({
                 <View style={styles.slotStatusRow}>
                   {isBooked ? (
                     <View style={styles.bookedBadge}>
-                      <Text style={styles.bookedBadgeText}>محجوز</Text>
+                      <Text style={styles.bookedBadgeText}>{tr(tr('محجوز'))}</Text>
                       <MinusCircle size={12} color="#DC2626" />
                     </View>
                   ) : isSelected ? (
@@ -127,7 +128,7 @@ export function DaySlotPicker({
                     </View>
                   ) : (
                     <View style={styles.availableBadge}>
-                      <Text style={styles.availableBadgeText}>متاح</Text>
+                      <Text style={styles.availableBadgeText}>{tr(tr('متاح'))}</Text>
                       <View style={styles.availableDot} />
                     </View>
                   )}
@@ -139,7 +140,7 @@ export function DaySlotPicker({
       ) : (
         <View style={styles.emptySlotsWrap}>
           <Clock size={28} color="#94A3B8" />
-          <Text style={styles.emptySlotsText}>لا توجد أوقات متاحة في هذا اليوم</Text>
+          <Text style={styles.emptySlotsText}>{tr(tr('لا توجد أوقات متاحة في هذا اليوم'))}</Text>
         </View>
       )}
     </View>
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
     marginVertical: 12,
   },
   sectionHeader: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     marginBottom: 10,
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   daysScroll: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     paddingHorizontal: 16,
     gap: 10,
   },
@@ -226,7 +227,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   slotsGrid: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 10,
     paddingHorizontal: 16,
@@ -268,7 +269,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   bookedBadge: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },
@@ -286,7 +287,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   availableBadge: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
   },

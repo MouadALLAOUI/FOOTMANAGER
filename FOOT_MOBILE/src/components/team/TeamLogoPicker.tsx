@@ -11,6 +11,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius } from '@/theme/spacing';
 import { compressSquareImage, resolveImageUrl } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 interface Props {
   logoUrl?: string | null;
@@ -36,7 +37,7 @@ export function TeamLogoPicker({ logoUrl, logoThumbnailUrl, name, size = 72, edi
     if (!editable || busy) return;
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      show(isRTL ? 'الإذن مطلوب للوصول إلى الصور' : 'Permission required', 'error');
+      show(isRTL ? tr('الإذن مطلوب للوصول إلى الصور') : 'Permission required', 'error');
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -59,16 +60,16 @@ export function TeamLogoPicker({ logoUrl, logoThumbnailUrl, name, size = 72, edi
       };
       uploadMutation.mutate(file, {
         onSuccess: () => {
-          show(isRTL ? 'تم تحديث شعار الفريق' : 'Team logo updated', 'success');
+          show(isRTL ? tr('تم تحديث شعار الفريق') : 'Team logo updated', 'success');
         },
         onError: (err) => {
           setPreviewUri(null);
-          show(getApiErrorMessage(err, isRTL ? 'تعذر رفع الشعار' : 'Could not upload logo'), 'error');
+          show(getApiErrorMessage(err, isRTL ? tr('تعذر رفع الشعار') : 'Could not upload logo'), 'error');
         },
       });
     } catch {
       setPreviewUri(null);
-      show(isRTL ? 'تعذر معالجة الصورة' : 'Could not process image', 'error');
+      show(isRTL ? tr('تعذر معالجة الصورة') : 'Could not process image', 'error');
     }
   };
 
@@ -77,7 +78,7 @@ export function TeamLogoPicker({ logoUrl, logoThumbnailUrl, name, size = 72, edi
       onPress={() => void pickLogo()}
       disabled={!editable || busy}
       accessibilityRole="button"
-      accessibilityLabel={isRTL ? 'تغيير شعار الفريق' : 'Change team logo'}
+      accessibilityLabel={isRTL ? tr('تغيير شعار الفريق') : 'Change team logo'}
       style={({ pressed }) => ({ opacity: pressed && editable ? 0.85 : 1 })}
     >
       <View style={[styles.wrap, { width: size, height: size, borderRadius: size / 2, backgroundColor: colors.bgMuted, borderColor: colors.border }]}>

@@ -17,6 +17,7 @@ import {
 } from '@/components/icons';
 import { LogoPlaceholder } from './LogoPlaceholder';
 import { useTheme } from '@/theme/ThemeProvider';
+import { tr } from '@/i18n/tr';
 
 interface AjiNqssroHeaderProps {
   showBack?: boolean;
@@ -68,7 +69,7 @@ export function AjiNqssroHeader({
             <TouchableOpacity
               onPress={handleBack}
               style={[styles.circleBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
-              accessibilityLabel="رجوع"
+              accessibilityLabel={tr('رجوع')}
               accessibilityRole="button"
             >
               <ArrowRight size={20} color={colors.charcoal} />
@@ -80,7 +81,7 @@ export function AjiNqssroHeader({
               style={[styles.circleBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
               onPress={() => setIsMenuOpen(true)}
               accessibilityRole="button"
-              accessibilityLabel="القائمة"
+              accessibilityLabel={tr('القائمة')}
             >
               <Menu size={20} color={colors.charcoal} />
             </TouchableOpacity>
@@ -122,7 +123,7 @@ export function AjiNqssroHeader({
                 onPress={() => setIsMenuOpen(false)}
                 style={[styles.closeBtn, { backgroundColor: colors.bgMuted }]}
                 accessibilityRole="button"
-                accessibilityLabel="إغلاق"
+                accessibilityLabel={tr('إغلاق')}
               >
                 <X size={20} color={colors.text} />
               </TouchableOpacity>
@@ -137,7 +138,7 @@ export function AjiNqssroHeader({
               >
                 <ChevronLeft size={18} color={colors.textSubtle} />
                 <View style={styles.menuItemLabelWrap}>
-                  <Text style={[styles.menuItemText, { color: colors.text }]}>الرئيسية</Text>
+                  <Text style={[styles.menuItemText, { color: colors.text }]}>{tr(tr('الرئيسية'))}</Text>
                   <View style={[styles.menuIconCircle, { backgroundColor: 'rgba(168, 255, 36, 0.15)' }]}>
                     <Home size={18} color={colors.charcoal} />
                   </View>
@@ -150,7 +151,7 @@ export function AjiNqssroHeader({
               >
                 <ChevronLeft size={18} color={colors.textSubtle} />
                 <View style={styles.menuItemLabelWrap}>
-                  <Text style={[styles.menuItemText, { color: colors.text }]}>الملاعب</Text>
+                  <Text style={[styles.menuItemText, { color: colors.text }]}>{tr(tr('الملاعب'))}</Text>
                   <View style={[styles.menuIconCircle, { backgroundColor: '#E0F2FE' }]}>
                     <MapPin size={18} color="#0284C7" />
                   </View>
@@ -163,7 +164,7 @@ export function AjiNqssroHeader({
               >
                 <ChevronLeft size={18} color={colors.textSubtle} />
                 <View style={styles.menuItemLabelWrap}>
-                  <Text style={[styles.menuItemText, { color: colors.text }]}>التحديات</Text>
+                  <Text style={[styles.menuItemText, { color: colors.text }]}>{tr(tr('التحديات'))}</Text>
                   <View style={[styles.menuIconCircle, { backgroundColor: '#FFEDD5' }]}>
                     <Flame size={18} color="#EA580C" />
                   </View>
@@ -176,7 +177,7 @@ export function AjiNqssroHeader({
               >
                 <ChevronLeft size={18} color={colors.textSubtle} />
                 <View style={styles.menuItemLabelWrap}>
-                  <Text style={[styles.menuItemText, { color: colors.text }]}>البطولات</Text>
+                  <Text style={[styles.menuItemText, { color: colors.text }]}>{tr(tr('البطولات'))}</Text>
                   <View style={[styles.menuIconCircle, { backgroundColor: '#FEF3C7' }]}>
                     <Trophy size={18} color="#D97706" />
                   </View>
@@ -189,7 +190,7 @@ export function AjiNqssroHeader({
               >
                 <ChevronLeft size={18} color={colors.textSubtle} />
                 <View style={styles.menuItemLabelWrap}>
-                  <Text style={[styles.menuItemText, { color: colors.text }]}>حجز موعد</Text>
+                  <Text style={[styles.menuItemText, { color: colors.text }]}>{tr(tr('حجز موعد'))}</Text>
                   <View style={[styles.menuIconCircle, { backgroundColor: 'rgba(168, 255, 36, 0.15)' }]}>
                     <Calendar size={18} color={colors.charcoal} />
                   </View>
@@ -204,7 +205,7 @@ export function AjiNqssroHeader({
               >
                 <ChevronLeft size={18} color={colors.textSubtle} />
                 <View style={styles.menuItemLabelWrap}>
-                  <Text style={[styles.menuItemText, { color: colors.text }]}>حسابي</Text>
+                  <Text style={[styles.menuItemText, { color: colors.text }]}>{tr(tr('حسابي'))}</Text>
                   <View style={[styles.menuIconCircle, { backgroundColor: colors.bgMuted }]}>
                     <User size={18} color={colors.textMuted} />
                   </View>
@@ -218,13 +219,13 @@ export function AjiNqssroHeader({
                 style={[styles.drawerLoginBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}
                 onPress={() => navigateTo('/(auth)')}
               >
-                <Text style={[styles.drawerLoginText, { color: colors.text }]}>تسجيل الدخول</Text>
+                <Text style={[styles.drawerLoginText, { color: colors.text }]}>{tr(tr('تسجيل الدخول'))}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.drawerRegisterBtn, { backgroundColor: colors.primary }]}
                 onPress={() => navigateTo('/(auth)/register')}
               >
-                <Text style={[styles.drawerRegisterText, { color: colors.charcoal }]}>حساب جديد</Text>
+                <Text style={[styles.drawerRegisterText, { color: colors.charcoal }]}>{tr(tr('حساب جديد'))}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -271,7 +272,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   titleRow: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },

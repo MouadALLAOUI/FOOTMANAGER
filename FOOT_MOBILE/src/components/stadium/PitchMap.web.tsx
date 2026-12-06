@@ -5,6 +5,7 @@ import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { StadiumData } from '@/components/stadium/StadiumCard';
+import { tr } from '@/i18n/tr';
 
 interface PitchMapProps {
   pitches: StadiumData[];
@@ -17,7 +18,7 @@ export function PitchMap(_props: PitchMapProps): React.JSX.Element {
   return (
     <View style={[styles.empty, { backgroundColor: colors.bgMuted }]}>
       <Text style={[styles.emptyText, { color: colors.textMuted }]}>
-        الخريطة متاحة في تطبيق الهاتف فقط
+        {tr('الخريطة متاحة في تطبيق الهاتف فقط')}
       </Text>
     </View>
   );

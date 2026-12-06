@@ -8,6 +8,7 @@ import { CairoText as Text } from '@/components/ui/CairoText';
 import { fontFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { StadiumData } from '@/components/stadium/StadiumCard';
+import { tr } from '@/i18n/tr';
 
 interface PitchMapProps {
   pitches: StadiumData[];
@@ -39,7 +40,7 @@ export function PitchMap({ pitches, coordinates }: PitchMapProps): React.JSX.Ele
     return (
       <View style={[styles.empty, { backgroundColor: colors.bgMuted }]}>
         <Text style={[styles.emptyText, { color: colors.textMuted }]}>
-          لا تتوفر مواقع على الخريطة لهذه الملاعب
+          {tr('لا تتوفر مواقع على الخريطة لهذه الملاعب')}
         </Text>
       </View>
     );
@@ -71,7 +72,7 @@ export function PitchMap({ pitches, coordinates }: PitchMapProps): React.JSX.Ele
         <Pressable
           onPress={() => router.push(`/(public)/stadiums/${selected.id}` as never)}
           accessibilityRole="button"
-          accessibilityLabel={`عرض ${selected.name}`}
+          accessibilityLabel={tr('عرض {0}', [selected.name])}
           style={[styles.preview, { backgroundColor: colors.surface, borderColor: colors.border }]}
         >
           <View style={styles.previewText}>
@@ -80,7 +81,7 @@ export function PitchMap({ pitches, coordinates }: PitchMapProps): React.JSX.Ele
             </Text>
             {selected.pricePerHour != null ? (
               <Text style={[styles.previewMeta, { color: colors.textMuted }]}>
-                {selected.pricePerHour} DH / ساعة
+                {tr('{0} DH / ساعة', [selected.pricePerHour])}
               </Text>
             ) : null}
           </View>

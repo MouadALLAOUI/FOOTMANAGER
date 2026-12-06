@@ -6,6 +6,7 @@ import { persistentStorage } from '@/services/storage/persistent-storage';
 import type { SupportedLocale } from '@/types';
 import { formatDate as canonicalFormatDate, formatNumber as canonicalFormatNumber, formatRelativeTime as canonicalFormatRelativeTime } from '@/utils/format';
 
+import { setActiveLocale } from './tr';
 import ar from './locales/ar.json';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
@@ -18,10 +19,11 @@ const dictionaries: Record<SupportedLocale, Record<string, string>> = {
   fr,
 };
 
+const AVAILABLE: SupportedLocale[] = ['ar', 'en', 'fr'];
+
 function getStoredLocale(): SupportedLocale | null {
   const raw = persistentStorage.getString(STORAGE_KEYS.locale);
-  if (raw === 'ar' || raw === 'en' || raw === 'fr') return raw;
-  return null;
+  return AVAILABLE.find((locale) => locale === raw) ?? null;
 }
 
 function applyRTL(locale: SupportedLocale): void {
@@ -101,6 +103,9 @@ export function I18nProvider({ children }: { children: ReactNode }): React.JSX.E
     [locale],
   );
 
+  // Set before the children render; the keyed View below remounts them so every label is re-read.
+  setActiveLocale(locale);
+
   const value = useMemo<I18nContextValue>(
     () => ({
       locale,
@@ -118,7 +123,7 @@ export function I18nProvider({ children }: { children: ReactNode }): React.JSX.E
   return (
     <I18nContext.Provider value={value}>
       {/* Web takes direction from <html dir> (applyRTL); the style prop is native only. */}
-      <View style={Platform.OS === 'web' ? { flex: 1 } : { flex: 1, direction: value.direction }}>{children}</View>
+      <View key={locale} style={Platform.OS === 'web' ? { flex: 1 } : { flex: 1, direction: value.direction }}>{children}</View>
     </I18nContext.Provider>
   );
 }

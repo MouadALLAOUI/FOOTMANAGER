@@ -6,6 +6,7 @@ import { useAuth } from '@/auth/AuthProvider';
 import { CairoText as Text } from '@/components/ui/CairoText';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { fontFamily } from '@/theme/fonts';
+import { tr } from '@/i18n/tr';
 
 const MASCOT = require('../../assets/brand/aji-mascot.jpg');
 // The mascot artwork has a white background, so the launch screen is white in every theme.
@@ -43,7 +44,7 @@ export function SessionRestoreGate({ children }: { children: ReactNode }): React
         <StatusBar style="dark" />
         <Image source={MASCOT} style={styles.mascot} resizeMode="contain" accessibilityIgnoresInvertColors />
         <Wordmark size={36} color={INK} />
-        <Text style={styles.tagline}>الكرة تجمعنا</Text>
+        <Text style={styles.tagline}>{tr(tr('الكرة تجمعنا'))}</Text>
         <ActivityIndicator color={INK} />
       </Animated.View>
     </View>

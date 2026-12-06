@@ -79,6 +79,11 @@ export function getApiUrl(): string {
   return getAppConfig().apiUrl;
 }
 
+/** Public website origin, used to build the team registration link. Empty when not configured. */
+export function getWebUrl(): string {
+  return (process.env.EXPO_PUBLIC_WEB_URL ?? '').trim().replace(/\/+$/, '');
+}
+
 export function getSupportContact(): string {
   return getAppConfig().supportContact;
 }

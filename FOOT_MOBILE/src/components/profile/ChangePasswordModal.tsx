@@ -13,6 +13,7 @@ import { useToast } from '@/components/ui/Toast';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useI18n } from '@/i18n/I18nProvider';
 import { spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 interface Props {
   visible: boolean;
@@ -45,15 +46,15 @@ export function ChangePasswordModal({ visible, onClose }: Props): React.JSX.Elem
 
   const handleSave = async (): Promise<void> => {
     if (!current || !next || !confirm) {
-      show(isRTL ? 'جميع الحقول مطلوبة' : 'All fields are required', 'error');
+      show(isRTL ? tr('جميع الحقول مطلوبة') : 'All fields are required', 'error');
       return;
     }
     if (next.length < 8) {
-      show(isRTL ? 'كلمة المرور 8 أحرف على الأقل' : 'Password must be at least 8 characters', 'error');
+      show(isRTL ? tr('كلمة المرور 8 أحرف على الأقل') : 'Password must be at least 8 characters', 'error');
       return;
     }
     if (next !== confirm) {
-      show(isRTL ? 'تأكيد كلمة المرور غير متطابق' : 'Passwords do not match', 'error');
+      show(isRTL ? tr('تأكيد كلمة المرور غير متطابق') : 'Passwords do not match', 'error');
       return;
     }
     setLoading(true);
@@ -64,7 +65,7 @@ export function ChangePasswordModal({ visible, onClose }: Props): React.JSX.Elem
         password: next,
         password_confirmation: confirm,
       } as never);
-      show(isRTL ? 'تم تغيير كلمة المرور، يرجى تسجيل الدخول مجدداً' : 'Password changed, please sign in again', 'success');
+      show(isRTL ? tr('تم تغيير كلمة المرور، يرجى تسجيل الدخول مجدداً') : 'Password changed, please sign in again', 'success');
       reset();
       onClose();
       // Tokens revoked server-side — force logout
@@ -84,11 +85,11 @@ export function ChangePasswordModal({ visible, onClose }: Props): React.JSX.Elem
   };
 
   return (
-    <Modal visible={visible} onClose={handleClose} title={isRTL ? 'تغيير كلمة المرور' : 'Change Password'}>
+    <Modal visible={visible} onClose={handleClose} title={isRTL ? tr('تغيير كلمة المرور') : 'Change Password'}>
       <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.form}>
           <Input
-            label={isRTL ? 'كلمة المرور الحالية' : 'Current password'}
+            label={isRTL ? tr('كلمة المرور الحالية') : 'Current password'}
             value={current}
             onChangeText={setCurrent}
             secureTextEntry
@@ -96,16 +97,16 @@ export function ChangePasswordModal({ visible, onClose }: Props): React.JSX.Elem
             error={errors.current_password?.[0]}
           />
           <Input
-            label={isRTL ? 'كلمة المرور الجديدة' : 'New password'}
+            label={isRTL ? tr('كلمة المرور الجديدة') : 'New password'}
             value={next}
             onChangeText={setNext}
             secureTextEntry
             placeholder="••••••••"
-            hint={isRTL ? '8 أحرف على الأقل' : 'At least 8 characters'}
+            hint={isRTL ? tr('8 أحرف على الأقل') : 'At least 8 characters'}
             error={errors.password?.[0]}
           />
           <Input
-            label={isRTL ? 'تأكيد كلمة المرور' : 'Confirm password'}
+            label={isRTL ? tr('تأكيد كلمة المرور') : 'Confirm password'}
             value={confirm}
             onChangeText={setConfirm}
             secureTextEntry
@@ -114,13 +115,13 @@ export function ChangePasswordModal({ visible, onClose }: Props): React.JSX.Elem
           />
 
           <View style={styles.actions}>
-            <Button title={isRTL ? 'إلغاء' : 'Cancel'} variant="ghost" onPress={handleClose} disabled={loading} />
+            <Button title={isRTL ? tr('إلغاء') : 'Cancel'} variant="ghost" onPress={handleClose} disabled={loading} />
             <View style={styles.saveWrap}>
-              <Button title={isRTL ? 'تأكيد' : 'Confirm'} onPress={() => void handleSave()} loading={loading} disabled={loading} fullWidth />
+              <Button title={isRTL ? tr('تأكيد') : 'Confirm'} onPress={() => void handleSave()} loading={loading} disabled={loading} fullWidth />
             </View>
           </View>
           <Text style={[styles.hint, { color: colors.textMuted }]}>
-            {isRTL ? 'سيتم تسجيل خروجك بعد تغيير كلمة المرور.' : 'You will be signed out after changing password.'}
+            {isRTL ? tr('سيتم تسجيل خروجك بعد تغيير كلمة المرور.') : 'You will be signed out after changing password.'}
           </Text>
         </View>
       </ScrollView>

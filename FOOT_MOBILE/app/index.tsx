@@ -3,6 +3,7 @@ import { Redirect } from 'expo-router';
 
 import { useAuth } from '@/auth/AuthProvider';
 import { homeForRole } from '@/auth/homeForRole';
+import { devLoginEnabled } from '@/components/auth/DevQuickLogin';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { isOnboardingSeen } from '@/services/onboarding';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -39,6 +40,10 @@ export default function Index(): React.JSX.Element | null {
   // If authenticated with a valid role, take to role dashboard
   if (sessionState === 'authenticated' && role) {
     return <Redirect href={homeForRole(role)} />;
+  }
+
+  if (devLoginEnabled) {
+    return <Redirect href="/(auth)" />;
   }
 
   // First launch for a guest: show the intro slides once, then the landing page

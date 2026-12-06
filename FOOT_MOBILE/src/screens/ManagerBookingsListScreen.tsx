@@ -17,6 +17,8 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
+import { SignatureHero } from '@/components/ui/SignatureHero';
+import { tr } from '@/i18n/tr';
 
 const FILTERS: ManagerBookingFilter[] = ['upcoming', 'past', 'cancelled', 'all'];
 
@@ -134,6 +136,7 @@ export default function ManagerBookingsListScreen(): React.JSX.Element {
         renderItem={renderItem}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={styles.content}
+        ListHeaderComponent={<SignatureHero size="compact" title={tr('الحجوزات')} art="bookings" style={styles.hero} />}
         style={{ flex: 1 }}
         loading={false}
         error={isError ? error : null}
@@ -159,6 +162,7 @@ function MetaItem({ icon, text }: { icon: React.ReactNode; text: string }): Reac
 }
 
 const styles = StyleSheet.create({
+  hero: { marginHorizontal: -spacing.lg, marginTop: -spacing.lg, marginBottom: spacing.md },
   content: { padding: spacing.lg, paddingBottom: spacing['3xl'], gap: spacing.md },
   tabs: {
     flexDirection: 'row',

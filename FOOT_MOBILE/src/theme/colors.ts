@@ -1,3 +1,11 @@
+/** The only colours an illustration may use. */
+export const art = {
+  lime: '#A8FF24',
+  ink: '#101418',
+  paper: '#F0F2ED',
+  slate: '#68737C',
+} as const;
+
 export const palette = {
   // ── Approved Core Football Palette ──
   primaryLime: '#A8FF24',

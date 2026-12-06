@@ -2,6 +2,7 @@ import { Calendar, MapPin, Bell, Clock } from '@/components/icons';
 
 import { HomeShell } from '@/components/home/HomeShell';
 import type { QuickAction } from '@/components/home/QuickActions';
+import { tr } from '@/i18n/tr';
 
 const actions: QuickAction[] = [
   { key: 'bookings', labelKey: 'home.todayBookings', fallback: 'حجوزات اليوم', Icon: Calendar, href: '/(terrain)/bookings', primary: true },
@@ -11,5 +12,5 @@ const actions: QuickAction[] = [
 ];
 
 export default function TerrainHome(): React.JSX.Element {
-  return <HomeShell quickActions={actions} upcomingTitleKey="home.upcomingBookings" upcomingFallback="الحجوزات القادمة" />;
+  return <HomeShell quickActions={actions} upcomingTitleKey="home.upcomingBookings" upcomingFallback={tr('الحجوزات القادمة')} />;
 }

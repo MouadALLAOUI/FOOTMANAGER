@@ -10,6 +10,7 @@ import {
 import { getApiErrorMessage } from '@/api/errors';
 import { AppText } from '@/components/ui/AppText';
 import { Badge } from '@/components/ui/Badge';
+import { StadiumReviewCard } from '@/components/booking/StadiumReviewCard';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
@@ -225,6 +226,10 @@ export default function ManagerBookingDetailScreen(): React.JSX.Element {
             ) : null}
           </Card>
         )}
+
+        {booking.status === 'completed' && booking.terrain_id ? (
+          <StadiumReviewCard stadiumId={booking.terrain_id} bookingId={booking.id} />
+        ) : null}
 
         <Pressable onPress={() => router.back()} accessibilityRole="button">
           <AppText variant="caption" align="center" muted style={{ textDecorationLine: 'underline', paddingVertical: spacing.lg }}>

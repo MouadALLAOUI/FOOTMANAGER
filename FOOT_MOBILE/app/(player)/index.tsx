@@ -9,8 +9,7 @@ import { usePlayerBookings } from '@/api/bookings';
 import { useMyTeam } from '@/api/team';
 import { useAuth } from '@/auth/AuthProvider';
 import { roleLabel } from '@/auth/roles';
-import { AppText } from '@/components/ui/AppText';
-import { Avatar } from '@/components/ui/Avatar';
+import { SectionTitleBanner } from '@/components/home/SectionTitleBanner';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -19,6 +18,7 @@ import { TeamLogo } from '@/components/ui/TeamLogo';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/spacing';
+import { tr } from '@/i18n/tr';
 
 // Corner radius for dashboard cards and tiles (spec: 12px).
 const CARD_RADIUS = 12;
@@ -45,7 +45,7 @@ export default function PlayerHomeScreen(): React.JSX.Element {
   const team = teamData?.team;
   const greeting = user?.name
     ? locale === 'ar'
-      ? `مرحباً ${user.name}!`
+      ? tr('مرحباً {0}!', [user.name])
       : locale === 'fr'
         ? `Bonjour ${user.name} !`
         : `Hello ${user.name}!`
@@ -94,27 +94,16 @@ export default function PlayerHomeScreen(): React.JSX.Element {
           <RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor={colors.text} />
         }
       >
-        {/* Greeting with avatar */}
+        {/* Greeting */}
         <View style={styles.header}>
           <View style={styles.headerTextWrap}>
             <Text style={[styles.greetingTitle, { color: colors.text }]}>{greeting}</Text>
             <Text style={[styles.greetingSub, { color: colors.textMuted }]}>{subGreeting}</Text>
           </View>
-          <Pressable
-            onPress={() => router.push('/(player)/profile' as never)}
-            accessibilityRole="button"
-            accessibilityLabel={t('nav.profile', 'الملف الشخصي')}
-          >
-            <Avatar uri={user?.avatar_thumbnail_url ?? user?.avatar_url} name={user?.name} size="md" />
-          </Pressable>
         </View>
 
         {/* Next match or empty state */}
-        <View style={styles.sectionHeader}>
-          <AppText variant="h2" style={{ color: colors.text }}>
-            {t('home.upcomingMatches', 'المباراة القادمة')}
-          </AppText>
-        </View>
+        <SectionTitleBanner title={t('home.upcomingMatches', 'المباراة القادمة')} Icon={Calendar} />
 
         {bookingsData?.data && bookingsData.data.length > 0 ? (() => {
           const booking = bookingsData.data[0];
@@ -181,11 +170,7 @@ export default function PlayerHomeScreen(): React.JSX.Element {
         )}
 
         {/* Shortcuts: 2 x 2 grid */}
-        <View style={styles.sectionHeader}>
-          <AppText variant="h2" style={{ color: colors.text }}>
-            {t('home.quickActions', 'إجراءات سريعة')}
-          </AppText>
-        </View>
+        <SectionTitleBanner title={t('home.quickActions', 'إجراءات سريعة')} />
 
         <View style={styles.shortcutsGrid}>
           {shortcuts.map((item) => {

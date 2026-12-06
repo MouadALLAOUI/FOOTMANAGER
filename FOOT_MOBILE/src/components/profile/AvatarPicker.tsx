@@ -13,6 +13,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { useI18n } from '@/i18n/I18nProvider';
 import { Camera, Trash2 } from '@/components/icons';
 import { compressSquareImage } from '@/utils/image';
+import { tr } from '@/i18n/tr';
 
 interface Props {
   editable?: boolean;
@@ -32,7 +33,7 @@ export function AvatarPicker({ editable = true }: Props): React.JSX.Element {
     if (!editable) return;
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      show(isRTL ? 'الإذن مطلوب للوصول إلى الصور' : 'Permission required', 'error');
+      show(isRTL ? tr('الإذن مطلوب للوصول إلى الصور') : 'Permission required', 'error');
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -55,7 +56,7 @@ export function AvatarPicker({ editable = true }: Props): React.JSX.Element {
       setPreviewUri(uri);
       const res = await uploadAvatar({ uri, name, type });
       updateCachedUser(res.user);
-      show(isRTL ? 'تم تحديث الصورة' : 'Avatar updated', 'success');
+      show(isRTL ? tr('تم تحديث الصورة') : 'Avatar updated', 'success');
     } catch (e) {
       show(getUserMessage(e), 'error');
       setPreviewUri(null);
@@ -72,7 +73,7 @@ export function AvatarPicker({ editable = true }: Props): React.JSX.Element {
         const res = await removeAvatar();
         updateCachedUser(res.user);
         setPreviewUri(null);
-        show(isRTL ? 'تمت إزالة الصورة' : 'Avatar removed', 'success');
+        show(isRTL ? tr('تمت إزالة الصورة') : 'Avatar removed', 'success');
       } catch (e) {
         show(getUserMessage(e), 'error');
       } finally {
@@ -80,11 +81,11 @@ export function AvatarPicker({ editable = true }: Props): React.JSX.Element {
       }
     };
     Alert.alert(
-      isRTL ? 'إزالة الصورة' : 'Remove avatar',
-      isRTL ? 'هل أنت متأكد؟' : 'Are you sure?',
+      isRTL ? tr('إزالة الصورة') : 'Remove avatar',
+      isRTL ? tr('هل أنت متأكد؟') : 'Are you sure?',
       [
-        { text: isRTL ? 'إلغاء' : 'Cancel', style: 'cancel' },
-        { text: isRTL ? 'إزالة' : 'Remove', style: 'destructive', onPress: () => void doRemove() },
+        { text: isRTL ? tr('إلغاء') : 'Cancel', style: 'cancel' },
+        { text: isRTL ? tr('إزالة') : 'Remove', style: 'destructive', onPress: () => void doRemove() },
       ],
     );
   };
@@ -114,10 +115,10 @@ export function AvatarPicker({ editable = true }: Props): React.JSX.Element {
               { backgroundColor: colors.primary, opacity: pressed ? 0.85 : uploading ? 0.6 : 1 },
             ]}
             accessibilityRole="button"
-            accessibilityLabel={isRTL ? 'تغيير الصورة' : 'Change avatar'}
+            accessibilityLabel={isRTL ? tr('تغيير الصورة') : 'Change avatar'}
           >
             <Camera size={16} color={colors.textOnPrimary} />
-            <Text style={[styles.camText, { color: colors.textOnPrimary }]}>{isRTL ? 'تغيير' : 'Change'}</Text>
+            <Text style={[styles.camText, { color: colors.textOnPrimary }]}>{isRTL ? tr('تغيير') : 'Change'}</Text>
           </Pressable>
           {hasAvatar ? (
             <Pressable

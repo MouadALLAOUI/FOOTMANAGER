@@ -25,6 +25,8 @@ import { SlotClosureModal, type WeekDayOption } from '@/components/terrain/SlotC
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, sizes, spacing } from '@/theme/spacing';
+import { SignatureHero } from '@/components/ui/SignatureHero';
+import { tr } from '@/i18n/tr';
 
 function addDays(dateStr: string, delta: number): string {
   const d = new Date(`${dateStr}T00:00:00`);
@@ -207,6 +209,8 @@ export default function OwnerBookingsScreen(): React.JSX.Element {
     <Screen padded={false}>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <SignatureHero size="compact" title={tr('الحجوزات')} art="bookings" style={styles.hero} />
+
         {/* Terrain selector */}
         {terrains.length > 1 ? (
           <View style={styles.terrainRow}>
@@ -421,6 +425,7 @@ function LegendDot({ color, label }: { color: string; label: string }): React.JS
 }
 
 const styles = StyleSheet.create({
+  hero: { marginHorizontal: -spacing.lg, marginTop: -spacing.lg },
   content: { padding: spacing.lg, paddingBottom: spacing['4xl'], gap: spacing.md },
   skeletons: { gap: spacing.md },
   terrainRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },

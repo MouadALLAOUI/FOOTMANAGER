@@ -1,17 +1,14 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { ChevronLeft, ChevronRight, MapPin, Users } from '@/components/icons';
 
 import { type TournamentStatus, useCommitteeTournaments } from '@/api/committeeTournaments';
 import { AppText } from '@/components/ui/AppText';
-import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { List } from '@/components/ui/List';
 import { Screen } from '@/components/ui/Screen';
-import {
-  tournamentStatusLabel,
-  tournamentStatusVariant,
-} from '@/components/tournament/TournamentStatusBadge';
+import { tournamentStatusLabel } from '@/components/tournament/TournamentStatusBadge';
+import { TournamentTile } from '@/components/tournament/TournamentTile';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/spacing';
@@ -28,15 +25,13 @@ const FILTERS: FilterKey[] = [
 ];
 
 export default function TournamentsListScreen(): React.JSX.Element {
-  const { t, formatDate } = useI18n();
-  const { colors, isRTL } = useTheme();
+  const { t } = useI18n();
+  const { colors } = useTheme();
   const router = useRouter();
   const [filter, setFilter] = useState<FilterKey>('all');
 
   const query = useCommitteeTournaments(filter === 'all' ? undefined : filter);
   const tournaments = query.data?.data ?? [];
-
-  const Chevron = isRTL ? ChevronRight : ChevronLeft;
 
   const filterLabel = (key: FilterKey): string =>
     key === 'all'
@@ -72,6 +67,10 @@ export default function TournamentsListScreen(): React.JSX.Element {
         </View>
       </View>
 
+      <View style={styles.newRow}>
+        <Button title={t('committee.form.new')} onPress={() => router.push('/(committee)/tournaments/new')} fullWidth />
+      </View>
+
       <List
         data={tournaments}
         keyExtractor={(item) => String(item.id)}
@@ -86,48 +85,9 @@ export default function TournamentsListScreen(): React.JSX.Element {
         emptyTitle={t('tournaments.emptyTitle', 'No tournaments')}
         emptyDescription={t('tournaments.empty', 'No tournaments are available right now.')}
         contentContainerStyle={styles.listContent}
-        ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
-        renderItem={({ item }) => {
-          const dateLabel = item.start_date
-            ? formatDate(item.start_date, { day: 'numeric', month: 'short', year: 'numeric' })
-            : '';
-          return (
-            <Card
-              elevated
-              onPress={() =>
-                router.push({ pathname: '/(committee)/tournaments/[id]', params: { id: String(item.id) } })
-              }
-              imageUri={item.cover_url ?? item.logo_url ?? undefined}
-              title={item.name}
-              subtitle={item.description ?? undefined}
-              metadata={dateLabel || undefined}
-              statusLabel={tournamentStatusLabel(t, item.status)}
-              statusVariant={tournamentStatusVariant(item.status)}
-            >
-              <View style={styles.metaRow}>
-                {item.remaining_teams != null ? (
-                  <View style={styles.metaItem}>
-                    <Users size={14} color={colors.textSubtle} />
-                    <AppText variant="caption" muted>
-                      {t('tournaments.remaining', '{count} spots left').replace('{count}', String(item.remaining_teams))}
-                    </AppText>
-                  </View>
-                ) : null}
-                {item.location ? (
-                  <View style={styles.metaItem}>
-                    <MapPin size={14} color={colors.textSubtle} />
-                    <AppText variant="caption" muted numberOfLines={1} style={styles.metaText}>
-                      {item.location}
-                    </AppText>
-                  </View>
-                ) : null}
-                <View style={styles.chevron}>
-                  <Chevron size={18} color={colors.textSubtle} />
-                </View>
-              </View>
-            </Card>
-          );
-        }}
+        numColumns={2}
+        columnWrapperStyle={styles.columns}
+        renderItem={({ item }) => <TournamentTile item={item} />}
       />
     </Screen>
   );
@@ -149,9 +109,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     borderWidth: StyleSheet.hairlineWidth,
   },
-  listContent: { padding: spacing.lg, paddingBottom: spacing['4xl'] },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  metaItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  metaText: { maxWidth: 160 },
-  chevron: { flex: 1, alignItems: 'flex-end', justifyContent: 'center' },
+  newRow: { paddingHorizontal: spacing.lg, paddingVertical: spacing.xs },
+  listContent: { padding: spacing.md, paddingBottom: spacing['4xl'], gap: spacing.sm },
+  columns: { gap: spacing.sm },
 });

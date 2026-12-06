@@ -8,6 +8,7 @@ import { useI18n } from '@/i18n';
 import { fontFamily } from '@/theme/fonts';
 import { useTheme } from '@/theme/ThemeProvider';
 import { ICONS, type IconName } from '@/components/icons';
+import { tr } from '@/i18n/tr';
 
 interface TabItem {
   key: string;
@@ -118,8 +119,8 @@ export function AjiNqssroTabBar({
             if (mode === 'manager' && sessionState === 'pending') {
               if (tab.key === 'team' || tab.key === 'matches' || tab.key === 'tournaments') {
                 Alert.alert(
-                  'الخدمة مقفلة مؤقتًا',
-                  'فريقك ما زال في انتظار موافقة الإدارة. ستتمكن من استخدام هذه الخدمة بعد قبول الطلب.'
+                  tr('الخدمة مقفلة مؤقتًا'),
+                  tr('فريقك ما زال في انتظار موافقة الإدارة. ستتمكن من استخدام هذه الخدمة بعد قبول الطلب.')
                 );
                 return;
               }
@@ -127,25 +128,6 @@ export function AjiNqssroTabBar({
             // Replace, not push: switching tabs must not stack pages in the history.
             router.replace(tab.route as any);
           };
-
-          if (mode === 'manager' && isActive) {
-            return (
-              <TouchableOpacity
-                key={tab.key}
-                style={[
-                  styles.activePill,
-                  { backgroundColor: isDark ? colors.surfaceCard : colors.charcoal, borderColor: colors.border },
-                ]}
-                onPress={handlePress}
-                activeOpacity={0.85}
-                accessibilityRole="button"
-                accessibilityState={{ selected: true }}
-              >
-                <TabIcon name={tab.icon} color={colors.primary} size={18} active />
-                <Text style={[styles.activePillText, { color: colors.primary }]}>{tab.label}</Text>
-              </TouchableOpacity>
-            );
-          }
 
           return (
             <TouchableOpacity
@@ -215,20 +197,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   tabLabelActive: {
-    fontFamily: fontFamily.extrabold,
-  },
-  activePill: {
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    borderWidth: 1,
-    minHeight: 48,
-  },
-  activePillText: {
-    fontSize: LABEL_SIZE,
     fontFamily: fontFamily.extrabold,
   },
   activeIndicator: {
